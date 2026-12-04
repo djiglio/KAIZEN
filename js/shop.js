@@ -371,28 +371,32 @@ export function openRelicPickerModal() {
   const totalRelicsCount = sortedRelics.reduce((sum, entry) => sum + entry.count, 0);
 
   const listHTML = sortedRelics.length
-    ? `<ul class="mk-grid mk-grid--1 mk-relic-picker-list" role="list">
-        ${sortedRelics.map(({ rel, count }, idx) => `
-          <li class="mk-tile mk-tile--relic" style="--acc:#a78bfa">
-            <div class="mk-tile-row-head">
-              <span class="mk-tile-name">${rel.name}</span>
-              <span class="mk-tile-big">x${count}</span>
+    ? `<ul class="mk-relic-picker-list" role="list">
+        ${sortedRelics.map(({ rel, count }) => `
+          <li class="mk-relic-row">
+            <div class="mk-relic-info">
+              <div class="mk-relic-head">
+                <span class="mk-relic-name">${rel.name}</span>
+                <span class="mk-relic-qty">×${count}</span>
+              </div>
+              <div class="mk-relic-desc">${rel.desc}</div>
             </div>
-            <div class="mk-tile-desc">${rel.desc}</div>
-            <button type="submit" value="${rel.id}" class="mk-price mk-price--relic"${idx === 0 ? " autofocus" : ""}>
-              <span class="mk-price-row">Attiva<span class="visually-hidden"> ${rel.name}</span></span>
+            <button type="submit" value="${rel.id}" class="mk-relic-act-btn">
+              Attiva<span class="visually-hidden"> ${rel.name}</span>
             </button>
           </li>`).join("")}
       </ul>`
     : `<div class="mk-empty">Nessuna reliquia disponibile nello zaino.<br>Esplora il Mondo Esterno per trovarne.</div>`;
 
   dialog.innerHTML = `
-    <form method="dialog" class="modal-box mk mk-modal mk-dialog-box">
-      <div class="mk-modal-cap">Zaino · ${totalRelicsCount} ${totalRelicsCount === 1 ? "reliquia" : "reliquie"}</div>
-      <h2 id="relic-picker-title" class="mk-modal-title">Reliquie Disponibili</h2>
-      <p class="mk-modal-warn">Puoi usare una sola reliquia alla volta (dura 5 missioni)</p>
-      <div class="mk-modal-list mk-dialog-list">${listHTML}</div>
-      <button type="submit" value="" class="modal-close-btn"${sortedRelics.length === 0 ? " autofocus" : ""}>CHIUDI</button>
+    <form method="dialog" class="mk-dialog-box mk-relic-dialog-box" tabindex="-1" autofocus>
+      <div class="mk-relic-dialog-head">
+        <div class="mk-relic-dialog-cap">Zaino · ${totalRelicsCount} ${totalRelicsCount === 1 ? "reliquia" : "reliquie"}</div>
+        <h2 id="relic-picker-title" class="mk-relic-dialog-title">Reliquie Disponibili</h2>
+        <p class="mk-relic-dialog-sub">Puoi attivare una sola reliquia alla volta (dura 5 missioni)</p>
+      </div>
+      <div class="mk-dialog-list">${listHTML}</div>
+      <button type="submit" value="" class="mk-relic-close-btn">CHIUDI</button>
     </form>`;
 
   dialog.returnValue = "";
