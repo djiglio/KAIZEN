@@ -23,23 +23,55 @@ export function trophyImgPath(id) {
 }
 
 const _cache = {};
+const _inflight = {};
+const _queue = [];
+let _activeFetches = 0;
+const MAX_CONCURRENT_FETCHES = 8;
+
+function runQueued(fn) {
+  return new Promise((resolve, reject) => {
+    const start = () => {
+      _activeFetches++;
+      Promise.resolve().then(fn).then(resolve, reject).finally(() => {
+        _activeFetches--;
+        if (_queue.length) _queue.shift()();
+      });
+    };
+    if (_activeFetches < MAX_CONCURRENT_FETCHES) start();
+    else _queue.push(start);
+  });
+}
 
 async function fetchFile(path) {
   if (_cache[path] !== undefined) return _cache[path];
-  try {
-    const res = await fetch(path);
-    if (!res.ok) { _cache[path] = null; return null; }
-    const buf = await res.arrayBuffer();
-    const b = new Uint8Array(buf);
-    if (b[0] === 0x89 && b[1] === 0x50) {
-      // PNG reale
-      _cache[path] = { type: 'png', url: URL.createObjectURL(new Blob([buf], {type:'image/png'})) };
-    } else {
-      // SVG placeholder
-      _cache[path] = { type: 'svg', text: new TextDecoder().decode(buf) };
+  if (_inflight[path]) return _inflight[path];
+
+  _inflight[path] = runQueued(async () => {
+    try {
+      const res = await fetch(path);
+      if (res.status === 404 || res.status === 410) {
+        _cache[path] = null;
+        return null;
+      }
+      if (!res.ok) return undefined;
+      const buf = await res.arrayBuffer();
+      const b = new Uint8Array(buf);
+      if (b[0] === 0x89 && b[1] === 0x50) {
+        _cache[path] = { type: 'png', url: path };
+      } else {
+        const text = new TextDecoder().decode(buf);
+        if (!text.includes('<svg')) return undefined;
+        _cache[path] = { type: 'svg', text };
+      }
+      return _cache[path];
+    } catch {
+      return undefined;
+    } finally {
+      delete _inflight[path];
     }
-    return _cache[path];
-  } catch { _cache[path] = null; return null; }
+  });
+
+  return _inflight[path];
 }
 
 async function injectInto(el) {
@@ -50,6 +82,10 @@ async function injectInto(el) {
   el.dataset.kiDone = '1';
 
   const f = await fetchFile(path);
+  if (f === undefined) {
+    delete el.dataset.kiDone;
+    return;
+  }
   if (!f) {
     if (el.dataset.kiHideEmpty === '1') {
       el.style.display = 'none';
@@ -64,6 +100,7 @@ async function injectInto(el) {
   if (f.type === 'png') {
     const img = document.createElement('img');
     img.src = f.url;
+    img.decoding = 'async';
     img.style.cssText = `width:${wStr};height:${hStr};object-fit:contain;display:block;`;
     el.innerHTML = ''; el.appendChild(img);
   } else {
