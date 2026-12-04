@@ -626,10 +626,13 @@ export function openLootPreviewModal(items) {
   const isMulti = items.length > 1;
   const slidesHTML = items.map((entry, idx) => {
     const valStr = Number(entry.value || 0).toLocaleString("it-IT");
+    const milestoneHTML = entry.milestone
+      ? `<span class="mk-loot-milestone mk-loot-milestone--${escapeLootHtml(entry.milestone.tierName.toLowerCase())}">· ${escapeLootHtml(entry.milestone.tierName)} +${entry.milestone.xp} XP</span>`
+      : "";
     return `<div class="mk-loot-slide" role="group" aria-roledescription="slide" aria-label="${idx + 1} di ${items.length}">
       <h2 class="mk-loot-name">${escapeLootHtml(entry.name)}</h2>
       <div class="mk-loot-img">${renderLootImgHTML(entry)}</div>
-      <div class="mk-loot-val">${valStr} ${COIN}</div>
+      <div class="mk-loot-val">${valStr} ${COIN}${milestoneHTML}</div>
     </div>`;
   }).join("");
 
@@ -1022,6 +1025,7 @@ function onTreasureFound(state, item) {
   const rarity = item.rarity || item.tier || 1;
   const name = item.name || "Tesoro";
 
+  let unlockedMilestone = null;
   for (const m of [5, 10, 15]) {
     if (count >= m && lastM < m) {
       for (const hd of HABITS) {
@@ -1032,11 +1036,11 @@ function onTreasureFound(state, item) {
       lastM = m;
       w.tesoriMilestones[id] = m;
       const tierName = m === 5 ? "Bronzo" : m === 10 ? "Argento" : "Oro";
+      unlockedMilestone = { tierName, m, xp: rarity };
       addHistory(`🏆 Collezione ${tierName} (${m}× ${name}): +${rarity} XP a tutte le abitudini`, "world");
-      showToast(`🏆 Traguardo ${tierName} (${m}× ${name})! +${rarity} XP`);
     }
   }
-  return count;
+  return unlockedMilestone;
 }
 
 /* ── Pick area-specific loot (from AREA_LOOT_POOL) ── */
@@ -1200,8 +1204,8 @@ function executeCombat(enemy, enemyEquip) {
       w.deniariTotaliGuadagnati += val;
       _areaLootDenari += val;
       _areaLootItemsCount++;
-      onTreasureFound(store.state, areaLootObj);
-      combatLootItems.push({ kind: "treasure", name: areaLootObj.name, item: areaLootObj, value: val });
+      const milestone = onTreasureFound(store.state, areaLootObj);
+      combatLootItems.push({ kind: "treasure", name: areaLootObj.name, item: areaLootObj, value: val, milestone });
       updateWorldQuests("loot", { value: val });
       updateWorldQuests("denari", { value: val });
       if ((areaLootObj.rarity || 1) >= 4) updateWorldQuests("rare_find", {});
@@ -1303,8 +1307,8 @@ function executeDiscovery() {
       const val = aLoot.value;
       w.denari += val;
       w.deniariTotaliGuadagnati += val;
-      onTreasureFound(state, aLoot);
-      discoveryLootItems.push({ kind: "treasure", name: aLoot.name, item: aLoot, value: val });
+      const milestone = onTreasureFound(state, aLoot);
+      discoveryLootItems.push({ kind: "treasure", name: aLoot.name, item: aLoot, value: val, milestone });
       updateWorldQuests("loot", { value: val });
       updateWorldQuests("denari", { value: val });
       if ((aLoot.rarity || 1) >= 4) updateWorldQuests("rare_find", {});
@@ -1366,7 +1370,7 @@ function pickTreasureReward() {
   const v = Math.round(rnd(t.minV, t.maxV) * fortunaBonus);
   w.denari += v;
   w.deniariTotaliGuadagnati += v;
-  onTreasureFound(state, t);
+  const milestone = onTreasureFound(state, t);
 
   updateWorldQuests("loot", { value: v });
   updateWorldQuests("denari", { value: v });
@@ -1381,5 +1385,5 @@ function pickTreasureReward() {
 
   w.missioniLog.unshift({ tipo:"treasure", nome:t.name, denari:v, t:Date.now() });
   addHistory(` ${t.name} +${v} ${COIN}`, "world");
-  return { kind: "treasure", name: t.name, item: t, value: v };
+  return { kind: "treasure", name: t.name, item: t, value: v, milestone };
 }
