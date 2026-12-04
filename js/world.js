@@ -816,7 +816,7 @@ export function pickEnemyForArea(areaId) {
   const seenCounts = pool.map(e => Math.max(w.nemiciIncontrati?.[e.id] || 0, w.nemiciAbbattuti?.[e.id] || 0));
   const avgSeen = seenCounts.reduce((acc, n) => acc + n, 0) / pool.length;
 
-  // 2. Piccolo bonus (+25%) per nemici richiesti da missioni d'area non ancora completate
+  // 2. Piccolo bonus (+10%) per nemici richiesti da missioni d'area non ancora completate
   const areaQuests = AREA_QUESTS[areaId] || [];
   const tracker = wp.missioniPerArea?.[areaId] || {};
   const neededNames = new Set();
@@ -832,7 +832,7 @@ export function pickEnemyForArea(areaId) {
     const deficit = Math.max(-6, Math.min(8, avgSeen - seenCounts[idx]));
     let weight = Math.pow(1.22, deficit);
     const needsKill = neededNames.has(e.name) || (bestiaryIncomplete && !(w.nemiciAbbattuti?.[e.id] > 0));
-    if (needsKill) weight *= 1.25;
+    if (needsKill) weight *= 1.10;
     totalWeight += weight;
     return weight;
   });
