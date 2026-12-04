@@ -5,7 +5,7 @@
  ============================================================ */
 
 /* ── App info ── */
-export const APP_VERSION = "7.88";
+export const APP_VERSION = "7.89";
 export const APP_RELEASE = "04/12/2026";
 export const APP_DEV = "djiglio.ai";
 
@@ -851,7 +851,7 @@ export const TREASURES = [
  {id:"t074",name:"Mappa del Tesoro Reale", icon:"",tier:4,minV:450,maxV:620,desc:"Carta cifrata della tesoreria di corte con sigle e coordinate",img:"img/treasures/t074.png"},
  {id:"t075",name:"Occhio di Cristallo", icon:"",tier:4,minV:380,maxV:550,desc:"Lente perfetta che svela dettagli invisibili all'occhio nudo",img:"img/treasures/t075.png"},
  {id:"t076",name:"Diadema d'Oro", icon:"",tier:4,minV:400,maxV:580,desc:"Ornamento finemente lavorato in oro puro con zaffiri incastonati",img:"img/treasures/t076.png"},
- {id:"t077",name:"Tomo del Negromanzia", icon:"",tier:4,minV:350,maxV:520,desc:"Volume rilegato in cuoio nero proibito in tutti i regni",img:"img/treasures/t077.png"},
+ {id:"t077",name:"Tomo della Negromanzia", icon:"",tier:4,minV:350,maxV:520,desc:"Volume rilegato in cuoio nero proibito in tutti i regni",img:"img/treasures/t077.png"},
  {id:"t078",name:"Collana del Drago Antico", icon:"",tier:4,minV:420,maxV:600,desc:"Monile massiccio formato da scaglie e placche d'oro intrecciate",img:"img/treasures/t078.png"},
  {id:"t079",name:"Sigillo Imperiale", icon:"",tier:4,minV:450,maxV:620,desc:"Timbro d'oro e porfido capace di sancire leggi imperiali",img:"img/treasures/t079.png"},
  {id:"t080",name:"Frammento di Meteora", icon:"",tier:4,minV:400,maxV:590,desc:"Ferro stellare precipitato dal cielo, più duro dell'acciaio",img:"img/treasures/t080.png"},
