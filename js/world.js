@@ -7,7 +7,7 @@
 import { store, save, saveLocalOnly, unlockDiscoveredEquipment } from "./state.js";
 import { HABITS, BESTIARY, TREASURES, RELICS,
          EQUIPMENT_POOL, AREA_LOOT_POOL, MATERIALS, getCoatingWearReduction,
-         WORLD_AREAS, EMPIREO_GODS, EMPIREO_LOOT,
+         WORLD_AREAS, AREA_QUESTS, EMPIREO_GODS, EMPIREO_LOOT,
          getEnemiesForArea } from "./data.js";
 import { showToast, formatDate } from "./ui.js";
 import { getHeroStats, addHistory,
@@ -800,15 +800,49 @@ function closeCombatModal() {
 }
 window.__closeCombat = closeCombatModal;
 
-/* ── Pick random (area-aware) ── */
-function pickEnemyForArea(areaId) {
-  const wp = store.state.world.worldProgress;
+/* ── Pick random (area-aware, anti-sfortuna + piccolo bonus missioni incomplete) ── */
+export function pickEnemyForArea(areaId) {
+  const w = store.state.world;
+  const wp = w.worldProgress || {};
   let pool = getEnemiesForArea(areaId);
   if (areaId === "empireo") {
-    pool = pool.filter(g => !wp.deiSconfitti.includes(g.id));
+    pool = pool.filter(g => !(wp.deiSconfitti || []).includes(g.id));
     if (!pool.length) return null;
+    return pool[rnd(0, pool.length - 1)];
   }
-  return pool[rnd(0, pool.length - 1)];
+  if (!pool.length) return null;
+
+  // 1. Conteggio incontri per bilanciamento anti-sfortuna
+  const seenCounts = pool.map(e => Math.max(w.nemiciIncontrati?.[e.id] || 0, w.nemiciAbbattuti?.[e.id] || 0));
+  const avgSeen = seenCounts.reduce((acc, n) => acc + n, 0) / pool.length;
+
+  // 2. Piccolo bonus (+25%) per nemici richiesti da missioni d'area non ancora completate
+  const areaQuests = AREA_QUESTS[areaId] || [];
+  const tracker = wp.missioniPerArea?.[areaId] || {};
+  const neededNames = new Set();
+  let bestiaryIncomplete = false;
+  for (const q of areaQuests) {
+    if (tracker[q.id]?.completed) continue;
+    if (q.type === "kills_name" && q.enemy) neededNames.add(q.enemy);
+    else if (q.type === "bestiary_area") bestiaryIncomplete = true;
+  }
+
+  let totalWeight = 0;
+  const weights = pool.map((e, idx) => {
+    const deficit = Math.max(-6, Math.min(8, avgSeen - seenCounts[idx]));
+    let weight = Math.pow(1.22, deficit);
+    const needsKill = neededNames.has(e.name) || (bestiaryIncomplete && !(w.nemiciAbbattuti?.[e.id] > 0));
+    if (needsKill) weight *= 1.25;
+    totalWeight += weight;
+    return weight;
+  });
+
+  let roll = Math.random() * totalWeight;
+  for (let i = 0; i < pool.length; i++) {
+    roll -= weights[i];
+    if (roll <= 0) return pool[i];
+  }
+  return pool[pool.length - 1];
 }
 /** @deprecated usa pickEnemyForArea */
 function pickEnemy() { return BESTIARY[rnd(0, BESTIARY.length - 1)]; }
