@@ -247,14 +247,21 @@ export function renderWorld() {
   }
   const areaCfg = WORLD_AREAS.find(a => a.id === areaId) || WORLD_AREAS[0];
 
-  /* ── Selettore aree (mostra unicamente le zone sbloccate) ── */
+  /* ── Selettore aree a tendina (mostra unicamente le zone sbloccate) ── */
   const unlockedAreas = WORLD_AREAS.filter(a => areaSbloccate.includes(a.id));
-  const areaTabs = unlockedAreas.map((a, uIdx) => {
-    const attiva    = a.id === areaId;
-    const spanFull  = (uIdx === unlockedAreas.length - 1 && unlockedAreas.length % 2 === 1) ? "grid-column:1/-1;" : "";
-    return `<button class="mk-tab ${attiva ? "is-on" : ""}" style="${spanFull}${attiva ? `;border-color:${a.color}aa;background:${a.color}18;box-shadow:0 0 10px ${a.color}25;` : ''}"
-              onclick="window.__kaizen.setArea('${a.id}')">
-      <span class="mk-tab-zone" style="color:${a.color};font-weight:700;">${a.name}</span>
+  const atlasOptionsHTML = unlockedAreas.map((a) => {
+    const attiva = a.id === areaId;
+    const aPool = AREA_QUESTS[a.id] || [];
+    const aTracker = wpSafe.missioniPerArea?.[a.id] || {};
+    const aDone = aPool.filter(q => aTracker[q.id]?.completed).length;
+    const aComplete = aPool.length > 0 && aDone >= aPool.length;
+    return `<button type="button" class="mk-atlas-option${attiva ? " is-current" : ""}" data-area="${a.id}" style="--opt-acc:${a.color};" aria-current="${attiva ? "true" : "false"}">
+      <span class="mk-atlas-dot" aria-hidden="true"></span>
+      <span class="mk-atlas-opt-text">
+        <span class="mk-atlas-opt-name">${a.name}</span>
+        <span class="mk-atlas-opt-desc">${a.desc || "Terre inesplorate"}</span>
+      </span>
+      <span class="mk-atlas-opt-meta${aComplete ? " is-done" : ""}">${aComplete ? "✦" : `${aDone}/${aPool.length}`}</span>
     </button>`;
   }).join("");
 
@@ -360,14 +367,17 @@ export function renderWorld() {
 
   elStatus.innerHTML = `
   <div class="mk">
-    <div class="mk-group" style="margin-top:0">Atlante delle Regioni</div>
-    <div class="mk-tabs mk-tabs--2">${areaTabs}</div>
-
-    <div class="mk-purse" style="margin-top:12px;border-color:${areaCfg.color}40;">
-      <div class="mk-purse-cap">Incarichi ${doneQ}/${poolQ.length}</div>
-      <div class="mk-purse-val" style="font-size:22px;letter-spacing:2px;color:${areaCfg.color};text-shadow:0 0 14px ${areaCfg.color}40;">${areaCfg.name}</div>
-      <div class="mk-purse-sub">${areaCfg.desc || "Terre inesplorate oltre il confine"}</div>
-    </div>
+    <details class="mk-atlas" id="world-atlas-dropdown" style="--atlas-acc:${areaCfg.color};">
+      <summary class="mk-atlas-summary" aria-label="Atlante delle Regioni: ${areaCfg.name}">
+        <span class="mk-atlas-cap">Atlante delle Regioni · Incarichi ${doneQ}/${poolQ.length}</span>
+        <span class="mk-atlas-name">${areaCfg.name}</span>
+        <span class="mk-atlas-sub">${areaCfg.desc || "Terre inesplorate oltre il confine"}</span>
+        <span class="mk-atlas-toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="mk-atlas-menu" role="group" aria-label="Seleziona regione">
+        ${atlasOptionsHTML}
+      </div>
+    </details>
 
     <div class="mk-vitals mk-vitals--3" style="margin-bottom:14px;">
       <div class="mk-vital" style="--acc:#d9473f">
@@ -407,6 +417,14 @@ export function renderWorld() {
   </div>`;
 
   document.getElementById("world-relic-btn")?.addEventListener("click", openRelicPickerModal);
+  elStatus.querySelectorAll(".mk-atlas-option").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetArea = btn.dataset.area;
+      const details = document.getElementById("world-atlas-dropdown");
+      if (details) details.open = false;
+      if (targetArea) window.__kaizen.setArea(targetArea);
+    });
+  });
 
   if (elBtnWrap) {
     elBtnWrap.innerHTML = "";
