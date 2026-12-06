@@ -5,7 +5,7 @@
  ============================================================ */
 
 /* ── App info ── */
-export const APP_VERSION = "7.96";
+export const APP_VERSION = "7.97";
 export const APP_RELEASE = "06/12/2026";
 export const APP_DEV = "djiglio.ai";
 
@@ -591,7 +591,7 @@ export const EQUIPMENT_POOL = [
   genEquip("torace",8,2,"Corazza Astrale in Topazio",   {difesa:34,attacco:5,critico:4,velocita:-1},  "Lega d'oro e gemme solari che rafforza il vigore di chi la porta"),
   genEquip("torace",8,3,"Armatura Muraglia del Titano", {difesa:43,velocita:-6,destrezza:-5},         "Piastre spesse un pollice forgiate per i campioni più possenti", {fonte:["loot"]}),
   genEquip("torace",8,4,"Veste delle Stelle Cadenti",   {difesa:33,velocita:7,destrezza:7,critico:6}, "Brilla come il firmamento notturno, rendendo i movimenti imprevedibili", {rarita:"magico",fonte:["loot"]}),
-  genEquip("torace",8,5,"Corazza del Re della Montagna",{difesa:45,attacco:8,critico:4,velocita:-3},  "Forgiata nel cuore di un vulcano spento, non conosce ammaccature", {rarita:"leggendario",fonte:["loot"]}),
+  genEquip("torace",8,5,"Corazza del Re dei Predoni",  {difesa:45,attacco:8,critico:4,velocita:-3},  "Forgiata nel cuore di un vulcano spento, non conosce ammaccature", {rarita:"leggendario",fonte:["loot"]}),
   // Tier 9
   genEquip("torace",9,1,"Manto Spettrale dell'Ade",     {difesa:31,velocita:8,destrezza:8,critico:6}, "Tessuto d'ombra che lascia passare parte delle lame attraverso il vuoto"),
   genEquip("torace",9,2,"Corazza Cremisi d'Ossidiana",  {difesa:39,attacco:6,critico:6,velocita:-2},  "Piastre nere bordate di rubino sangue che alimentano la furia in battaglia"),
