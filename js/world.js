@@ -4,7 +4,7 @@
  fuga basata su furtività, bottini, nemici umanoidi con equip a 6 slot
  ============================================================ */
 
-import { store, save, saveLocalOnly, unlockDiscoveredEquipment } from "./state.js";
+import { store, save, saveLocalOnly, unlockDiscoveredEquipment, getHeroName } from "./state.js";
 import { HABITS, BESTIARY, TREASURES, RELICS,
          EQUIPMENT_POOL, AREA_LOOT_POOL, MATERIALS, getCoatingWearReduction,
          WORLD_AREAS, AREA_QUESTS, EMPIREO_GODS, EMPIREO_LOOT,
@@ -455,7 +455,7 @@ function showCombatModal(enemy, result, reward, loot, enemyEquip, areaLootObj, h
      <!-- EROE: barra PV + griglia 2x2 -->
      <div class="combat-hp-block">
        <div class="combat-hp-label">
-         <span style="color:var(--primary)">EROE</span>
+         <span style="color:var(--primary)">${escapeLootHtml(getHeroName())}</span>
          <span class="combat-hp-nums" id="hero-hp-nums">${initialHeroHP}/${pvMax}</span>
        </div>
        <div class="combat-hp-bar-bg">
@@ -567,7 +567,7 @@ function showCombatModal(enemy, result, reward, loot, enemyEquip, areaLootObj, h
 
  const isHero = turn.who === "hero";
  const metaCls = isHero ? "hero-meta" : "enemy-meta";
- const actorName = isHero ? "EROE" : enemy.name;
+ const actorName = isHero ? escapeLootHtml(getHeroName()) : enemy.name;
  let line = "";
  if (turn.dodged) {
  const cls = isHero ? "dodge dodge-hero" : "dodge dodge-enemy";

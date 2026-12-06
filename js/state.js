@@ -103,6 +103,7 @@ export const defaultState = () => ({
   history: [], // { t, msg, cat }
   lastDayCheck: null,
   lastPerfectDate: null,
+  heroName: "",
   settings: { theme:"dark" },
   _updatedAt: 0,
 });
@@ -293,6 +294,7 @@ export function migrate(p) {
   if (p.lastQuestWeek === undefined) p.lastQuestWeek = -1;
   if (!p.trophies) p.trophies = {};
   if (!p.history) p.history = [];
+  p.heroName = typeof p.heroName === "string" ? p.heroName.trim().slice(0, 18) : "";
   if (!p.settings) p.settings = { theme:"dark" };
   if (typeof p._updatedAt !== "number") {
     p._updatedAt = hasStateProgress(p) ? Date.now() : 0;
@@ -309,6 +311,18 @@ function loadState() {
   } catch {
     return defaultState();
   }
+}
+
+export function getHeroName() {
+  const custom = typeof store?.state?.heroName === "string" ? store.state.heroName.trim() : "";
+  return custom || "Eroe";
+}
+
+export function setHeroName(name) {
+  const clean = typeof name === "string" ? name.trim().slice(0, 18) : "";
+  store.state.heroName = clean;
+  save();
+  return getHeroName();
 }
 
 export const store = { state: loadState() };

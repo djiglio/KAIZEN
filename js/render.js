@@ -3,7 +3,7 @@
  KAIZEN v6.37
  ============================================================ */
 
-import { store, STORAGE_KEY } from "./state.js";
+import { store, STORAGE_KEY, getHeroName, setHeroName } from "./state.js";
 import { syncState } from "./sync.js";
 import { getFirebaseConfig, hasCustomFirebaseConfig } from "./firebase-config.js";
 import { HABITS, STAT_DEFS, rankTitles,
@@ -16,7 +16,7 @@ import { isDone, getHeroStats, getHeroRank,
          getRankTitle, habitLevel,
          habitXpInLevel, isDisciplinaFailedToday,
          ensureAreaQuestsSynced } from "./engine.js";
-import { formatDate, formatCoinHTML, setupHeroSparkStage } from "./ui.js";
+import { formatDate, formatCoinHTML, setupHeroSparkStage, showToast } from "./ui.js";
 import { regenPV, regenPA,
          getMinsPerPV, getMinsPerPA } from "./world.js";
 import { renderShop, renderEquipment, renderEquipIconHTML, SLOT_NAMES, openRelicPickerModal, getSortedBackpackRelics } from "./shop.js";
@@ -114,6 +114,79 @@ function sparkColorForTitle(title) {
   return rankSparkColors[title] || titleMetalColors[title] || "#d4a017";
 }
 
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function initHeroNameDialog(dialog) {
+  if (!dialog || dialog.dataset.heroNameBound) return;
+  dialog.dataset.heroNameBound = "1";
+  let downOutside = false;
+  const isOutside = (e) => {
+    const box = dialog.querySelector(".mk-hero-name-box");
+    if (!box) return e.target === dialog;
+    const r = box.getBoundingClientRect();
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  };
+  dialog.addEventListener("pointerdown", (e) => {
+    downOutside = e.target === dialog && isOutside(e);
+  });
+  dialog.addEventListener("pointerup", (e) => {
+    if (downOutside && e.target === dialog && isOutside(e) && !("closedBy" in dialog)) {
+      dialog.close();
+    }
+    downOutside = false;
+  });
+}
+
+export function openHeroNameModal() {
+  const dialog = document.getElementById("hero-name-dialog");
+  if (!dialog) return;
+  initHeroNameDialog(dialog);
+
+  const current = typeof store.state.heroName === "string" ? store.state.heroName.trim() : "";
+  dialog.innerHTML = `
+    <form method="dialog" class="mk-dialog-box mk-hero-name-box" tabindex="-1" autofocus>
+      <div class="mk-hero-name-cap">Identità dell'Eroe</div>
+      <h2 id="hero-name-dialog-title" class="mk-hero-name-title">Nome dell'Eroe</h2>
+      <p class="mk-hero-name-sub">Comparirà nella scheda Eroe e durante i combattimenti</p>
+      <input type="text" id="hero-name-input" class="mk-hero-name-input" maxlength="18"
+             value="${escapeHtml(current)}" placeholder="Es. Kaelen, Valerius…" autocomplete="off" />
+      <div class="mk-hero-name-actions">
+        <button type="button" class="mk-hero-name-btn mk-hero-name-btn--cancel">ANNULLA</button>
+        <button type="submit" class="mk-hero-name-btn mk-hero-name-btn--save">SALVA</button>
+      </div>
+    </form>`;
+
+  const form = dialog.querySelector("form");
+  const input = dialog.querySelector("#hero-name-input");
+  const cancelBtn = dialog.querySelector(".mk-hero-name-btn--cancel");
+
+  cancelBtn?.addEventListener("click", () => {
+    if (typeof dialog.close === "function") dialog.close();
+    else dialog.removeAttribute("open");
+  });
+
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const saved = setHeroName(input?.value || "");
+    if (typeof dialog.close === "function") dialog.close();
+    else dialog.removeAttribute("open");
+    render();
+    showToast(store.state.heroName ? `Nome eroe impostato: ${saved}` : "Nome eroe reimpostato su Eroe");
+  });
+
+  if (typeof dialog.showModal === "function") {
+    if (!dialog.open) dialog.showModal();
+  } else {
+    dialog.setAttribute("open", "");
+  }
+}
+
 function renderHero(state, heroS, rank, title) {
   setupHeroSparkStage(document.getElementById("hero-avatar-stage"), sparkColorForTitle(title));
 
@@ -121,6 +194,18 @@ function renderHero(state, heroS, rank, title) {
   if (avViewport) {
     avViewport.innerHTML = heroAvatarHTML(title, "100%", "auto");
     resolveImgs(avViewport);
+  }
+
+  const heroBtn = document.getElementById("hero-name-btn");
+  const heroCustomEl = document.getElementById("hero-custom-name");
+  if (heroBtn && heroCustomEl) {
+    const custom = typeof state.heroName === "string" ? state.heroName.trim() : "";
+    heroBtn.classList.toggle("is-unset", !custom);
+    heroCustomEl.textContent = custom || "Dai un nome all'eroe";
+    if (!heroBtn.dataset.bound) {
+      heroBtn.dataset.bound = "1";
+      heroBtn.addEventListener("click", openHeroNameModal);
+    }
   }
 
   const nameEl = document.getElementById("char-spec");

@@ -972,6 +972,83 @@ html.is-ios-standalone .header {
 }
 .char-rank-badge:active { background: rgba(180, 75, 38, 0.25); border-color: rgba(195, 85, 45, 0.65); transform: scale(0.98); }
 .char-rank-badge::after { content: " · ALBO ▸"; font-size: 8px; opacity: 0.7; margin-left: 4px; }
+.hero-name-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 160, 23, 0.28);
+  background: rgba(20, 16, 11, 0.72);
+  color: #efe4d2;
+  font-family: "Cinzel", serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+.hero-name-trigger.is-unset {
+  border-color: rgba(160, 145, 120, 0.24);
+  color: #9a8a68;
+  font-family: var(--serif-it);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.4px;
+  text-transform: none;
+}
+.hero-name-trigger:hover { border-color: rgba(212, 160, 23, 0.6); color: #f6e7c8; }
+.hero-name-edit { font-size: 11px; opacity: 0.72; }
+.mk-hero-name-box {
+  padding: 20px 16px 16px;
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(72, 48, 22, 0.18) 0%, transparent 75%),
+    linear-gradient(170deg, #100d0a 0%, #070605 55%, #0c0907 100%);
+  border: 12px solid transparent;
+  border-image: url("img/cornice_bronzo.png?v=7.86") 105 / 24px stretch;
+  border-radius: 2px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.94);
+  text-align: center;
+}
+.mk-hero-name-box:focus { outline: none; }
+.mk-hero-name-cap { font-family: "JetBrains Mono", monospace; font-size: 8.5px; letter-spacing: 2.2px; text-transform: uppercase; color: #8c7e6c; margin-bottom: 4px; }
+.mk-hero-name-title { margin: 0; font-family: "Cinzel", serif; font-size: 17px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: #efe4d2; }
+.mk-hero-name-sub { margin: 5px 0 12px; font-family: var(--serif-it); font-style: italic; font-size: 13px; color: #9a8a68; }
+.mk-hero-name-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 3px;
+  border: 1px solid rgba(212, 160, 23, 0.35);
+  background: rgba(12, 10, 8, 0.9);
+  color: #efe4d2;
+  font-family: "Cinzel", serif;
+  font-size: 15px;
+  text-align: center;
+  letter-spacing: 1px;
+}
+.mk-hero-name-input:focus { outline: none; border-color: var(--gold); }
+.mk-hero-name-actions { display: flex; gap: 8px; margin-top: 12px; }
+.mk-hero-name-btn {
+  flex: 1;
+  min-height: 40px;
+  padding: 9px 12px;
+  border-radius: 3px;
+  font-family: "Cinzel", serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.mk-hero-name-btn--cancel { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); color: var(--text2); }
+.mk-hero-name-btn--save { background: rgba(212, 160, 23, 0.16); border: 1px solid rgba(212, 160, 23, 0.55); color: var(--gold-light); }
 
 /* ══════════════════════════════════════
    RANK LIST
@@ -3247,6 +3324,10 @@ dialog.mk-dialog:focus,
   </div>
 
   <div style="text-align:center;margin-top:16px">
+    <button type="button" id="hero-name-btn" class="hero-name-trigger is-unset" aria-haspopup="dialog" title="Imposta il nome dell'eroe">
+      <span id="hero-custom-name">Dai un nome all'eroe</span>
+      <span class="hero-name-edit" aria-hidden="true">✎</span>
+    </button>
     <div id="char-spec" class="char-name">MENDICANTE</div>
     <div id="char-rank" class="char-rank-badge"
          onclick="window.__kaizen.showRankPage()">RANGO 0</div>
@@ -3502,6 +3583,9 @@ dialog.mk-dialog:focus,
 <!-- ══ LOOT PREVIEW DIALOG ══ -->
 <dialog id="loot-preview-dialog" class="mk-dialog mk-loot-dialog" closedby="any" aria-label="Anteprima bottino"></dialog>
 
-<script type="module" src="js/main.js?v=7.95"></script>
+<!-- ══ HERO NAME DIALOG ══ -->
+<dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
+
+<script type="module" src="js/main.js?v=7.99"></script>
 </body>
 </html>
