@@ -151,7 +151,6 @@ export function openHeroNameModal() {
   const current = typeof store.state.heroName === "string" ? store.state.heroName.trim() : "";
   dialog.innerHTML = `
     <form method="dialog" class="mk-dialog-box mk-hero-name-box" tabindex="-1" autofocus>
-      <div class="mk-hero-name-cap">Identità dell'Eroe</div>
       <h2 id="hero-name-dialog-title" class="mk-hero-name-title">Nome dell'Eroe</h2>
       <input type="text" id="hero-name-input" class="mk-hero-name-input" maxlength="18"
              value="${escapeHtml(current)}" placeholder="Inserisci nome" autocomplete="off" />
