@@ -53,6 +53,7 @@ const defaultWorld = () => ({
   tesoriMilestones: {},
   deniariTotaliGuadagnati: 0,
   regenBoostExpiry: null,
+  paRegenBoostExpiry: null,
   // progressione aree mondo esterno
   worldProgress: {
     areaCorrente: "foresta",

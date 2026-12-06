@@ -20,6 +20,27 @@ export function discountedPrice(base, discountPct) {
   return Math.max(1, Math.round(base * (1 - discountPct / 100)));
 }
 
+export function getPotionQuote(potion, w, heroS) {
+  const t = potion.effect.tipo;
+  if (t === "heal_full") {
+    const missing = Math.max(0, Math.ceil(heroS.pvMax - w.pvAttuali));
+    const basePrice = missing > 0 ? Math.max(1, Math.round(missing * (potion.effect.unitCost || 0.9))) : 0;
+    const finalPrice = missing > 0 ? discountedPrice(basePrice, heroS.shopDiscount) : 0;
+    return { missing, basePrice, finalPrice };
+  }
+  if (t === "restore_pa_full") {
+    const missing = Math.max(0, Math.ceil(heroS.paMax - w.paAttuali));
+    const basePrice = missing > 0 ? Math.max(1, Math.round(missing * (potion.effect.unitCost || 20))) : 0;
+    const finalPrice = missing > 0 ? discountedPrice(basePrice, heroS.shopDiscount) : 0;
+    return { missing, basePrice, finalPrice };
+  }
+  return {
+    missing: null,
+    basePrice: potion.prezzo,
+    finalPrice: discountedPrice(potion.prezzo, heroS.shopDiscount),
+  };
+}
+
 /* ── Acquisto pozione ── */
 export function buyPotion(potId) {
   const potion = POTIONS.find(p => p.id === potId);
@@ -27,31 +48,39 @@ export function buyPotion(potId) {
   const state = store.state;
   const w = state.world;
   const heroS = getHeroStats();
-  const finalPrice = discountedPrice(potion.prezzo, heroS.shopDiscount);
+  const { missing, finalPrice } = getPotionQuote(potion, w, heroS);
+  const t = potion.effect.tipo;
 
+  if ((t === "heal_full" || t === "restore_pa_full") && missing <= 0) {
+    showToast(t === "heal_full" ? "I Punti Vita sono già al massimo!" : "I Punti Azione sono già al massimo!");
+    return;
+  }
   if (w.denari < finalPrice) { showToast(`${COIN} insufficienti!`); return; }
 
   w.denari -= finalPrice;
 
-  if (potion.effect.tipo === "heal") {
+  if (t === "heal_full") {
     const prima = w.pvAttuali;
-    w.pvAttuali = Math.min(heroS.pvMax, w.pvAttuali + potion.effect.val);
-    if (w.pvAttuali >= heroS.pvMax) w.ultimaSessionePV = Date.now();
-    const gained = w.pvAttuali - prima;
+    w.pvAttuali = heroS.pvMax;
+    w.ultimaSessionePV = Date.now();
+    const gained = Math.max(0, Math.round(w.pvAttuali - prima));
     showToast(`${potion.icon} +${gained} PV ripristinati! (${w.pvAttuali}/${heroS.pvMax})`);
-    state.history.unshift({ t:Date.now(), msg:`${potion.icon} ${potion.name}: +${gained} PV (tot. ${w.pvAttuali}/${heroS.pvMax})`, cat:"shop" });
-  } else if (potion.effect.tipo === "regen_boost") {
+    state.history.unshift({ t:Date.now(), msg:`${potion.icon} ${potion.name}: +${gained} PV (${w.pvAttuali}/${heroS.pvMax})`, cat:"shop" });
+  } else if (t === "regen_boost") {
     w.regenBoostExpiry = Date.now() + potion.effect.durata;
-    showToast(`${potion.icon} Regen raddoppiata per 24 ore!`);
+    showToast(`${potion.icon} Rigenerazione PV raddoppiata per 24 ore!`);
     state.history.unshift({ t:Date.now(), msg:`${potion.icon} ${potion.name}: regen PV x2 per 24h`, cat:"shop" });
-  } else if (potion.effect.tipo === "restore_pa") {
-    const { paMax } = getHeroStats();
+  } else if (t === "restore_pa_full") {
     const prima = w.paAttuali;
-    w.paAttuali = Math.min(paMax, w.paAttuali + potion.effect.val);
-    if (w.paAttuali >= paMax) w.ultimaSessionePA = Date.now();
-    const gained = w.paAttuali - prima;
-    showToast(`${potion.icon} +${gained} Punti Azione! (${w.paAttuali}/${paMax})`);
-    state.history.unshift({ t:Date.now(), msg:`${potion.icon} ${potion.name}: +${gained} PA`, cat:"shop" });
+    w.paAttuali = heroS.paMax;
+    w.ultimaSessionePA = Date.now();
+    const gained = Math.max(0, Math.round(w.paAttuali - prima));
+    showToast(`${potion.icon} +${gained} Punti Azione ripristinati! (${w.paAttuali}/${heroS.paMax})`);
+    state.history.unshift({ t:Date.now(), msg:`${potion.icon} ${potion.name}: +${gained} PA (${w.paAttuali}/${heroS.paMax})`, cat:"shop" });
+  } else if (t === "pa_regen_boost") {
+    w.paRegenBoostExpiry = Date.now() + potion.effect.durata;
+    showToast(`${potion.icon} Rigenerazione PA raddoppiata per 24 ore!`);
+    state.history.unshift({ t:Date.now(), msg:`${potion.icon} ${potion.name}: regen PA x2 per 24h`, cat:"shop" });
   }
 
   if (state.history.length > 200) state.history = state.history.slice(0,200);
@@ -819,7 +848,9 @@ export function renderShop() {
   const eq = state.equipment;
   const heroS = getHeroStats();
   const disc = heroS.shopDiscount;
-  const boosted = w.regenBoostExpiry && Date.now() < w.regenBoostExpiry;
+  const now = Date.now();
+  const boostedPV = w.regenBoostExpiry && now < w.regenBoostExpiry;
+  const boostedPA = w.paRegenBoostExpiry && now < w.paRegenBoostExpiry;
 
   /* ── Borsa ── */
   const purseHTML = `
@@ -831,15 +862,19 @@ export function renderShop() {
 
   /* ── I · Erborista ── */
   const potionTile = p => {
-    const price = discountedPrice(p.prezzo, disc);
-    const can = w.denari >= price;
     const t = p.effect.tipo;
-    const active = t === "regen_boost" && boosted;
-    const acc = t === "restore_pa" ? "#4a8ee8" : "#d9473f";
-    const big = t === "heal"       ? `+${p.effect.val}<small>PV</small>`
-              : t === "restore_pa" ? `+${p.effect.val}<small>PA</small>`
-              :                      `×2<small>REGEN</small>`;
-    const caption = t === "regen_boost" ? "rigenerazione PV per 24 ore" : "effetto immediato";
+    const isPA = t === "restore_pa_full" || t === "pa_regen_boost";
+    const { missing, basePrice, finalPrice } = getPotionQuote(p, w, heroS);
+    const isFull = (t === "heal_full" || t === "restore_pa_full") && missing <= 0;
+    const active = (t === "regen_boost" && boostedPV) || (t === "pa_regen_boost" && boostedPA);
+    const can = !isFull && !active && w.denari >= finalPrice;
+    const acc = isPA ? "#4a8ee8" : "#d9473f";
+    const big = t === "heal_full"       ? (missing > 0 ? `+${missing}<small>PV</small>` : `MAX<small>PV</small>`)
+              : t === "restore_pa_full" ? (missing > 0 ? `+${missing}<small>PA</small>` : `MAX<small>PA</small>`)
+              :                           `×2<small>REGEN</small>`;
+    const caption = t === "regen_boost"    ? "rigenerazione PV per 24 ore"
+                  : t === "pa_regen_boost" ? "rigenerazione PA per 24 ore"
+                  :                          "ripristino completo immediato";
     return `
     <div class="mk-tile ${active ? "is-active" : (can ? "" : "is-off")}" style="--acc:${acc}">
       <div class="mk-tile-name">${p.name}</div>
@@ -847,11 +882,13 @@ export function renderShop() {
       <div class="mk-tile-desc">${caption}</div>
       ${active
         ? mkPriceBtn({ disabledLabel: "in corso" })
-        : mkPriceBtn({ price, base: p.prezzo, can, onclick: `window.__kaizen.buyPotion('${p.id}')`, missing: `mancano ${fmtDen(price - w.denari)}` })}
+        : isFull
+          ? mkPriceBtn({ disabledLabel: "al massimo" })
+          : mkPriceBtn({ price: finalPrice, base: basePrice, can, onclick: `window.__kaizen.buyPotion('${p.id}')`, missing: `mancano ${fmtDen(finalPrice - w.denari)}` })}
     </div>`;
   };
-  const pvPotions = POTIONS.filter(p => p.effect.tipo !== "restore_pa");
-  const paPotions = POTIONS.filter(p => p.effect.tipo === "restore_pa");
+  const pvPotions = POTIONS.filter(p => p.effect.tipo === "heal_full" || p.effect.tipo === "regen_boost");
+  const paPotions = POTIONS.filter(p => p.effect.tipo === "restore_pa_full" || p.effect.tipo === "pa_regen_boost");
   const pvPct = Math.min(100, (w.pvAttuali / heroS.pvMax) * 100).toFixed(1);
   const paPct = Math.min(100, (w.paAttuali / heroS.paMax) * 100).toFixed(1);
 

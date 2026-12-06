@@ -5,7 +5,7 @@
  ============================================================ */
 
 /* ── App info ── */
-export const APP_VERSION = "8.03";
+export const APP_VERSION = "8.04";
 export const APP_RELEASE = "06/12/2026";
 export const APP_DEV = "djiglio.ai";
 
@@ -882,15 +882,10 @@ export const TREASURES = [
  POZIONI
 ══════════════════════════════════════════════════════════ */
 export const POTIONS = [
- {id:"pot01",name:"Pozione PV Piccola",icon:"🩸",prezzo:25, desc:"Ripristina 30 PV istantaneamente", effect:{tipo:"heal",val:30}},
- {id:"pot02",name:"Pozione PV Media", icon:"🩸",prezzo:60, desc:"Ripristina 70 PV istantaneamente", effect:{tipo:"heal",val:70}},
- {id:"pot03",name:"Pozione PV Grande", icon:"🩸",prezzo:100, desc:"Ripristina 100 PV istantaneamente", effect:{tipo:"heal",val:100}},
- {id:"pot04",name:"Pozione Revitalizzante", icon:"🩸",prezzo:380, desc:"Ripristina 400 PV istantaneamente", effect:{tipo:"heal",val:400}},
- {id:"pot05",name:"Pozione Rigenerante", icon:"🩸",prezzo:70, desc:"Raddoppia la rigenerazione dei PV per 24 ore", effect:{tipo:"regen_boost",durata:86400000}},
- {id:"pot06",name:"Pozione PA Piccola",icon:"💧",prezzo:85, desc:"Ripristina 3 PA istantaneamente", effect:{tipo:"restore_pa",val:3}},
- {id:"pot07",name:"Pozione PA Media",icon:"💧",prezzo:220, desc:"Ripristina 10 PA istantaneamente", effect:{tipo:"restore_pa",val:10}},
- {id:"pot08",name:"Pozione PA Grande",icon:"💧",prezzo:400, desc:"Ripristina 20 PA istantaneamente", effect:{tipo:"restore_pa",val:20}},
-  {id:"pot09",name:"Pozione Rinvigorente",icon:"💧",prezzo:1200, desc:"Ripristina 60 PA istantaneamente", effect:{tipo:"restore_pa",val:60}},
+ {id:"pot_curativa",     name:"Pozione Curativa",     icon:"🩸",prezzo:1,   desc:"Ripristina tutti i PV mancanti (costo proporzionale)", effect:{tipo:"heal_full",      unitCost:0.9}},
+ {id:"pot_rigenerante",  name:"Pozione Rigenerante",  icon:"🩸",prezzo:70,  desc:"Raddoppia la rigenerazione dei PV per 24 ore",         effect:{tipo:"regen_boost",    durata:86400000}},
+ {id:"pot_rinvigorente", name:"Pozione Rinvigorente", icon:"💧",prezzo:20,  desc:"Ripristina tutti i PA mancanti (costo proporzionale)", effect:{tipo:"restore_pa_full",unitCost:20}},
+ {id:"pot_revitalizzante",name:"Pozione Revitalizzante",icon:"💧",prezzo:180,desc:"Raddoppia la rigenerazione dei PA per 24 ore",         effect:{tipo:"pa_regen_boost", durata:86400000}},
 ];
 
 /* ══════════════════════════════════════════════════════════

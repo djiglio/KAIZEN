@@ -72,7 +72,8 @@ export function regenPA() {
   }
   let changed = false;
   if (w.ultimaSessionePA) {
-    const minsPerPA = pianificazione;
+    const boosted = w.paRegenBoostExpiry && now < w.paRegenBoostExpiry;
+    const minsPerPA = boosted ? Math.max(0.5, pianificazione / 2) : pianificazione;
     const mins = (now - w.ultimaSessionePA) / 60000;
     const gained = Math.floor(mins / minsPerPA);
     if (gained > 0) {
@@ -98,7 +99,9 @@ export function getMinsPerPV() {
 
 export function getMinsPerPA() {
  const { pianificazione } = getHeroStats();
- return pianificazione;
+ const w = store.state.world;
+ const boosted = w.paRegenBoostExpiry && Date.now() < w.paRegenBoostExpiry;
+ return boosted ? Math.max(0.5, pianificazione / 2) : pianificazione;
 }
 
 export const AREA_EQUIP_TIERS = {
