@@ -5,8 +5,8 @@
  ============================================================ */
 
 /* ── App info ── */
-export const APP_VERSION = "7.95";
-export const APP_RELEASE = "04/12/2026";
+export const APP_VERSION = "7.96";
+export const APP_RELEASE = "06/12/2026";
 export const APP_DEV = "djiglio.ai";
 
 /* ── Abitudini (11) ── */

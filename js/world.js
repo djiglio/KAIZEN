@@ -101,10 +101,22 @@ export function getMinsPerPA() {
  return pianificazione;
 }
 
-/* ── Genera equip casuale per nemici umanoidi (6 slot + regole 1H/2H) ── */
-function generateEnemyEquip(enemy) {
-  if (!enemy.human) return null;
+export const AREA_EQUIP_TIERS = {
+  foresta:    [1],
+  miniere:    [2, 3],
+  isole:      [4],
+  montagne:   [5, 6],
+  deserto:    [7, 8],
+  oltretomba: [9],
+  empireo:    [10],
+};
+
+/* ── Genera equip casuale per nemici umanoidi (strettamente tematico per zona) ── */
+export function generateEnemyEquip(enemy, areaId = null) {
+  if (!enemy?.human) return null;
   const lvl = enemy.lvl || 1;
+  const resolvedArea = areaId || store.state.world.worldProgress?.areaCorrente || "foresta";
+  const allowedTiers = AREA_EQUIP_TIERS[resolvedArea] || [1];
 
   // Tutte le probabilità aumentate del 10%
   // Probabilità base di equipaggiare: aumento di +10% flat (+0.10, da 0.45-0.92 a 0.55-1.0)
@@ -137,8 +149,13 @@ function generateEnemyEquip(enemy) {
     .sort(() => Math.random() - 0.5)
     .slice(0, numPieces);
 
-  // Livello dell'equipaggiamento proporzionale al livello del nemico (Tier 1 a 10)
-  const eqTier = Math.max(1, Math.min(10, Math.ceil(lvl / 15)));
+  // Tier strettamente vincolato alla regione corrente (la fortuna influenza solo la rarità, mai il tier/zona)
+  const areaCfg = WORLD_AREAS.find(a => a.id === resolvedArea);
+  let eqTier = allowedTiers[0];
+  if (allowedTiers.length > 1 && areaCfg) {
+    const midLvl = (areaCfg.lvlMin + areaCfg.lvlMax) / 2;
+    eqTier = lvl > midLvl ? allowedTiers[1] : allowedTiers[0];
+  }
 
   // Rarità proporzionale al livello del nemico (con concreta possibilità di pezzi leggendari anche a basso livello):
   // A Lvl 1: 20% leggendario, 30% magico, 50% comune (rende i pezzi leggendari di Grado I-II trovabili in avvio)
@@ -151,8 +168,11 @@ function generateEnemyEquip(enemy) {
 
   const equip = {};
   for (const slot of slots) {
-    // Sceglie il tier proporzionato al livello (prevalentemente tier esatto, 20% tier precedente se > 1)
-    const selectedTier = (eqTier > 1 && Math.random() < 0.20) ? eqTier - 1 : eqTier;
+    // Rimane categoricamente dentro allowedTiers della regione corrente
+    let selectedTier = eqTier;
+    if (allowedTiers.length > 1 && Math.random() < 0.20) {
+      selectedTier = eqTier === allowedTiers[1] ? allowedTiers[0] : allowedTiers[1];
+    }
 
     let basePool = EQUIPMENT_POOL.filter(e => {
       if (e.tier !== selectedTier) return false;
@@ -164,7 +184,7 @@ function generateEnemyEquip(enemy) {
 
     if (!basePool.length) {
       basePool = EQUIPMENT_POOL.filter(e => {
-        if (e.tier !== eqTier) return false;
+        if (!allowedTiers.includes(e.tier)) return false;
         if (slot === "mano_sx") {
           return e.slot === "mano_sx" || (e.slot === "mano_dx" && e.handType === "1h");
         }
@@ -933,7 +953,7 @@ export function runMission() {
       if (unlockedTrophies.length > 0) openLootPreviewModal(unlockedTrophies);
       return;
     }
-    const enemyEquip = generateEnemyEquip(enemy);
+    const enemyEquip = generateEnemyEquip(enemy, areaId);
     w.nemiciIncontrati[enemy.id] = (w.nemiciIncontrati[enemy.id] || 0) + 1;
 
     if (!state.world.wq) state.world.wq = {};
