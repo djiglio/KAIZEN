@@ -153,9 +153,8 @@ export function openHeroNameModal() {
     <form method="dialog" class="mk-dialog-box mk-hero-name-box" tabindex="-1" autofocus>
       <div class="mk-hero-name-cap">Identità dell'Eroe</div>
       <h2 id="hero-name-dialog-title" class="mk-hero-name-title">Nome dell'Eroe</h2>
-      <p class="mk-hero-name-sub">Comparirà nella scheda Eroe e durante i combattimenti</p>
       <input type="text" id="hero-name-input" class="mk-hero-name-input" maxlength="18"
-             value="${escapeHtml(current)}" placeholder="Es. Kaelen, Valerius…" autocomplete="off" />
+             value="${escapeHtml(current)}" placeholder="Inserisci nome" autocomplete="off" />
       <div class="mk-hero-name-actions">
         <button type="button" class="mk-hero-name-btn mk-hero-name-btn--cancel">ANNULLA</button>
         <button type="submit" class="mk-hero-name-btn mk-hero-name-btn--save">SALVA</button>

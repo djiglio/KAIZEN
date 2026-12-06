@@ -946,10 +946,11 @@ html.is-ios-standalone .header {
 ══════════════════════════════════════ */
 .char-name {
   font-family: "Cinzel", serif;
-  font-weight: 900;
-  font-size: 24px;
-  letter-spacing: 4px;
-  text-shadow: 0 2px 18px currentColor;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 3px;
+  margin-top: 2px;
+  text-shadow: 0 2px 14px currentColor;
   text-align: center;
 }
 .char-rank-badge {
@@ -976,34 +977,34 @@ html.is-ios-standalone .header {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  margin-bottom: 4px;
-  padding: 4px 12px;
-  border-radius: 999px;
-  border: 1px solid rgba(212, 160, 23, 0.28);
-  background: rgba(20, 16, 11, 0.72);
+  gap: 8px;
+  margin-bottom: 0;
+  padding: 2px 6px;
+  border: 0;
+  background: transparent;
   color: #efe4d2;
   font-family: "Cinzel", serif;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 3px;
   text-transform: uppercase;
+  text-shadow: 0 2px 18px rgba(212, 160, 23, 0.24);
   cursor: pointer;
   touch-action: manipulation;
-  transition: border-color 0.16s ease, color 0.16s ease;
+  transition: opacity 0.16s ease, color 0.16s ease;
 }
 .hero-name-trigger.is-unset {
-  border-color: rgba(160, 145, 120, 0.24);
   color: #9a8a68;
   font-family: var(--serif-it);
   font-style: italic;
   font-weight: 500;
-  font-size: 13px;
+  font-size: 15px;
   letter-spacing: 0.4px;
   text-transform: none;
+  text-shadow: none;
 }
-.hero-name-trigger:hover { border-color: rgba(212, 160, 23, 0.6); color: #f6e7c8; }
-.hero-name-edit { font-size: 11px; opacity: 0.72; }
+.hero-name-trigger:hover { color: #f6e7c8; }
+.hero-name-edit { width: 13px; height: 13px; opacity: 0.58; flex-shrink: 0; }
 .mk-hero-name-box {
   padding: 20px 16px 16px;
   background:
@@ -1017,8 +1018,7 @@ html.is-ios-standalone .header {
 }
 .mk-hero-name-box:focus { outline: none; }
 .mk-hero-name-cap { font-family: "JetBrains Mono", monospace; font-size: 8.5px; letter-spacing: 2.2px; text-transform: uppercase; color: #8c7e6c; margin-bottom: 4px; }
-.mk-hero-name-title { margin: 0; font-family: "Cinzel", serif; font-size: 17px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: #efe4d2; }
-.mk-hero-name-sub { margin: 5px 0 12px; font-family: var(--serif-it); font-style: italic; font-size: 13px; color: #9a8a68; }
+.mk-hero-name-title { margin: 0 0 12px; font-family: "Cinzel", serif; font-size: 17px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: #efe4d2; }
 .mk-hero-name-input {
   width: 100%;
   box-sizing: border-box;
@@ -3326,7 +3326,7 @@ dialog.mk-dialog:focus,
   <div style="text-align:center;margin-top:16px">
     <button type="button" id="hero-name-btn" class="hero-name-trigger is-unset" aria-haspopup="dialog" title="Imposta il nome dell'eroe">
       <span id="hero-custom-name">Dai un nome all'eroe</span>
-      <span class="hero-name-edit" aria-hidden="true">✎</span>
+      <svg class="hero-name-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
     </button>
     <div id="char-spec" class="char-name">MENDICANTE</div>
     <div id="char-rank" class="char-rank-badge"
@@ -3586,6 +3586,6 @@ dialog.mk-dialog:focus,
 <!-- ══ HERO NAME DIALOG ══ -->
 <dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
 
-<script type="module" src="js/main.js?v=7.99"></script>
+<script type="module" src="js/main.js?v=8.00"></script>
 </body>
 </html>
