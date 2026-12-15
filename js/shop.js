@@ -284,6 +284,171 @@ export function discardItem(target) {
   if (typeof window.__kaizen?.onAfterUpdate === "function") window.__kaizen.onAfterUpdate();
 }
 
+function sellMaterialBatch(matId, qty) {
+  const state = store.state;
+  const eq = state.equipment;
+  const mat = MATERIALS.find(m => m.id === matId);
+  if (!mat) return;
+
+  let toRemove = Math.max(1, Math.floor(qty || 1));
+  let sold = 0;
+  for (let i = eq.zaino.length - 1; i >= 0 && toRemove > 0; i--) {
+    const z = eq.zaino[i];
+    if (z && z.type === "material" && z.id === matId) {
+      eq.zaino.splice(i, 1);
+      toRemove--;
+      sold++;
+    }
+  }
+  if (sold <= 0) return;
+
+  const totalRefund = sold * (mat.value || 0);
+  if (totalRefund > 0) state.world.denari += totalRefund;
+  save();
+  showToast(`${mat.name} ×${sold} venduto (+${fmtDen(totalRefund)} ${COIN})`);
+  if (typeof window.__kaizen?.onAfterUpdate === "function") window.__kaizen.onAfterUpdate();
+}
+
+function openSellMaterialDialog(matId) {
+  const mat = MATERIALS.find(m => m.id === matId);
+  if (!mat) return;
+  const available = (store.state.equipment?.zaino || []).filter(z => z && z.type === "material" && z.id === matId).length;
+  if (available <= 0) return;
+
+  let dialog = document.getElementById("sell-material-dialog");
+  if (!dialog) {
+    dialog = document.createElement("dialog");
+    dialog.id = "sell-material-dialog";
+    dialog.className = "mk-dialog";
+    dialog.setAttribute("closedby", "any");
+    dialog.setAttribute("aria-labelledby", "sell-mat-title");
+    document.body.appendChild(dialog);
+
+    let pressedOutside = false;
+    const outside = (e) => {
+      const box = dialog.querySelector(".mk-sell-dialog-box");
+      if (!box) return e.target === dialog;
+      const r = box.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    dialog.addEventListener("pointerdown", (e) => { pressedOutside = outside(e); });
+    dialog.addEventListener("pointerup", (e) => {
+      if (pressedOutside && outside(e) && !("closedBy" in dialog)) dialog.close();
+      pressedOutside = false;
+    });
+  }
+
+  let currentQty = 1;
+  dialog.innerHTML = `
+    <div class="mk-dialog-box mk-sell-dialog-box" tabindex="-1" autofocus>
+      <div class="mk-sell-dialog-head">
+        <div class="mk-sell-dialog-cap">Vendi Materiale</div>
+        <h2 id="sell-mat-title" class="mk-sell-dialog-title">${mat.name}</h2>
+        <p class="mk-sell-dialog-sub">Valore: ${fmtDen(mat.value)} ${COIN} cad. · Disponibili: x${available}</p>
+      </div>
+      <div class="mk-sell-preview">${treasureImgCard(mat, 56)}</div>
+      <div class="mk-sell-stepper">
+        <button type="button" class="mk-sell-step" data-delta="-1" aria-label="Diminuisci quantità" disabled>−</button>
+        <span class="mk-sell-qty" id="sell-mat-qty">1</span>
+        <button type="button" class="mk-sell-step" data-delta="1" aria-label="Aumenta quantità"${available <= 1 ? " disabled" : ""}>+</button>
+      </div>
+      <div class="mk-sell-total">Ricavo: +<b id="sell-mat-total">${fmtDen(mat.value)}</b> ${COIN}</div>
+      <div class="mk-sell-actions">
+        <button type="button" class="mk-sell-cancel">Annulla</button>
+        <button type="button" class="mk-sell-confirm">Vendi</button>
+      </div>
+    </div>`;
+
+  resolveImgs(dialog);
+
+  const qtyEl = dialog.querySelector("#sell-mat-qty");
+  const totalEl = dialog.querySelector("#sell-mat-total");
+  const minusBtn = dialog.querySelector('.mk-sell-step[data-delta="-1"]');
+  const plusBtn = dialog.querySelector('.mk-sell-step[data-delta="1"]');
+
+  const syncStepper = () => {
+    qtyEl.textContent = String(currentQty);
+    totalEl.textContent = fmtDen(currentQty * (mat.value || 0));
+    minusBtn.disabled = currentQty <= 1;
+    plusBtn.disabled = currentQty >= available;
+  };
+
+  minusBtn.addEventListener("click", () => {
+    if (currentQty > 1) { currentQty--; syncStepper(); }
+  });
+  plusBtn.addEventListener("click", () => {
+    if (currentQty < available) { currentQty++; syncStepper(); }
+  });
+  dialog.querySelector(".mk-sell-cancel").addEventListener("click", () => {
+    if (typeof dialog.close === "function") dialog.close();
+    else dialog.removeAttribute("open");
+  });
+  dialog.querySelector(".mk-sell-confirm").addEventListener("click", () => {
+    if (typeof dialog.close === "function") dialog.close();
+    else dialog.removeAttribute("open");
+    sellMaterialBatch(matId, currentQty);
+  });
+
+  if (typeof dialog.showModal === "function") dialog.showModal();
+}
+
+function bindMaterialSwipe(rootEl) {
+  rootEl.querySelectorAll(".mk-tile--mat[data-mat-id]").forEach(tile => {
+    let startX = 0;
+    let startY = 0;
+    let dx = 0;
+    let active = false;
+    let lockedAxis = null;
+
+    const resetTile = () => {
+      active = false;
+      lockedAxis = null;
+      tile.classList.remove("is-swiping");
+      tile.style.transform = "";
+    };
+
+    tile.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      startX = e.clientX;
+      startY = e.clientY;
+      dx = 0;
+      active = true;
+      lockedAxis = null;
+    });
+
+    tile.addEventListener("pointermove", (e) => {
+      if (!active) return;
+      const curDx = e.clientX - startX;
+      const curDy = e.clientY - startY;
+      if (!lockedAxis) {
+        if (Math.abs(curDy) > 10 && Math.abs(curDy) > Math.abs(curDx)) {
+          resetTile();
+          return;
+        }
+        if (curDx < -10 && Math.abs(curDx) > Math.abs(curDy)) {
+          lockedAxis = "x";
+          tile.classList.add("is-swiping");
+        } else {
+          return;
+        }
+      }
+      dx = curDx;
+      const tx = Math.max(-72, Math.min(0, dx));
+      tile.style.transform = `translateX(${tx}px)`;
+    });
+
+    tile.addEventListener("pointerup", () => {
+      if (!active) return;
+      const triggered = lockedAxis === "x" && dx <= -42;
+      const matId = tile.dataset.matId;
+      resetTile();
+      if (triggered && matId) openSellMaterialDialog(matId);
+    });
+
+    tile.addEventListener("pointercancel", resetTile);
+  });
+}
+
 /* ── Usa reliquia dallo zaino ── */
 function getActiveRelics(w) {
   const now = Date.now();
@@ -1085,6 +1250,7 @@ export function renderShop() {
     });
   });
   resolveImgs(el);
+  bindMaterialSwipe(el);
 }
 
 /* ══════════════════════════════════════════════════════════
@@ -1294,17 +1460,13 @@ export function renderEquipment() {
     const materialHTMLs = sortedMaterials.map(({ mat, count }) => {
       totalMaterialsCount += count;
       return `
-      <div class="mk-tile" style="--acc:#6cc4ef">
-        <div class="mk-tile-cap">Rarità ${roman(mat.rarity)}</div>
-        <div class="mk-tile-row-head">
-          <span class="mk-tile-name">${mat.name}</span>
-          <span class="mk-tile-big">x${count}</span>
+      <div class="mk-tile mk-tile--mat" data-mat-id="${mat.id}" style="--acc:#6cc4ef">
+        <div class="mk-mat-thumb">${treasureImgCard(mat, 46)}</div>
+        <div class="mk-mat-body">
+          <div class="mk-tile-name">${mat.name}</div>
+          <div class="mk-tile-desc">${mat.desc}</div>
         </div>
-        ${treasureImgCard(mat, 48)}
-        <div class="mk-tile-desc">${mat.desc}</div>
-        <button class="mk-price" onclick="window.__kaizen.discardItem('${mat.id}')">
-          <span class="mk-price-row"><span class="mk-price-lbl">Vendi</span>${COIN}<b>${fmtDen(mat.value)}</b></span>
-        </button>
+        <div class="mk-tile-big mk-mat-qty">x${count}</div>
       </div>`;
     });
 
@@ -1376,4 +1538,5 @@ export function renderEquipment() {
     });
   });
   resolveImgs(el);
+  bindMaterialSwipe(el);
 }

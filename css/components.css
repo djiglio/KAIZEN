@@ -1659,6 +1659,209 @@
   font-size: 10.5px;
 }
 
+/* Riquadri compatti orizzontali Materiali (miniatura SX, nome+desc centro, qty DX, slide SX per vendere) */
+.mk-grid--zaino .mk-tile--mat {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 8px 12px;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease;
+  will-change: transform;
+}
+.mk-grid--zaino .mk-tile--mat.is-swiping {
+  transition: none;
+  cursor: grabbing;
+  border-color: rgba(108, 196, 239, 0.55);
+}
+.mk-mat-thumb {
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mk-mat-thumb img,
+.mk-mat-thumb .treasure-img-card {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  pointer-events: none;
+}
+.mk-mat-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: left;
+}
+.mk-grid--zaino .mk-tile--mat .mk-tile-name {
+  margin: 0;
+  width: 100%;
+}
+.mk-grid--zaino .mk-tile--mat .mk-tile-desc {
+  margin: 0;
+  width: 100%;
+}
+.mk-grid--zaino .mk-tile--mat .mk-mat-qty {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding-left: 6px;
+  text-align: right;
+}
+
+/* Finestra modale vendita materiale */
+.mk-sell-dialog-box {
+  padding: 18px 16px 16px;
+  background:
+    radial-gradient(ellipse at 50% 18%, rgba(108, 196, 239, 0.14) 0%, rgba(20, 26, 38, 0.12) 52%, transparent 82%),
+    linear-gradient(170deg, #0d1118 0%, #07080c 58%, #0a0d13 100%);
+  border: 1px solid rgba(108, 196, 239, 0.38);
+  border-radius: 3px;
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.94),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  text-align: center;
+  max-width: 320px;
+  width: calc(100vw - 32px);
+}
+.mk-sell-dialog-head {
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(108, 196, 239, 0.18);
+}
+.mk-sell-dialog-cap {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: rgba(108, 196, 239, 0.78);
+  margin-bottom: 4px;
+}
+.mk-sell-dialog-title {
+  margin: 0;
+  font-family: "Cinzel", serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #efe4d2;
+}
+.mk-sell-dialog-sub {
+  margin: 5px 0 0;
+  font-family: var(--serif-it);
+  font-style: italic;
+  font-size: 12.5px;
+  color: #9ba5b4;
+}
+.mk-sell-preview {
+  display: flex;
+  justify-content: center;
+  margin: 4px 0 12px;
+}
+.mk-sell-preview img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+.mk-sell-stepper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 2px 0 12px;
+}
+.mk-sell-step {
+  width: 38px;
+  height: 38px;
+  border-radius: 2px;
+  border: 1px solid rgba(108, 196, 239, 0.45);
+  background: linear-gradient(180deg, rgba(30, 48, 70, 0.65) 0%, rgba(14, 22, 34, 0.85) 100%);
+  color: #e6f4ff;
+  font-family: "Cinzel", serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+  transition: filter 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+}
+.mk-sell-step:hover:not(:disabled) {
+  border-color: rgba(108, 196, 239, 0.85);
+  filter: brightness(1.15);
+}
+.mk-sell-step:active:not(:disabled) {
+  transform: scale(0.94);
+}
+.mk-sell-step:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.mk-sell-qty {
+  min-width: 44px;
+  font-family: "Cinzel", serif;
+  font-size: 20px;
+  font-weight: 900;
+  color: #6cc4ef;
+  font-variant-numeric: tabular-nums;
+}
+.mk-sell-total {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.8px;
+  color: #d4c3a3;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.mk-sell-total b {
+  color: var(--gold-light);
+  font-size: 13px;
+}
+.mk-sell-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.mk-sell-cancel,
+.mk-sell-confirm {
+  min-height: 36px;
+  border-radius: 2px;
+  font-family: "Cinzel", serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.mk-sell-cancel {
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 20, 28, 0.85);
+  color: #9ba5b4;
+}
+.mk-sell-confirm {
+  border: 1px solid rgba(212, 160, 23, 0.55);
+  background: linear-gradient(180deg, rgba(140, 100, 18, 0.42) 0%, rgba(72, 50, 10, 0.6) 100%);
+  color: var(--gold-light);
+}
+.mk-sell-confirm:hover {
+  filter: brightness(1.15);
+  border-color: rgba(242, 201, 76, 0.85);
+}
+
 .mk-tile-big { font-family: "Cinzel", serif; font-size: 24px; font-weight: 900; line-height: 1; color: var(--acc); margin: 6px 0 3px; font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
 .mk-tile-big small { font-family: "JetBrains Mono", monospace; font-size: 9px; font-weight: 700; letter-spacing: 1.5px; margin-left: 3px; opacity: .85; }
 .mk-tile-desc { font-family: var(--serif-it); font-style: italic; font-size: 13px; line-height: 1.25; color: #8f8268; margin: 2px 0 10px; }
