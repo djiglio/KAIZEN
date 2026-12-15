@@ -284,17 +284,28 @@ export function discardItem(target) {
   if (typeof window.__kaizen?.onAfterUpdate === "function") window.__kaizen.onAfterUpdate();
 }
 
-function sellMaterialBatch(matId, qty) {
+function getSellableZainoInfo(itemType, itemId) {
+  if (itemType === "relic") {
+    const rel = RELICS.find(r => r.id === itemId);
+    if (!rel) return null;
+    return { item: rel, unitValue: 5, capLabel: "Vendi Reliquia" };
+  }
+  const mat = MATERIALS.find(m => m.id === itemId);
+  if (!mat) return null;
+  return { item: mat, unitValue: mat.value || 0, capLabel: "Vendi Materiale" };
+}
+
+function sellZainoBatch(itemType, itemId, qty) {
   const state = store.state;
   const eq = state.equipment;
-  const mat = MATERIALS.find(m => m.id === matId);
-  if (!mat) return;
+  const info = getSellableZainoInfo(itemType, itemId);
+  if (!info) return;
 
   let toRemove = Math.max(1, Math.floor(qty || 1));
   let sold = 0;
   for (let i = eq.zaino.length - 1; i >= 0 && toRemove > 0; i--) {
     const z = eq.zaino[i];
-    if (z && z.type === "material" && z.id === matId) {
+    if (z && z.type === itemType && z.id === itemId) {
       eq.zaino.splice(i, 1);
       toRemove--;
       sold++;
@@ -302,17 +313,18 @@ function sellMaterialBatch(matId, qty) {
   }
   if (sold <= 0) return;
 
-  const totalRefund = sold * (mat.value || 0);
+  const totalRefund = sold * info.unitValue;
   if (totalRefund > 0) state.world.denari += totalRefund;
   save();
-  showToast(`${mat.name} ×${sold} venduto (+${fmtDen(totalRefund)} ${COIN})`);
+  showToast(`${info.item.name} ×${sold} venduto (+${fmtDen(totalRefund)} ${COIN})`);
   if (typeof window.__kaizen?.onAfterUpdate === "function") window.__kaizen.onAfterUpdate();
 }
 
-function openSellMaterialDialog(matId) {
-  const mat = MATERIALS.find(m => m.id === matId);
-  if (!mat) return;
-  const available = (store.state.equipment?.zaino || []).filter(z => z && z.type === "material" && z.id === matId).length;
+function openSellZainoDialog(itemType, itemId) {
+  const info = getSellableZainoInfo(itemType, itemId);
+  if (!info) return;
+  const { item, unitValue, capLabel } = info;
+  const available = (store.state.equipment?.zaino || []).filter(z => z && z.type === itemType && z.id === itemId).length;
   if (available <= 0) return;
 
   let dialog = document.getElementById("sell-material-dialog");
@@ -342,17 +354,17 @@ function openSellMaterialDialog(matId) {
   dialog.innerHTML = `
     <div class="mk-dialog-box mk-sell-dialog-box" tabindex="-1" autofocus>
       <div class="mk-sell-dialog-head">
-        <div class="mk-sell-dialog-cap">Vendi Materiale</div>
-        <h2 id="sell-mat-title" class="mk-sell-dialog-title">${mat.name}</h2>
-        <p class="mk-sell-dialog-sub">Valore: ${fmtDen(mat.value)} ${COIN} cad. · Disponibili: x${available}</p>
+        <div class="mk-sell-dialog-cap">${capLabel}</div>
+        <h2 id="sell-mat-title" class="mk-sell-dialog-title">${item.name}</h2>
+        <p class="mk-sell-dialog-sub">Valore: ${fmtDen(unitValue)} ${COIN} cad. · Disponibili: x${available}</p>
       </div>
-      <div class="mk-sell-preview">${treasureImgCard(mat, 56)}</div>
+      <div class="mk-sell-preview">${treasureImgCard(item, 56)}</div>
       <div class="mk-sell-stepper">
         <button type="button" class="mk-sell-step" data-delta="-1" aria-label="Diminuisci quantità" disabled>−</button>
         <span class="mk-sell-qty" id="sell-mat-qty">1</span>
         <button type="button" class="mk-sell-step" data-delta="1" aria-label="Aumenta quantità"${available <= 1 ? " disabled" : ""}>+</button>
       </div>
-      <div class="mk-sell-total">Ricavo: +<b id="sell-mat-total">${fmtDen(mat.value)}</b> ${COIN}</div>
+      <div class="mk-sell-total">Ricavo: +<b id="sell-mat-total">${fmtDen(unitValue)}</b> ${COIN}</div>
       <div class="mk-sell-actions">
         <button type="button" class="mk-sell-cancel">Annulla</button>
         <button type="button" class="mk-sell-confirm">Vendi</button>
@@ -368,7 +380,7 @@ function openSellMaterialDialog(matId) {
 
   const syncStepper = () => {
     qtyEl.textContent = String(currentQty);
-    totalEl.textContent = fmtDen(currentQty * (mat.value || 0));
+    totalEl.textContent = fmtDen(currentQty * unitValue);
     minusBtn.disabled = currentQty <= 1;
     plusBtn.disabled = currentQty >= available;
   };
@@ -386,14 +398,14 @@ function openSellMaterialDialog(matId) {
   dialog.querySelector(".mk-sell-confirm").addEventListener("click", () => {
     if (typeof dialog.close === "function") dialog.close();
     else dialog.removeAttribute("open");
-    sellMaterialBatch(matId, currentQty);
+    sellZainoBatch(itemType, itemId, currentQty);
   });
 
   if (typeof dialog.showModal === "function") dialog.showModal();
 }
 
-function bindMaterialSwipe(rootEl) {
-  rootEl.querySelectorAll(".mk-tile--mat[data-mat-id]").forEach(tile => {
+function bindZainoSwipe(rootEl) {
+  rootEl.querySelectorAll(".mk-tile--mat[data-sell-id]").forEach(tile => {
     let startX = 0;
     let startY = 0;
     let dx = 0;
@@ -440,9 +452,10 @@ function bindMaterialSwipe(rootEl) {
     const onEnd = () => {
       if (!active) return;
       const triggered = lockedAxis === "x" && dx <= -48;
-      const matId = tile.dataset.matId;
+      const sellType = tile.dataset.sellType || "material";
+      const sellId = tile.dataset.sellId;
       resetTile();
-      if (triggered && matId) openSellMaterialDialog(matId);
+      if (triggered && sellId) openSellZainoDialog(sellType, sellId);
     };
 
     // Touch events (affidabili su iOS Safari e Android)
@@ -1276,7 +1289,7 @@ export function renderShop() {
     });
   });
   resolveImgs(el);
-  bindMaterialSwipe(el);
+  bindZainoSwipe(el);
 }
 
 /* ══════════════════════════════════════════════════════════
@@ -1463,15 +1476,15 @@ export function renderEquipment() {
       totalRelicsCount += count;
       const refund = 5;
       return `
-      <div class="mk-tile mk-tile--relic" style="--acc:#a78bfa">
-        <div class="mk-tile-row-head">
-          <span class="mk-tile-name">${rel.name}</span>
-          <span class="mk-tile-big">x${count}</span>
-        </div>
-        <div class="mk-tile-desc">${rel.desc}</div>
-        <div class="mk-split-actions">
-          <button class="mk-act mk-act--gold" style="${relAttive.length > 0 ? 'opacity:.45;' : ''}" onclick="window.__kaizen.useRelic('${rel.id}')">Usa</button>
-          <button class="mk-act mk-act--no" onclick="window.__kaizen.discardItem('${rel.id}')">Vendi ${COIN}<b>${refund}</b></button>
+      <div class="mk-mat-swipe-wrap">
+        <div class="mk-mat-swipe-bg" aria-hidden="true"><span>Vendi</span>${COIN}<b>${fmtDen(refund)}</b></div>
+        <div class="mk-tile mk-tile--mat" data-sell-type="relic" data-sell-id="${rel.id}" style="--acc:#a78bfa">
+          <div class="mk-mat-thumb">${treasureImgCard(rel, 44)}</div>
+          <div class="mk-mat-body">
+            <div class="mk-mat-name">${rel.name}</div>
+            <div class="mk-mat-desc">${rel.desc}</div>
+          </div>
+          <div class="mk-mat-qty">x${count}</div>
         </div>
       </div>`;
     });
@@ -1488,7 +1501,7 @@ export function renderEquipment() {
       return `
       <div class="mk-mat-swipe-wrap">
         <div class="mk-mat-swipe-bg" aria-hidden="true"><span>Vendi</span>${COIN}<b>${fmtDen(mat.value)}</b></div>
-        <div class="mk-tile mk-tile--mat" data-mat-id="${mat.id}" style="--acc:#6cc4ef">
+        <div class="mk-tile mk-tile--mat" data-sell-type="material" data-sell-id="${mat.id}" style="--acc:#6cc4ef">
           <div class="mk-mat-thumb">${treasureImgCard(mat, 44)}</div>
           <div class="mk-mat-body">
             <div class="mk-mat-name">${mat.name}</div>
@@ -1567,5 +1580,5 @@ export function renderEquipment() {
     });
   });
   resolveImgs(el);
-  bindMaterialSwipe(el);
+  bindZainoSwipe(el);
 }

@@ -1771,7 +1771,7 @@
   font-size: 14px;
   font-weight: 800;
   line-height: 1;
-  color: #6cc4ef;
+  color: var(--acc, #6cc4ef);
   font-variant-numeric: tabular-nums;
   text-align: right;
   white-space: nowrap;
