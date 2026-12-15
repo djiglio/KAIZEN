@@ -652,10 +652,13 @@ export function openLootPreviewModal(items) {
     const milestoneHTML = entry.milestone
       ? `<span class="mk-loot-milestone mk-loot-milestone--${escapeLootHtml(entry.milestone.tierName.toLowerCase())}">· ${escapeLootHtml(entry.milestone.tierName)} +${entry.milestone.xp} XP</span>`
       : "";
+    const detailHTML = entry.kind === "relic"
+      ? `${escapeLootHtml(entry.desc || "Reliquia")}${milestoneHTML}`
+      : `${valStr} ${COIN}${milestoneHTML}`;
     return `<div class="mk-loot-slide" role="group" aria-roledescription="slide" aria-label="${idx + 1} di ${items.length}">
       <h2 class="mk-loot-name">${escapeLootHtml(entry.name)}</h2>
       <div class="mk-loot-img">${renderLootImgHTML(entry)}</div>
-      <div class="mk-loot-val">${valStr} ${COIN}${milestoneHTML}</div>
+      <div class="mk-loot-val">${detailHTML}</div>
     </div>`;
   }).join("");
 
@@ -1312,6 +1315,7 @@ function executeDiscovery() {
     // Reliquia (20%)
     const rel = pickRelic();
     state.equipment.zaino.push({ id: rel.id, type: "relic" });
+    discoveryLootItems.push({ kind: "relic", name: rel.name, item: rel, desc: rel.desc, value: 0 });
     updateWorldQuests("relic", {});
     if (rel.prezzo) updateWorldQuests("loot", { value: rel.prezzo });
     updateWorldQuests("rare_find", {});
@@ -1322,7 +1326,6 @@ function executeDiscovery() {
     updateAreaQuests([{ type: "loot", areaId: currentArea, lootCount: 1, denari: 0 }]);
     w.missioniLog.unshift({ tipo: "relic", nome: rel.name, denari: 0, t: Date.now() });
     addHistory(` Reliquia: ${rel.icon} ${rel.name} — ${rel.desc}`, "world");
-    showToast(`${rel.icon} Reliquia: ${rel.name}!`);
   } else if (tr < 0.65) {
     // Bottino d'area / tesoro (45%)
     const aLoot = pickAreaLoot(currentArea, heroS.fortuna);
