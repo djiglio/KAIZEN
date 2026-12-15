@@ -1539,6 +1539,17 @@
   gap: 8px !important;
   min-height: 42px;
   box-sizing: border-box;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.mk-shop > summary:focus,
+.mk-shop-summary--zaino:focus {
+  outline: none;
+}
+.mk-shop > summary:focus-visible,
+.mk-shop-summary--zaino:focus-visible {
+  outline: 1px solid rgba(212, 160, 23, 0.55);
+  outline-offset: -2px;
 }
 .mk-shop-summary--zaino .mk-shop-toggle {
   margin-top: 0 !important;
