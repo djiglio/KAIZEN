@@ -407,45 +407,71 @@ function bindMaterialSwipe(rootEl) {
       tile.style.transform = "";
     };
 
-    tile.addEventListener("pointerdown", (e) => {
-      if (e.pointerType === "mouse" && e.button !== 0) return;
-      startX = e.clientX;
-      startY = e.clientY;
+    const onStart = (x, y) => {
+      startX = x;
+      startY = y;
       dx = 0;
       active = true;
       lockedAxis = null;
-    });
+    };
 
-    tile.addEventListener("pointermove", (e) => {
+    const onMove = (x, y, preventFn) => {
       if (!active) return;
-      const curDx = e.clientX - startX;
-      const curDy = e.clientY - startY;
+      const curDx = x - startX;
+      const curDy = y - startY;
       if (!lockedAxis) {
-        if (Math.abs(curDy) > 10 && Math.abs(curDy) > Math.abs(curDx)) {
+        if (Math.abs(curDy) > 8 && Math.abs(curDy) > Math.abs(curDx)) {
           resetTile();
           return;
         }
-        if (curDx < -10 && Math.abs(curDx) > Math.abs(curDy)) {
+        if (curDx < -8 && Math.abs(curDx) > Math.abs(curDy) * 1.15) {
           lockedAxis = "x";
           tile.classList.add("is-swiping");
         } else {
           return;
         }
       }
+      if (preventFn) preventFn();
       dx = curDx;
-      const tx = Math.max(-72, Math.min(0, dx));
+      const tx = Math.max(-110, Math.min(0, dx));
       tile.style.transform = `translateX(${tx}px)`;
-    });
+    };
 
-    tile.addEventListener("pointerup", () => {
+    const onEnd = () => {
       if (!active) return;
-      const triggered = lockedAxis === "x" && dx <= -42;
+      const triggered = lockedAxis === "x" && dx <= -48;
       const matId = tile.dataset.matId;
       resetTile();
       if (triggered && matId) openSellMaterialDialog(matId);
-    });
+    };
 
-    tile.addEventListener("pointercancel", resetTile);
+    // Touch events (affidabili su iOS Safari e Android)
+    tile.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1) return;
+      onStart(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+
+    tile.addEventListener("touchmove", (e) => {
+      if (!active || e.touches.length !== 1) return;
+      onMove(e.touches[0].clientX, e.touches[0].clientY, () => e.preventDefault());
+    }, { passive: false });
+
+    tile.addEventListener("touchend", onEnd, { passive: true });
+    tile.addEventListener("touchcancel", resetTile, { passive: true });
+
+    // Mouse drag (desktop)
+    tile.addEventListener("mousedown", (e) => {
+      if (e.button !== 0) return;
+      onStart(e.clientX, e.clientY);
+      const handleMove = (ev) => onMove(ev.clientX, ev.clientY, () => ev.preventDefault());
+      const handleUp = () => {
+        window.removeEventListener("mousemove", handleMove);
+        window.removeEventListener("mouseup", handleUp);
+        onEnd();
+      };
+      window.addEventListener("mousemove", handleMove);
+      window.addEventListener("mouseup", handleUp);
+    });
   });
 }
 
@@ -1460,13 +1486,16 @@ export function renderEquipment() {
     const materialHTMLs = sortedMaterials.map(({ mat, count }) => {
       totalMaterialsCount += count;
       return `
-      <div class="mk-tile mk-tile--mat" data-mat-id="${mat.id}" style="--acc:#6cc4ef">
-        <div class="mk-mat-thumb">${treasureImgCard(mat, 46)}</div>
-        <div class="mk-mat-body">
-          <div class="mk-tile-name">${mat.name}</div>
-          <div class="mk-tile-desc">${mat.desc}</div>
+      <div class="mk-mat-swipe-wrap">
+        <div class="mk-mat-swipe-bg" aria-hidden="true"><span>Vendi</span>${COIN}<b>${fmtDen(mat.value)}</b></div>
+        <div class="mk-tile mk-tile--mat" data-mat-id="${mat.id}" style="--acc:#6cc4ef">
+          <div class="mk-mat-thumb">${treasureImgCard(mat, 44)}</div>
+          <div class="mk-mat-body">
+            <div class="mk-mat-name">${mat.name}</div>
+            <div class="mk-mat-desc">${mat.desc}</div>
+          </div>
+          <div class="mk-mat-qty">x${count}</div>
         </div>
-        <div class="mk-tile-big mk-mat-qty">x${count}</div>
       </div>`;
     });
 
