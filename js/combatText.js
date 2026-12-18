@@ -603,26 +603,26 @@ export function createCombatNarrator({ enemy, enemyEquip, heroEquip, heroWeapon,
       if (ev?.intro?.length) {
         parts.push(highlightEnemy(pick("intro", ev.intro), eg));
       }
-      const heroTxt = fill({
-        dual:       "Sguaini {theW} e {theO}: combatterai a due armi.",
-        shield:     "Imbracci {theS} e stringi {theW}.",
-        twohand:    "Afferri {theW} saldamente a due mani.",
-        single:     "Impugni {theW}, lasciando libera la mano sinistra.",
-        shieldOnly: "Imbracci {theS}, senza un'arma da impugnare.",
-        unarmed:    "Non hai armi: combatterai a mani nude.",
-      }[hero.stance] || "", heroCtx);
-      if (heroTxt) parts.push(heroTxt);
-
       if (ene.stance !== "natural" && ene.stance !== "unarmed") {
         const eneTxt = fill({
           dual:       "In pugno stringe anche {theW} e {theO}.",
           shield:     "Si copre inoltre {conS} e brandisce {theW}.",
           twohand:    "Solleva anche {theW} a due mani.",
-          single:     "Punta inoltre {theW} verso di te.",
+          single:     "Impugna anche {theW} contro di te.",
           shieldOnly: "Si ripara inoltre dietro {theS}.",
         }[ene.stance] || "", eneCtx);
         if (eneTxt) parts.push(eneTxt);
       }
+      const heroTxt = fill({
+        dual:       "Tu sguaini {theW} e {theO}: combatterai a due armi.",
+        shield:     "Tu imbracci {theS} e stringi {theW}.",
+        twohand:    "Tu afferri {theW} saldamente a due mani.",
+        single:     "Tu impugni {theW}, lasciando libera la mano sinistra.",
+        shieldOnly: "Tu imbracci {theS}, senza un'arma da impugnare.",
+        unarmed:    "Tu non hai armi: combatterai a mani nude.",
+      }[hero.stance] || "", heroCtx);
+      if (heroTxt) parts.push(heroTxt);
+
       return parts.join(" ");
     },
 
