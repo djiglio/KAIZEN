@@ -1,609 +1,481 @@
 /* ============================================================
- combatText.js — Narratore del log di combattimento
- Frasi personalizzate per tipologia di nemico (archetipo) e per
- l'equipaggiamento di eroe e nemico: attacco, schivata, critico,
- parata, vittoria e sconfitta. Varianti per stile di combattimento
- (due armi, arma + scudo, arma a due mani, arma singola, mani nude).
- Segnaposto: {E}=nemico  {W}=arma  {O}=arma secondaria  {S}=scudo
+ combatText.js — Narratore del log di combattimento v2.0
+ - 50 eventi unici per ciascuno dei 190 nemici (js/combatEvents.js)
+ - Gestione grammaticale completa di articoli determinativi,
+   preposizioni articolate e genere sia per i nemici che per
+   tutti i 300 pezzi di equipaggiamento dell'eroe e del nemico.
+ - Varianti dinamiche per arma, scudo, doppia arma, due mani,
+   mani nude, parate, schivate, critici, colpi doppi e finali.
  ============================================================ */
 
-/* ── Archetipi: rilevati da tag + parole chiave nel nome ── */
-const ARCHETYPES = {
-  divinita: {
-    atk:   ["{E} solleva una mano e una forza invisibile ti schiaccia.",
-            "{E} pronuncia una parola antica e il cielo ti colpisce.",
-            "Un raggio di luce accecante scaturisce da {E}."],
-    crit:  ["{E} scatena l'ira degli dèi: un'esplosione di luce ti travolge!",
-            "Lo sguardo di {E} ti trafigge l'anima!"],
-    hurt:  ["La tua arma incrina l'aura divina di {E}.",
-            "Per la prima volta {E} sanguina icore dorato."],
-    dodge: ["{E} svanisce in un bagliore e ricompare alle tue spalle: il colpo va a vuoto!",
-            "Il tuo attacco si infrange contro una barriera eterea attorno a {E}!"],
-    whiff: ["Ti getti a terra mentre il fulmine di {E} incenerisce il suolo dove eri!",
-            "Il colpo di {E} squarcia l'aria a un palmo dal tuo volto: lo eviti!"],
-    win:   ["{E} si dissolve in polvere di stelle: hai abbattuto un dio!",
-            "Il corpo divino di {E} si sgretola. Il cielo tace per un istante."],
-    lose:  ["{E} ti osserva con indifferenza mentre crolli: i mortali non sfidano gli dèi.",
-            "Una luce bianca ti avvolge. {E} ha emesso il suo giudizio."],
-  },
-  drago: {
-    atk:   ["{E} ti investe con una vampata di fuoco.",
-            "{E} ti sferza con la coda irta di scaglie.",
-            "Gli artigli di {E} ti ghermiscono."],
-    crit:  ["{E} spalanca le fauci e ti avvolge nel suo soffio!",
-            "{E} ti afferra tra le zanne e ti scaglia lontano!"],
-    hurt:  ["Trovi una scaglia scheggiata sul petto di {E}.",
-            "Colpisci l'ala membranosa di {E}, che ruggisce di dolore."],
-    dodge: ["{E} si solleva con un battito d'ali e il tuo colpo fende il vuoto!",
-            "La tua arma rimbalza sulle scaglie impenetrabili di {E}!"],
-    whiff: ["Ti ripari dietro una roccia mentre le fiamme di {E} la lambiscono!",
-            "Rotoli sotto la coda di {E} appena prima che ti colpisca!"],
-    win:   ["{E} crolla con un ultimo ruggito che fa tremare la terra!",
-            "Le fiamme negli occhi di {E} si spengono per sempre."],
-    lose:  ["Il fuoco di {E} ti avvolge: l'ultima cosa che vedi sono le sue fauci.",
-            "{E} ti schiaccia sotto il suo peso colossale."],
-  },
-  spirito: {
-    atk:   ["{E} ti attraversa con un gelo spettrale.",
-            "Un lamento straziante di {E} ti perfora la mente.",
-            "Le dita evanescenti di {E} ti stringono il cuore."],
-    crit:  ["{E} ti strappa un frammento d'anima!",
-            "{E} urla nel tuo orecchio e la vista ti si annebbia!"],
-    hurt:  ["La tua arma lacera la forma eterea di {E}.",
-            "{E} vacilla e si dissolve per un istante."],
-    dodge: ["Il tuo colpo attraversa {E} come fosse nebbia!",
-            "{E} svanisce nell'aria e ricompare poco più in là!"],
-    whiff: ["Senti il gelo di {E} sfiorarti la nuca, ma ti scosti in tempo!",
-            "Chiudi la mente al lamento di {E} e ne resisti l'assalto!"],
-    win:   ["{E} si dissolve con un ultimo sospiro, finalmente in pace.",
-            "La forma di {E} si frantuma in mille scintille pallide."],
-    lose:  ["Il gelo di {E} ti penetra nelle ossa: la vista si spegne.",
-            "{E} ti trascina con sé nelle nebbie dell'aldilà."],
-  },
-  demone: {
-    atk:   ["{E} ti ustiona con artigli incandescenti.",
-            "{E} ti frusta con una catena di fiamme infernali.",
-            "{E} ti carica a testa bassa con le corna."],
-    crit:  ["{E} ti marchia con un sigillo infernale!",
-            "{E} ride mentre ti squarcia con artigli di brace!"],
-    hurt:  ["Sangue nero sgorga dalla ferita di {E}.",
-            "{E} urla una bestemmia mentre lo colpisci."],
-    dodge: ["{E} si avvolge di fumo sulfureo e il tuo colpo va a vuoto!",
-            "{E} devia il tuo attacco con un artiglio, sghignazzando!"],
-    whiff: ["Le fiamme di {E} ti lambiscono, ma balzi fuori dalla loro portata!",
-            "Schivi la catena rovente di {E}, che si abbatte sul terreno!"],
-    win:   ["{E} sprofonda in una voragine di zolfo da cui era emerso!",
-            "{E} si consuma in fiamme nere, maledicendo il tuo nome."],
-    lose:  ["{E} ti trascina verso l'abisso, ridendo.",
-            "Le fiamme infernali di {E} hanno la meglio su di te."],
-  },
-  nonmorto: {
-    atk:   ["{E} ti afferra con dita scheletriche.",
-            "{E} ti colpisce con una forza che nessun vivo possiede.",
-            "Un tocco putrido di {E} ti fa avvizzire la carne."],
-    crit:  ["{E} ti morde con denti marci: senti la vita defluire!",
-            "{E} ti colpisce con un'energia necrotica!"],
-    hurt:  ["Ossa scricchiolano sotto il tuo colpo a {E}.",
-            "Bende e polvere volano via da {E}."],
-    dodge: ["{E} si piega in modo innaturale e il tuo colpo va a vuoto!",
-            "Il tuo attacco si perde tra le vesti lacere di {E}!"],
-    whiff: ["Ti scosti dalla presa gelida di {E} appena in tempo!",
-            "{E} barcolla in avanti e lo eviti con facilità!"],
-    win:   ["{E} si accascia, tornando finalmente al riposo eterno.",
-            "Le ossa di {E} si sparpagliano al suolo e la luce nei suoi occhi si spegne."],
-    lose:  ["{E} ti sovrasta: presto ti unirai alle sue schiere.",
-            "La presa di {E} si chiude su di te e tutto diventa freddo."],
-  },
-  lich: {
-    atk:   ["{E} scaglia un dardo d'ombra.",
-            "{E} sussurra una formula proibita e la tua carne si raggrinzisce.",
-            "Un teschio fiammeggiante evocato da {E} ti colpisce."],
-    crit:  ["{E} ti prosciuga l'energia vitale con un incantesimo!",
-            "Un vortice necromantico di {E} ti avvolge!"],
-    hurt:  ["Spezzi la barriera arcana di {E} e lo colpisci.",
-            "Il filatterio di {E} tremola sotto il tuo colpo."],
-    dodge: ["{E} si teletrasporta in un turbine d'ombra!",
-            "Uno scudo di ossa evocato da {E} assorbe il tuo colpo!"],
-    whiff: ["Il dardo d'ombra di {E} ti sfiora e si dissolve sul muro!",
-            "Interrompi la formula di {E} prima che si compia!"],
-    win:   ["{E} si sgretola mentre il suo filatterio va in frantumi!",
-            "L'ultimo incantesimo di {E} muore sulle sue labbra secche."],
-    lose:  ["{E} intona una nenia funebre mentre crolli.",
-            "La magia nera di {E} ti consuma completamente."],
-  },
-  golem: {
-    atk:   ["{E} abbatte un pugno di pietra su di te.",
-            "{E} ti travolge con il suo peso immenso.",
-            "Il braccio massiccio di {E} ti scaraventa via."],
-    crit:  ["{E} ti schiaccia sotto un colpo che spacca il terreno!",
-            "Le rune di {E} si illuminano e il suo pugno esplode su di te!"],
-    hurt:  ["Schegge di pietra volano dal corpo di {E}.",
-            "Una crepa si apre sul torso di {E}."],
-    dodge: ["La tua arma rimbalza sulla superficie durissima di {E}!",
-            "Colpisci {E}, ma non ne scalfisci nemmeno la superficie!"],
-    whiff: ["Il pugno lento di {E} si schianta dove eri un attimo prima!",
-            "Scivoli sotto il braccio di {E} che fende l'aria pesantemente!"],
-    win:   ["{E} si sgretola in un cumulo di macerie!",
-            "Le rune di {E} si spengono e il colosso crolla con un boato."],
-    lose:  ["{E} ti schiaccia senza alcuna emozione.",
-            "Il peso di {E} ti inchioda al suolo."],
-  },
-  elementale: {
-    atk:   ["{E} ti investe con la furia degli elementi.",
-            "Un turbine scatenato da {E} ti avvolge.",
-            "{E} si scaglia contro di te come una frana."],
-    crit:  ["{E} esplode in un'ondata elementale!",
-            "Il nucleo di {E} pulsa e ti colpisce con violenza primordiale!"],
-    hurt:  ["Disperdi parte della materia di {E}.",
-            "Il nucleo di {E} vacilla sotto il tuo colpo."],
-    dodge: ["Il corpo di {E} si apre e il colpo lo attraversa senza danno!",
-            "{E} si scompone e ricompone altrove!"],
-    whiff: ["Ti ripari dall'ondata di {E} che si infrange accanto a te!",
-            "Salti oltre il vortice di {E}!"],
-    win:   ["{E} si disperde nell'aria, tornando all'elemento da cui è nato.",
-            "Il nucleo di {E} si spegne e la sua forma collassa."],
-    lose:  ["La furia di {E} ti sommerge completamente.",
-            "{E} ti inghiotte nel suo turbine elementale."],
-  },
-  gigante: {
-    atk:   ["{E} ti calpesta con un piede enorme.",
-            "{E} ti spazza via con un manrovescio.",
-            "{E} scaglia un macigno contro di te."],
-    crit:  ["{E} ti afferra e ti sbatte a terra!",
-            "Il pugno di {E} ti centra in pieno petto!"],
-    hurt:  ["Colpisci {E} al ginocchio e lo fai barcollare.",
-            "Ti arrampichi sul braccio di {E} e affondi il colpo."],
-    dodge: ["{E} solleva il braccio e para il tuo colpo come fosse niente!",
-            "Il tuo colpo si infrange sulla pelle spessa di {E}!"],
-    whiff: ["Corri tra le gambe di {E} mentre il suo pugno affonda nel terreno!",
-            "Il macigno di {E} si schianta alle tue spalle!"],
-    win:   ["{E} cade come un albero abbattuto, facendo tremare la terra!",
-            "Con un gemito profondo, {E} crolla e non si rialza."],
-    lose:  ["{E} ti solleva come un giocattolo e ti getta via.",
-            "L'ombra di {E} ti copre mentre perdi i sensi."],
-  },
-  ragno: {
-    atk:   ["{E} ti morde con cheliceri velenosi.",
-            "{E} ti punge con il pungiglione.",
-            "{E} scatta dalle ombre e ti ferisce."],
-    crit:  ["Il veleno di {E} ti brucia nelle vene!",
-            "{E} ti immobilizza e affonda le fauci!"],
-    hurt:  ["Tranci una zampa di {E}.",
-            "Il carapace di {E} si incrina."],
-    dodge: ["{E} si ritrae fulmineo sulle sue zampe!",
-            "Il tuo colpo scivola sul carapace lucido di {E}!"],
-    whiff: ["Ti divincoli dalla ragnatela di {E} appena in tempo!",
-            "Schivi il pungiglione di {E} che si conficca nel terreno!"],
-    win:   ["{E} si rovescia, le zampe che si contraggono un'ultima volta.",
-            "Il carapace di {E} si spacca e la creatura giace immobile."],
-    lose:  ["Il veleno di {E} ti paralizza: non riesci più a muoverti.",
-            "{E} ti avvolge nella sua tela mentre perdi i sensi."],
-  },
-  serpente: {
-    atk:   ["{E} scatta e ti morde.",
-            "Le spire di {E} ti stringono.",
-            "{E} ti sputa addosso un veleno acido."],
-    crit:  ["{E} ti avvolge nelle sue spire e stringe!",
-            "Le zanne di {E} affondano in profondità!"],
-    hurt:  ["Colpisci {E} sotto la testa.",
-            "Le squame di {E} si lacerano."],
-    dodge: ["{E} si contorce e il tuo colpo va a vuoto!",
-            "{E} si ritrae sibilando!"],
-    whiff: ["Ti scosti dal morso fulmineo di {E}!",
-            "Sfuggi alle spire di {E} prima che si chiudano!"],
-    win:   ["{E} si contorce un'ultima volta e giace immobile.",
-            "Il sibilo di {E} si spegne per sempre."],
-    lose:  ["Il veleno di {E} ti offusca la vista.",
-            "Le spire di {E} ti tolgono l'ultimo respiro."],
-  },
-  marino: {
-    atk:   ["{E} ti colpisce con un'ondata di forza.",
-            "I tentacoli di {E} ti sferzano.",
-            "{E} emerge dai flutti e ti azzanna."],
-    crit:  ["{E} ti trascina sott'acqua per un attimo interminabile!",
-            "{E} ti stritola con forza abissale!"],
-    hurt:  ["Tranci un tentacolo di {E}.",
-            "Colpisci {E} tra le scaglie bagnate."],
-    dodge: ["{E} si immerge e il tuo colpo affonda nell'acqua!",
-            "Il tuo colpo scivola sul corpo viscido di {E}!"],
-    whiff: ["Salti all'indietro mentre {E} sferza l'acqua!",
-            "Sfuggi alla presa di {E} prima che ti trascini a fondo!"],
-    win:   ["{E} affonda negli abissi da cui era venuto.",
-            "Il corpo di {E} galleggia immobile tra le onde."],
-    lose:  ["{E} ti trascina negli abissi.",
-            "L'acqua ti riempie i polmoni mentre {E} ti stringe."],
-  },
-  volatile: {
-    atk:   ["{E} piomba dall'alto e ti artiglia.",
-            "{E} ti colpisce con il becco affilato.",
-            "Le ali di {E} ti sferzano il viso."],
-    crit:  ["{E} ti ghermisce in picchiata e ti lascia cadere!",
-            "{E} ti squarcia con gli artigli in volo radente!"],
-    hurt:  ["Colpisci un'ala di {E}, piume ovunque.",
-            "Intercetti {E} in volo."],
-    dodge: ["{E} si alza in volo e il tuo colpo fende l'aria!",
-            "{E} vira bruscamente all'ultimo istante!"],
-    whiff: ["Ti abbassi mentre {E} sfreccia sopra la tua testa!",
-            "Ti getti di lato e la picchiata di {E} va a vuoto!"],
-    win:   ["{E} precipita al suolo in un turbine di piume!",
-            "Con un ultimo stridio, {E} cade e non si rialza."],
-    lose:  ["{E} volteggia su di te mentre perdi i sensi.",
-            "Gli artigli di {E} sono l'ultima cosa che senti."],
-  },
-  lupo: {
-    atk:   ["{E} ti azzanna con ferocia.",
-            "{E} ti lacera con gli artigli.",
-            "{E} ti salta addosso ringhiando."],
-    crit:  ["Le fauci di {E} si serrano sulla tua gamba!",
-            "{E} ti punta alla gola con un balzo feroce!"],
-    hurt:  ["{E} guaisce sotto il tuo colpo.",
-            "Colpisci {E} sul fianco."],
-    dodge: ["{E} balza di lato con agilità felina!",
-            "{E} indietreggia ringhiando e il colpo va a vuoto!"],
-    whiff: ["Le fauci di {E} si chiudono sul vuoto a un soffio da te!",
-            "Respingi il balzo di {E} con una spallata!"],
-    win:   ["{E} guaisce un'ultima volta e si accascia.",
-            "Il branco ha perso {E}: l'ululato tace."],
-    lose:  ["{E} ulula alla luna sopra il tuo corpo.",
-            "Le fauci di {E} si chiudono e tutto diventa buio."],
-  },
-  goblin: {
-    atk:   ["{E} ti colpisce con un attacco scorretto.",
-            "{E} ti salta addosso urlando.",
-            "{E} ti tira un calcio negli stinchi e colpisce."],
-    crit:  ["{E} ti pugnala alle spalle sghignazzando!",
-            "{E} ti lancia sabbia negli occhi e colpisce!"],
-    hurt:  ["{E} strilla di dolore.",
-            "Colpisci {E} sulla testa verdastra."],
-    dodge: ["{E} si rotola via ridacchiando!",
-            "{E} sguscia tra le tue gambe con un ghigno!"],
-    whiff: ["Il goffo assalto di {E} va a vuoto!",
-            "{E} inciampa e manca il bersaglio!"],
-    win:   ["{E} crolla a terra con un ultimo strillo.",
-            "{E} non ruberà più nulla a nessuno."],
-    lose:  ["{E} esulta e comincia a frugarti nelle tasche.",
-            "{E} ti finisce con un colpo meschino."],
-  },
-  bandito: {
-    atk:   ["{E} ti assale con un colpo di taglio.",
-            "{E} ti colpisce con una mossa da tagliagole.",
-            "{E} finta a destra e ti colpisce a sinistra."],
-    crit:  ["{E} ti colpisce con un trucco sporco!",
-            "{E} trova un varco nella tua guardia!"],
-    hurt:  ["{E} impreca sotto il tuo colpo.",
-            "Colpisci {E}, che arretra sputando sangue."],
-    dodge: ["{E} para il colpo con mestiere!",
-            "{E} schiva con l'agilità di chi vive di risse!"],
-    whiff: ["Prevedi la finta di {E} e lo eviti!",
-            "Blocchi il polso di {E} prima che colpisca!"],
-    win:   ["{E} cade a terra: la sua carriera di predone finisce qui.",
-            "{E} lascia cadere l'arma e crolla nella polvere."],
-    lose:  ["{E} ti deruba mentre giaci a terra.",
-            "{E} ride e scompare con il tuo bottino."],
-  },
-  mago: {
-    atk:   ["{E} scaglia un dardo arcano.",
-            "{E} pronuncia una maledizione e senti un dolore lancinante.",
-            "Una sfera di energia evocata da {E} ti colpisce."],
-    crit:  ["{E} completa un rituale e un'esplosione magica ti travolge!",
-            "Il sortilegio di {E} ti brucia dall'interno!"],
-    hurt:  ["Interrompi l'incantesimo di {E} con un colpo.",
-            "{E} perde la concentrazione sotto il tuo attacco."],
-    dodge: ["{E} si avvolge in uno scudo magico!",
-            "{E} svanisce in uno sbuffo di fumo!"],
-    whiff: ["Il sortilegio di {E} si infrange contro la tua volontà!",
-            "Schivi la sfera arcana di {E}, che esplode lontano!"],
-    win:   ["{E} crolla, il suo potere si dissolve nell'aria.",
-            "Il bastone di {E} cade a terra, le sue rune si spengono."],
-    lose:  ["Il sortilegio di {E} ti avvolge in un sonno senza fine.",
-            "{E} sussurra l'ultima formula e cadi."],
-  },
-  umano: {
-    atk:   ["{E} ti colpisce con un attacco deciso.",
-            "{E} fende la tua guardia e ti colpisce.",
-            "{E} carica con un grido di battaglia."],
-    crit:  ["{E} ti sorprende su un punto scoperto!",
-            "{E} sfonda la tua guardia con un colpo feroce!"],
-    hurt:  ["{E} vacilla sotto il tuo colpo.",
-            "Superi la guardia di {E}."],
-    dodge: ["{E} para il colpo con abilità!",
-            "{E} scarta di lato e il colpo va a vuoto!"],
-    whiff: ["Pari l'attacco di {E} all'ultimo istante!",
-            "Leggi la mossa di {E} e la eviti!"],
-    win:   ["{E} cade in ginocchio e si arrende al destino.",
-            "{E} crolla a terra dopo un duello onorevole."],
-    lose:  ["{E} ti guarda cadere senza pietà.",
-            "{E} abbassa l'arma: il duello è finito."],
-  },
-  bestia: {
-    atk:   ["{E} si scaglia su di te e ti ferisce.",
-            "{E} ti carica con violenza.",
-            "{E} ti morde con forza."],
-    crit:  ["{E} ti travolge con una carica selvaggia!",
-            "{E} ti dilania con furia bestiale!"],
-    hurt:  ["{E} ruggisce di dolore.",
-            "Colpisci {E} sul muso."],
-    dodge: ["{E} balza via con istinto animale!",
-            "{E} si ritrae e il colpo va a vuoto!"],
-    whiff: ["Schivi la carica di {E} con un balzo laterale!",
-            "Respingi {E} prima che ti raggiunga!"],
-    win:   ["{E} si accascia senza forze e non si rialza.",
-            "Con un ultimo rantolo, {E} crolla al suolo."],
-    lose:  ["{E} ti sovrasta e ti azzanna un'ultima volta.",
-            "La furia di {E} ha avuto la meglio."],
-  },
+import { ENEMY_EVENTS, ENEMY_GRAMMAR } from "./combatEvents.js";
+
+/* ── Genere e numero per la parola iniziale di ogni equipaggiamento ── */
+const EQUIP_GENDER = {
+  // Maschile singolare
+  armet: "ms", arpione: "ms", artiglio: "ms", bacinetto: "ms", bastione: "ms",
+  brando: "ms", brocchiere: "ms", cappello: "ms", cappotto: "ms", cappuccio: "ms",
+  casco: "ms", cestus: "ms", coltello: "ms", diadema: "ms", elmo: "ms",
+  farsetto: "ms", forcone: "ms", gambeson: "ms", giaco: "ms", grande: "ms",
+  katar: "ms", khopesh: "ms", kriss: "ms", maglio: "ms", manto: "ms",
+  martello: "ms", morione: "ms", muro: "ms", nemes: "ms", pavese: "ms",
+  pettorale: "ms", pugnale: "ms", randello: "ms", scettro: "ms", scudo: "ms",
+  spadone: "ms", stiletto: "ms", stocco: "ms", teschio: "ms", tricorno: "ms",
+  tridente: "ms", "trincia-lame": "ms", turbante: "ms", wakizashi: "ms", "zweihänder": "ms",
+  // Femminile singolare
+  alabarda: "fs", armatura: "fs", ascia: "fs", aureola: "fs", barbuta: "fs",
+  berdica: "fs", borgognotta: "fs", brigantina: "fs", cappa: "fs", celata: "fs",
+  cerchiata: "fs", cinquedea: "fs", claymore: "fs", corazza: "fs", corona: "fs",
+  cotta: "fs", cuffia: "fs", daga: "fs", egida: "fs", falce: "fs", fascia: "fs",
+  giubba: "fs", glaive: "fs", lama: "fs", lancia: "fs", manosinistra: "fs",
+  maschera: "fs", mazza: "fs", mezza: "fs", picca: "fs", rapiera: "fs",
+  rotella: "fs", sciabola: "fs", scimitarra: "fs", spada: "fs", stretta: "fs",
+  targa: "fs", tavola: "fs", tunica: "fs", veste: "fs", zanna: "fs",
+  // Maschile plurale
+  artigli: "mp", bracciali: "mp", calzari: "mp", cosciali: "mp", gambali: "mp",
+  guanti: "mp", parabraccia: "mp", polsini: "mp", pugni: "mp", sabaton: "mp",
+  sandali: "mp", schinieri: "mp", stivali: "mp", vambracci: "mp",
+  // Femminile plurale
+  brache: "fp", catene: "fp", fasce: "fp", manopole: "fp",
+  // Nome proprio
+  excalibur: "proper",
 };
 
-/* ── Determina l'archetipo del nemico ── */
-function detectArchetype(enemy) {
-  const tags = enemy.tags || [];
-  const n = (enemy.name || "").toLowerCase();
-  const has = (...t) => t.some(x => tags.includes(x));
-  const nm = (...k) => k.some(x => n.includes(x));
+const VOWELS = new Set(["a", "e", "i", "o", "u", "à", "è", "é", "ì", "ò", "ù"]);
+const strong = s => `<strong>${s}</strong>`;
 
-  if (enemy.isGod || has("divinita")) return "divinita";
-  if (has("lich") || nm("stregone dei morti")) return "lich";
-  if (has("drago") || nm("viverna", "idra")) return "drago";
-  if (has("demone") || nm("infernale")) return "demone";
-  if (has("spirito") && !nm("genio")) return "spirito";
-  if (nm("genio")) return "elementale";
-  if (has("golem")) return "golem";
-  if (has("elementale")) return "elementale";
-  if (has("gigante", "troll", "ciclope", "titan") || nm("yeti")) return "gigante";
-  if (has("ragno") || nm("scorpione", "scarabeo")) return "ragno";
-  if (nm("serpente", "basilisco", "cobra", "salamandra", "verme", "larva")) return "serpente";
-  if (nm("squalo", "polpo", "calamaro", "kraken", "granchio", "sirena", "leviatano")) return "marino";
-  if (nm("aquila", "grifone", "pipistrello", "manticora")) return "volatile";
-  if (has("lupo") || nm("cane")) return "lupo";
-  if (has("goblin")) return "goblin";
-  if (has("nonmorto", "mummia")) return "nonmorto";
-  if (has("bandito")) return "bandito";
-  if (nm("strega", "stregone", "druido", "sciamano", "sacerdot", "signora del ghiaccio")) return "mago";
-  if (has("umano", "cavaliere")) return "umano";
-  return "bestia";
+function isImpure(w) {
+  return (w.startsWith("s") && w.length > 1 && !VOWELS.has(w[1])) ||
+    w.startsWith("z") || w.startsWith("ps") || w.startsWith("gn") ||
+    w.startsWith("x") || w.startsWith("y");
+}
+
+function inferEquipCat(fw) {
+  if (EQUIP_GENDER[fw]) return EQUIP_GENDER[fw];
+  if (fw.endsWith("a") || fw.endsWith("à")) return "fs";
+  if (fw.endsWith("i")) return "mp";
+  if (fw.endsWith("e")) return "fp";
+  return "ms";
+}
+
+function buildForms(name, cat, bold = true) {
+  if (!name) {
+    return {
+      raw: "", the: "", The: "", di: "", a: "", da: "", su: "", con: "", in: "",
+      pron: "lo", agg: "o", gender: "m",
+    };
+  }
+  const disp = bold ? strong(name) : name;
+  if (cat === "proper") {
+    return {
+      raw: name,
+      the: disp, The: disp,
+      di: `di ${disp}`, a: `a ${disp}`, da: `da ${disp}`,
+      su: `su ${disp}`, con: `con ${disp}`, in: `in ${disp}`,
+      pron: "la", agg: "a", gender: "f",
+    };
+  }
+  const fw = name.split(/\s+/)[0].toLowerCase();
+  const v = VOWELS.has(fw[0]);
+  const imp = isImpure(fw);
+
+  if (cat === "ms") {
+    if (v) return { raw: name, the: `l'${disp}`, The: `L'${disp}`, di: `dell'${disp}`, a: `all'${disp}`, da: `dall'${disp}`, su: `sull'${disp}`, con: `con l'${disp}`, in: `nell'${disp}`, pron: "lo", agg: "o", gender: "m" };
+    if (imp) return { raw: name, the: `lo ${disp}`, The: `Lo ${disp}`, di: `dello ${disp}`, a: `allo ${disp}`, da: `dallo ${disp}`, su: `sullo ${disp}`, con: `con lo ${disp}`, in: `nello ${disp}`, pron: "lo", agg: "o", gender: "m" };
+    return { raw: name, the: `il ${disp}`, The: `Il ${disp}`, di: `del ${disp}`, a: `al ${disp}`, da: `dal ${disp}`, su: `sul ${disp}`, con: `con il ${disp}`, in: `nel ${disp}`, pron: "lo", agg: "o", gender: "m" };
+  }
+  if (cat === "fs") {
+    if (v) return { raw: name, the: `l'${disp}`, The: `L'${disp}`, di: `dell'${disp}`, a: `all'${disp}`, da: `dall'${disp}`, su: `sull'${disp}`, con: `con l'${disp}`, in: `nell'${disp}`, pron: "la", agg: "a", gender: "f" };
+    return { raw: name, the: `la ${disp}`, The: `La ${disp}`, di: `della ${disp}`, a: `alla ${disp}`, da: `dalla ${disp}`, su: `sulla ${disp}`, con: `con la ${disp}`, in: `nella ${disp}`, pron: "la", agg: "a", gender: "f" };
+  }
+  if (cat === "mp") {
+    if (v || imp) return { raw: name, the: `gli ${disp}`, The: `Gli ${disp}`, di: `degli ${disp}`, a: `agli ${disp}`, da: `dagli ${disp}`, su: `sugli ${disp}`, con: `con gli ${disp}`, in: `negli ${disp}`, pron: "li", agg: "i", gender: "m" };
+    return { raw: name, the: `i ${disp}`, The: `I ${disp}`, di: `dei ${disp}`, a: `ai ${disp}`, da: `dai ${disp}`, su: `sui ${disp}`, con: `con i ${disp}`, in: `nei ${disp}`, pron: "li", agg: "i", gender: "m" };
+  }
+  // fp
+  return { raw: name, the: `le ${disp}`, The: `Le ${disp}`, di: `delle ${disp}`, a: `alle ${disp}`, da: `dalle ${disp}`, su: `sulle ${disp}`, con: `con le ${disp}`, in: `nelle ${disp}`, pron: "le", agg: "e", gender: "f" };
+}
+
+export function equipArticle(name, bold = true) {
+  if (!name) return buildForms("", "ms", bold);
+  const fw = name.split(/\s+/)[0].toLowerCase();
+  return buildForms(name, inferEquipCat(fw), bold);
+}
+
+function getEnemyGrammar(enemy) {
+  const g = ENEMY_GRAMMAR[enemy?.id];
+  if (g) {
+    const bare = enemy.id === "e180" && enemy.name.startsWith("Il ")
+      ? enemy.name.slice(3)
+      : enemy.name;
+    const S = strong(bare);
+    const wrap = str => str.replace(bare, S);
+    const isFem = g.gender === "f";
+    return {
+      bare,
+      gender: g.gender,
+      proper: !!g.proper,
+      the: wrap(g.the),
+      The: wrap(g.The),
+      di: wrap(g.di),
+      a: wrap(g.a),
+      da: wrap(g.da),
+      su: wrap(g.su),
+      con: wrap(g.con),
+      in: wrap(g.in),
+      pron: isFem ? "la" : "lo",
+      agg: isFem ? "a" : "o",
+    };
+  }
+  const name = enemy?.name || "Nemico";
+  const fw = name.split(/\s+/)[0].toLowerCase();
+  return buildForms(name, enemy?.isGod ? "proper" : inferEquipCat(fw), true);
+}
+
+/* ── Evidenzia in grassetto il nome del nemico nelle frasi dedicate ── */
+function highlightEnemy(text, eg) {
+  if (!text || !eg?.bare) return text;
+  const escaped = eg.bare.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const rx = new RegExp(`(?<![A-Za-zÀ-ÖØ-öø-ÿ])${escaped}(?![A-Za-zÀ-ÖØ-öø-ÿ])`, "g");
+  return text.replace(rx, strong(eg.bare));
 }
 
 /* ── Famiglie d'arma (rilevate dal nome; l'ordine conta) ── */
 const WEAPON_FAMILIES = [
-  { id:"spadone",     keys:["spadone", "claymore", "zweih", "excalibur"] },
-  { id:"falce",       keys:["falce"] },
-  { id:"asta",        keys:["picca", "alabarda", "berdica", "lancia", "glaive", "forcone", "tridente", "arpione"] },
-  { id:"ascia",       keys:["ascia"] },
-  { id:"contundente", keys:["maglio", "martello", "mazza", "randello", "scettro", "bastone"] },
-  { id:"stocco",      keys:["stocco", "rapiera"] },
-  { id:"curva",       keys:["sciabola", "scimitarra", "khopesh", "wakizashi"] },
-  { id:"artiglio",    keys:["artiglio", "katar"] },
-  { id:"corta",       keys:["coltello", "pugnale", "daga", "stiletto", "cinquedea", "kriss", "manosinistra", "trincia", "zanna", "costola"] },
-  { id:"lama",        keys:["spada", "brando", "lama"] },
+  { id: "spadone",     keys: ["spadone", "claymore", "zweih", "excalibur"] },
+  { id: "falce",       keys: ["falce"] },
+  { id: "asta",        keys: ["picca", "alabarda", "berdica", "lancia", "glaive", "forcone", "tridente", "arpione"] },
+  { id: "ascia",       keys: ["ascia"] },
+  { id: "contundente", keys: ["maglio", "martello", "mazza", "randello", "scettro", "bastone"] },
+  { id: "stocco",      keys: ["stocco", "rapiera"] },
+  { id: "curva",       keys: ["sciabola", "scimitarra", "khopesh", "wakizashi"] },
+  { id: "artiglio",    keys: ["artiglio", "artigli", "katar", "cestus", "pugni"] },
+  { id: "corta",       keys: ["coltello", "pugnale", "daga", "stiletto", "cinquedea", "kriss", "manosinistra", "trincia", "zanna", "costola"] },
+  { id: "lama",        keys: ["spada", "brando", "lama"] },
 ];
 function weaponFamily(name) {
   if (!name) return null;
   const n = name.toLowerCase();
-  return (WEAPON_FAMILIES.find(f => f.keys.some(k => n.includes(k))) || { id:"lama" }).id;
+  return (WEAPON_FAMILIES.find(f => f.keys.some(k => n.includes(k))) || { id: "lama" }).id;
 }
 const famPool = (dict, fam) => dict[fam] || dict.lama;
 
-/* ── Colpi dell'eroe per famiglia d'arma ── */
+/* ── Colpi dell'eroe per famiglia d'arma (con articoli completi) ── */
 const HERO_WEAPON = {
-  lama:        ["Cali {W} con un fendente su {E}.",
-                "Affondi {W} nel fianco di {E}.",
-                "La lama di {W} disegna un arco lucente su {E}."],
-  spadone:     ["Il pesante {W} si abbatte su {E} come una ghigliottina.",
-                "Un fendente orizzontale di {W} spazza via la guardia di {E}.",
-                "Sollevi {W} sopra la testa e lo cali su {E}."],
-  ascia:       ["Abbatti {W} su {E} con tutto il tuo peso.",
-                "Il filo di {W} morde la carne di {E}.",
-                "Agganci la guardia di {E} con la barba di {W} e colpisci."],
-  contundente: ["Fai roteare {W} e colpisci {E} in pieno.",
-                "Un colpo sordo di {W} raggiunge {E}.",
-                "{W} si schianta sulla spalla di {E} con un rumore di ossa."],
-  asta:        ["Tieni a distanza {E} e affondi {W}.",
-                "La punta di {W} trafigge {E}.",
-                "Fai scorrere {W} tra le mani e colpisci {E} di punta."],
-  falce:       ["Descrivi un arco ampio con {W} e falci {E}.",
-                "La lama ricurva di {W} uncina {E}."],
-  stocco:      ["Un affondo fulmineo di {W} trova un varco nella difesa di {E}.",
-                "Finti alto e colpisci {E} di punta con {W}.",
-                "La punta sottile di {W} punge {E} con precisione chirurgica."],
-  curva:       ["La lama ricurva di {W} scivola lungo il fianco di {E}.",
-                "Un fendente tirato di {W} apre un taglio su {E}.",
-                "Fai sibilare {W} in un arco rapido contro {E}."],
-  artiglio:    ["Le lame di {W} graffiano {E} da cima a fondo.",
-                "Sferri un pugno armato di {W} nello stomaco di {E}."],
-  corta:       ["Ti avvicini e colpisci {E} con {W}.",
-                "Pugnali {E} con un colpo rapido di {W}.",
-                "Scivoli sotto la guardia di {E} e affondi {W}."],
+  lama: [
+    "Cali {theW} con un fendente deciso {suE}.",
+    "Affondi {theW} nel fianco {diE}.",
+    "La lama {diW} disegna un arco lucente contro {theE}.",
+  ],
+  spadone: [
+    "{TheW} si abbatte {suE} come una ghigliottina.",
+    "Un fendente orizzontale {diW} spazza via la guardia {diE}.",
+    "Sollevi {theW} sopra la testa e {pronW} cali con tutto il peso {suE}.",
+  ],
+  ascia: [
+    "Abbatti {theW} {suE} con forza travolgente.",
+    "Il filo {diW} morde in profondità contro {theE}.",
+    "Agganci la guardia {diE} {conW} e affondi il colpo.",
+  ],
+  contundente: [
+    "Fai roteare {theW} e colpisci {theE} in pieno.",
+    "Un colpo sordo {diW} rimbomba {suE}.",
+    "{TheW} si schianta sulla guardia {diE} con violenza.",
+  ],
+  asta: [
+    "Tieni a distanza {theE} e affondi {theW}.",
+    "La punta {diW} trafigge {theE}.",
+    "Fai scorrere {theW} tra le mani e colpisci {theE} di punta.",
+  ],
+  falce: [
+    "Descrivi un arco ampio {conW} e falci {theE}.",
+    "La lama ricurva {diW} uncina {theE} e strappa la guardia.",
+  ],
+  stocco: [
+    "Un affondo fulmineo {diW} trova un varco nella difesa {diE}.",
+    "Finti alto e colpisci {theE} di punta {conW}.",
+    "La punta sottile {diW} trafigge {theE} con precisione chirurgica.",
+  ],
+  curva: [
+    "La lama ricurva {diW} scivola lungo il fianco {diE}.",
+    "Un fendente tirato {conW} apre un taglio {suE}.",
+    "Fai sibilare {theW} in un arco rapido contro {theE}.",
+  ],
+  artiglio: [
+    "Colpisci {theE} in pieno con un fendente rapido {diW}.",
+    "Sferri un colpo ravvicinato {conW} dritto al bersaglio {suE}.",
+  ],
+  corta: [
+    "Ti avvicini e colpisci {theE} {conW}.",
+    "Pugnali {theE} con un colpo fulmineo {diW}.",
+    "Scivoli sotto la guardia {diE} e affondi {theW}.",
+  ],
 };
 const HERO_WEAPON_CRIT = {
-  lama:        ["Trovi un varco e affondi {W} fino all'elsa in {E}!",
-                "Un fendente perfetto di {W} squarcia {E}!"],
-  spadone:     ["{W} spezza la difesa di {E} e lo fende quasi in due!"],
-  ascia:       ["{W} si abbatte su {E} con un colpo devastante!"],
-  contundente: ["{W} centra {E} con un colpo che rimbomba!"],
-  asta:        ["Impali {E} con un affondo preciso di {W}!"],
-  falce:       ["{W} miete {E} con un colpo micidiale!"],
-  stocco:      ["{W} penetra tra le giunture dell'armatura di {E}!"],
-  curva:       ["Un fendente ricurvo di {W} recide i tendini di {E}!"],
-  artiglio:    ["Pianti {W} sotto le costole di {E}!"],
-  corta:       ["Pianti {W} in un punto vitale di {E}!"],
+  lama: [
+    "Trovi un varco e affondi {theW} fino all'elsa contro {theE}!",
+    "Un fendente perfetto {diW} squarcia la difesa {diE}!",
+  ],
+  spadone: ["{TheW} spezza ogni difesa {diE} con un colpo devastante!"],
+  ascia: ["{TheW} si abbatte {suE} con un fendente micidiale!"],
+  contundente: ["{TheW} centra {theE} con un impatto che fa tremare l'aria!"],
+  asta: ["Impali {theE} con un affondo perfetto {diW}!"],
+  falce: ["{TheW} miete {theE} con un colpo letale!"],
+  stocco: ["{TheW} penetra nel punto più vulnerabile {diE}!"],
+  curva: ["Un fendente ricurvo {diW} apre una ferita profonda {suE}!"],
+  artiglio: ["Colpisci {theE} in un punto vitale {conW}!"],
+  corta: ["Pianti {theW} nel punto più scoperto {diE}!"],
 };
 
-/* ── Colpi del nemico per famiglia d'arma ── */
+/* ── Colpi del nemico per famiglia d'arma estratta (con articoli) ── */
 const ENEMY_WEAPON = {
-  lama:        ["{E} mena un fendente con {W}.",
-                "{E} affonda {W} verso di te."],
-  spadone:     ["{E} cala il pesante {W} su di te.",
-                "{E} spazza l'aria con {W} e ti travolge."],
-  ascia:       ["{E} cala {W} con un grido di guerra.",
-                "{E} fa roteare {W} e ti colpisce."],
-  contundente: ["{E} ti percuote con {W}.",
-                "{E} abbatte {W} sulla tua spalla."],
-  asta:        ["{E} ti trafigge con un affondo di {W}.",
-                "{E} ti tiene a distanza e ti colpisce con {W}."],
-  falce:       ["{E} ti falcia con {W}.",
-                "La lama ricurva di {W} impugnata da {E} ti raggiunge."],
-  stocco:      ["{E} ti punge con un affondo rapidissimo di {W}.",
-                "{E} finta e ti colpisce di punta con {W}."],
-  curva:       ["{E} ti taglia con un arco sibilante di {W}.",
-                "{E} fa scivolare {W} lungo il tuo braccio."],
-  artiglio:    ["{E} ti graffia con {W}.",
-                "{E} ti colpisce con un pugno armato di {W}."],
-  corta:       ["{E} ti pugnala con {W}.",
-                "{E} si avvicina e ti ferisce con {W}."],
+  lama: [
+    "{TheE} mena un fendente deciso {conW}.",
+    "{TheE} affonda {theW} verso il tuo fianco.",
+  ],
+  spadone: [
+    "{TheE} cala {theW} su di te con tutto il suo peso.",
+    "{TheE} spazza l'aria {conW} e ti travolge.",
+  ],
+  ascia: [
+    "{TheE} abbatte {theW} contro la tua guardia.",
+    "{TheE} fa roteare {theW} e ti colpisce.",
+  ],
+  contundente: [
+    "{TheE} ti percuote con violenza {conW}.",
+    "{TheE} abbatte {theW} sulla tua spalla.",
+  ],
+  asta: [
+    "{TheE} ti trafigge con un affondo {diW}.",
+    "{TheE} ti tiene a distanza e ti colpisce {conW}.",
+  ],
+  falce: [
+    "{TheE} ti falcia {conW}.",
+    "La lama ricurva {diW} impugnata {daE} ti raggiunge.",
+  ],
+  stocco: [
+    "{TheE} ti punge con un affondo rapidissimo {diW}.",
+    "{TheE} finta e ti colpisce di punta {conW}.",
+  ],
+  curva: [
+    "{TheE} ti taglia con un arco sibilante {diW}.",
+    "{TheE} fa scivolare {theW} lungo il tuo braccio.",
+  ],
+  artiglio: [
+    "{TheE} ti lacera {conW}.",
+    "{TheE} ti colpisce da vicino {conW}.",
+  ],
+  corta: [
+    "{TheE} ti pugnala {conW}.",
+    "{TheE} accorcia le distanze e ti ferisce {conW}.",
+  ],
 };
 const ENEMY_WEAPON_CRIT = {
-  lama:        ["{E} ti squarcia con un fendente di {W}!"],
-  spadone:     ["{W} di {E} ti travolge con forza spaventosa!"],
-  ascia:       ["{W} di {E} si abbatte su di te con forza brutale!"],
-  contundente: ["{E} ti centra in pieno con {W}!"],
-  asta:        ["{E} ti trapassa con {W}!"],
-  falce:       ["{E} ti miete con {W}!"],
-  stocco:      ["{E} infila {W} tra le giunture della tua armatura!"],
-  curva:       ["{E} ti apre uno squarcio profondo con {W}!"],
-  artiglio:    ["{E} ti dilania con {W}!"],
-  corta:       ["{E} pianta {W} in un punto scoperto!"],
+  lama: ["{TheE} ti squarcia con un fendente perfetto {diW}!"],
+  spadone: ["{TheW} {diE} ti travolge con forza spaventosa!"],
+  ascia: ["{TheW} {diE} si abbatte su di te con furia brutale!"],
+  contundente: ["{TheE} ti centra in pieno {conW}!"],
+  asta: ["{TheE} ti trapassa con un affondo {diW}!"],
+  falce: ["{TheE} ti miete con un colpo tremendo {diW}!"],
+  stocco: ["{TheE} infila {theW} tra le giunture della tua difesa!"],
+  curva: ["{TheE} ti apre uno squarcio profondo {conW}!"],
+  artiglio: ["{TheE} ti dilania in un punto scoperto {conW}!"],
+  corta: ["{TheE} pianta {theW} in un punto vitale!"],
 };
 
-/* ══════════════════════════════════════════════════════════
- STILI DI COMBATTIMENTO (impugnatura)
- dual = due armi · shield = arma + scudo · twohand = arma a due mani
- single = arma singola con mano libera · shieldOnly = solo scudo
- unarmed = mani nude · natural = creature (armi naturali)
- Segnaposto extra: {O}=arma secondaria  {S}=scudo
-══════════════════════════════════════════════════════════ */
+/* ── Stili di combattimento (con articoli completi) ── */
 const HERO_STANCE_HIT = {
-  dual:       ["Incroci {W} e {O} in una forbice d'acciaio su {E}.",
-               "Pari con {O} e affondi subito {W} in {E}.",
-               "Una raffica alternata di {W} e {O} travolge {E}.",
-               "Fingi con {W} e colpisci {E} di rovescio con {O}."],
-  shield:     ["Avanzi coperto da {S} e colpisci {E} con {W}.",
-               "Spingi {E} con il bordo di {S} e lo ferisci con {W}.",
-               "Da dietro {S} sferri un colpo secco di {W} a {E}.",
-               "Urti {E} con {S} sbilanciandolo, poi affondi {W}."],
-  twohand:    ["Stringi {W} a due mani e lo abbatti su {E}.",
-               "Fai roteare {W} in un ampio arco che investe {E}.",
-               "Carichi tutto il peso del corpo su {W} e travolgi {E}."],
-  single:     ["Con la mano libera afferri {E} e lo colpisci con {W}.",
-               "Ti muovi agile, senza scudo, e raggiungi {E} con {W}.",
-               "Bilanci il corpo con il braccio libero e colpisci {E} con {W}."],
-  shieldOnly: ["Senz'arma, colpisci {E} con il bordo di {S}.",
-               "Ti scagli contro {E} facendo di {S} un ariete."],
-  unarmed:    ["Colpisci {E} a mani nude.",
-               "Sferri un pugno deciso a {E}.",
-               "Afferri {E} e lo colpisci con una gomitata.",
-               "Colpisci {E} con un calcio al ginocchio.",
-               "Ti avventi su {E} e lo tempesti di pugni."],
+  dual: [
+    "Incroci {theW} e {theO} in una forbice d'acciaio {suE}.",
+    "Pari {conO} e affondi subito {theW} contro {theE}.",
+    "Una raffica alternata {diW} e {diO} travolge {theE}.",
+    "Finti {conW} e colpisci {theE} di rovescio {conO}.",
+  ],
+  shield: [
+    "Avanzi copertamente dietro {theS} e colpisci {theE} {conW}.",
+    "Spingi {theE} con il bordo {diS} e {pronE} ferisci {conW}.",
+    "Da dietro {theS} sferri un colpo secco {diW} contro {theE}.",
+    "Urti {theE} {conS} sbilanciando{pronE}, poi affondi {theW}.",
+  ],
+  twohand: [
+    "Stringi {theW} a due mani e {pronW} abbatti {suE}.",
+    "Fai roteare {theW} in un ampio arco che investe {theE}.",
+    "Carichi tutto il peso {suW} e travolgi {theE}.",
+  ],
+  single: [
+    "Con la mano libera chiudi la distanza e colpisci {theE} {conW}.",
+    "Ti muovi agile senza scudo e raggiungi {theE} {conW}.",
+    "Bilanci il corpo con il braccio libero e colpisci {theE} {conW}.",
+  ],
+  shieldOnly: [
+    "Senz'arma, colpisci {theE} con il bordo {diS}.",
+    "Ti scagli contro {theE} facendo {diS} un ariete.",
+  ],
+  unarmed: [
+    "Colpisci {theE} a mani nude.",
+    "Sferri un pugno deciso contro {theE}.",
+    "Carichi una gomitata secca {suE}.",
+    "Assesti un calcio pesante contro {theE}.",
+    "Ti avventi {suE} tempestandol{pronE} di pugni.",
+  ],
 };
 const HERO_STANCE_CRIT = {
-  dual:       ["{W} e {O} colpiscono {E} nello stesso istante, da due lati!",
-               "Blocchi {E} con {O} e lo trafiggi con {W}!"],
-  shield:     ["Stordisci {E} con un colpo di {S} e lo finisci con {W}!",
-               "{E} sbatte contro {S} e {W} trova il varco!"],
-  twohand:    ["Un colpo a due mani di {W} sfonda ogni difesa di {E}!"],
-  single:     ["Afferri {E} per il bavero e lo trafiggi con {W}!"],
-  shieldOnly: ["Schianti {S} sul volto di {E}!"],
-  unarmed:    ["Un pugno ben assestato manda {E} al tappeto!",
-               "Proietti {E} a terra e lo colpisci alla gola!"],
+  dual: [
+    "{TheW} e {theO} colpiscono {theE} nello stesso istante, da due lati!",
+    "Blocchi la guardia {diE} {conO} e affondi {theW}!",
+  ],
+  shield: [
+    "Stordisci {theE} con un urto {diS} e affondi {theW}!",
+    "{TheE} sbatte contro {theS} e {theW} trova il varco decisivo!",
+  ],
+  twohand: ["Un colpo a due mani {diW} sfonda ogni difesa {diE}!"],
+  single: ["Superi la guardia {diE} e affondi {theW} con precisione letale!"],
+  shieldOnly: ["Schianti {theS} contro {theE} con forza devastante!"],
+  unarmed: [
+    "Un pugno micidiale manda {theE} a barcollare!",
+    "Spezzi il ritmo {diE} con un colpo brutale a mani nude!",
+  ],
 };
-// L'eroe evita/para l'attacco nemico
 const HERO_STANCE_PARRY = {
-  dual:       ["Incroci {W} e {O} e blocchi l'attacco di {E} nella forbice delle lame!",
-               "Devii il colpo di {E} con {O} e rispondi con una finta di {W}!"],
-  shield:     ["Sollevi {S} e l'attacco di {E} vi si infrange contro!",
-               "Il colpo di {E} rimbomba su {S}: nessun danno!"],
-  twohand:    ["Usi il manico di {W} per deviare l'assalto di {E}!",
-               "Pari il colpo di {E} con il piatto di {W}!"],
-  single:     ["Devii l'attacco di {E} con {W} e ti scosti!",
-               "Pari con {W} e scivoli fuori dalla portata di {E}!"],
-  shieldOnly: ["Ti ripari dietro {S}: {E} non trova varchi!"],
-  unarmed:    ["Senza armi né scudo, ti affidi ai riflessi: schivi {E} con una piroetta!",
-               "Afferri il polso di {E} e devii il colpo!"],
+  dual: [
+    "Incroci {theW} e {theO} e blocchi l'attacco {diE} nella forbice delle lame!",
+    "Devii il colpo {diE} {conO} e rispondi con una finta {diW}!",
+  ],
+  shield: [
+    "Sollevi {theS} e l'attacco {diE} vi si infrange contro!",
+    "Il colpo {diE} rimbomba {suS}: nessun danno!",
+  ],
+  twohand: [
+    "Usi l'impugnatura {diW} per deviare l'assalto {diE}!",
+    "Pari il colpo {diE} con il piatto {diW}!",
+  ],
+  single: [
+    "Devii l'attacco {diE} {conW} e ti scosti in tempo!",
+    "Pari {conW} e scivoli fuori dalla portata {diE}!",
+  ],
+  shieldOnly: ["Ti ripari dietro {theS}: {theE} non trova varchi!"],
+  unarmed: [
+    "Senza armi né scudo, ti affidi ai riflessi e schivi l'assalto {diE}!",
+    "Devii l'attacco {diE} con uno scarto fulmineo!",
+  ],
 };
 
 const ENEMY_STANCE_HIT = {
-  dual:       ["{E} ti incalza con {W} e {O} in una raffica alternata.",
-               "{E} para con {O} e ti ferisce con {W}.",
-               "{E} ti stringe tra {W} e {O} come una tenaglia."],
-  shield:     ["{E} avanza dietro {S} e ti colpisce con {W}.",
-               "{E} ti urta con {S} e affonda {W}."],
-  twohand:    ["{E} solleva {W} a due mani e lo cala su di te.",
-               "{E} fa roteare {W} in un ampio arco."],
-  single:     ["{E} ti afferra con la mano libera e ti colpisce con {W}.",
-               "{E} danza leggero e ti raggiunge con {W}."],
-  shieldOnly: ["{E} ti colpisce col bordo di {S}."],
-  unarmed:    ["{E} ti colpisce con un pugno al volto.",
-               "{E} ti afferra e ti rifila una testata.",
-               "{E} ti assesta un calcio al fianco."],
+  dual: [
+    "{TheE} ti incalza {conW} e {theO} in una raffica alternata.",
+    "{TheE} para {conO} e ti ferisce {conW}.",
+    "{TheE} ti stringe tra {theW} e {theO} come una tenaglia.",
+  ],
+  shield: [
+    "{TheE} avanza dietro {theS} e ti colpisce {conW}.",
+    "{TheE} ti urta {conS} e affonda {theW}.",
+  ],
+  twohand: [
+    "{TheE} solleva {theW} a due mani e {pronW} cala su di te.",
+    "{TheE} fa roteare {theW} in un ampio arco.",
+  ],
+  single: [
+    "{TheE} chiude la distanza e ti colpisce {conW}.",
+    "{TheE} avanza con passo sicuro e ti raggiunge {conW}.",
+  ],
+  shieldOnly: ["{TheE} ti colpisce con il bordo {diS}."],
+  unarmed: [
+    "{TheE} ti colpisce con un pugno al volto.",
+    "{TheE} ti afferra e ti rifila una testata.",
+    "{TheE} ti assesta un calcio al fianco.",
+  ],
 };
 const ENEMY_STANCE_CRIT = {
-  dual:       ["{E} ti colpisce con {W} e {O} insieme!"],
-  shield:     ["{E} ti stordisce con {S} e ti ferisce con {W}!"],
-  twohand:    ["{E} ti investe con un colpo a due mani di {W}!"],
-  single:     ["{E} ti tira a sé e ti trafigge con {W}!"],
-  shieldOnly: ["{E} ti schianta {S} sul volto!"],
-  unarmed:    ["{E} ti colpisce alla tempia con un pugno!"],
+  dual: ["{TheE} ti colpisce {conW} e {theO} insieme!"],
+  shield: ["{TheE} ti stordisce {conS} e ti ferisce {conW}!"],
+  twohand: ["{TheE} ti investe con un colpo a due mani {diW}!"],
+  single: ["{TheE} ti tira a sé e ti trafigge {conW}!"],
+  shieldOnly: ["{TheE} ti schianta {theS} sul volto!"],
+  unarmed: ["{TheE} ti colpisce alla tempia con un pugno devastante!"],
 };
-// Il nemico evita/para l'attacco dell'eroe
 const ENEMY_STANCE_PARRY = {
-  dual:       ["{E} incrocia {W} e {O} e blocca il tuo colpo!",
-               "{E} devia il tuo attacco con {O} e ti minaccia con {W}!"],
-  shield:     ["{E} alza {S} e il tuo attacco vi rimbalza contro!",
-               "Il tuo colpo si schianta su {S} di {E}!"],
-  twohand:    ["{E} devia il tuo colpo con il manico di {W}!"],
-  single:     ["{E} para con {W} e scivola di lato!"],
-  shieldOnly: ["{E} si rannicchia dietro {S}!"],
-  unarmed:    ["{E} si abbassa e il tuo colpo fende l'aria!",
-               "{E} ti blocca il braccio e devia l'attacco!"],
+  dual: [
+    "{TheE} incrocia {theW} e {theO} e blocca il tuo colpo!",
+    "{TheE} devia il tuo attacco {conO} e ti minaccia {conW}!",
+  ],
+  shield: [
+    "{TheE} alza {theS} e il tuo attacco vi rimbalza contro!",
+    "Il tuo colpo si schianta {suS} {diE}!",
+  ],
+  twohand: ["{TheE} devia il tuo colpo con l'asta {diW}!"],
+  single: ["{TheE} para {conW} e scivola di lato!"],
+  shieldOnly: ["{TheE} si rannicchia dietro {theS}!"],
+  unarmed: [
+    "{TheE} si abbassa e il tuo colpo fende l'aria!",
+    "{TheE} ti blocca il braccio e devia l'attacco!",
+  ],
 };
 
-/* ── Scontri tra stili (situazioni specifiche) ── */
+/* ── Scontri tra stili (con articoli completi) ── */
 const MATCHUP_HERO_HIT = {
-  "twohand>shield": ["{W} si abbatte su {S} di {E} e glielo strappa quasi di mano."],
-  "any>unarmed":    ["{E} è disarmato e {W} trova facilmente la carne."],
-  "unarmed>armed":  ["Eviti {X} di {E} e lo colpisci a pugni nudi."],
-  "dual>shield":    ["Mentre {E} si copre con {S}, {O} lo aggira e colpisce."],
+  "twohand>shield": ["{TheW} si abbatte {suS} {diE} facendogliel{pronS} quasi strappare di mano."],
+  "any>unarmed":    ["{TheE} è disarmat{aggE} e {theW} trova facilmente un varco."],
+  "unarmed>armed":  ["Eviti {theX} {diE} e colpisci a mani nude."],
+  "dual>shield":    ["Mentre {theE} si copre {conS}, {theO} aggira la difesa e colpisce."],
 };
 const MATCHUP_ENEMY_HIT = {
-  "twohand>shield": ["{E} cala {W} sul tuo {Z} con tanta forza che il braccio ti si intorpidisce."],
-  "armed>unarmed":  ["Disarmato, non puoi parare {W} di {E}."],
-  "dual>shield":    ["{E} impegna {Z} con {W} e ti colpisce di lato con {O}."],
+  "twohand>shield": ["{TheE} cala {theW} {suZ} con tanta forza che il braccio ti si intorpidisce."],
+  "armed>unarmed":  ["Disarmato, non puoi parare {theW} {diE}."],
+  "dual>shield":    ["{TheE} impegna {theZ} {conW} e ti colpisce di lato {conO}."],
 };
 
 const HERO_CRIT_GENERIC = [
-  "Trovi un varco nella guardia di {E} e colpisci un punto vitale!",
-  "Leggi in anticipo la mossa di {E} e punisci l'errore senza pietà!",
-  "Un colpo perfetto, nato da anni di disciplina, travolge {E}!",
+  "Trovi un varco nella guardia {diE} e colpisci un punto vitale!",
+  "Leggi in anticipo la mossa {diE} e punisci l'errore senza pietà!",
+  "Un colpo perfetto, nato da anni di disciplina, travolge {theE}!",
 ];
-
 const HERO_DOUBLE = [
-  "Scatti in velocità e colpisci di nuovo {E}.",
-  "Non dai respiro a {E} e incalzi con un secondo colpo.",
-  "Approfitti dell'apertura e colpisci ancora {E}.",
+  "Scatti in velocità e colpisci di nuovo {theE}.",
+  "Non dai respiro {aE} e incalzi con un secondo colpo.",
+  "Approfitti dell'apertura e colpisci ancora {theE}.",
 ];
 const HERO_DOUBLE_DUAL = [
-  "Non hai finito: anche {O} si abbatte su {E}.",
-  "Il secondo colpo arriva da {O}, prima che {E} possa reagire.",
+  "Non hai finito: anche {theO} si abbatte {suE}.",
+  "Il secondo colpo arriva {daO}, prima che {theE} possa reagire.",
 ];
 const ENEMY_DOUBLE = [
-  "{E} approfitta della sua rapidità e ti colpisce ancora.",
-  "Prima che tu possa reagire, {E} attacca di nuovo.",
-  "{E} incalza senza sosta.",
+  "{TheE} approfitta della sua rapidità e ti colpisce ancora.",
+  "Prima che tu possa reagire, {theE} attacca di nuovo.",
+  "{TheE} incalza senza sosta.",
 ];
 const ENEMY_DOUBLE_DUAL = [
-  "{E} ti colpisce ancora, questa volta con {O}.",
+  "{TheE} ti colpisce ancora, questa volta {conO}.",
 ];
 
-/* ── Helper ── */
-const strong = s => `<strong>${s}</strong>`;
 function fill(tpl, ctx) {
   return tpl
-    .replace(/\{E\}/g, ctx.E || "")
-    .replace(/\{D\}/g, ctx.D || "")
-    .replace(/\{W\}/g, ctx.W || "")
-    .replace(/\{O\}/g, ctx.O || "")
-    .replace(/\{S\}/g, ctx.S || "")
-    .replace(/\{X\}/g, ctx.X || "")
-    .replace(/\{Z\}/g, ctx.Z || "");
+    .replace(/\{theE\}/g, ctx.theE || "")
+    .replace(/\{TheE\}/g, ctx.TheE || "")
+    .replace(/\{diE\}/g, ctx.diE || "")
+    .replace(/\{aE\}/g, ctx.aE || "")
+    .replace(/\{daE\}/g, ctx.daE || "")
+    .replace(/\{suE\}/g, ctx.suE || "")
+    .replace(/\{conE\}/g, ctx.conE || "")
+    .replace(/\{inE\}/g, ctx.inE || "")
+    .replace(/\{pronE\}/g, ctx.pronE || "lo")
+    .replace(/\{aggE\}/g, ctx.aggE || "o")
+    .replace(/\{theW\}/g, ctx.theW || "")
+    .replace(/\{TheW\}/g, ctx.TheW || "")
+    .replace(/\{diW\}/g, ctx.diW || "")
+    .replace(/\{suW\}/g, ctx.suW || "").replace(/\{conW\}/g, ctx.conW || "")
+    .replace(/\{pronW\}/g, ctx.pronW || "lo")
+    .replace(/\{theO\}/g, ctx.theO || "")
+    .replace(/\{TheO\}/g, ctx.TheO || "")
+    .replace(/\{diO\}/g, ctx.diO || "")
+    .replace(/\{daO\}/g, ctx.daO || "")
+    .replace(/\{conO\}/g, ctx.conO || "")
+    .replace(/\{theS\}/g, ctx.theS || "")
+    .replace(/\{TheS\}/g, ctx.TheS || "")
+    .replace(/\{diS\}/g, ctx.diS || "")
+    .replace(/\{suS\}/g, ctx.suS || "").replace(/\{conS\}/g, ctx.conS || "")
+    .replace(/\{pronS\}/g, ctx.pronS || "lo")
+    .replace(/\{theX\}/g, ctx.theX || "")
+    .replace(/\{theZ\}/g, ctx.theZ || "").replace(/\{suZ\}/g, ctx.suZ || "");
 }
 
 /* ── Ricava la dotazione da un oggetto { slot: piece } ── */
@@ -639,21 +511,22 @@ function getLoadout(equip, { isHuman = true } = {}) {
 
 const isArmed = lo => !!lo.main;
 
+function capitalizeFirst(s) {
+  return s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+}
+
 /* ══════════════════════════════════════════════════════════
  Crea un narratore per un singolo combattimento
  opts: { enemy, enemyEquip, heroEquip, heroWeapon, heroArmor }
-══════════════════════════════════════════════════════════ */
+ ══════════════════════════════════════════════════════════ */
 export function createCombatNarrator({ enemy, enemyEquip, heroEquip, heroWeapon, heroArmor }) {
-  const archId = detectArchetype(enemy);
-  const arch = ARCHETYPES[archId] || ARCHETYPES.bestia;
-  const E = strong(enemy.name);
+  const eg = getEnemyGrammar(enemy);
+  const ev = ENEMY_EVENTS[enemy?.id] || null;
 
-  // Dotazione eroe (retro-compatibile con heroWeapon/heroArmor)
   const hero = heroEquip
     ? getLoadout(heroEquip, { isHuman: true })
     : getLoadout(heroWeapon ? { mano_dx: { name: heroWeapon, handType: "1h" } } : {}, { isHuman: true });
-  // Dotazione nemico: le creature senza equipaggiamento usano armi naturali
-  const ene = getLoadout(enemyEquip, { isHuman: !!enemy.human });
+  const ene = getLoadout(enemyEquip, { isHuman: !!enemy?.human });
 
   const heroWeaponName = hero.main?.name || null;
   const heroFam = heroWeaponName ? weaponFamily(heroWeaponName) : null;
@@ -663,36 +536,50 @@ export function createCombatNarrator({ enemy, enemyEquip, heroEquip, heroWeapon,
   const eneShield = ene.shield?.name || null;
   const eneArmor = ene.armor?.name || null;
 
-  // Contesti base per i segnaposto
-  const heroCtx = {
-    E,
-    W: heroWeaponName ? strong(heroWeaponName) : "",
-    O: hero.off ? strong(hero.off.name) : "",
-    S: hero.shield ? strong(hero.shield.name) : "",
-    X: eneWeapon ? strong(eneWeapon) : "",
-  };
-  const eneCtx = {
-    E,
-    W: eneWeapon ? strong(eneWeapon) : "",
-    O: ene.off ? strong(ene.off.name) : "",
-    S: eneShield ? strong(eneShield) : "",
-    Z: hero.shield ? strong(hero.shield.name) : "",
-  };
-  // Per i matchup in cui il nemico colpisce, {S} deve riferirsi allo scudo nemico
-  const heroVsShieldCtx = { ...heroCtx, S: eneShield ? strong(eneShield) : "" };
+  const hW = equipArticle(heroWeaponName);
+  const hO = equipArticle(hero.off?.name);
+  const hS = equipArticle(hero.shield?.name);
+  const eW = equipArticle(eneWeapon);
+  const eO = equipArticle(ene.off?.name);
+  const eS = equipArticle(eneShield);
 
-  // Evita di ripetere la stessa frase due volte di fila
+  const enemyBaseCtx = {
+    theE: eg.the, TheE: eg.The, diE: eg.di, aE: eg.a,
+    daE: eg.da, suE: eg.su, conE: eg.con, inE: eg.in,
+    pronE: eg.pron, aggE: eg.agg,
+  };
+
+  const heroCtx = {
+    ...enemyBaseCtx,
+    theW: hW.the, TheW: hW.The, diW: hW.di, suW: hW.su, conW: hW.con, pronW: hW.pron,
+    theO: hO.the, TheO: hO.The, diO: hO.di, daO: hO.da, conO: hO.con,
+    theS: hS.the, TheS: hS.The, diS: hS.di, suS: hS.su, conS: hS.con, pronS: hS.pron,
+    theX: eW.the,
+  };
+
+  const eneCtx = {
+    ...enemyBaseCtx,
+    theW: eW.the, TheW: eW.The, diW: eW.di, conW: eW.con, pronW: eW.pron,
+    theO: eO.the, TheO: eO.The, diO: eO.di, daO: eO.da, conO: eO.con,
+    theS: eS.the, TheS: eS.The, diS: eS.di, suS: eS.su, conS: eS.con, pronS: eS.pron,
+    theZ: hS.the, suZ: hS.su,
+  };
+
+  const heroVsShieldCtx = {
+    ...heroCtx,
+    theS: eS.the, TheS: eS.The, diS: eS.di, suS: eS.su, conS: eS.con, pronS: eS.pron,
+  };
+
   const last = {};
   function pick(key, list) {
     if (!list || !list.length) return "";
-    let opts = list.length > 1 ? list.filter(p => p !== last[key]) : list;
+    const opts = list.length > 1 ? list.filter(p => p !== last[key]) : list;
     const p = opts[Math.floor(Math.random() * opts.length)];
     last[key] = p;
     return p;
   }
   const chance = p => Math.random() < p;
 
-  // Matchup eroe → nemico
   function heroMatchup() {
     if (hero.stance === "twohand" && ene.stance === "shield") return MATCHUP_HERO_HIT["twohand>shield"];
     if (hero.stance === "dual" && ene.stance === "shield") return MATCHUP_HERO_HIT["dual>shield"];
@@ -700,7 +587,6 @@ export function createCombatNarrator({ enemy, enemyEquip, heroEquip, heroWeapon,
     if (hero.stance === "unarmed" && isArmed(ene)) return MATCHUP_HERO_HIT["unarmed>armed"];
     return null;
   }
-  // Matchup nemico → eroe
   function enemyMatchup() {
     if (ene.stance === "twohand" && hero.shield) return MATCHUP_ENEMY_HIT["twohand>shield"];
     if (ene.stance === "dual" && hero.shield) return MATCHUP_ENEMY_HIT["dual>shield"];
@@ -709,137 +595,180 @@ export function createCombatNarrator({ enemy, enemyEquip, heroEquip, heroWeapon,
   }
 
   return {
-    archetype: archId,
     heroStance: hero.stance,
     enemyStance: ene.stance,
 
-    // Riga introduttiva: come si presentano i duellanti
     intro() {
-      const W = heroCtx.W, O = heroCtx.O, S = heroCtx.S;
-      const heroTxt = {
-        dual:       `Sguaini ${W} e ${O}: combatterai a due armi.`,
-        shield:     `Imbracci ${S} e stringi ${W}.`,
-        twohand:    `Afferri ${W} saldamente a due mani.`,
-        single:     `Impugni ${W}, lasciando libera la mano sinistra.`,
-        shieldOnly: `Imbracci ${S}, senza un'arma da impugnare.`,
-        unarmed:    `Non hai armi: combatterai a mani nude.`,
-      }[hero.stance] || "";
-      const eW = eneCtx.W, eO = eneCtx.O, eS = eneCtx.S;
-      const eneTxt = {
-        dual:       `${E} estrae ${eW} e ${eO}, una per mano.`,
-        shield:     `${E} si copre con ${eS} e brandisce ${eW}.`,
-        twohand:    `${E} solleva ${eW} a due mani.`,
-        single:     `${E} punta ${eW} verso di te.`,
-        shieldOnly: `${E} si ripara dietro ${eS}.`,
-        unarmed:    `${E} alza i pugni: è disarmato.`,
-      }[ene.stance] || "";
-      return [heroTxt, eneTxt].filter(Boolean).join(" ");
+      const parts = [];
+      if (ev?.intro?.length) {
+        parts.push(highlightEnemy(pick("intro", ev.intro), eg));
+      }
+      const heroTxt = fill({
+        dual:       "Sguaini {theW} e {theO}: combatterai a due armi.",
+        shield:     "Imbracci {theS} e stringi {theW}.",
+        twohand:    "Afferri {theW} saldamente a due mani.",
+        single:     "Impugni {theW}, lasciando libera la mano sinistra.",
+        shieldOnly: "Imbracci {theS}, senza un'arma da impugnare.",
+        unarmed:    "Non hai armi: combatterai a mani nude.",
+      }[hero.stance] || "", heroCtx);
+      if (heroTxt) parts.push(heroTxt);
+
+      if (ene.stance !== "natural" && ene.stance !== "unarmed") {
+        const eneTxt = fill({
+          dual:       "In pugno stringe anche {theW} e {theO}.",
+          shield:     "Si copre inoltre {conS} e brandisce {theW}.",
+          twohand:    "Solleva anche {theW} a due mani.",
+          single:     "Punta inoltre {theW} verso di te.",
+          shieldOnly: "Si ripara inoltre dietro {theS}.",
+        }[ene.stance] || "", eneCtx);
+        if (eneTxt) parts.push(eneTxt);
+      }
+      return parts.join(" ");
     },
 
     heroHit(turn) {
-      const ctx = heroCtx;
       if (turn.isCrit) {
+        if (ev?.hurtCrit?.length && chance(0.60)) {
+          return highlightEnemy(pick("hcrit_ev", ev.hurtCrit), eg);
+        }
         const pools = [HERO_CRIT_GENERIC, HERO_STANCE_CRIT[hero.stance]];
         if (heroFam) pools.push(famPool(HERO_WEAPON_CRIT, heroFam));
-        return fill(pick("hcrit", pools[Math.floor(Math.random() * pools.length)] || HERO_CRIT_GENERIC), ctx);
+        return fill(pick("hcrit", pools[Math.floor(Math.random() * pools.length)] || HERO_CRIT_GENERIC), heroCtx);
       }
       if (turn.isDouble) {
         const pool = hero.stance === "dual" && chance(0.6) ? HERO_DOUBLE_DUAL : HERO_DOUBLE;
-        return fill(pick("hdbl", pool), ctx);
+        return fill(pick("hdbl", pool), heroCtx);
       }
       const mu = heroMatchup();
       if (mu && chance(0.25)) {
         return fill(pick("hmu", mu), heroVsShieldCtx);
       }
+      if (ev?.hurt?.length && chance(0.55)) {
+        return highlightEnemy(pick("hhit_ev", ev.hurt), eg);
+      }
       const r = Math.random();
-      let pool;
-      if (r < 0.4) pool = HERO_STANCE_HIT[hero.stance];
-      else if (r < 0.75 && heroFam) pool = famPool(HERO_WEAPON, heroFam);
-      else pool = arch.hurt;
-      return fill(pick("hhit", pool || arch.hurt), ctx);
+      const pool = (r < 0.5 || !heroFam) ? HERO_STANCE_HIT[hero.stance] : famPool(HERO_WEAPON, heroFam);
+      return fill(pick("hhit", pool || HERO_STANCE_HIT.unarmed), heroCtx);
     },
 
     enemyHit(turn) {
-      const ctx = eneCtx;
       const hasStance = ene.stance !== "natural";
       if (turn.isCrit) {
-        const pools = [arch.crit];
+        if (ev?.crit?.length && (!hasStance || chance(0.60))) {
+          return highlightEnemy(pick("ecrit_ev", ev.crit), eg);
+        }
+        const pools = [];
         if (hasStance) pools.push(ENEMY_STANCE_CRIT[ene.stance]);
         if (eneFam) pools.push(famPool(ENEMY_WEAPON_CRIT, eneFam));
-        return fill(pick("ecrit", pools[Math.floor(Math.random() * pools.length)] || arch.crit), ctx);
+        if (ev?.crit?.length) pools.push(ev.crit.map(s => highlightEnemy(s, eg)));
+        const chosen = pools[Math.floor(Math.random() * pools.length)] || [];
+        const picked = pick("ecrit", chosen);
+        return picked.includes("{") ? fill(picked, eneCtx) : picked;
       }
       if (turn.isDouble) {
         const pool = ene.stance === "dual" && chance(0.6) ? ENEMY_DOUBLE_DUAL : ENEMY_DOUBLE;
-        return fill(pick("edbl", pool), ctx);
+        return fill(pick("edbl", pool), eneCtx);
       }
       const mu = enemyMatchup();
-      if (mu && chance(0.25)) return fill(pick("emu", mu), ctx);
-      const r = Math.random();
-      let pool;
-      if (hasStance && r < 0.4) pool = ENEMY_STANCE_HIT[ene.stance];
-      else if (eneFam && r < 0.75) pool = famPool(ENEMY_WEAPON, eneFam);
-      else pool = arch.atk;
-      return fill(pick("ehit", pool || arch.atk), ctx);
-    },
-
-    // Il nemico schiva/para l'attacco dell'eroe
-    enemyDodge() {
-      const pool = arch.dodge.map(s => fill(s, { E }));
-      if (ene.stance !== "natural") {
-        const stanceLines = (ENEMY_STANCE_PARRY[ene.stance] || []).map(s => fill(s, eneCtx));
-        pool.push(...stanceLines, ...stanceLines); // peso doppio alle parate di stile
+      if (mu && chance(0.25)) {
+        return fill(pick("emu", mu), eneCtx);
       }
-      return pick("edodge", pool);
+      if (ev?.atk?.length && (!hasStance || chance(0.55))) {
+        return highlightEnemy(pick("ehit_ev", ev.atk), eg);
+      }
+      const r = Math.random();
+      const pool = (eneFam && r >= 0.5) ? famPool(ENEMY_WEAPON, eneFam) : ENEMY_STANCE_HIT[ene.stance];
+      if (pool) return fill(pick("ehit", pool), eneCtx);
+      return ev?.atk?.length ? highlightEnemy(pick("ehit_ev", ev.atk), eg) : "";
     },
 
-    // L'eroe schiva/para l'attacco del nemico
+    enemyDodge() {
+      const hasEquipParry = ene.stance !== "natural" && ENEMY_STANCE_PARRY[ene.stance]?.length;
+      if (ev?.dodge?.length && (!hasEquipParry || chance(0.60))) {
+        return highlightEnemy(pick("edodge_ev", ev.dodge), eg);
+      }
+      if (hasEquipParry) {
+        return fill(pick("edodge", ENEMY_STANCE_PARRY[ene.stance]), eneCtx);
+      }
+      return ev?.dodge?.length ? highlightEnemy(pick("edodge_ev", ev.dodge), eg) : "";
+    },
+
     heroDodge() {
-      const pool = arch.whiff.map(s => fill(s, { E }));
-      const stanceLines = (HERO_STANCE_PARRY[hero.stance] || []).map(s => fill(s, heroCtx));
-      pool.push(...stanceLines, ...stanceLines);
-      if (eneWeapon) pool.push(`${strong(eneWeapon)} di ${E} fende l'aria: eviti il colpo all'ultimo istante!`);
-      return pick("hdodge", pool);
+      const hasEquipParry = hero.stance !== "unarmed" && HERO_STANCE_PARRY[hero.stance]?.length;
+      if (ev?.whiff?.length && (!hasEquipParry || chance(0.60))) {
+        return highlightEnemy(pick("hdodge_ev", ev.whiff), eg);
+      }
+      const pool = [...(HERO_STANCE_PARRY[hero.stance] || [])];
+      if (eneWeapon) {
+        pool.push("{TheW} {diE} fende l'aria: eviti il colpo all'ultimo istante!");
+        return fill(pick("hdodge", pool), { ...heroCtx, TheW: eW.The });
+      }
+      if (pool.length) return fill(pick("hdodge", pool), heroCtx);
+      return ev?.whiff?.length ? highlightEnemy(pick("hdodge_ev", ev.whiff), eg) : "";
     },
 
-    // Danno assorbito dall'equipaggiamento nemico
     enemyDeflect(turn) {
       const n = turn.deflected;
-      if (eneShield) return `${eneShield} di ${enemy.name} para -${n}`;
-      if (ene.stance === "dual") return `${enemy.name} intercetta con ${ene.off.name} -${n}`;
-      if (eneArmor)  return `${eneArmor} di ${enemy.name} assorbe -${n}`;
+      if (eneShield) {
+        const sArt = equipArticle(eneShield, false);
+        return `${sArt.The} ${ENEMY_GRAMMAR[enemy?.id]?.di || eg.di.replace(/<[^>]+>/g, "")} para -${n}`;
+      }
+      if (ene.stance === "dual" && ene.off?.name) {
+        const oArt = equipArticle(ene.off.name, false);
+        return `${ENEMY_GRAMMAR[enemy?.id]?.The || enemy.name} intercetta ${oArt.con} (-${n})`;
+      }
+      if (eneArmor) {
+        const aArt = equipArticle(eneArmor, false);
+        return `${aArt.The} ${ENEMY_GRAMMAR[enemy?.id]?.di || eg.di.replace(/<[^>]+>/g, "")} assorbe -${n}`;
+      }
       return `-${n} parati dall'armatura nemica`;
     },
 
-    // Danno assorbito dall'equipaggiamento dell'eroe
     heroDeflect(turn) {
       const n = turn.deflected;
-      if (hero.shield) return `${hero.shield.name} para -${n}`;
-      if (hero.stance === "dual") return `${hero.off.name} intercetta -${n}`;
-      if (heroArmorName) return `${heroArmorName} assorbe -${n}`;
+      if (hero.shield) {
+        const sArt = equipArticle(hero.shield.name, false);
+        return `${sArt.The} para -${n}`;
+      }
+      if (hero.stance === "dual" && hero.off?.name) {
+        const oArt = equipArticle(hero.off.name, false);
+        return `Intercetti ${oArt.con} (-${n})`;
+      }
+      if (heroArmorName) {
+        const aArt = equipArticle(heroArmorName, false);
+        return `${aArt.The} assorbe -${n}`;
+      }
       return `-${n} assorbiti dalla tua difesa`;
     },
 
     victory() {
-      let txt = fill(pick("win", arch.win), { E });
-      if (chance(0.5)) {
-        const tail = {
-          dual:       ` Rinfoderi ${heroCtx.W} e ${heroCtx.O}, ancora gocciolanti.`,
-          shield:     ` Abbassi ${heroCtx.S}, ammaccato ma integro, e pulisci ${heroCtx.W}.`,
-          twohand:    ` Pianti ${heroCtx.W} nel terreno e ti appoggi per riprendere fiato.`,
-          single:     ` Pulisci ${heroCtx.W} e riprendi fiato.`,
-          shieldOnly: ` Abbassi ${heroCtx.S}, ammaccato ma integro.`,
-          unarmed:    ` Ti massaggi le nocche sbucciate: hai vinto a mani nude.`,
-        }[hero.stance];
+      let txt = ev?.win?.length
+        ? highlightEnemy(pick("win", ev.win), eg)
+        : fill("{TheE} crolla al suolo, sconfitto.", heroCtx);
+      if (chance(0.45)) {
+        const tail = fill({
+          dual:       " Rinfoderi {theW} e {theO}, ancora gocciolanti.",
+          shield:     " Abbassi {theS} dopo l'urto e pulisci {theW}.",
+          twohand:    " Pianti {theW} nel terreno e riprendi fiato.",
+          single:     " Pulisci {theW} e riprendi fiato.",
+          shieldOnly: " Abbassi {theS} e riprendi fiato.",
+          unarmed:    " Ti massaggi le nocche sbucciate: hai vinto a mani nude.",
+        }[hero.stance] || "", heroCtx);
         if (tail) txt += tail;
       }
       return txt;
     },
 
     defeat() {
-      let txt = fill(pick("lose", arch.lose), { E });
-      if (eneWeapon) txt += ` ${strong(eneWeapon)} è l'ultima cosa che vedi.`;
-      else if (ene.stance === "unarmed") txt += ` ${E} ti ha battuto a mani nude.`;
-      return txt;
+      let txt = ev?.lose?.length
+        ? highlightEnemy(pick("lose", ev.lose), eg)
+        : fill("{TheE} ha la meglio su di te.", eneCtx);
+      if (eneWeapon && chance(0.45)) {
+        txt += fill(" {TheW} è l'ultima cosa che vedi.", eneCtx);
+      } else if (ene.stance === "unarmed" && chance(0.40)) {
+        txt += fill(" {TheE} ti ha battuto a mani nude.", eneCtx);
+      }
+      return capitalizeFirst(txt);
     },
   };
 }
