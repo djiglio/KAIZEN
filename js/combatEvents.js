@@ -493,7 +493,7 @@ export const ENEMY_EVENTS = {
    "Il ventre scoperto e il perizoma minimale di pelle e pelliccia dell'Amazzone Giovane mettono a dura prova la tua concentrazione.",
    "Una pietra aguzza è stretta nel pugno dell'Amazzone Giovane mentre i segni di guerra sul volto esaltano il suo sguardo fiero.",
    "Agile tra i rami, l'Amazzone Giovane si arresta in posa provocante stringendo la fionda di cuoio tra le dita.",
-   "L'Amazzone Giovane serra i denti sotto i segni di guerra, sudore sul ventre nudo e fionda tesa."
+   "L'Amazzone Giovane sputa a terra, il petto che si gonfia sotto la fascia di pelliccia e il sasso stretto nel pugno."
   ],
   "hurt": [
    "Il tuo colpo raggiunge la spalla scoperta dell'Amazzone Giovane, strappandole un sospiro irato.",
@@ -501,13 +501,13 @@ export const ENEMY_EVENTS = {
    "Con un affondo deciso spezzi il ritmo dell'Amazzone Giovane, costringendola ad arretrare a piedi scalzi.",
    "Il tuo attacco colpisce la coscia scoperta dell'Amazzone Giovane, rallentando la sua danza mortale.",
    "Sorprendi l'Amazzone Giovane mentre ricarica la fionda e il tuo colpo la fa barcollare indietro.",
-   "Il tuo colpo strappa la fascia di cuoio dell'Amazzone Giovane, segnando la pelle nuda di sangue."
+   "La tua arma le apre un solco netto sul braccio scoperto, facendole scattare una smorfia feroce."
   ],
   "hurtCrit": [
    "Il tuo colpo violento lacera la fascia di cuoio e pelliccia dell'Amazzone Giovane e le toglie il fiato con un gemito.",
    "La tua arma ferisce in profondità la spalla dell'Amazzone Giovane, facendole sfuggire la pietra dal pugno.",
    "Un affondo implacabile centra il ventre scoperto dell'Amazzone Giovane, piegandola in due dal dolore.",
-   "La tua arma lacera il perizoma di pelliccia e apre un solco rovente sulla coscia dell'Amazzone Giovane."
+   "Le afferri la chioma da dietro e la sbatti sul terreno nudo: il colpo le spezza il fiato e le spacca il labbro."
   ],
   "dodge": [
    "Con un movimento sinuoso dei fianchi nudi, l'Amazzone Giovane scivola oltre il tuo colpo con grazia beffarda.",
@@ -517,7 +517,7 @@ export const ENEMY_EVENTS = {
    "L'Amazzone Giovane ruota su se stessa con un guizzo delle lunghe gambe toniche, sfiorando appena la tua difesa.",
    "Con agilità felina, l'Amazzone Giovane salta su un ramo basso evitando il tuo attacco.",
    "L'Amazzone Giovane si sporge provocante di lato, facendo fischiare il tuo colpo lontano dal suo corpo ambrato.",
-   "Scalza nel fango, l'Amazzone Giovane scarta con fianchi e cosce nudi fuori dalla tua arma."
+   "L'Amazzone Giovane rotola nel fango, i talloni nudi che schizzano terra mentre schiva il tuo colpo."
   ],
   "atk": [
    "L'Amazzone Giovane fa schioccare la fionda di cuoio scagliando una pietra aguzza verso la tua fronte.",
@@ -527,7 +527,7 @@ export const ENEMY_EVENTS = {
    "Sfruttando la scollatura profonda per attirare il tuo sguardo, l'Amazzone Giovane colpisce d'improvviso col laccio di cuoio.",
    "L'Amazzone Giovane rotea la fionda sopra il capo e libera un proiettile scheggiato contro il tuo fianco.",
    "Rapida come il vento tra gli alberi, l'Amazzone Giovane ti graffia e poi scaglia una pietra a bruciapelo.",
-   "L'Amazzone Giovane ti balza addosso con un calcio nudo al petto e ti sferza col cuoio."
+   "L'Amazzone Giovane ti molla una ginocchiata secca allo stomaco e ti graffia il volto con le unghie."
   ],
   "crit": [
    "Ipnotizzato dallo sguardo ammaliante e dai fianchi nudi dell'Amazzone Giovane, ricevi in pieno una pietra alla tempia.",
@@ -535,8 +535,8 @@ export const ENEMY_EVENTS = {
    "Con una finta seducente del corpo, l'Amazzone Giovane ti fa scoprire e ti colpisce al petto con violenza tremenda.",
    "L'Amazzone Giovane ti salta davanti con la scollatura tesa dal respiro e scaglia un colpo devastante al mento.",
    "Una pietra lanciata a piena forza dall'Amazzone Giovane ti spacca una costola togliendoti il respiro.",
-   "Avvinghiata a te nel corpo a corpo, sudore e sangue sulla pelle, ti schianta una pietra in faccia.",
-   "Il perizoma tirato nella lotta, l'Amazzone Giovane ti atterra e ti pesta il collo col piede scalzo."
+   "La pietra dell'Amazzone Giovane ti spacca lo zigomo; prima che tu ti riprenda ti morde la spalla fino al sangue.",
+   "Con una presa stretta attorno alla vita ti butta a terra e ti pianta la pianta del piede nudo sulla gola."
   ],
   "whiff": [
    "Ignori il fascino provocante dell'Amazzone Giovane e devi la pietra della fionda con la tua guardia.",
@@ -546,7 +546,7 @@ export const ENEMY_EVENTS = {
    "Scarti di lato lasciando che lo schiocco della fionda dell'Amazzone Giovane frusti l'aria a vuoto.",
    "Mantieni lo sguardo saldo sulla tua arma anziché sul ventre scoperto dell'Amazzone Giovane, schivando il colpo.",
    "Una rotazione rapida ti mette al riparo dalla raffica di sassi aguzzi dell'Amazzone Giovane.",
-   "Fermi la caviglia nuda dell'Amazzone Giovane e devi la pietra scagliata dalla fionda."
+   "Le blocchi il polso carico di terra e la respingi con una spallata che la fa inciampare sulle radici."
   ],
   "win": [
    "L'Amazzone Giovane lascia cadere la fionda di cuoio e si accascia a piedi scalzi sull'erba, ansimando vinta.",
@@ -555,7 +555,7 @@ export const ENEMY_EVENTS = {
    "Vinta dallo scontro, l'Amazzone Giovane chiude gli occhi reclinando il capo sul muschio morbido.",
    "Il corpo ambrato dell'Amazzone Giovane trema un istante prima di restare immobile tra le foglie cadute.",
    "La fionda scivola dalle dita dell'Amazzone Giovane, la cui fierezza si spegne nel silenzio del bosco.",
-   "La fascia spezzata sul petto intriso di sangue, l'Amazzone Giovane crolla ansante sull'erba."
+   "Crollata tra le foglie col labbro spaccato e i fianchi infangati, l'Amazzone Giovane smette di ringhiare."
   ],
   "lose": [
    "Stordito dai colpi della fionda, crolli in ginocchio mentre l'Amazzone Giovane ti domina dall'alto con sorriso fiero.",
@@ -563,7 +563,7 @@ export const ENEMY_EVENTS = {
    "Trafitto dall'ultima pietra aguzza dell'Amazzone Giovane, cadi al suolo sconfitto dalla sua agilità e malia.",
    "La vista si oscura mentre l'Amazzone Giovane raccoglie la sua fionda sopra il tuo corpo ormai inerme.",
    "Incantato fino all'ultimo istante dalla grazia letale dell'Amazzone Giovane, cedi definitivamente alla sconfitta.",
-   "L'Amazzone Giovane ti cavalca il petto insanguinato, strappandoti l'ultimo respiro con una pietra alla gola."
+   "Schiacciato dal suo tallone sporco di fango sulla trachea, soffochi mentre l'Amazzone Giovane ti osserva gelida."
   ]
  },
  "e008": {
@@ -1533,7 +1533,7 @@ export const ENEMY_EVENTS = {
    "Con una fiala di pozione violacea nella mano sinistra e rune verdi sul petto pallido, la Strega del Bosco ti provoca dal buio.",
    "Il corsetto verde scuro allacciato sulla scollatura profonda della Strega del Bosco lascia scoperto il ventre macchiato di fango.",
    "Con uno sguardo ipnotico tra i capelli corvini arruffati, la Strega del Bosco si china accentuando il seno pallido.",
-   "La Strega del Bosco avanza scalza tra le ombre, rune verdi sul petto e pugnale d'osso sporco."
+   "La Strega del Bosco si lecca una goccia scura dal dorso della mano, i piedi scalzi piantati nel fango denso."
   ],
   "hurt": [
    "Il tuo colpo spezza la concentrazione della Strega del Bosco, graffiandole il fianco nudo.",
@@ -1541,13 +1541,13 @@ export const ENEMY_EVENTS = {
    "Un tuo affondo fa quasi cadere la fiala violacea dalla mano sinistra della Strega del Bosco.",
    "Colpisci il braccio della Strega del Bosco mentre solleva il pugnale d'osso intagliato.",
    "La tua arma raggiunge la Strega del Bosco alla spalla scoperta, macchiandole i capelli corvini.",
-   "Il tuo colpo trancia i legacci del corsetto verde, aprendo un taglio rosso sul fianco nudo."
+   "Colpisci di striscio la Strega del Bosco e le strappi un grido roco che sa di sangue e fango."
   ],
   "hurtCrit": [
    "Spezzi il ritmo del sortilegio e affondi la tua arma dritto nel fianco della Strega del Bosco!",
    "Un tuo colpo fulmineo sbalza indietro la Strega del Bosco, spezzandole la fattura a metà!",
    "La tua arma ferisce gravemente la Strega del Bosco, facendo tremolare le rune verdi sul suo petto!",
-   "La tua arma lacera la gonna dallo spacco alto e squarcia la coscia pallida della Strega del Bosco."
+   "Le serri la gola contro un tronco e la sbatti con violenza: la fiala viola si infrange sul suo collo nudo."
   ],
   "dodge": [
    "La Strega del Bosco inarca la schiena con grazia sensuale e il tuo colpo fende l'aria sopra il suo seno.",
@@ -1557,7 +1557,7 @@ export const ENEMY_EVENTS = {
    "Una nuvola violacea sprigionata dalla fiala avvolge la Strega del Bosco e svia il tuo colpo.",
    "La Strega del Bosco devia con un guizzo del pugnale d'osso la traiettoria della tua offensiva.",
    "Il tuo affondo taglia appena un lembo della gonna lacera della Strega del Bosco senza toccarne le lunghe gambe.",
-   "Sputando fumo dalla fiala violacea, la Strega del Bosco scivola scalza oltre il tuo colpo."
+   "La Strega del Bosco si abbassa nel sottobosco fangoso, scivolandoti sotto il braccio con un riso isterico."
   ],
   "atk": [
    "La Strega del Bosco ti scaglia contro uno schizzo bruciante dalla fiala di pozione violacea.",
@@ -1567,7 +1567,7 @@ export const ENEMY_EVENTS = {
    "Un fendente rapido del pugnale d'osso della Strega del Bosco ti lacera il braccio.",
    "La Strega del Bosco ti sfiora il volto col respiro caldo e poi ti graffia a tradimento.",
    "Vapore tossico scagliato dalla Strega del Bosco supera la tua guardia e ti ustiona.",
-   "La Strega del Bosco ti serra da vicino e pianta il pugnale d'osso verso il tuo costato."
+   "Le unghie nere della Strega del Bosco ti solcano il collo fino a farti colare sangue caldo sulla clavicola."
   ],
   "crit": [
    "Ipnotizzato dallo sguardo oscuro e dalle curve scoperte della Strega del Bosco, subisci un sortilegio devastante!",
@@ -1575,8 +1575,8 @@ export const ENEMY_EVENTS = {
    "Un incanto purpureo della Strega del Bosco ti esplode in petto dopo averti sedotto la guardia!",
    "Con una risata suadente, la Strega del Bosco versa gocce dalla fiala violacea sulla lama e ti devasta le carni!",
    "Abbagliato dal movimento dei suoi fianchi nudi tra i legacci verdi, incassi in pieno la fattura della Strega del Bosco!",
-   "Ti tira a sé pel collo, il corsetto madido di sudore contro di te, mentre il veleno viola ti brucia.",
-   "Abbattuta nella mischia, la Strega del Bosco ti graffia la gola e affonda l'osso nella spalla."
+   "La Strega del Bosco ti azzanna l'avambraccio per liberarsi e intanto ti pianta il pugnale d'osso dritto sotto la costola.",
+   "Ti ribalta supino nel fango, ti schiaccia i polsi ai lati della testa e versa veleno violaceo sulla tua ferita aperta."
   ],
   "whiff": [
    "Distogli lo sguardo dalla scollatura vertiginosa della Strega del Bosco ed eviti il suo pugnale d'osso.",
@@ -1586,7 +1586,7 @@ export const ENEMY_EVENTS = {
    "Una folata di vento devia le essenze tossiche della Strega del Bosco lontano dal tuo volto.",
    "Resti lucido davanti alle finte della Strega del Bosco e schivi il suo colpo a tradimento.",
    "La tua difesa blocca la magia eretica della Strega del Bosco senza subire danni.",
-   "Respingi la presa fredda della Strega del Bosco e rompi il vetro lontano dal tuo viso."
+   "Anticipi la coltellata d'osso della Strega del Bosco e la respingi con un calcio secco allo stomaco."
   ],
   "win": [
    "La Strega del Bosco crolla tra i frantumi della fiala violacea, con i capelli corvini sparsi al suolo.",
@@ -1595,7 +1595,7 @@ export const ENEMY_EVENTS = {
    "La Strega del Bosco cade a terra ferita, abbandonando la sua lama rituale nella polvere.",
    "I sortilegi del calderone svaniscono e la Strega del Bosco giace sconfitta davanti a te.",
    "Con un gemito strozzato sulle labbra, la Strega del Bosco cessa per sempre le sue fatture.",
-   "Tra i vetri rotti e il corsetto strappato, la Strega del Bosco si accascia esanime nel fango."
+   "La Strega del Bosco annega il proprio rantolo nel fango freddo, il collo rigato dalle rune spente."
   ],
   "lose": [
    "Cadi in ginocchio stordito dal filtro violaceo mentre la Strega del Bosco celebra il proprio trionfo.",
@@ -1603,7 +1603,7 @@ export const ENEMY_EVENTS = {
    "Le fatture della Strega del Bosco ti paralizzano il cuore fino a spegnerti lentamente.",
    "Incapace di resistere al suo incanto tossico, ti abbandoni sconfitto ai piedi scalzi della Strega del Bosco.",
    "La Strega del Bosco ride piano chinandosi su di te con il suo corsetto scollato mentre scende il buio.",
-   "Avvelenato e a terra, subisci la Strega del Bosco premerti il ginocchio nudo sul petto fino al buio."
+   "Con un riso sguaiato, la Strega del Bosco ti tiene la bocca aperta e ti fa ingoiare vetro e veleno."
   ]
  },
  "e021": {
@@ -2333,7 +2333,7 @@ export const ENEMY_EVENTS = {
    "Il lungo abito di piume di corvo e veli violacei scivola a terra mentre gli occhi violetti ti fissano alteri.",
    "Con labbra scure e un sorriso imperioso, la Regina delle Streghe solleva entrambe le mani avvolte nel fuoco violetto.",
    "Sovrana oscura dei sortilegi di sangue, la Regina delle Streghe ti sfida con altera sensualità.",
-   "Corona di piume nere e fiamme viola tra le dita: la Regina delle Streghe ti fissa altera."
+   "Dall'orlo dell'abito lungo piumato, la Regina delle Streghe sparge cenere viola mentre fissa la tua gola."
   ],
   "hurt": [
    "Il tuo colpo strappa piume nere dalla gonna e graffia il braccio velato della Regina delle Streghe.",
@@ -2341,13 +2341,13 @@ export const ENEMY_EVENTS = {
    "Un tuo affondo riesce a ferire la mano della Regina delle Streghe disperdendo le fiamme viola.",
    "Colpisci la spalla pallida scoperta della Regina delle Streghe nonostante la sua aura ipnotica.",
    "La tua arma incide il fianco stretto nel corsetto della Regina delle Streghe, macchiando il velluto scuro.",
-   "Il tuo colpo strappa piume nere dalla gonna e apre un taglio sul braccio velato."
+   "Un colpo preciso strappa piume nere dalla spalla della Regina delle Streghe e le apre un taglio netto."
   ],
   "hurtCrit": [
    "Resisti alle sue fiamme purpuree e colpisci a fondo la Regina delle Streghe!",
    "Un tuo affondo micidiale spezza una punta della corona piumata della Regina delle Streghe!",
    "La tua arma squarcia la gonna di piume nere e ferisce gravemente la Regina delle Streghe al costato!",
-   "La tua arma squarcia il corsetto nero e incide in profondità il fianco pallido della Regina delle Streghe."
+   "Le afferri la gola sotto la corona di spine e la scaraventi a terra, spegnendole il fiato in un rantolo."
   ],
   "dodge": [
    "La Regina delle Streghe inarca le spalle scoperte con grazia imperiosa, lasciando a vuoto il tuo colpo.",
@@ -2357,7 +2357,7 @@ export const ENEMY_EVENTS = {
    "La Regina delle Streghe inclina il capo con un sorriso crudele mentre la tua arma taglia il vuoto.",
    "Le maniche velate di piume e viola svolazzano attorno alla Regina delle Streghe celando il suo scarto.",
    "Con un cenno imperioso delle dita fiammeggianti, la Regina delle Streghe dissolve il tuo attacco.",
-   "La Regina delle Streghe devia la tua arma con un lampo violetto e si scosta altera."
+   "La Regina delle Streghe piega il busto di lato con feroce sicurezza: l'impatto le sfiora appena il mento."
   ],
   "atk": [
    "La Regina delle Streghe traccia un sigillo nell'aria e ti scaglia contro una lingua di fuoco violetto.",
@@ -2367,7 +2367,7 @@ export const ENEMY_EVENTS = {
    "Scie di sangue e fuoco violetto scattano al comando della Regina delle Streghe e ti lacerano.",
    "Un dardo scarlatto e purpureo scagliato dalla Regina delle Streghe ti mozza il fiato.",
    "La potenza delle fiamme strette tra le sue mani colpisce duro la tua guardia.",
-   "Fuoco purpureo della Regina delle Streghe ti esplode sulla guardia bruciandoti le mani."
+   "Una sferzata violenta di fiamma viola ti brucia il fianco, lasciando odore di carne strinata."
   ],
   "crit": [
    "Stregato dalle sue spalle pallide e dal seno stretto nel corsetto, abbassi la guardia e la Regina delle Streghe ti devasta!",
@@ -2375,8 +2375,8 @@ export const ENEMY_EVENTS = {
    "Con crudeltà seducente, la Regina delle Streghe fa esplodere il fuoco violetto dritto sul tuo petto!",
    "Ammaliato dal passo sinuoso e dagli occhi violetti della Regina delle Streghe, incassi un colpo atroce!",
    "La matriarca oscura scatena tutta la sua ira: la Regina delle Streghe ti trafigge senza pietà!",
-   "La Regina delle Streghe ti avvinghia da presso, corsetto strappato e sudore, bruciandoti il petto.",
-   "Un colpo di fiamma viola ti atterra; le sue vesti di piume strisciano sopra il tuo sangue."
+   "La Regina delle Streghe ti blocca i polsi con fuoco purpureo e ti ustiona il petto premendoti la mano rovente sulla pelle.",
+   "Con un sorriso crudele ti strappa un gemito affondando le unghie nella ferita fresca e accendendola di braci viola."
   ],
   "whiff": [
    "Spezzi l'incanto purpureo della Regina delle Streghe ed eviti in tempo le sue fiamme.",
@@ -2386,7 +2386,7 @@ export const ENEMY_EVENTS = {
    "La tua difesa blocca la saetta purpurea scagliata con grazia dalla Regina delle Streghe.",
    "Non cedi alla provocazione della sua scollatura e pari di misura il sortilegio della Regina delle Streghe.",
    "Con un balzo rapido, ti sottrai alla morsa di fuoco tessuta dalla Regina delle Streghe.",
-   "Spezzi la fiamma purpurea con la tua arma senza arretrare di un passo."
+   "Rompi la presa infuocata della Regina delle Streghe torcendole il braccio fino a far scricchiolare la spalla."
   ],
   "win": [
    "La corona piumata cade al suolo mentre la Regina delle Streghe si accascia sul lungo abito nero.",
@@ -2395,7 +2395,7 @@ export const ENEMY_EVENTS = {
    "Hai abbattuto la matriarca della foresta: la Regina delle Streghe giace sconfitta ai tuoi piedi.",
    "Il fuoco violetto svanisce e la Regina delle Streghe cade immobile tra velluto nero e piume.",
    "Senza più incanti né alterigia, la Regina delle Streghe chiude gli occhi violetti per sempre.",
-   "La corona di piume cade nel sangue mentre la Regina delle Streghe spira sul velluto nero."
+   "La corona spinosa rotola lontano; la Regina delle Streghe rantola sulla terra bruciata stringendosi il costato rotto."
   ],
   "lose": [
    "In ginocchio ai piedi della Regina delle Streghe, fissi il suo corsetto nero mentre ti spegni tra le fiamme.",
@@ -2403,7 +2403,7 @@ export const ENEMY_EVENTS = {
    "Avvinghiato dai sortilegi di sangue e viola, cedi lentamente sotto lo sguardo altero della Regina delle Streghe.",
    "La tua ultima visione è la Regina delle Streghe che si china su di te con la profonda scollatura tra le ombre.",
    "Le fiamme purpuree prosciugano la tua vita per nutrire il regno della Regina delle Streghe.",
-   "Crollato ai suoi piedi, la Regina delle Streghe ti calpesta col sorriso freddo tra le fiamme viola."
+   "La Regina delle Streghe ti schiaccia la testa sul suolo con la mano avvolta di fiamma viola finché non taci."
   ]
  },
  "e031": {
@@ -2733,7 +2733,7 @@ export const ENEMY_EVENTS = {
    "L'Amazzone Tiratrice avanza sinuosa lasciando scivolare lo sguardo dalle cosce nude strette da un pugnale fino ai sandali allacciati.",
    "Tra i cunicoli umidi avanza l'Amazzone Tiratrice: la faretra carica di quadrelli spunta dietro il mantello verde scuro mentre ti sfida.",
    "Con un guizzo del mantello incappucciato che apre lo spacco sulle cosce nude, l'Amazzone Tiratrice solleva la balestra mirando al tuo cuore.",
-   "L'Amazzone Tiratrice tende la balestra d'acciaio, il mantello aperto sulle cosce nude striate di polvere."
+   "Sotto il cappuccio scuro, l'Amazzone Tiratrice sfila un dardo con i denti e lo incocca sulla balestra."
   ],
   "hurt": [
    "Il tuo colpo graffia la spalla scoperta dell'Amazzone Tiratrice, facendole stringere i denti con rabbia.",
@@ -2741,13 +2741,13 @@ export const ENEMY_EVENTS = {
    "Un tuo affondo preciso costringe l'Amazzone Tiratrice a indietreggiare, strappandole un sibilo stizzito.",
    "Riesci a colpire il braccio armato dell'Amazzone Tiratrice proprio mentre carica il grilletto della balestra.",
    "Il tuo colpo incide uno dei lacci dei sandali di cuoio dell'Amazzone Tiratrice, sporcandole la gamba di polvere e sangue.",
-   "Il tuo colpo strappa i lacci del corpetto e graffia a sangue la carne dell'Amazzone Tiratrice."
+   "La tua arma le fende il mantello sul fianco e le traccia una ferita viva sopra la coscia scoperta."
   ],
   "hurtCrit": [
    "La tua arma spezza la linea di mira dell'Amazzone Tiratrice e le apre una ferita profonda sotto il corpetto di cuoio!",
    "Un tuo affondo spietato colpisce l'Amazzone Tiratrice al costato, strappandole un gemito di puro dolore!",
    "Il tuo colpo travolge la postura dell'Amazzone Tiratrice, facendole cadere la faretra avvelenata sulle pietre!",
-   "La tua arma la scaglia contro la roccia e le apre uno squarcio profondo sulla coscia scoperta!"
+   "Le strappi il pugnale legato alla coscia nuda e glielo sbatti di piatto sul volto spaccandole il sopracciglio."
   ],
   "dodge": [
    "L'Amazzone Tiratrice compie una piroetta agile sui sandali allacciati, lasciando il tuo colpo nel vuoto.",
@@ -2757,7 +2757,7 @@ export const ENEMY_EVENTS = {
    "Deviando il tuo colpo con l'arco d'acciaio della balestra, l'Amazzone Tiratrice arretra con un sorriso malizioso.",
    "L'Amazzone Tiratrice si china in avanti mettendo in mostra le curve nel corpetto aderente e ti manda a vuoto il colpo.",
    "Agile come una pantera, l'Amazzone Tiratrice scarta di lato facendo ondeggiare i lembi spaccati della tunica di cuoio.",
-   "L'Amazzone Tiratrice rotola sui sandali allacciati e sputa sangue mentre il tuo colpo manca."
+   "L'Amazzone Tiratrice si butta di fianco su un ginocchio, il cappuccio che cade scoprendo le trecce."
   ],
   "atk": [
    "Un dardo scoccato dall'Amazzone Tiratrice sibila nella penombra e si conficca oltre la tua guardia.",
@@ -2767,7 +2767,7 @@ export const ENEMY_EVENTS = {
    "L'Amazzone Tiratrice ti ferisce di striscio con un dardo rapido che brucia subito di tossina sulla pelle.",
    "Mentre ti sporgi troppo, l'Amazzone Tiratrice scocca a bruciapelo bucando la tua difesa con un colpo secco.",
    "L'Amazzone Tiratrice ti deride con voce suadente mentre la punta avvelenata del suo dardo ti graffia il fianco.",
-   "Un dardo dell'Amazzone Tiratrice ti fora la guardia e ti brucia la carne con veleno verde."
+   "La corda della balestra schiocca: il quadrello ti strappa la pelle dell'omero lasciandoti il braccio intorpidito."
   ],
   "crit": [
    "L'Amazzone Tiratrice ti incanta con uno sguardo ardente e la scollatura profonda prima di trafiggerti la guardia con un dardo letale!",
@@ -2775,8 +2775,8 @@ export const ENEMY_EVENTS = {
    "Avvicinandosi fin quasi a sfiorarti col mantello sciolto sulle cosce scoperte, l'Amazzone Tiratrice preme il grilletto a bruciapelo in pieno petto!",
    "La balestra d'acciaio dell'Amazzone Tiratrice ruggisce: il dardo avvelenato ti colpisce in un punto vitale senza scampo!",
    "Con un sorriso crudele e sensuale, l'Amazzone Tiratrice scocca due dardi in rapida sequenza spezzando ogni tua difesa!",
-   "L'Amazzone Tiratrice ti serra le gambe nude attorno al busto, ti atterra e pianta il pugnale nel fianco!",
-   "A bruciapelo, la balestra dell'Amazzone Tiratrice ti spacca la difesa e inchioda un quadrello nel petto!"
+   "L'Amazzone Tiratrice ti aggancia il tallone dietro al ginocchio, ti manda a terra e ti pianta il pugnale da coscia nel petto.",
+   "Distanza ravvicinata: ti preme il legno della balestra sul collo e ti apre un taglio rapido lungo la mandibola."
   ],
   "whiff": [
    "Resisti al richiamo provocante delle forme dell'Amazzone Tiratrice e schivi il dardo che si spezza sulla roccia.",
@@ -2786,7 +2786,7 @@ export const ENEMY_EVENTS = {
    "Non cadi nella finta seducente dell'Amazzone Tiratrice e pari con sicurezza l'affondo del suo pugnale di riserva.",
    "Il quadrello avvelenato dell'Amazzone Tiratrice sibila a un palmo dalla tua guancia senza scalfirti.",
    "La tua arma colpisce il fusto della balestra dell'Amazzone Tiratrice, mandando fuori bersaglio il colpo.",
-   "Il dardo dell'Amazzone Tiratrice sfiora la tua guancia e si pianta vibrando nella trave marcia."
+   "Fai saltare la balestra di lato con un colpo secco e la costringi a indietreggiare inciampando nei sandali."
   ],
   "win": [
    "L'Amazzone Tiratrice crolla sulle ginocchia, il respiro affannoso che solleva la scollatura del corpetto mentre la balestra le scivola di mano.",
@@ -2795,7 +2795,7 @@ export const ENEMY_EVENTS = {
    "Con un ultimo sospiro spezzato, l'Amazzone Tiratrice lascia cadere la faretra avvelenata e cessa di combattere.",
    "Hai avuto la meglio sull'Amazzone Tiratrice: la cacciatrice delle profondità giace sconfitta ai tuoi piedi.",
    "La balestra d'acciaio rimbomba a terra mentre l'Amazzone Tiratrice cede definitivamente alla tua forza.",
-   "L'Amazzone Tiratrice cade supina tra le pietre, il petto nudo sotto i lacci strappati ansima sangue."
+   "L'Amazzone Tiratrice sputa sangue accanto al pugnale spezzato, le gambe nude inerti sotto il mantello."
   ],
   "lose": [
    "Il veleno dell'Amazzone Tiratrice ti toglie ogni forza mentre lei ti sovrasta posando il sandalo allacciato sul tuo petto.",
@@ -2803,7 +2803,7 @@ export const ENEMY_EVENTS = {
    "L'Amazzone Tiratrice si china su di te col sorriso trionfante e la scollatura in primo piano prima del colpo di grazia.",
    "La tua difesa cede sotto la pioggia di quadrelli avvelenati dell'Amazzone Tiratrice, lasciandoti esanime nel buio.",
    "Mentre il respiro ti abbandona, l'Amazzone Tiratrice recupera con calma la balestra e svanisce nel buio col mantello svolazzante.",
-   "L'Amazzone Tiratrice ti inchioda a terra con le ginocchia sporche di sangue e ti sgozza col pugnale."
+   "Tenendoti fermo con il ginocchio sulla schiena, l'Amazzone Tiratrice ti sgozza rapidamente col pugnale da coscia."
   ]
  },
  "e036": {
@@ -3613,7 +3613,7 @@ export const ENEMY_EVENTS = {
    "Il corpetto scolpito in mithril argenteo della Guardia Amazzone cattura i riflessi delle torce sopra il suo ventre scoperto.",
    "La Guardia Amazzone batte il tallone sulla pietra e ti punta contro la lancia di mithril senza battere ciglio.",
    "L'aria del passaggio si tende mentre la Guardia Amazzone assume una posa fiera, mostrando il ventre tonico scoperto.",
-   "La Guardia Amazzone pianta il tallone sulla pietra e punta la lancia di mithril oltre lo scudo."
+   "La Guardia Amazzone batte la punta della lancia contro lo scudo rotondo d'argento, pronta a spezzarti le ossa."
   ],
   "hurt": [
    "Il tuo colpo supera il bordo dello scudo e graffia il fianco scoperto della Guardia Amazzone.",
@@ -3621,13 +3621,13 @@ export const ENEMY_EVENTS = {
    "Con un affondo deciso raggiungi la spalla della Guardia Amazzone prima che possa alzare la difesa.",
    "Il tuo attacco incrina la guardia della Guardia Amazzone e le lascia un taglio lungo il braccio.",
    "La Guardia Amazzone arretra di un passo quando la tua arma le ferisce il ventre tonico scoperto.",
-   "Il tuo colpo taglia i lacci del fianco e insanguina il ventre scoperto della Guardia Amazzone."
+   "Lo spigolo del tuo colpo le fa vibrare lo scudo e le apre un taglio netto sul labbro inferiore."
   ],
   "hurtCrit": [
    "Un tuo colpo brutale sfonda la parata della Guardia Amazzone e apre uno squarcio sanguinante sotto il suo corpetto di mithril!",
    "Il tuo affondo colpisce in pieno la Guardia Amazzone, facendola vacillare sulle lunghe gambe scoperte!",
    "La tua arma abbatte lo scudo della Guardia Amazzone e si abbatte con furia feroce sul suo fianco!",
-   "La tua arma sfonda il mithril e squarcia la coscia nuda della Guardia Amazzone, facendola urlare!"
+   "Le schianti lo scudo contro il volto in un colpo secco: il naso cede con uno schiocco mentre sputa sangue."
   ],
   "dodge": [
    "La Guardia Amazzone ruota i fianchi nudi con grazia provocante e il tuo colpo fende il vuoto.",
@@ -3637,7 +3637,7 @@ export const ENEMY_EVENTS = {
    "La tua arma sfiora appena la fascia orlata di mithril mentre la Guardia Amazzone balza di lato.",
    "Con un movimento fluido delle cosce scoperte, la Guardia Amazzone ti lascia colpire l'ombra.",
    "La Guardia Amazzone blocca il tuo attacco col piatto della lancia e resta immobile come pietra.",
-   "La Guardia Amazzone devia il tuo colpo con lo scudo di mithril e sputa furiosa."
+   "La Guardia Amazzone flette le ginocchia e incassa il colpo sull'orlo metallico dello scudo senza arretrare."
   ],
   "atk": [
    "La Guardia Amazzone scatta in avanti e ti trafigge il fianco con la sua lancia di mithril.",
@@ -3647,7 +3647,7 @@ export const ENEMY_EVENTS = {
    "La Guardia Amazzone si avvicina con passo sinuoso e ti sferra un calcio poderoso all'addome.",
    "Con precisione gelida, la Guardia Amazzone ti colpisce allo sterno col calcio della lancia.",
    "La Guardia Amazzone avanza decisa e ti sferza con l'orlo tagliente dello scudo di mithril.",
-   "Lo scudo di mithril ti spacca la guardia e ti apre il labbro con un urto secco."
+   "Una testata brutale della Guardia Amazzone ti apre la fronte, accecandoti col tuo stesso sangue."
   ],
   "crit": [
    "Con un guizzo seducente che ti distrae per un istante fatale, la Guardia Amazzone ti affonda la lancia in pieno petto!",
@@ -3655,8 +3655,8 @@ export const ENEMY_EVENTS = {
    "Un'occhiata ardente sopra il corpetto scolpito precede l'affondo micidiale della Guardia Amazzone che ti mozza il fiato!",
    "La Guardia Amazzone spezza la tua difesa con una raffica di colpi di lancia implacabili!",
    "Con ferocia glaciale, la Guardia Amazzone ti apre una ferita profonda tra una finta sensuale e una stoccata mortale!",
-   "La Guardia Amazzone ti sbatte sulla pietra col corpo sudato e pianta la lancia nel fianco!",
-   "In una presa feroce sulle cosce nude, ti spezza l'equilibrio e ti fracassa il petto con lo scudo!"
+   "In corpo a corpo, la Guardia Amazzone ti serra l'anca contro la sua e ti pianta la lancia dritto nel ventre.",
+   "Ti sferra un calcio spietato al ginocchio facendoti crollare, poi ti martella le costole con l'orlo dello scudo."
   ],
   "whiff": [
    "Inclini il busto appena in tempo e la lancia della Guardia Amazzone rasenta la tua guancia.",
@@ -3666,7 +3666,7 @@ export const ENEMY_EVENTS = {
    "Un passo laterale ti sottrae all'affondo della Guardia Amazzone, che sbuffa irritata.",
    "La punta di mithril della Guardia Amazzone scheggia la roccia alle tue spalle dopo una tua schivata.",
    "Sventi la finta provocante della Guardia Amazzone e respingi la sua lancia lontano da te.",
-   "La lancia di mithril della Guardia Amazzone scheggia il muro a un palmo dalla tua testa."
+   "Devi l'asta della lancia sotto l'ascella e le tiri una gomitata secca che le fa saltare il fiato."
   ],
   "win": [
    "La Guardia Amazzone crolla in ginocchio, lasciando cadere lo scudo di mithril sul pavimento del cunicolo.",
@@ -3675,7 +3675,7 @@ export const ENEMY_EVENTS = {
    "Con un ultimo sussulto, la Guardia Amazzone cede sotto i tuoi colpi e resta immobile nell'ombra.",
    "Lo sguardo impassibile della Guardia Amazzone si vela mentre scivola lentamente lungo la parete di pietra.",
    "Il corpetto argenteo della Guardia Amazzone non brilla più al buio: la sentinella dei cunicoli è caduta.",
-   "La Guardia Amazzone crolla a terra, sudore e sangue colano sul ventre scoperto sotto il corpetto rotto."
+   "Il corpo della Guardia Amazzone sbatte pesante sugli schinieri d'argento, la bocca colma di sangue."
   ],
   "lose": [
    "La Guardia Amazzone appoggia la punta di mithril alla tua gola mentre crolli sfinito ai suoi piedi.",
@@ -3683,7 +3683,7 @@ export const ENEMY_EVENTS = {
    "Con un sorriso freddo e sensuale, la Guardia Amazzone preme il piede sul tuo petto e ti lascia al buio.",
    "Senza più forze, cadi dinanzi alla Guardia Amazzone, che riprende impassibile la veglia del passaggio.",
    "Il sangue ti scorre sulle labbra mentre la Guardia Amazzone ti sovrasta, intoccabile nella sua armatura succinta.",
-   "La Guardia Amazzone ti schiaccia sotto lo scudo di mithril e ti pianta la lancia nel petto."
+   "La Guardia Amazzone ti blocca la testa col ginocchio e ti sfonda la cassa toracica con la lancia."
   ]
  },
  "e047": {
@@ -4573,7 +4573,7 @@ export const ENEMY_EVENTS = {
    "Il corpetto di fasce scarlatte e fibbie di cuoio dell'Amazzone del Labirinto aderisce alle sue forme mentre la gemma rubino sul bastone brilla.",
    "L'Amazzone del Labirinto ti lancia uno sguardo carico di malizia e potere arcano lungo il bastone ferrato.",
    "Le rune scarlatte dipinte sui fianchi e sulle braccia dell'Amazzone del Labirinto si accendono tra volute di magia rossa.",
-   "L'Amazzone del Labirinto ruota il bastone ferrato, le rune rosse accese sulle cosce nude."
+   "Le rune scarlatte palpitano sulle braccia dell'Amazzone del Labirinto mentre fa stridere il bastone con rubino."
   ],
   "hurt": [
    "Il tuo colpo supera il bastone ferrato e sfiora il fianco nudo e tatuato di rune dell'Amazzone del Labirinto.",
@@ -4581,13 +4581,13 @@ export const ENEMY_EVENTS = {
    "La tua arma graffia le fibbie di cuoio e le fasce scarlatte dell'Amazzone del Labirinto, che soffia stizzita.",
    "Il tuo attacco incrina la guardia dell'Amazzone del Labirinto e le lascia un taglio sulla coscia scoperta.",
    "Raggiungi la spalla dell'Amazzone del Labirinto prima che le rune possano scattare.",
-   "Il tuo colpo strappa una fascia scarlatta e taglia a sangue la pelle runata dell'Amazzone del Labirinto."
+   "Riesci a graffiare il ventre runato dell'Amazzone del Labirinto, facendole ringhiare una bestemmia."
   ],
   "hurtCrit": [
    "Il tuo colpo spezza la concentrazione dell'Amazzone del Labirinto e si abbatte con furia sul suo fianco scoperto!",
    "Un tuo affondo micidiale infrange la barriera del bastone ferrato e colpisce al petto l'Amazzone del Labirinto!",
    "La tua arma ferisce gravemente l'Amazzone del Labirinto, facendola vacillare sulle lunghe gambe!",
-   "La tua arma la sbatte contro il muro e le squarcia il fianco nudo sotto le fibbie rotte!"
+   "Le spezzi il bastone contro la roccia e la spingi a terra premendole l'avambraccio con forza sulla trachea."
   ],
   "dodge": [
    "L'Amazzone del Labirinto inarca il corpo in una danza sinuosa e il tuo colpo passa a un soffio dalla sua pelle.",
@@ -4597,7 +4597,7 @@ export const ENEMY_EVENTS = {
    "Il tuo sguardo scivola sulle sue forme sinuose e l'Amazzone del Labirinto ne approfitta per schivare.",
    "Con agilità felina sulle gambe scoperte, l'Amazzone del Labirinto balza indietro beffandosi del tuo colpo.",
    "Un sigillo tracciato nell'aria dall'Amazzone del Labirinto respinge con forza la tua arma.",
-   "L'Amazzone del Labirinto devia il tuo colpo con la gemma rubino e ringhia furiosa."
+   "L'Amazzone del Labirinto ruota su un sandalo allacciato, sfiorando la pietra viva con l'orlo delle fasce."
   ],
   "atk": [
    "L'Amazzone del Labirinto ti colpisce allo stomaco col bastone ferrato mentre ti distrai sul suo ventre scoperto.",
@@ -4607,7 +4607,7 @@ export const ENEMY_EVENTS = {
    "Mentre le rune scarlatte sulle braccia dell'Amazzone del Labirinto brillano, un impulso arcano ti ferisce il petto.",
    "Un affondo fulmineo del bastone ferrato dell'Amazzone del Labirinto spezza la tua guardia.",
    "L'Amazzone del Labirinto ti afferra per il collo con la gamba scoperta e ti sbatte sulla pietra.",
-   "Il bastone ferrato dell'Amazzone del Labirinto ti sfonda la guardia e ti spacca il fianco."
+   "Un colpo dritto dello scettro con rubino ti spacca lo zigomo e ti lascia la bocca piena di rame."
   ],
   "crit": [
    "L'Amazzone del Labirinto ti ammalia per un secondo con il corpo sinuoso e poi scarica tutte le rune del bastone su di te!",
@@ -4615,8 +4615,8 @@ export const ENEMY_EVENTS = {
    "Con un sorriso seducente e spietato, l'Amazzone del Labirinto ti colpisce al cuore con un'esplosione runica!",
    "L'Amazzone del Labirinto sfrutta lo spacco sensuale della sua veste per confonderti e travolgerti col bastone!",
    "Le rune incise sulla pelle dell'Amazzone del Labirinto divampano mentre ti abbatte con ferocia arcana!",
-   "L'Amazzone del Labirinto ti serra il collo tra le cosce sudate, ti atterra e ti pesta col ferro!",
-   "Un'esplosione dalla gemma rubino ti ustiona il petto prima che il bastone ti spacchi la testa!"
+   "L'Amazzone del Labirinto ti incastra la gamba dietro la sua, ti sbatte sulla pietra e ti brucia la guancia con la gemma rovente.",
+   "Con una ginocchiata dritta all'inguine ti spezza il fiato, poi ti apre la schiena con la punta spezzata del bastone."
   ],
   "whiff": [
    "Resisti alla malia del movimento sinuoso dell'Amazzone del Labirinto e schivi il suo bastone ferrato.",
@@ -4626,7 +4626,7 @@ export const ENEMY_EVENTS = {
    "La tua guardia intercetta l'arco luminoso tracciato dal bastone dell'Amazzone del Labirinto.",
    "Non cadi nella finta provocante dell'Amazzone del Labirinto e devii lontano il suo attacco.",
    "L'onda runica dell'Amazzone del Labirinto si infrange a vuoto sulla parete del corridoio.",
-   "Pari l'arco del bastone ferrato mentre l'Amazzone del Labirinto sputa rabbia sulle pietre."
+   "Eviti il calcio alto dell'Amazzone del Labirinto, le afferri la caviglia e la trascini giù pesante."
   ],
   "win": [
    "Le rune sulla pelle dell'Amazzone del Labirinto si spengono mentre crolla ansante sul pavimento.",
@@ -4635,7 +4635,7 @@ export const ENEMY_EVENTS = {
    "Le fasce scarlatte e la gemma rubino dell'Amazzone del Labirinto toccano la pietra mentre la guerriera cede.",
    "Le lunghe gambe dell'Amazzone del Labirinto non la reggono più: la maestra d'arme giace sconfitta.",
    "Hai domato l'arte e l'incanto dell'Amazzone del Labirinto, lasciandola immobile nell'ombra.",
-   "L'Amazzone del Labirinto crolla supina, sangue e sudore brillano sulle rune spente del ventre nudo."
+   "L'Amazzone del Labirinto giace immobile sulla pietra rossa, le rune spente sotto croste di sangue rappreso."
   ],
   "lose": [
    "L'Amazzone del Labirinto appoggia il bastone ferrato sul tuo petto ansimante, sorridendo dall'alto del suo trionfo.",
@@ -4643,7 +4643,7 @@ export const ENEMY_EVENTS = {
    "Con un movimento lento e provocante, l'Amazzone del Labirinto si china su di te prima che tutto si spenga.",
    "La magia del bastone dell'Amazzone del Labirinto ti toglie le ultime forze finché non chiudi gli occhi.",
    "Sotto lo sguardo altero dell'Amazzone del Labirinto, resti prigioniero del suo dedalo oscuro.",
-   "L'Amazzone del Labirinto ti schiaccia la gola col bastone ferrato e ti lascia sanguinare a morte."
+   "Pigiando il sandalo sul tuo collo, l'Amazzone del Labirinto ti spegne il respiro con un colpo secco del bastone."
   ]
  },
  "e059": {
@@ -4973,7 +4973,7 @@ export const ENEMY_EVENTS = {
    "Con lunghi capelli corvini ornati di conchiglie sul ventre scoperto, la Sirena Predatrice ti invita a morte con sguardo languido.",
    "Le squame blu-nere della coda guizzano nella spuma mentre la Sirena Predatrice mostra gli artigli dei bracciali pinnati.",
    "Una melodia ipnotica sale dalla gola della Sirena Predatrice, che svela all'improvviso dita artigliate e zanne aguzze.",
-   "Un canto roco e ipnotico spezza l'aria: la Sirena Predatrice mostra il seno nudo sotto scaglie strappate e artigli sporchi."
+   "Gocce di salsedine scorrono sul petto della Sirena Predatrice mentre i denti aguzzi sibilano tra i capelli bagnati."
   ],
   "hurt": [
    "Il tuo colpo graffia la pelle d'alabastro della Sirena Predatrice, macchiando di rosso il suo ventre scoperto.",
@@ -4981,13 +4981,13 @@ export const ENEMY_EVENTS = {
    "Con un affondo rapido incidi la spalla nuda della Sirena Predatrice oltre i suoi capelli bagnati.",
    "Il tuo colpo spezza un rametto di corallo rosso alla vita e ferisce la Sirena Predatrice al fianco.",
    "Una scaglia blu-scura salta via quando la tua arma colpisce la coda della Sirena Predatrice.",
-   "La tua arma strappa il corpetto di scaglie della Sirena Predatrice, rigandole di sangue il petto scoperto."
+   "Il tuo colpo strappa una spalla squamata della Sirena Predatrice, schizzando sangue scuro sugli scogli."
   ],
   "hurtCrit": [
    "Il tuo colpo squarcia la coda squamosa della Sirena Predatrice, spezzando il suo incanto seducente!",
    "Un affondo spietato raggiunge il petto sopra la scollatura profonda del corpetto della Sirena Predatrice, facendola urlare!",
    "La tua arma recide una pinna tagliente della Sirena Predatrice, tingendo gli scogli del suo sangue!",
-   "Il tuo colpo squarcia la pelle nuda sopra i fianchi della Sirena Predatrice, facendole sputare sangue nero!"
+   "Le afferri i capelli bagnati e le sbatti la testa contro uno scoglio: le scaglie si fendono e perde equilibrio."
   ],
   "dodge": [
    "La Sirena Predatrice ondeggia i fianchi sinuosi con grazia ammaliante, facendo andare a vuoto il tuo colpo.",
@@ -4997,7 +4997,7 @@ export const ENEMY_EVENTS = {
    "Accecato dagli spruzzi e dal sorriso provocante della Sirena Predatrice, manchi il bersaglio.",
    "Con le dita artigliate, la Sirena Predatrice devia la tua arma con il bracciale pinnato e soffia un bacio beffardo.",
    "La coda guizzante proietta la Sirena Predatrice fuori dalla portata del tuo colpo.",
-   "La Sirena Predatrice inarca la schiena nuda e guizza sulla coda blu-nera, mandando a vuoto la tua arma."
+   "La Sirena Predatrice inarca la coda squamosa e schizza di lato, tagliando l'aria con le pinne affilate."
   ],
   "atk": [
    "Mentre ti incanta con la scollatura profonda del corpetto scaglioso, la Sirena Predatrice ti squarcia il petto con gli artigli.",
@@ -5007,7 +5007,7 @@ export const ENEMY_EVENTS = {
    "Fingendo di offrirti le sue forme, la Sirena Predatrice supera la tua difesa con un graffio profondo.",
    "Le unghie affilate della Sirena Predatrice tracciano solchi sanguinanti sul tuo braccio.",
    "Con un guizzo fulmineo, la Sirena Predatrice ti colpisce al volto con la coda squamosa.",
-   "La Sirena Predatrice ti avvinghia col torso bagnato di sale e ti apre il collo con artigli affilati."
+   "I denti aguzzi della Sirena Predatrice si chiudono sul tuo collo strappandoti via un pezzo di pelle."
   ],
   "crit": [
    "Ammaliato dal suo canto sensuale e dalle sue curve umide, abbassi la guardia e la Sirena Predatrice ti azzanna la gola!",
@@ -5015,8 +5015,8 @@ export const ENEMY_EVENTS = {
    "Con un grido stridulo che gela il sangue, la Sirena Predatrice ti squarcia in profondità con entrambe le mani!",
    "Le zanne della Sirena Predatrice affondano nella tua spalla mentre le sue labbra ridono sul tuo sangue!",
    "Un colpo di pinna dorsale della Sirena Predatrice fende la tua difesa aprendoti una ferita atroce!",
-   "Ammaliato dal suo canto, cadi nella presa nuda della Sirena Predatrice che ti azzanna la gola fino al sangue!",
-   "La coda squamosa della Sirena Predatrice ti stringe alle reni mentre il suo petto si macchia del tuo sangue!"
+   "La Sirena Predatrice ti avvolge la coda attorno alle costole fino a farle scricchiolare, poi ti sbrana la spalla coi denti.",
+   "Ti trascina verso il basso sugli scogli taglienti e ti squarcia la faccia con gli artigli palmati intrisi di sangue."
   ],
   "whiff": [
    "Resisti al canto seducente della Sirena Predatrice e alzi la tua difesa deviando i suoi artigli.",
@@ -5026,7 +5026,7 @@ export const ENEMY_EVENTS = {
    "Sfuggi all'abbraccio ingannevole della Sirena Predatrice un attimo prima che ti morda.",
    "I lunghi capelli neri della Sirena Predatrice ti sfiorano il viso mentre eviti la sua artigliata.",
    "Con mente fredda ignori le movenze provocanti della Sirena Predatrice e pari il suo assalto.",
-   "Tappi la mente al richiamo della Sirena Predatrice e devii i suoi artigli con la tua guardia."
+   "Ti divincoli prima che la bocca insanguinata della Sirena Predatrice raggiunga la tua giugulare."
   ],
   "win": [
    "Il canto della Sirena Predatrice si spegne in un gorgoglio roco mentre crolla esanime sugli scogli.",
@@ -5035,7 +5035,7 @@ export const ENEMY_EVENTS = {
    "L'ultima nota seducente muore sulle labbra pallide della Sirena Predatrice sotto la tua arma vittoriosa.",
    "Hai spezzato l'incanto marino: la Sirena Predatrice giace senza vita tra i suoi coralli rossi spezzati.",
    "La pelle d'alabastro della Sirena Predatrice impallidisce per sempre mentre le onde la trascinano via.",
-   "Squarciata dal tuo colpo, la Sirena Predatrice rantola sugli scogli mentre il sangue bagna le sue cosce scagliose."
+   "La coda della Sirena Predatrice smette di frustare la pietra, squarciata accanto agli artigli insanguinati."
   ],
   "lose": [
    "Sedotto fino all'ultimo respiro, cadi tra le braccia della Sirena Predatrice mentre ti lacera la gola.",
@@ -5043,7 +5043,7 @@ export const ENEMY_EVENTS = {
    "Senza più guardia, soccombi alle fauci della Sirena Predatrice che sorride sul tuo cadavere.",
    "Il canto trionfante della Sirena Predatrice è l'ultimo suono che odi prima che il buio ti inghiotta.",
    "Avvinto dalla coda squamosa della Sirena Predatrice, diventi l'ennesima preda dimenticata sugli scogli.",
-   "La Sirena Predatrice si china nuda sul tuo petto squarciato, ridendo mentre ti divora la carne calda."
+   "Mezzo soffocato dalla salsedine, senti le zanne della Sirena Predatrice affondarti nella gola mentre ti trascina a fondo."
   ]
  },
  "e064": {
@@ -5853,7 +5853,7 @@ export const ENEMY_EVENTS = {
    "Uno sguardo intenso e provocante dalle labbra scure illumina il volto ambrato dell'Amazzone Pirata sotto il tricorno piumato.",
    "Tra cosce nude e scollatura vertiginosa sopra gli alti stivali con fibbie, l'Amazzone Pirata ti sfida sfrontata.",
    "Mostrando con orgoglio il ventre tonico scoperto, l'Amazzone Pirata fa roteare la lama incisa di rune.",
-   "L'Amazzone Pirata sputa il fumo, stringe il corpetto aperto sul seno sudato e ti punta sciabola e pistola."
+   "L'Amazzone Pirata soffia il fumo dalla canna della pistola intarsiata e sogghigna con il labbro già sporco di sangue."
   ],
   "hurt": [
    "Il tuo colpo sfiora la pelle ambrata dell'Amazzone Pirata, lasciando un rigagnolo rosso sul suo ventre scoperto.",
@@ -5861,13 +5861,13 @@ export const ENEMY_EVENTS = {
    "Con un affondo deciso ferisci la coscia nuda dell'Amazzone Pirata sopra lo stivale alto con fibbie.",
    "Il tuo colpo spezza una delle fibbie laterali e strappa un lembo della fascia rossa dell'Amazzone Pirata.",
    "La tua arma sfiora lo zigomo dell'Amazzone Pirata facendole serrare con rabbia le labbra scure.",
-   "Il tuo colpo taglia i lacci del corpetto dell'Amazzone Pirata, lasciando un rivolo rosso sul seno scoperto."
+   "Il tuo attacco le squarcia la spalla oltre il tricorno, facendo schizzare sangue caldo sul legno umido."
   ],
   "hurtCrit": [
    "Il tuo colpo recide i lacci del corpetto aperto dell'Amazzone Pirata e le infligge un taglio al costato!",
    "Un affondo impeccabile colpisce la spalla dell'Amazzone Pirata prima che possa completare l'acrobazia!",
    "La tua arma ferisce in pieno il fianco scoperto dell'Amazzone Pirata strappandole un gemito rabbioso!",
-   "La tua arma squarcia i calzoni corti di cuoio e apre un taglio crudo sulla coscia nuda dell'Amazzone Pirata!"
+   "Le spezzi il polso armato contro l'anca e la scaraventi supina, spaccandole il fiato sotto il tuo peso."
   ],
   "dodge": [
    "Con una capriola fulminea che svela le cosce nude, l'Amazzone Pirata schiva con grazia il tuo colpo.",
@@ -5877,7 +5877,7 @@ export const ENEMY_EVENTS = {
    "Un salto acrobatico sugli alti stivali con fibbie porta l'Amazzone Pirata oltre la portata del tuo colpo.",
    "Ammaliato per un battito di ciglia dalle curve giunoniche dell'Amazzone Pirata, colpisci l'aria.",
    "L'Amazzone Pirata ruota i fianchi con movenza provocante e blocca la tua arma con il calcio della pistola.",
-   "Con uno scatto acrobatico, l'Amazzone Pirata mostra le cosce nude sopra gli stivali e schiva la tua arma."
+   "L'Amazzone Pirata abbassa la testa lasciando fischiare il tuo colpo a un pelo dalle piume del tricorno."
   ],
   "atk": [
    "Mentre ti distrae con una posa provocante, l'Amazzone Pirata ti colpisce con la sciabola runica.",
@@ -5887,7 +5887,7 @@ export const ENEMY_EVENTS = {
    "Fingendo una posa languida e provocante, l'Amazzone Pirata guizza avanti ferendoti all'avambraccio.",
    "Un colpo secco della pistola intarsiata dell'Amazzone Pirata ti apre il sopracciglio oltre la guardia.",
    "Con agilità da predona, l'Amazzone Pirata ti incide il fianco dopo una finta sinuosa.",
-   "L'Amazzone Pirata ti serra il collo tra le gambe scoperte e ti squarcia la spalla con la sciabola runica."
+   "Uno scatto rapido: l'Amazzone Pirata ti spacca la bocca con il calcio pesante della pistola d'acciaio."
   ],
   "crit": [
    "Catturato dallo sguardo seducente e dalla scollatura vertiginosa dell'Amazzone Pirata, incassi una scarica di piombo e rune!",
@@ -5895,8 +5895,8 @@ export const ENEMY_EVENTS = {
    "Con sguardo trionfante sulle labbra scure, l'Amazzone Pirata scatena le rune della lama nel tuo petto!",
    "Un calcio acrobatico seguito da uno sparo a bruciapelo dell'Amazzone Pirata frantuma la tua difesa!",
    "L'Amazzone Pirata danza attorno alla tua guardia ormai persa e ti apre due tagli letali!",
-   "L'Amazzone Pirata ti inchioda a terra col corpo sudato e ti pianta il piombo della pistola nello stomaco!",
-   "Lacerata di sale e sangue, l'Amazzone Pirata ti sfonda la guardia e ti apre il petto con le rune!"
+   "L'Amazzone Pirata ti conficca il tacco dello stivale sulla mano ferita, poi ti incide il fianco da cima a fondo con la sciabola.",
+   "Naso a naso tra odore di rum e sangue, ti ficca la canna rovente sotto il mento e fa fuoco."
   ],
   "whiff": [
    "Resisti al fascino provocante dell'Amazzone Pirata e alzi la tua guardia deviando la sciabola runica.",
@@ -5906,7 +5906,7 @@ export const ENEMY_EVENTS = {
    "La sciabola dell'Amazzone Pirata fende soltanto la brezza calda mentre arretri con sangue freddo.",
    "Ignori lo sguardo infuocato e malizioso dell'Amazzone Pirata bloccandole il polso armato.",
    "Un passo deciso manda a vuoto l'attacco fulmineo dell'Amazzone Pirata.",
-   "La tua difesa devia la sciabola runica dell'Amazzone Pirata mentre ti sottrai alla sua presa ravvicinata."
+   "Le schiacci il braccio con la sciabola contro il petto e la costringi a indietreggiare sputando insulti."
   ],
   "win": [
    "La sciabola runica scivola via e l'Amazzone Pirata cade in ginocchio, il respiro rotto sul petto ferito.",
@@ -5915,7 +5915,7 @@ export const ENEMY_EVENTS = {
    "Hai vinto la fiera predona dei mari: l'Amazzone Pirata giace esanime con il tricorno piumato nella polvere.",
    "La pistola intarsiata rotola lontano dalla mano ormai priva di vita dell'Amazzone Pirata.",
    "Dopo il tuo ultimo affondo, l'Amazzone Pirata cede per sempre alle onde che dominava.",
-   "Con il corpetto strappato e le cosce lorde di sangue, l'Amazzone Pirata cade morta sotto il tuo colpo."
+   "Il tricorno piumato rotola via mentre l'Amazzone Pirata rantola in una pozza scura di sangue e sabbia."
   ],
   "lose": [
    "L'Amazzone Pirata poggia lo stivale fibbiato sul tuo petto sanguinante, posando altera e provocante sulla tua disfatta.",
@@ -5923,7 +5923,7 @@ export const ENEMY_EVENTS = {
    "Senza più guardia, cadi vinto ai piedi dell'Amazzone Pirata che soffia sul fumo della sua pistola intarsiata.",
    "L'Amazzone Pirata si china appena sul tuo corpo esanime con un cenno beffardo prima di derubarti.",
    "Il tuo ultimo sguardo coglie la posa altera e sensuale dell'Amazzone Pirata vittoriosa sul campo.",
-   "L'Amazzone Pirata ti schiaccia il petto con lo stivale fibbiato e ti sgozza ridendo sul sangue caldo."
+   "Col piede piantato sulle tue dita rotte, l'Amazzone Pirata ti punta la sciabola al cuore e affonda."
   ]
  },
  "e075": {
@@ -7773,7 +7773,7 @@ export const ENEMY_EVENTS = {
    "I lunghi capelli dorati fluttuano nel vento sotto il diadema alato della Valchiria, che mette in mostra il ventre tonico e le gambe tornite.",
    "Con un sorriso altero e provocante, la Valchiria dischiude le ali piumate lasciando che la scollatura profonda catturi i tuoi occhi.",
    "La Valchiria avanza sul ghiaccio sfidandoti fiera, la lancia da guerra stretta nella mano destra e le ali tese al vento.",
-   "La Valchiria cala in picchiata battendo le ali bianche, il corpetto d'argento stretto sul petto e la lancia d'acciaio già alta."
+   "Sospesa di un palmo sulla neve, la Valchiria stringe la lancia d'acciaio mentre il petto freme di furia."
   ],
   "hurt": [
    "Il tuo colpo sfiora il ventre tonico scoperto della Valchiria, tracciando una linea rossa sulla pelle candida.",
@@ -7781,13 +7781,13 @@ export const ENEMY_EVENTS = {
    "Riesci a ferire la spalla nuda della Valchiria mentre tenta una finta aerea.",
    "Il tuo affondo taglia una delle grandi ali bianche della Valchiria, spargendo piume nella neve.",
    "Colpisci di striscio il fianco scoperto della Valchiria sopra gli stivali bordati d'argento, facendola arretrare.",
-   "Il tuo colpo strappa una cinghia del corpetto d'argento della Valchiria, tracciando un taglio rosso sopra il ventre nudo."
+   "Il tuo colpo strappa manciate di piume bianche dall'ala della Valchiria e le apre un taglio sotto la scapola."
   ],
   "hurtCrit": [
    "Il tuo colpo potente sfonda la guardia della Valchiria e la scaraventa nella neve tra un turbine di piume bianche!",
    "Senza lasciarti distrarre dalle sue forme, affondi la tua arma al fianco scoperto della Valchiria con forza micidiale!",
    "Un fendente brutale fa saltare una fibbia del corpetto succinto della Valchiria e la ferisce profondamente al costato!",
-   "Le afferri l'asta e la sbatti sul ghiaccio vivo: il corpetto della Valchiria si lacera e il sangue macchia la sua pelle candida!"
+   "Le blocchi un'ala tirandola giù di peso: la schiena della Valchiria si schianta sulla roccia con un tonfo sordo."
   ],
   "dodge": [
    "La Valchiria inarca la schiena con grazia seducente, lasciando che il tuo colpo le sfiori appena la scollatura profonda.",
@@ -7797,7 +7797,7 @@ export const ENEMY_EVENTS = {
    "Lo sguardo altero della Valchiria ti rallenta di un battito, quel tanto che le basta per schivare la tua arma.",
    "Con un guizzo elegante delle lunghe gambe scoperte, la Valchiria scarta di lato ed evita il tuo affondo.",
    "La Valchiria incrocia il bracciale d'argento davanti a sé e devia la tua arma con maestria guerriera.",
-   "La Valchiria ruota i fianchi scoperti, inchioda uno stivale nel ghiaccio e devia la tua arma con l'asta d'acciaio."
+   "La Valchiria sbatte le ali in un colpo violento che ti sposta indietro, tenendoti lontano dalla sua pelle."
   ],
   "atk": [
    "La Valchiria si avvicina rapida per distrarti, poi ti trafigge oltre la tua guardia con la punta d'acciaio.",
@@ -7807,7 +7807,7 @@ export const ENEMY_EVENTS = {
    "La Valchiria ti sfiora con un sorriso provocante e approfitta della tua esitazione per squarciarti il braccio.",
    "Una sferzata delle ali piumate della Valchiria ti apre la guardia, lasciando spazio alla sua lancia affilata.",
    "Il diadema alato luccica mentre la Valchiria avanza sui suoi stivali scuri e ti colpisce con una stoccata rapida.",
-   "La Valchiria ti chiude in una presa stretta tra le gambe nude e ti squarcia la spalla con la punta della lancia."
+   "Una ginocchiata della Valchiria in pieno volo ti spacca il mento e ti manda a rotolare sul ghiaccio."
   ],
   "crit": [
    "La Valchiria si getta in picchiata dal cielo con furia guerriera, sfondando la tua difesa con la lancia d'acciaio!",
@@ -7815,8 +7815,8 @@ export const ENEMY_EVENTS = {
    "Con un grido di gloria, la Valchiria ti abbatte al suolo con un affondo folgorante che ti trafigge la carne!",
    "La Valchiria stringe la presa sull'asta e cala dall'alto con tutta la forza delle ali, squarciando la tua guardia!",
    "Sfruttando il tuo smarrimento davanti alle sue cosce nude, la Valchiria ti colpisce al collo con precisione spietata!",
-   "La Valchiria ti placca a terra con il peso del corpo, ti stringe il collo tra le cosce e affonda la lancia nel fianco!",
-   "Un calcio con lo stivale d'argento ti spezza la guardia; la Valchiria ti cavalca sul petto e ti squarcia con l'acciaio!"
+   "La Valchiria ti cade addosso serrandoti il collo tra le cosce fino a farti diventare il viso violaceo, poi colpisce con l'asta.",
+   "Con una presa spietata ti solleva da terra e ti lascia ricadere sulla testa prima di trapassarti il fianco con la lancia."
   ],
   "whiff": [
    "Resisti alla tentazione della Valchiria e schivi la sua lancia d'acciaio per un soffio.",
@@ -7826,7 +7826,7 @@ export const ENEMY_EVENTS = {
    "Un passo laterale ti salva dall'affondo della Valchiria, i cui capelli dorati ti sfiorano il volto.",
    "Pari con sangue freddo il colpo della Valchiria, deviando l'asta lungo i tuoi bracciali.",
    "La stoccata della Valchiria sibila oltre la tua spalla mentre ti abbassi con prontezza.",
-   "La lancia della Valchiria ti sfiora le costole mentre lei atterra piegando i muscoli nudi delle cosce."
+   "Afferri l'asta della lancia prima che morda la carne e torci il braccio della Valchiria con furia."
   ],
   "win": [
    "Le grandi ali bianche si piegano nella neve mentre la Valchiria crolla esanime ai tuoi piedi.",
@@ -7835,7 +7835,7 @@ export const ENEMY_EVENTS = {
    "Il diadema d'argento alato rotola sul ghiaccio mentre l'ultimo respiro lascia le labbra della Valchiria.",
    "La guerriera dei cieli è caduta: la Valchiria chiude gli occhi per sempre sotto la bufera.",
    "Hai domato l'impeto della Valchiria, lasciando la fanciulla guerriera sconfitta sul campo bianco.",
-   "Sputando sangue tra le piume bianche lacerate, la Valchiria si accascia esanime con il corpetto d'argento spezzato."
+   "Le grandi ali bianche giacciono macchiate di rosso e spezzate mentre la Valchiria sputa l'ultimo fiato."
   ],
   "lose": [
    "La Valchiria posa uno stivale bordato d'argento sul tuo petto morente e ti guarda dall'alto con sorriso altero.",
@@ -7843,7 +7843,7 @@ export const ENEMY_EVENTS = {
    "L'ultima immagine prima del buio è il profilo altero della Valchiria che spiega le grandi ali bianche.",
    "La Valchiria ti lascia dissanguare sul ghiaccio, giudicandoti indegno della gloria delle vette.",
    "Travolto dalla carica aerea, soccombi sotto la ferocia spietata della Valchiria.",
-   "La Valchiria ti inchioda schiena a terra con lo stivale sul petto nudo di sudore e sangue, poi ti trafigge la gola."
+   "Con uno stivale cerchiato d'argento ti spezza le costole, poi ti finisce nella gola con la lancia d'acciaio."
   ]
  },
  "e099": {
@@ -7933,7 +7933,7 @@ export const ENEMY_EVENTS = {
    "La Strega del Gelo solleva il bastone di ghiaccio inciso di rune, lasciando intravedere le lunghe gambe nude dallo spacco della veste.",
    "Un sussurro suadente gela l'aria mentre la Strega del Gelo dischiude le labbra e solleva le braccia pallide per tessere il gelo.",
    "Con grazia fredda e provocante emerge dalla tormenta la Strega del Gelo, ogni sua curva scolpita nel pallore invernale.",
-   "La Strega del Gelo avanza dal nevischio, corsetto azzurro orlato di pelliccia stretto sul busto e bastone runico già puntato."
+   "La Strega del Gelo stringe il bastone runico; la brina scricchiola sul corsetto azzurro e sulla pelle livida."
   ],
   "hurt": [
    "Il tuo colpo sfiora la coscia nuda esposta dallo spacco della Strega del Gelo, tingendo la pelle candida di rosso.",
@@ -7941,13 +7941,13 @@ export const ENEMY_EVENTS = {
    "Un affondo preciso incide la spalla nuda della Strega del Gelo prima che alzi il bastone runico.",
    "Colpisci il fianco del bustino di cristallo della Strega del Gelo, facendo brillare sangue caldo sulla pelliccia bianca.",
    "La tua arma raggiunge l'avambraccio della Strega del Gelo sopra i bracciali di brina, spezzandole l'incanto.",
-   "Il tuo colpo strappa i lacci del corsetto di cristallo della Strega del Gelo e apre un taglio sanguinante sulla coscia nuda."
+   "Il tuo colpo incrina il cristallo sul petto della Strega del Gelo e le ferisce la coscia scoperta."
   ],
   "hurtCrit": [
    "Il tuo colpo impetuoso manda in frantumi metà del corpetto di cristallo della Strega del Gelo e la scaraventa nella neve!",
    "Ignorando la sua voce suadente, affondi la tua arma con violenza spietata nel fianco della Strega del Gelo!",
    "Un fendente devastante spezza la guardia della Strega del Gelo, aprendole una ferita profonda sulla coscia scoperta!",
-   "La scaraventi contro uno sperone di ghiaccio: i cristalli del bustino si frantumano e il sangue le cola lungo le cosce scoperte!"
+   "La schianti schiena contro un lastrone di ghiaccio: il corsetto scricchiola e un fiotto di sangue tinge la neve."
   ],
   "dodge": [
    "La Strega del Gelo inarca il busto stretto nel corsetto azzurro con movenza seducente, schivando il tuo colpo con un sorriso glaciale.",
@@ -7957,7 +7957,7 @@ export const ENEMY_EVENTS = {
    "Con una piroetta sinuosa che fa fluttuare i capelli platino, la Strega del Gelo evita facilmente la tua arma.",
    "La Strega del Gelo fa scivolare la gonna di seta ghiacciata fuori traiettoria, beffandosi del tuo affondo andato a vuoto.",
    "Uno scudo di cristallo traslucido appare davanti alla scollatura profonda della Strega del Gelo e respinge il tuo colpo.",
-   "La Strega del Gelo ruota sull'anca, la veste spaccata frusta l'aria e il bastone runico devia la tua arma."
+   "La Strega del Gelo scarta sulla neve dura lasciando che la tua arma si pianti nel ghiaccio vivo."
   ],
   "atk": [
    "La Strega del Gelo sussurra parole suadenti sopra la scollatura profonda, poi ti sferza con un dardo di brina oltre la guardia.",
@@ -7967,7 +7967,7 @@ export const ENEMY_EVENTS = {
    "Cristalli appuntiti evocati dalla Strega del Gelo infrangono la tua difesa e ti lacerano il braccio.",
    "Con un gesto elegante delle braccia nude, la Strega del Gelo lancia una raffica di aghi di ghiaccio sul tuo petto.",
    "La voce seducente della Strega del Gelo ti intorpidisce i riflessi, aprendo la tua guardia al suo bastone frastagliato.",
-   "La Strega del Gelo ti serra in una morsa corpo a corpo sul ghiaccio, piantandoti uno spuntone di brina nel fianco."
+   "Il bastone runico della Strega del Gelo ti si abbatte sullo stinco con uno schiocco che ti fa piegare."
   ],
   "crit": [
    "La Strega del Gelo ti cattura con lo sguardo ammaliante e la scollatura vertiginosa, poi scatena una bufera che ti gela il sangue!",
@@ -7975,8 +7975,8 @@ export const ENEMY_EVENTS = {
    "Stordito dal fascino glaciale della Strega del Gelo, vieni travolto da un'esplosione di cristalli taglienti!",
    "La Strega del Gelo avvolge il tuo corpo in spire di brina assoluta, spezzando la tua difesa con crudeltà!",
    "Un incanto gelido della Strega del Gelo ti paralizza i muscoli mentre il bastone di ghiaccio ti colpisce con violenza letale!",
-   "La Strega del Gelo ti abbatte nella neve, ti blocca il braccio tra le cosce e ti gela la carne col bastone!",
-   "Un'onda di cristalli della Strega del Gelo sfonda la tua guardia, squarciandoti il petto con sangue che fuma nel freddo!"
+   "Ti immobilizza le gambe nella brina e ti conficca schegge gelide fin sotto le unghie mentre ride rauca.",
+   "La Strega del Gelo ti serra il collo congelandoti il respiro e ti spinge la bocca insanguinata nel ghiaccio."
   ],
   "whiff": [
    "Distogli gli occhi dalle forme della Strega del Gelo e schivi in tempo l'ondata di brina mortale.",
@@ -7986,7 +7986,7 @@ export const ENEMY_EVENTS = {
    "Un balzo laterale ti salva dagli aghi di ghiaccio scagliati dalla Strega del Gelo.",
    "Non cedi all'incanto della Strega del Gelo e pari il suo bastone di ghiaccio con fredda lucidità.",
    "La tempesta evocata dalla Strega del Gelo ti sfiora il volto senza riuscire a intaccare la tua difesa.",
-   "Schivi il colpo del bastone runico; la veste strappata della Strega del Gelo si apre nella neve mentre lei arretra ansimando."
+   "Schivi la zampata di gelo e le rifili un colpo di striscio che le strappa la pelliccia dal fianco."
   ],
   "win": [
    "I cristalli del corpetto azzurro si spezzano mentre la Strega del Gelo cade esanime nella neve candida.",
@@ -7995,7 +7995,7 @@ export const ENEMY_EVENTS = {
    "Il bastone di ghiaccio inciso di rune rotola lontano dalle dita della Strega del Gelo, ormai priva di vita.",
    "I capelli bianco platino e la piccola corona di ghiaccio si posano sulla brina arrossata: la Strega del Gelo è vinta.",
    "Con un colpo risolutivo spezzi l'incanto mortale della Strega del Gelo, lasciandola sconfitta ai tuoi piedi.",
-   "I lacci del corsetto si spezzano sotto il tuo ultimo colpo: la Strega del Gelo muore stesa sul ghiaccio sporco del suo sangue."
+   "Il sangue caldo della Strega del Gelo fuma sul ghiaccio sporco mentre le dita violacee abbandonano il bastone."
   ],
   "lose": [
    "La Strega del Gelo si china su di te con sorriso ammaliante e posa una carezza gelida sul tuo volto ormai esanime.",
@@ -8003,7 +8003,7 @@ export const ENEMY_EVENTS = {
    "Sussurrandoti con voce suadente, la Strega del Gelo spegne la tua ultima scintilla di vita.",
    "Trasformato in una statua di brina e sangue, soccombi al potere letale della Strega del Gelo.",
    "L'ultima immagine che vedi prima del buio è lo sguardo gelido e voluttuoso della Strega del Gelo trionfante.",
-   "La Strega del Gelo ti tiene bloccato a terra con il ginocchio premuto sul petto, lasciandoti dissanguare e congelare."
+   "Ti guarda morire assiderato con le labbra spaccate dal freddo, poi frantuma la tua carne congelata."
   ]
  },
  "e101": {
@@ -8973,7 +8973,7 @@ export const ENEMY_EVENTS = {
    "Sotto il folto mantello di pelliccia, l'Amazzone di Montagna avanza su stivali alti scoprendo le cosce forti e muscolose.",
    "La scollatura profonda del corpetto di pelliccia dell'Amazzone di Montagna cattura lo sguardo mentre ti punta le sue lame d'acciaio.",
    "Agile e spavalda nel suo perizoma di pelle e pelliccia, l'Amazzone di Montagna ti squadra con occhi selvaggi.",
-   "L'Amazzone di Montagna balza dalle rocce, pelliccia maculata stretta sui fianchi nudi e due asce d'acciaio già alzate."
+   "L'Amazzone di Montagna sputa nella neve e incrocia le due asce d'acciaio con uno sguardo da animale in trappola."
   ],
   "hurt": [
    "Il tuo colpo graffia il fianco nudo dell'Amazzone di Montagna, facendola ringhiare di stizza.",
@@ -8981,13 +8981,13 @@ export const ENEMY_EVENTS = {
    "Con un affondo rapido colpisci l'avambraccio fasciato di cuoio dell'Amazzone di Montagna, spezzandole il ritmo.",
    "Il tuo attacco sfiora il corpetto di pelliccia dell'Amazzone di Montagna, aprendo un taglio sul costato.",
    "Raggiungi la coscia scoperta dell'Amazzone di Montagna con un colpo secco che ne frena lo scatto.",
-   "Il tuo colpo incide il fianco nudo dell'Amazzone di Montagna, tracciando sangue vivo sul bordo della pelliccia."
+   "Riesci a graffiare il ventre tonico dell'Amazzone di Montagna oltre il bordo di pelliccia maculata."
   ],
   "hurtCrit": [
    "Il tuo colpo micidiale scavalca la difesa dell'Amazzone di Montagna, squarciandole il fianco sotto il corpetto di cuoio.",
    "La tua arma centra in pieno la spalla dell'Amazzone di Montagna, strappandole una delle asce con un gemito di dolore.",
    "Un affondo implacabile ferisce gravemente il petto dell'Amazzone di Montagna, tingendo di rosso la pelliccia maculata.",
-   "La tua arma strappa il legaccio del corpetto dell'Amazzone di Montagna e la scaraventa sulla roccia con la spalla squarciata!"
+   "Le devi l'ascia con violenza e le rifili una testata in pieno naso, spaccandole l'arcata sopraccigliare."
   ],
   "dodge": [
    "L'Amazzone di Montagna inarca la schiena con grazia sensuale, facendo scivolare il tuo colpo a un soffio dal suo ventre scoperto.",
@@ -8997,7 +8997,7 @@ export const ENEMY_EVENTS = {
    "Una finta sinuosa dei fianchi dell'Amazzone di Montagna ti distrae per un battito mentre lei si sottrae al colpo.",
    "Con agilità da predatrice dei passi innevati, l'Amazzone di Montagna scarta di lato prima che il tuo colpo la raggiunga.",
    "L'Amazzone di Montagna si abbassa in una posa flessuosa che lascia la tua arma fendere soltanto l'aria.",
-   "L'Amazzone di Montagna incrocia le asce a forbice, inchioda gli stivali nel ghiaccio e devia la tua arma."
+   "L'Amazzone di Montagna scarta di fianco e ti blocca lo slancio incrociando le due asce d'acciaio."
   ],
   "atk": [
    "L'Amazzone di Montagna scatta in avanti oscillando i fianchi scoperti per distrarti prima di calare entrambe le asce.",
@@ -9007,7 +9007,7 @@ export const ENEMY_EVENTS = {
    "Roteando le sue armi d'acciaio, l'Amazzone di Montagna sferra una doppia raffica incrociata contro la tua guardia.",
    "Con un ammiccamento provocante sopra la scollatura profonda, l'Amazzone di Montagna ti colpisce proprio quando esiti.",
    "L'Amazzone di Montagna usa il gancio dell'ascia per tirare via la tua arma e colpirti l'avambraccio.",
-   "L'Amazzone di Montagna ti entra in guardia corpo a corpo e ti affonda il filo dell'ascia nella carne viva."
+   "Una gomitata furiosa dell'Amazzone di Montagna ti manda a sputare un dente nella neve sporca."
   ],
   "crit": [
    "Distratto dalle forme procaci nel succinto corpetto di pelliccia, incassi in pieno il doppio fendente dell'Amazzone di Montagna.",
@@ -9015,8 +9015,8 @@ export const ENEMY_EVENTS = {
    "Con un balzo fulmineo dai precipizi, l'Amazzone di Montagna squarcia la tua difesa lasciandoti ferite profonde.",
    "L'Amazzone di Montagna sfrutta la tua esitazione davanti al suo corpo tonico per colpirti con brutalità letale.",
    "Le lame gemelle dell'Amazzone di Montagna si abbattono senza pietà sulla tua guardia infranta, spargendo il tuo sangue sulla neve.",
-   "L'Amazzone di Montagna ti salta al petto, ti serra le cosce ai fianchi e ti spacca la spalla con l'ascia!",
-   "Ti placca a terra sul ghiaccio, ti blocca il polso sotto lo stivale e ti cala la lama gemella sul torace!"
+   "L'Amazzone di Montagna ti schianta contro la parete rocciosa petto contro petto, poi ti spacca il fianco con l'ascia.",
+   "In corpo a corpo ti afferra la barba o il collo, ti tira giù con forza bruta e ti azzanna l'orecchio."
   ],
   "whiff": [
    "Resisti al fascino dell'Amazzone di Montagna e pari con decisione le sue asce da guerra.",
@@ -9026,7 +9026,7 @@ export const ENEMY_EVENTS = {
    "Sfrutti l'impeto del salto dell'Amazzone di Montagna per farla scivolare oltre la tua arma senza danni.",
    "Anticipi il taglio basso dell'Amazzone di Montagna alzando la difesa e mandando a vuoto la sua lama.",
    "Con prontezza mandi a vuoto la carica rapida dell'Amazzone di Montagna, che arretra sui suoi stivali di pelliccia.",
-   "Ti scosti mentre le asce dell'Amazzone di Montagna grattano la pietra; il suo fiato caldo ti sfiora la guancia."
+   "Ti abbassi appena prima che entrambe le asce d'acciaio ti stacchino il capo dalle spalle."
   ],
   "win": [
    "Le asce cadono nella neve e l'Amazzone di Montagna si accascia esalando l'ultimo respiro.",
@@ -9035,7 +9035,7 @@ export const ENEMY_EVENTS = {
    "Ferita a morte, l'Amazzone di Montagna tenta un ultimo gesto di sfida prima di cadere immobile nella neve.",
    "La cacciatrice più temuta dei passi montani, l'Amazzone di Montagna, giace ora sconfitta e silenziosa sotto la tua arma.",
    "Un brivido attraversa il corpo atletico dell'Amazzone di Montagna prima che la vita la abbandoni per sempre.",
-   "Le due asce cadono nella neve rossa: l'Amazzone di Montagna muore ansimando col corpo muscoloso coperto di sangue."
+   "Con il viso impastato di sangue e neve, l'Amazzone di Montagna crolla sulle asce cadute di traverso."
   ],
   "lose": [
    "Sovrastato dall'agilità dell'Amazzone di Montagna, cadi a terra mentre lei ti fissa con un sorriso trionfante e beffardo.",
@@ -9043,7 +9043,7 @@ export const ENEMY_EVENTS = {
    "Incantato troppo a lungo dal corpetto scollato dell'Amazzone di Montagna, cadi vittima delle sue lame implacabili.",
    "Mentre il tuo sangue macchia la neve, l'Amazzone di Montagna pulisce le sue asce con freddo disprezzo.",
    "Vinto dalla rapidità e dalla malizia dell'Amazzone di Montagna, lasci la presa sull'arma esalando l'ultimo respiro.",
-   "L'Amazzone di Montagna ti schiaccia a terra con lo stivale sul collo e ti apre il petto con un colpo d'ascia."
+   "La furia cieca dell'Amazzone di Montagna ti apre il torace con due colpi d'ascia secchi e brutali."
   ]
  },
  "e114": {
@@ -9213,7 +9213,7 @@ export const ENEMY_EVENTS = {
    "Catenelle di cristallo tintinnano sui fianchi mentre lo spacco profondo del velo scopre le lunghe gambe della Signora del Ghiaccio.",
    "Con un sorriso seducente e glaciale, la Signora del Ghiaccio solleva lo scettro runico sormontato da una gemma azzurra.",
    "Sfidando il gelo del santuario con le forme sinuose appena velate dalla seta trasparente, la Signora del Ghiaccio ti fissa altera.",
-   "La Signora del Ghiaccio si erge nella veste bianca diafana, rune sul petto scoperto e scettro di cristallo azzurro levato."
+   "Le labbra pallide della Signora del Ghiaccio si incurvano gelide sopra il velo bianco e la gemma azzurra."
   ],
   "hurt": [
    "Il tuo colpo spezza uno dei veli bianchi della Signora del Ghiaccio, graffiandole il fianco scoperto.",
@@ -9221,13 +9221,13 @@ export const ENEMY_EVENTS = {
    "Con un affondo rapido superi la sua aura gelida e ferisci il braccio pallido della Signora del Ghiaccio.",
    "Il tuo attacco sfiora la spalla nuda della Signora del Ghiaccio, facendo cadere alcune schegge di brina.",
    "Raggiungi la coscia scoperta oltre lo spacco della Signora del Ghiaccio, costringendola a indietreggiare.",
-   "Il tuo colpo strappa la veste bianca della Signora del Ghiaccio e riga di rosso la coscia pallida."
+   "La tua arma le fende il fianco sotto le catenelle di cristallo, macchiando di cremisi il velo bianco."
   ],
   "hurtCrit": [
    "Il tuo colpo micidiale colpisce l'impugnatura dello scettro di cristallo della Signora del Ghiaccio, strappandole un grido freddo.",
    "La tua arma attraversa lo scudo di brina e squarcia il fianco della Signora del Ghiaccio, macchiandone la pelle chiara.",
    "Un affondo implacabile colpisce la Signora del Ghiaccio al costato, facendole vacillare la corona di schegge di ghiaccio.",
-   "La sbatti contro il ghiaccio: le catenelle di cristallo si spezzano e il sangue scorre vivo sul ventre scoperto!"
+   "Le strappi la presa sullo scettro e la scaraventi sulle lastre gelate, spaccandole la cintura di cristalli."
   ],
   "dodge": [
    "La Signora del Ghiaccio ondeggia sui fianchi adornati da catenelle di cristallo, schivando con grazia sensuale il tuo colpo.",
@@ -9237,7 +9237,7 @@ export const ENEMY_EVENTS = {
    "Un'improvvisa barriera traslucida si forma attorno alla figura della Signora del Ghiaccio, bloccando il tuo colpo.",
    "Mentre il tuo sguardo indugia sulla scollatura vertiginosa della veste trasparente, la Signora del Ghiaccio scarta fuori portata.",
    "Sui suoi sandali di cristallo, la Signora del Ghiaccio scivola indietro sul ghiaccio vivo lasciandoti a vuoto.",
-   "La Signora del Ghiaccio scivola indietro sui sandali di cristallo e para la tua arma con l'asta dello scettro."
+   "La Signora del Ghiaccio si fa da parte col respiro calmo: il tuo fendente taglia solo il velo leggero."
   ],
   "atk": [
    "La Signora del Ghiaccio scaglia una salva di dardi congelanti dalla gemma dello scettro mentre ti distrae col suo portamento sinuoso.",
@@ -9247,7 +9247,7 @@ export const ENEMY_EVENTS = {
    "Dal grande cristallo azzurro dello scettro sfrecciano lame di ghiaccio verso la tua difesa con precisione spietata.",
    "Con alterigia fredda, la Signora del Ghiaccio ti sfiora con un soffio gelido prima di ferirti al fianco.",
    "La Signora del Ghiaccio scatena una pioggia di aculei traslucidi che scheggia le tue protezioni.",
-   "La Signora del Ghiaccio ti serra le dita gelide al polso e ti conficca una scheggia di brina nella costola."
+   "La mano gelida della Signora del Ghiaccio ti serra il polso ustionandoti la pelle fino alla carne viva."
   ],
   "crit": [
    "Incantato dalle curve svelate dal velo bianco trasparente, incassi in pieno un raggio congelante dallo scettro della Signora del Ghiaccio.",
@@ -9255,8 +9255,8 @@ export const ENEMY_EVENTS = {
    "Con una risata altera e sensuale, la Signora del Ghiaccio fa esplodere un pilastro di ghiaccio sotto i tuoi piedi.",
    "Distratto dalla pelle candida esposta dalla veste scollata della Signora del Ghiaccio, subisci un impatto congelante che ti spezza le difese.",
    "La Signora del Ghiaccio cala lo scettro runico sprigionando un giavellotto di cristallo che ti trafigge la spalla.",
-   "Ti inchioda al suolo con una stretta glaciale di gambe e braccia, poi ti squarcia il petto con lo scettro runico!",
-   "La gemma azzurra esplode in aghi di cristallo che sfondano la tua guardia e ti lacerano viso e torace!"
+   "Con una stretta glaciale ti inchioda la gola e spinge il cristallo azzurro dritto nel petto finché non crepa lo sterno.",
+   "Sotto la veste strappata di rosso, la Signora del Ghiaccio ti spacca il ginocchio con lo scettro lasciandoti rantolare."
   ],
   "whiff": [
    "Distogli lo sguardo dalle forme provocanti della Signora del Ghiaccio e pari con l'arma i suoi dardi congelanti.",
@@ -9266,7 +9266,7 @@ export const ENEMY_EVENTS = {
    "Con un balzo rapido mandi a vuoto l'incantesimo della Signora del Ghiaccio, che aggrotta la fronte irritata.",
    "Alzi la tua difesa giusto in tempo per respingere la scheggia di brina della Signora del Ghiaccio.",
    "Superi l'aura congelante con passo deciso, costringendo la Signora del Ghiaccio a sprecare il suo sortilegio.",
-   "La veste trasparente frusta l'aria mentre schivi i dardi congelanti della Signora del Ghiaccio per un pelo."
+   "Spezzi la morsa fredda della Signora del Ghiaccio colpendole duramente la spalla scoperta."
   ],
   "win": [
    "Lo scettro sormontato dal cristallo azzurro si infrange e la Signora del Ghiaccio crolla sul pavimento gelido tra i suoi veli.",
@@ -9275,7 +9275,7 @@ export const ENEMY_EVENTS = {
    "L'ultimo bagliore del grande cristallo sullo scettro si spegne mentre la Signora del Ghiaccio cade sconfitta.",
    "Le catenelle sui fianchi tintinnano un'ultima volta quando la Signora del Ghiaccio chiude per sempre gli occhi.",
    "Il santuario resta silenzioso intorno alle spoglie glaciali e senza vita della Signora del Ghiaccio.",
-   "La corona di ghiaccio si spezza: la Signora del Ghiaccio muore stesa tra i veli bianchi sporchi del suo sangue."
+   "Il sangue caldo della Signora del Ghiaccio allarga una macchia scura sotto il velo bianco sul pavimento gelato."
   ],
   "lose": [
    "La Signora del Ghiaccio posa un sandalo di cristallo sul tuo petto gelato e ti guarda morire con un sorriso altero.",
@@ -9283,7 +9283,7 @@ export const ENEMY_EVENTS = {
    "Un ultimo dardo dalla gemma dello scettro della Signora del Ghiaccio spezza la tua vita mentre resti prigioniero del gelo.",
    "Con grazia spietata, la Signora del Ghiaccio trasforma le tue ferite in ghiaccio vivo fino al tuo ultimo respiro.",
    "La tua arma sfugge dalle dita intirizzite mentre la Signora del Ghiaccio trionfa sul santuario inviolato.",
-   "La Signora del Ghiaccio ti preme il sandalo di cristallo sulla gola spezzata finché il tuo sangue non si congela."
+   "La Signora del Ghiaccio ti tiene la testa piegata all'indietro e lascia che il gelo ti spacchi i polmoni."
   ]
  },
  "e117": {
@@ -10973,7 +10973,7 @@ export const ENEMY_EVENTS = {
    "Le zampe leonine della Sfinge graffiano la sabbia mentre i suoi artigli affilati scattano fuori dalle guaine.",
    "Sotto il copricapo faraonico, la Sfinge piega le labbra socchiuse sul volto diafano in un sorriso ammaliante e letale.",
    "La Sfinge schiude le ali piumate a custodire i sacri confini e ti invita ad avvicinarti con grazia felina.",
-   "La Sfinge atterra con le ali d'aquila, i seni stretti nel corsetto d'oro e gli artigli sporchi di sabbia."
+   "Gli artigli da leonessa della Sfinge grattano la sabbia calda mentre la schiena chiara si tende allo scatto."
   ],
   "hurt": [
    "La tua arma graffia il fianco muscoloso da leonessa della Sfinge, strappandole un ringhio furioso.",
@@ -10981,13 +10981,13 @@ export const ENEMY_EVENTS = {
    "Superi la guardia degli artigli e il tuo affondo sfiora il corsetto d'oro della Sfinge, incidendole la spalla.",
    "Colpisci la zampa anteriore della Sfinge, costringendola a ritrarre gli artigli insanguinati.",
    "La tua arma raggiunge il petto della Sfinge appena sotto i monili ingioiellati, facendola sussultare.",
-   "La tua arma strappa una cinghia del corsetto d'oro e apre un taglio rosso sulla pelle chiara della Sfinge."
+   "Ferisci la zampa anteriore della Sfinge e strappi uno sbuffo di sabbia rossa attorno al suo ventre."
   ],
   "hurtCrit": [
    "Il tuo colpo travolge le ali spiegate della Sfinge e la scaraventa sulla sabbia con un ruggito spezzato!",
    "Un affondo micidiale supera le zampe leonine della Sfinge e incide profondamente il suo fianco regale!",
    "Con forza implacabile abbatti la tua arma sulla Sfinge, frantumando le gemme del suo pettorale d'oro!",
-   "Il tuo colpo squarcia il petto diafano della Sfinge e le spacca le piume dell'ala nel sangue."
+   "Le blocchi un'ala piegandola con forza all'indietro: un osso cede con uno schiocco mentre ruggisce di dolore."
   ],
   "dodge": [
    "La Sfinge dispiega un'ala piumata e ondeggia il busto sinuoso, lasciando che il tuo colpo fenda il vuoto.",
@@ -10997,7 +10997,7 @@ export const ENEMY_EVENTS = {
    "La Sfinge incrocia gli artigli davanti al corsetto succinto e devia il tuo affondo con un lampo di scintille.",
    "Con un sorriso seducente sul volto chiaro dagli occhi bistrati, la Sfinge fa scivolare il tuo colpo lungo le piume dell'ala.",
    "La Sfinge spicca un agile salto sopra la tua arma, sfiorandoti appena con il profumo caldo del suo corpo.",
-   "La Sfinge inarca il torso nudo tra il sudore e schiva il tuo colpo soffiandoti rabbia in faccia."
+   "La Sfinge si abbassa rapida nella sabbia, le piume dell'ala che ti frustano il volto deviando il colpo."
   ],
   "atk": [
    "La Sfinge ti abbaglia con lo sguardo ammaliante e il movimento del busto scoperto, poi ti lacera con gli artigli!",
@@ -11007,7 +11007,7 @@ export const ENEMY_EVENTS = {
    "La Sfinge si china verso di te mostrando la scollatura profonda tra i gioielli, distraendoti per sferrare una zampata improvvisa.",
    "Con ferocia regale, la Sfinge abbatte entrambe le zampe anteriori sulle tue protezioni.",
    "La coda della Sfinge ti frusta le gambe mentre gli artigli d'ambra trovano un varco nella tua guardia.",
-   "La Sfinge ti avvinghia col petto caldo, poi ti strappa la carne col pugno di artigli leonini."
+   "Una zampata leonina della Sfinge ti apre quattro solchi fondi dalla clavicola fino allo stomaco."
   ],
   "crit": [
    "La Sfinge ti irretisce con una posa sinuosa e provocante, poi ti balza addosso lacerandoti senza pietà!",
@@ -11015,8 +11015,8 @@ export const ENEMY_EVENTS = {
    "Con un ruggito misto a una risata sensuale, la Sfinge ti atterra e affonda gli artigli da leonessa oltre la tua difesa!",
    "La Sfinge sfrutta il tuo attimo di esitazione davanti al suo seno svelato nel corsetto d'oro per travolgerti in un assalto brutale!",
    "Un balzo prodigioso della Sfinge schianta la tua guardia sotto il peso congiunto di ali, artigli e furia divina!",
-   "La Sfinge ti sbatte a terra a peso morto, le cinghie d'oro strappate, e ti squarcia il ventre con gli artigli.",
-   "In una lotta sporca di sangue e sudore, la Sfinge ti stringe sul seno nudo e ti lacera la gola."
+   "La Sfinge ti schiaccia sotto il peso felino, ti ringhia a un palmo dalla bocca e ti strappa la carne della gola.",
+   "Un colpo d'artiglio ti squarcia il fianco mentre ti inchioda supino sulla sabbia bollente."
   ],
   "whiff": [
    "Resisti al fascino letale della Sfinge e respingi la sua zampata con la tua arma.",
@@ -11026,7 +11026,7 @@ export const ENEMY_EVENTS = {
    "Abbassi il busto quando la Sfinge ti salta sopra in un fruscio di piume e monili d'oro.",
    "Non cadi nella distrazione dello sguardo ammaliante della Sfinge e pari la sua zampata con freddezza.",
    "La Sfinge atterra pesantemente davanti a te dopo aver mancato il bersaglio con entrambi gli artigli.",
-   "Ti liberi dalla stretta della Sfinge e le sue unghie graffiano invano la tua guardia."
+   "Rotoli via sotto la zampa artigliata prima che la Sfinge ti schiacci la gabbia toracica."
   ],
   "win": [
    "La Sfinge ripiega le grandi ali piumate nella polvere, fissandoti incredula fino all'ultimo respiro.",
@@ -11035,7 +11035,7 @@ export const ENEMY_EVENTS = {
    "Le ali della Sfinge restano aperte e immobili sul confine sacro che non potrà più difendere.",
    "Hai domato l'enigma e la furia della Sfinge: i suoi occhi d'ambra si spengono nella luce del deserto.",
    "La Sfinge affonda le zampe nella sabbia un'ultima volta prima di cedere al silenzio eterno della piramide.",
-   "La Sfinge crolla col volto chiaro intriso di sangue e il corsetto d'oro spezzato sul petto."
+   "Le ali piumate si afflosciano sulla sabbia rossa e gli occhi d'ambra della Sfinge si spengono nel sangue."
   ],
   "lose": [
    "La Sfinge poggia una zampa artigliata sul tuo petto caduto, chinando il volto seducente su di te.",
@@ -11043,7 +11043,7 @@ export const ENEMY_EVENTS = {
    "La Sfinge dispiega le ali sopra il tuo corpo esanime, custode invitta dei sacri confini piramidali.",
    "Tra il luccichio del suo corsetto d'oro e il sangue sulla sabbia, la Sfinge decreta la tua fine.",
    "L'ultima visione è lo sguardo ammaliante e spietato della Sfinge che ti condanna al deserto.",
-   "La Sfinge ti schiaccia sotto il corpo caldo e leonino finché gli artigli non ti aprono il cuore."
+   "Inchiodato alla sabbia sotto la zampa da leonessa, vieni straziato senza tregua dalla Sfinge."
   ]
  },
  "e139": {
@@ -11613,7 +11613,7 @@ export const ENEMY_EVENTS = {
    "La pelle bronzea dell'Araldo delle Amazzoni risplende nel corsetto succinto d'oro e lapislazzuli dalla scollatura profonda.",
    "Con grazia marziale implacabile, l'Araldo delle Amazzoni fa roteare la lancia dorata e ti sfida a duello.",
    "L'Araldo delle Amazzoni tende le lunghe gambe atletiche in una posa di guerra seducente quanto mortale.",
-   "L'Araldo delle Amazzoni scrolla il caschetto scuro, stringe la lancia d'oro e mostra il corpo bronzeo tra i veli blu."
+   "L'Araldo delle Amazzoni pulisce il sangue secco dallo scudo solare e solleva il mento bronzato con disprezzo."
   ],
   "hurt": [
    "La tua arma supera lo scudo solare e ferisce la spalla bronzea dell'Araldo delle Amazzoni.",
@@ -11621,13 +11621,13 @@ export const ENEMY_EVENTS = {
    "Colpisci l'Araldo delle Amazzoni sugli schinieri d'oro, facendola arretrare di un passo sulla sabbia.",
    "Con un affondo preciso graffi la cintura d'oro dell'Araldo delle Amazzoni, scalfendo la sua grazia guerriera.",
    "La tua arma sfiora il petto dell'Araldo delle Amazzoni vicino al corsetto di lapislazzuli, costringendola sulla difensiva.",
-   "Il tuo colpo strappa il drappo di seta blu sui fianchi dell'Araldo delle Amazzoni e le graffia la pelle sudata."
+   "Un taglio rapido le apre il bicipite abbronzato e le schizza sangue sopra il bordo del drappo blu."
   ],
   "hurtCrit": [
    "Il tuo colpo travolge lo scudo solare e scaraventa indietro l'Araldo delle Amazzoni con un urlo fiero!",
    "Un affondo micidiale supera la lancia divina e incide il ventre nudo dell'Araldo delle Amazzoni!",
    "Con forza devastante pieghi la guardia dell'Araldo delle Amazzoni, facendole vacillare le ginocchia!",
-   "La tua arma fa saltare i legacci d'oro e squarcia il ventre nudo dell'Araldo delle Amazzoni nel sangue."
+   "Le afferri i capelli corti tirandole la testa indietro e le rifili una ginocchiata dritta nelle costole."
   ],
   "dodge": [
    "L'Araldo delle Amazzoni scarta con un giro sinuoso dei fianchi scoperti, lasciando passare a vuoto il tuo colpo.",
@@ -11637,7 +11637,7 @@ export const ENEMY_EVENTS = {
    "L'Araldo delle Amazzoni balza agilmente sopra la tua arma con una piroetta che esalta ogni linea del suo corpo.",
    "Una parata secca dell'asta dorata dell'Araldo delle Amazzoni neutralizza il tuo colpo sul nascere.",
    "Con un sorriso altero e ammaliante, l'Araldo delle Amazzoni si sottrae alla tua portata con passi leggeri.",
-   "L'Araldo delle Amazzoni ti stringe di fianco, i drappi blu strappati, e scivola via dalla tua arma."
+   "L'Araldo delle Amazzoni devia l'impatto sullo scudo solare e ti fa scivolare il colpo oltre il fianco."
   ],
   "atk": [
    "La lancia dorata dell'Araldo delle Amazzoni scatta veloce e ti ferisce oltre la guardia.",
@@ -11647,7 +11647,7 @@ export const ENEMY_EVENTS = {
    "L'Araldo delle Amazzoni si avvicina mostrando il seno nel corsetto succinto e affonda un colpo rapido al tuo braccio.",
    "Una stoccata fulminea dell'Araldo delle Amazzoni supera la tua guardia e ti brucia la spalla.",
    "Con impeto consacrato alle dee della guerra, l'Araldo delle Amazzoni ti costringe a incassare un duro colpo.",
-   "L'Araldo delle Amazzoni ti sbatte contro lo scudo solare col corpo teso e ti apre la carne con la lancia."
+   "Il bordo tagliente dello scudo solare ti colpisce la mandibola facendoti sputare sangue sulla sabbia."
   ],
   "crit": [
    "L'Araldo delle Amazzoni ti ipnotizza con la sua bellezza fiera e il ventre nudo teso nello slancio, poi ti trafigge in pieno petto!",
@@ -11655,8 +11655,8 @@ export const ENEMY_EVENTS = {
    "Con un salto acrobatico dai fianchi scoperti, l'Araldo delle Amazzoni abbatte la lancia su di te come un fulmine d'oro!",
    "L'Araldo delle Amazzoni ride trionfante, stringendoti tra lo scudo e la punta dorata fino a spezzare la tua difesa!",
    "La potenza delle divinità guerriere infiamma l'Araldo delle Amazzoni in un affondo che ti piega a terra!",
-   "In una stretta sporca di sudore e sangue, l'Araldo delle Amazzoni ti schianta lo scudo in faccia e ti fora il petto.",
-   "Col drappo blu lacero sui fianchi nudi, l'Araldo delle Amazzoni ti inchioda a terra e ti trapassa la gola."
+   "In corpo a corpo sudato e rovente, l'Araldo delle Amazzoni ti spacca la guancia con lo scudo e ti infilza il fianco.",
+   "Ti intrappola la testa contro la spalla con un braccio d'acciaio e ti martella i reni col calcio della lancia."
   ],
   "whiff": [
    "Non cedi al fascino del corsetto succinto e pari con fermezza la lancia dell'Araldo delle Amazzoni.",
@@ -11666,7 +11666,7 @@ export const ENEMY_EVENTS = {
    "Abbassi il busto con prontezza e lasci che la lancia dell'Araldo delle Amazzoni tagli l'aria sopra di te.",
    "Devi l'asta dorata dell'Araldo delle Amazzoni con la tua arma, vanificandone lo slancio.",
    "L'Araldo delle Amazzoni atterra leggera sui sandali dopo aver mancato il bersaglio.",
-   "Devi la lancia dell'Araldo delle Amazzoni e la spingi indietro prima che ti serri tra le gambe."
+   "Schiavi il colpo basso di lancia e le urti con forza la coscia scoperta facendola vacillare."
   ],
   "win": [
    "L'Araldo delle Amazzoni lascia cadere lo scudo solare e si accascia sulla sabbia con fierezza spezzata.",
@@ -11675,7 +11675,7 @@ export const ENEMY_EVENTS = {
    "Hai vinto la campionessa consacrata: l'Araldo delle Amazzoni chiude i fieri occhi d'oro per sempre.",
    "Il corsetto d'oro e lapislazzuli si solleva in un ultimo sospiro mentre l'Araldo delle Amazzoni cede.",
    "L'Araldo delle Amazzoni poggia il ginocchio nella polvere un'ultima volta e si abbandona alla sconfitta.",
-   "L'Araldo delle Amazzoni cade col petto ansante, la seta blu e l'oro intrisi del suo sangue."
+   "Il drappo blu intriso di sangue giace scomposto mentre l'Araldo delle Amazzoni muore bocconi nella polvere."
   ],
   "lose": [
    "L'Araldo delle Amazzoni posa un piede calzato dal sandalo sul tuo petto caduto, splendida e implacabile nella vittoria.",
@@ -11683,7 +11683,7 @@ export const ENEMY_EVENTS = {
    "Tra lo scintillio dell'oro e il calore della sua pelle bronzea, l'Araldo delle Amazzoni decreta la tua disfatta.",
    "La tua guardia cede al valore e al fascino guerriero dell'Araldo delle Amazzoni.",
    "L'ultimo bagliore prima del buio è lo sguardo fiero dell'Araldo delle Amazzoni sopra di te.",
-   "L'Araldo delle Amazzoni ti schiaccia sotto il ginocchio nudo e ti finisce con la lancia insanguinata."
+   "L'Araldo delle Amazzoni ti schiaccia il viso nella sabbia calda e ti pianta la lancia dorata tra le scapole."
   ]
  },
  "e147": {
@@ -11693,7 +11693,7 @@ export const ENEMY_EVENTS = {
    "Avvolta in veli neri trasparenti dall'alto spacco sui fianchi nudi, l'Alta Sacerdotessa delle Dune evoca un miraggio.",
    "La pelle scura dell'Alta Sacerdotessa delle Dune brilla nel corsetto cerimoniale d'oro ed ebano dalla scollatura profonda.",
    "Con un sorriso enigmatico e sensuale, l'Alta Sacerdotessa delle Dune solleva sul palmo una sfera d'oro lucente.",
-   "L'Alta Sacerdotessa delle Dune alza la sfera d'oro e apre i veli neri trasparenti sul corpo sudato e oleato."
+   "L'Alta Sacerdotessa delle Dune solleva la sfera d'oro tra i veli neri mentre la sabbia sibila sotto i piedi."
   ],
   "hurt": [
    "La tua arma fende i veli neri trasparenti dell'Alta Sacerdotessa delle Dune e le incide il braccio.",
@@ -11701,13 +11701,13 @@ export const ENEMY_EVENTS = {
    "Superi l'illusione e colpisci la spalla dell'Alta Sacerdotessa delle Dune, strappandole un sibilo.",
    "Con un affondo deciso urti lo scettro dell'Alta Sacerdotessa delle Dune e fai tremolare la sfera dorata sul suo palmo.",
    "La tua arma sfiora il petto dell'Alta Sacerdotessa delle Dune vicino al corsetto d'oro ed ebano, facendola arretrare.",
-   "Il tuo colpo squarcia i veli neri dell'Alta Sacerdotessa delle Dune e le rompe le catenelle d'oro sul fianco."
+   "Ferisci la pelle scura sotto le catenelle d'oro dell'Alta Sacerdotessa delle Dune, spezzandole la concentrazione."
   ],
   "hurtCrit": [
    "Il tuo colpo squarcia il miraggio protettivo e colpisce duramente l'Alta Sacerdotessa delle Dune al ventre!",
    "Un affondo micidiale fa inclinare la corona a cobra dell'Alta Sacerdotessa delle Dune e ne spezza l'incanto!",
    "Travolgi la sua aura arcana con la tua arma, scagliando l'Alta Sacerdotessa delle Dune sulle dune calde!",
-   "La tua arma spezza il miraggio e incide a sangue il ventre nudo dell'Alta Sacerdotessa delle Dune."
+   "Le spazzi via i piedi con uno sgambetto brutale e la schianti di faccia contro la pietra arroventata."
   ],
   "dodge": [
    "La tua arma attraversa soltanto un miraggio mentre l'Alta Sacerdotessa delle Dune ride poco più in là.",
@@ -11717,7 +11717,7 @@ export const ENEMY_EVENTS = {
    "Un lampo della sfera dorata disorienta i tuoi sensi e fa sfuggire l'Alta Sacerdotessa delle Dune.",
    "I veli neri trasparenti dell'Alta Sacerdotessa delle Dune svolazzano sulle lunghe gambe mentre lei evade l'affondo.",
    "Con uno sguardo ammaliante carico di kohl, l'Alta Sacerdotessa delle Dune svia la tua arma nel vuoto.",
-   "I miraggi ti sfalsano la mira mentre l'Alta Sacerdotessa delle Dune ti struscia accanto tra i veli strappati."
+   "L'Alta Sacerdotessa delle Dune ruota tra i veli scuri, lasciando che il tuo colpo tagli solo aria calda."
   ],
   "atk": [
    "L'Alta Sacerdotessa delle Dune recide la tua mente con un miraggio e ti colpisce con lo scettro dalla testa di cobra.",
@@ -11727,7 +11727,7 @@ export const ENEMY_EVENTS = {
    "Le visioni evocate dall'Alta Sacerdotessa delle Dune ti fanno vacillare, esponendoti al suo attacco.",
    "Lo scettro d'oro dell'Alta Sacerdotessa delle Dune cala sulla tua guardia con forza inaspettata.",
    "L'Alta Sacerdotessa delle Dune lancia sabbia rovente che taglia le tue protezioni al volto e al petto.",
-   "L'Alta Sacerdotessa delle Dune ti irretisce con un miraggio caldo, poi ti sbatte lo scettro d'ebano in faccia."
+   "La testa di cobra dello scettro d'oro ti colpisce secca sulla clavicola con uno scricchiolio doloroso."
   ],
   "crit": [
    "L'Alta Sacerdotessa delle Dune ti avvolge in un'allucinazione sensuale e letale, poi ti trafigge la mente senza pietà!",
@@ -11735,8 +11735,8 @@ export const ENEMY_EVENTS = {
    "Sedotto per un attimo dal suo corpo quasi svelato tra i veli, incassi il colpo devastante dell'Alta Sacerdotessa delle Dune!",
    "La corona a cobra brilla di magia oscura mentre l'Alta Sacerdotessa delle Dune ti piega in un tormento atroce!",
    "L'Alta Sacerdotessa delle Dune ride dolcemente mentre i suoi miraggi ti lacerano dall'interno!",
-   "Sotto un miraggio che ti annebbia i sensi, l'Alta Sacerdotessa delle Dune ti stringe sul corpo nudo e ti ustiona il petto.",
-   "I veli neri laceri e il sangue sul sudore non fermano l'Alta Sacerdotessa delle Dune, che ti spacca la mente col globo d'oro."
+   "Stordito dal miraggio che ti annebbia gli occhi, senti il suo fiato caldo sull'orecchio mentre ti spacca le costole con lo scettro.",
+   "L'Alta Sacerdotessa delle Dune ti blocca in ginocchio con una malìa e ti calpesta le dita col piede nudo."
   ],
   "whiff": [
    "Chiudi gli occhi ai miraggi dell'Alta Sacerdotessa delle Dune e pari lo scettro con la tua arma.",
@@ -11746,7 +11746,7 @@ export const ENEMY_EVENTS = {
    "Non ti lasci ammaliare dallo sguardo bistrato dell'Alta Sacerdotessa delle Dune e mandi a vuoto il suo colpo.",
    "Devi lo scettro d'oro dell'Alta Sacerdotessa delle Dune con un movimento rapido della tua arma.",
    "L'illusione dell'Alta Sacerdotessa delle Dune si dissolve contro la tua salda guardia.",
-   "Spezzi il miraggio dell'Alta Sacerdotessa delle Dune e pari secco lo scettro prima che ti afferri."
+   "Ti strappi via dall'incanto con uno schiaffo d'aria fredda e spezzi lo slancio del suo scettro."
   ],
   "win": [
    "La sfera d'oro si spegne e l'Alta Sacerdotessa delle Dune crolla tra i suoi veli neri strappati.",
@@ -11755,7 +11755,7 @@ export const ENEMY_EVENTS = {
    "Hai reciso gli incanti della veggente: l'Alta Sacerdotessa delle Dune chiude gli occhi bistrati di kohl.",
    "Lo scettro d'oro cade nella polvere accanto ai piedi nudi cinti da cavigliere d'oro dell'Alta Sacerdotessa delle Dune.",
    "Con un ultimo sospiro caldo come il vento del sud, l'Alta Sacerdotessa delle Dune si arrende alla morte.",
-   "L'Alta Sacerdotessa delle Dune crolla nei veli neri strappati, il corsetto d'oro ed ebano sporco di sangue."
+   "La sfera dorata rotola nella sabbia scura mentre l'Alta Sacerdotessa delle Dune spira stringendosi il ventre ferito."
   ],
   "lose": [
    "Perso nei miraggi dell'Alta Sacerdotessa delle Dune, cadi ai suoi piedi mentre lei sorride ammaliante.",
@@ -11763,7 +11763,7 @@ export const ENEMY_EVENTS = {
    "Avvolto dal profumo dei suoi veli e dalla luce dorata della sua sfera, ti arrendi all'Alta Sacerdotessa delle Dune.",
    "La tua volontà si spezza davanti allo sguardo ipnotico dell'Alta Sacerdotessa delle Dune.",
    "L'Alta Sacerdotessa delle Dune danza leggera sulle dune sopra il tuo corpo ormai sconfitto.",
-   "Accecato dai miraggi, crolli tra le gambe nude dell'Alta Sacerdotessa delle Dune mentre ti finisce con lo scettro."
+   "Immobile nel miraggio, senti l'Alta Sacerdotessa delle Dune recidere con calma la tua ultima vena."
   ]
  },
  "e148": {
@@ -13133,7 +13133,7 @@ export const ENEMY_EVENTS = {
    "Inarcando la schiena in posa seducente, la Strega delle Ossa lascia il ventre scoperto e i fianchi nudi con catene d'osso mentre impugna lo scettro vertebrale.",
    "Tra i lunghi capelli corvini e gli stivali alti di cuoio nero, la Strega delle Ossa accosta un teschio maledetto all'anca nuda e ti invita a farti avanti.",
    "La pelle lattea della Strega delle Ossa risplende nel buio mentre muove sinuosa le gambe scoperte preparandosi a tessere il suo maleficio.",
-   "Con il corsetto di costole bianche stretto sul seno pallido, la Strega delle Ossa avanza sugli stivali alti."
+   "La Strega delle Ossa batte il tacco sul selciato scuro e fa schioccare le dita fredde sul teschio maledetto."
   ],
   "hurt": [
    "Il tuo colpo lacera le cinghie di cuoio nero della Strega delle Ossa, strappandole un gemito stizzito tra le labbra scure.",
@@ -13141,13 +13141,13 @@ export const ENEMY_EVENTS = {
    "Con un affondo deciso colpisci lo scettro di vertebre della Strega delle Ossa e spezzi il ritmo della sua posa.",
    "L'impatto del tuo attacco graffia la spalla nuda della Strega delle Ossa, macchiando di cremisi la pelle d'avorio.",
    "Ignori il fascino provocante della Strega delle Ossa e colpisci il suo braccio, facendo tintinnare gli ornamenti d'osso.",
-   "Il tuo colpo strappa una cinghia di cuoio alla Strega delle Ossa, segnando di rosso la pelle nuda."
+   "Un colpo dritto le ferisce il fianco pallido sopra le catene d'osso, facendole uscire un sibilo velenoso."
   ],
   "hurtCrit": [
    "Un affondo micidiale spezza il corsetto di costole bianche della Strega delle Ossa, lasciandola ansimante e ferita.",
    "La tua arma colpisce in pieno la Strega delle Ossa, facendole cadere la coroncina d'ossa e sconvolgendole i capelli corvini.",
    "Il tuo colpo brutale frantuma il teschio maledetto stretto al fianco della Strega delle Ossa e la scaraventa indietro.",
-   "La tua arma spezza il corsetto di costole della Strega delle Ossa, esponendo il petto ansimante e ferito!"
+   "La afferri per il polso col bastone e la schianti di schiena: le perline d'osso scricchiolano sotto il colpo."
   ],
   "dodge": [
    "Con un movimento sinuoso dei fianchi nudi con catene d'osso, la Strega delle Ossa scivola via dal tuo colpo con riso languido.",
@@ -13157,7 +13157,7 @@ export const ENEMY_EVENTS = {
    "La Strega delle Ossa schiva il tuo attacco con passo elegante, lasciando fluttuare i lunghi capelli corvini vicino al tuo viso.",
    "Spostando il peso sull'anca ornata d'osso, la Strega delle Ossa rende vano il tuo colpo e ti lancia un'occhiata beffarda.",
    "Con agilità felina, la Strega delle Ossa si sottrae alla tua arma e si lecca le labbra scure socchiuse.",
-   "La Strega delle Ossa inarca la schiena nuda e sfugge alla tua arma con un riso roco."
+   "La Strega delle Ossa alza un ginocchio per pararti la traiettoria e scivola via dietro un riso beffardo."
   ],
   "atk": [
    "La Strega delle Ossa ti distrae con un passo provocante e una scollatura profonda prima di sferzarti con magie d'osso.",
@@ -13167,7 +13167,7 @@ export const ENEMY_EVENTS = {
    "Con le dita affusolate sul teschio vicino all'anca, la Strega delle Ossa sprigiona un raggio necrotico oltre la tua difesa.",
    "Un calcio agile degli stivali alti di cuoio nero della Strega delle Ossa ti colpisce al petto mentre ti distrai sulle sue curve.",
    "La Strega delle Ossa evoca un vortice di frammenti ossei che graffiano le tue braccia oltre la guardia.",
-   "La Strega delle Ossa ti artiglia la gola premendoti le cosce nude e le catene d'osso sul fianco."
+   "La Strega delle Ossa ti aggancia il polpaccio col tacco dello stivale e ti fa battere il mento a terra."
   ],
   "crit": [
    "Ammaliato per un istante dalla posa ad arco e dal ventre scoperto della Strega delle Ossa, abbassi la guardia e vieni trafitto dal maleficio.",
@@ -13175,8 +13175,8 @@ export const ENEMY_EVENTS = {
    "Con un sorriso crudele tra le labbra scure socchiuse, la Strega delle Ossa scatena il teschio maledetto spezzando la tua difesa.",
    "I lunghi capelli corvini ti sfiorano il volto mentre la Strega delle Ossa affonda la punta del bastone di vertebre nel tuo fianco.",
    "Una scarica di magia d'ossa ti devasta il petto mentre la Strega delle Ossa ride fiera esibendo le sue forme nel buio.",
-   "Sputando sangue dalle labbra scure, la Strega delle Ossa ti sbatte giù con uno stivale sul petto!",
-   "Il teschio maledetto della Strega delle Ossa ti sfonda il volto mentre ti afferra sudata per il collo!"
+   "Le dita pallide della Strega delle Ossa ti stringono la gola da dietro mentre il suo fiato gelido ti brucia il collo.",
+   "Ti spinge a terra bloccandoti il petto col tacco alto e lascia che il teschio maledetto ti succhi il sangue vivo."
   ],
   "whiff": [
    "Resisti alla lusinga del passo provocante della Strega delle Ossa e devii il suo raggio maledetto con la tua arma.",
@@ -13186,7 +13186,7 @@ export const ENEMY_EVENTS = {
    "Non cadi nell'inganno sensuale della Strega delle Ossa e spezzi il suo maleficio con un movimento netto della tua difesa.",
    "Abbassi la testa mentre il turbine di frammenti d'osso invocato dalla Strega delle Ossa passa oltre senza ferirti.",
    "La Strega delle Ossa lancia la sua maledizione troppo tardi e il teschio maledetto sibila a vuoto.",
-   "Devi il bastone di vertebre della Strega delle Ossa e strappi un lembo delle sue cinghie."
+   "Pari l'asta vertebrale e le sferri una spallata dura che la fa sbattere contro la parete nera."
   ],
   "win": [
    "La Strega delle Ossa crolla in ginocchio sugli stivali alti di cuoio mentre il suo corsetto di costole si spezza.",
@@ -13195,7 +13195,7 @@ export const ENEMY_EVENTS = {
    "Il bastone di vertebre e il teschio maledetto rotolano lontano dalle mani immobili della Strega delle Ossa.",
    "Sotto il tuo ultimo colpo, le catene d'osso tacciono sui fianchi della Strega delle Ossa che giace vinta nella polvere.",
    "La bellezza letale della Strega delle Ossa si spegne nel silenzio definitivo dopo la fine del suo ultimo maleficio.",
-   "La Strega delle Ossa crolla nuda e ferita sugli stivali, le curve pallide sporche di sangue e sudore."
+   "Gli stivali alti cedono insieme alle ossa del corsetto; la Strega delle Ossa muore con gli occhi sbarrati."
   ],
   "lose": [
    "Intorpidito dal fascino crudele della Strega delle Ossa, cadi ai piedi dei suoi stivali alti di cuoio senza più volontà.",
@@ -13203,7 +13203,7 @@ export const ENEMY_EVENTS = {
    "Tra le curve pallide e le catene d'osso tintinnanti, la Strega delle Ossa ti ruba l'ultimo respiro con un bacio gelido.",
    "Sotto lo sguardo languido e sprezzante della Strega delle Ossa, la tua arma ti cade di mano e il buio ti inghiotte.",
    "Incapace di resistere alla seduzione mortale della Strega delle Ossa, soccombi per sempre ai suoi piedi.",
-   "La Strega delle Ossa ti immobilizza sotto le cosce scoperte, strozzandoti tra risate e ossa spezzate."
+   "Mentre il sangue ti esce dal naso, la Strega delle Ossa ti schiaccia la bocca col palmo freddo e ride."
   ]
  },
  "e166": {
@@ -14413,7 +14413,7 @@ export const ENEMY_EVENTS = {
    "Valeska sfiora le sue labbra scarlatte con il pugnale a forma di rosa dorata, mentre catenelle d'oro le cingono i fianchi scoperti.",
    "Tra bagliori di seta scura emerge Valeska: la fascia dorata dallo spacco vertiginoso svela i fianchi scoperti a ogni suo movimento letale.",
    "La Dea della Passione Crudele solleva il mento con altera grazia, pronta a sedurre la tua mente prima di recidere la tua anima.",
-   "A piedi nudi sulle cavigliere d'oro, Valeska si sbottona la seta cremisi e lecca il pugnale avvelenato."
+   "A piedi nudi, Valeska lascia un'orma rossa di petali schiacciati e sfiora il taglio del pugnale col pollice."
   ],
   "hurt": [
    "Il tuo colpo spezza l'incanto di Valeska, aprendo un taglio sottile sulla pelle di porcellana vicino alla spalla.",
@@ -14421,13 +14421,13 @@ export const ENEMY_EVENTS = {
    "Con un affondo deciso raggiungi il fianco scoperto di Valeska, macchiando di rosso la sua seta dorata.",
    "Resisti al fascino velenoso di Valeska e il tuo colpo le graffia il braccio, deviando il suo pugnale di rosa.",
    "La tua arma colpisce l'orlo della fascia cremisi di Valeska, facendola arretrare a piedi nudi sulle cavigliere dorate.",
-   "Il tuo colpo taglia i lacci del corpetto di Valeska, rigando di sangue la sua pelle nuda."
+   "Un graffio profondo riga la spalla candida di Valeska, facendole balenare un lampo d'odio puro."
   ],
   "hurtCrit": [
    "Il tuo affondo squarcia la filigrana d'oro sul petto di Valeska, spezzando per un istante la sua posa ammaliante con un grido di furia!",
    "Un tuo colpo brutale colpisce in pieno la corona di spine di Valeska, facendola barcollare mentre il sangue riga la pelle nivea!",
    "La tua arma fende in profondità il ventre nudo di Valeska, strappandole un gemito strozzato tra rabbia e stupore!",
-   "La tua arma squarcia la filigrana dorata sul petto di Valeska, lasciandola ansimante e sporca di sangue!"
+   "Le torci il polso del pugnale finché le spine d'oro non le mordono la pelle e la sbatti in ginocchio."
   ],
   "dodge": [
    "Valeska inarca la schiena con grazia felina e scivola oltre il tuo colpo, lasciandoti solo il profumo della sua pelle.",
@@ -14437,7 +14437,7 @@ export const ENEMY_EVENTS = {
    "Lo sguardo ammaliante della Dea del Desiderio incrina la tua mira, facendo deviare il tuo attacco di un palmo.",
    "Valeska scarta di lato sollevando lo spacco vertiginoso della fascia di seta e vanifica il tuo affondo con eleganza crudele.",
    "Parando con l'elsa della rosa dorata, Valeska devia la tua arma e ti lancia una provocazione sussurrata.",
-   "Valeska danza scalza sulle cavigliere d'oro, schivando il colpo mentre il suo incanto ti offusca."
+   "Valeska ruota sui piedi nudi evitando l'affondo e ti pizzica la guancia con la punta della rosa."
   ],
   "atk": [
    "Valeska si avvicina ondeggiando con il corpetto profondamente scollato e ti graffia il petto con il pugnale di rosa dorata.",
@@ -14447,7 +14447,7 @@ export const ENEMY_EVENTS = {
    "Valeska scivola dentro la tua guardia e fa scorrere il filo della lama sul tuo fianco, bruciando la carne con tocco tossico.",
    "Un'onda di desiderio febbrile offusca i tuoi sensi mentre Valeska ti colpisce alla spalla con precisione spietata.",
    "Sfruttando la propria bellezza come esca mortale, Valeska ti trafigge la coscia prima che tu possa reagire.",
-   "Il desiderio stregato di Valeska ti blocca un istante mentre il suo pugnale ti taglia il petto."
+   "Un colpo basso della caviglia nuda di Valeska ti sbilancia mentre il pugnale ti apre il bicipite."
   ],
   "crit": [
    "Valeska ti attira a sé con sguardo ipnotico e affonda il pugnale di rosa dorata nel tuo petto, bruciandoti le vene col suo veleno letale!",
@@ -14455,8 +14455,8 @@ export const ENEMY_EVENTS = {
    "La Dea del Desiderio avvolge la tua mente di fiamme illusorie e ti squarcia la gola con un colpo di crudeltà divina!",
    "Valeska ti colpisce in un punto vitale mentre la sua mano ti sfiora il volto, lasciandoti stordito da estasi e agonia!",
    "Con una piroetta seducente e feroce, Valeska conficca la lama avvelenata sotto la tua guardia fino all'elsa!",
-   "Valeska ti tira a sé col corpo nudo e sudato, conficcandoti il pugnale avvelenato nel costato!",
-   "Accecato dal suo incanto sensuale, crolli mentre Valeska ti graffia la gola e ti spreme il fiato!"
+   "Sotto la sua malìa le senti i denti spezzarti il labbro fino al sangue mentre il pugnale ti scivola tra le costole.",
+   "Valeska ti trascina contro di sé per i capelli e ti affonda la rosa dorata nella carne scoperta della gola."
   ],
   "whiff": [
    "Chiudi gli occhi all'incanto di Valeska e alzi la tua guardia, facendo schioccare il suo pugnale a vuoto.",
@@ -14466,7 +14466,7 @@ export const ENEMY_EVENTS = {
    "Ignori lo sguardo ammaliante di Valeska e devii con la tua arma la punta della sua rosa avvelenata.",
    "Valeska calcola male la distanza nello scarto e la sua stoccata si perde a un soffio dalla tua armatura.",
    "Mantieni salda la tua guardia contro le lusinghe della Dea del Desiderio, costringendola a ritirare il colpo.",
-   "Spezzi la seduzione magica di Valeska e respingi la punta della rosa dorata con la tua arma."
+   "Scuoti via la vertigine del suo incanto e respingi la lama di Valeska con forza brutale."
   ],
   "win": [
    "Valeska cade in ginocchio tra lembi di seta cremisi, mentre la corona di spine d'oro rotola via dal suo capo immobile.",
@@ -14475,7 +14475,7 @@ export const ENEMY_EVENTS = {
    "Sconfitta dalla tua volontà indomita, Valeska chiude gli occhi mentre la sua bellezza divina si spegne nella polvere.",
    "Il corpetto di filigrana intriso di sangue non sostiene più il respiro della Dea del Desiderio, vinta sul campo.",
    "Valeska si abbatte al suolo in un ultimo fruscio di seta dorata, incapace di consumare un'altra anima.",
-   "Valeska cade sui piedi nudi con le cavigliere d'oro sporche di sangue, il corpetto lacero sul seno."
+   "Le cavigliere d'oro smettono di tintinnare: Valeska si accascia sputando sangue sul pugnale dorato."
   ],
   "lose": [
    "Il veleno di Valeska ti paralizza il cuore mentre la Dea si china su di te con un sorriso trionfante.",
@@ -14483,7 +14483,7 @@ export const ENEMY_EVENTS = {
    "Valeska ti sfiora la guancia con mano fredda mentre l'anima si spegne tra le spire del suo desiderio crudele.",
    "Stremato dalle ferite e dall'incanto, soccombi sotto lo sguardo vittorioso della Dea della Passione.",
    "L'ultima visione prima dell'oblio sono le labbra scarlatte di Valeska che reclamano il tuo ultimo respiro.",
-   "Valeska ti cavalca il petto agonizzante, premendo il pugnale nella ferita tra risate e veleno."
+   "Valeska ti preme il pollice sulla ferita alla gola guardandoti morire con labbra macchiate del tuo sangue."
   ]
  },
  "e182": {
@@ -14573,7 +14573,7 @@ export const ENEMY_EVENTS = {
    "Gli occhi verde smeraldo di Sylvaris ti fissano con intensità predatoria mentre il corsetto di cuoio scollato segue il suo respiro.",
    "Con un sorriso sicuro, Sylvaris scivola su un fianco scoprendo le lunghe gambe scolpite sotto la fascia succinta da cacciatrice.",
    "Una freccia dalla punta d'argento già incoccata vibra tra le dita di Sylvaris, pronta a non mancare mai il bersaglio.",
-   "Sylvaris tende l'arco d'oro mostrando le cosce nude sotto la fascia corta, gli occhi smeraldo freddi."
+   "Sylvaris sputa una goccia di sudore dall'angolo della bocca e tende la corda d'oro fino a farla vibrare."
   ],
   "hurt": [
    "Il tuo colpo spezza la concentrazione di Sylvaris e graffia il cuoio smeraldo della sua spalla.",
@@ -14581,13 +14581,13 @@ export const ENEMY_EVENTS = {
    "La tua arma sfiora l'arco d'oro e lascia un taglio sottile lungo il braccio abbronzato di Sylvaris.",
    "Con un affondo rapido sfiori i sandali intrecciati di Sylvaris, facendola arretrare con un guizzo delle trecce.",
    "Superi la distanza di tiro e il tuo colpo scuote la postura di Sylvaris, scompigliandole le trecce argentee.",
-   "La tua arma taglia il cuoio smeraldo sul fianco di Sylvaris, macchiando di sangue la pelle abbronzata."
+   "Il tuo colpo taglia un laccio dei sandali di Sylvaris e le lascia una ferita viva lungo il polpaccio."
   ],
   "hurtCrit": [
    "Il tuo colpo micidiale squarcia il corsetto di cuoio smeraldo di Sylvaris, strappandole un ruggito di cacciatrice ferita!",
    "Un tuo affondo brutale fende la coscia scolpita di Sylvaris, spezzando la sua agilità divina con un fiotto di sangue!",
    "La tua arma colpisce in pieno la tiara di corna dorate di Sylvaris, stordendo la Dea dei Boschi Stellati!",
-   "Un colpo brutale strappa il corsetto di Sylvaris, scaraventandola giù ferita tra le trecce d'argento!"
+   "Le afferri la corda dell'arco spezzandogliela contro la guancia e la inchiodi a terra torcendole le braccia."
   ],
   "dodge": [
    "Sylvaris balza all'indietro con agilità selvatica, inarcando il busto scollato mentre il tuo colpo fende il vuoto.",
@@ -14597,7 +14597,7 @@ export const ENEMY_EVENTS = {
    "Un salto elastico porta Sylvaris fuori portata mentre ti provoca con un lampo verde smeraldo negli occhi.",
    "Sylvaris devia il tuo colpo battendo con l'arco ricurvo d'oro e scivola via con grazia felina.",
    "La treccia biondo-argento sfiora la tua arma mentre Sylvaris svanisce oltre il raggio del tuo attacco.",
-   "Sylvaris balza di lato a gambe scoperte, schivando il tuo colpo con un ringhio selvaggio."
+   "Sylvaris balza all'indietro su una gamba sola, schivando il colpo senza perdere la mira feroce."
   ],
   "atk": [
    "Sylvaris tende l'arco fino al seno avvolto dal cuoio smeraldo e scocca una saetta d'argento che ti trafigge la spalla.",
@@ -14607,7 +14607,7 @@ export const ENEMY_EVENTS = {
    "La Dea Cacciatrice si sporge in avanti con la scollatura profonda e ti distrae per un attimo, poi ti ferisce con un calcio fulmineo.",
    "Sylvaris scocca in movimento con grazia seducente ma mortale, conficcando un dardo stellato nella tua gamba.",
    "Guidata dall'istinto infallibile, Sylvaris indirizza una freccia celeste nell'unico spiraglio della tua difesa.",
-   "Sylvaris ti aggancia la gamba con un calcio nudo e ti conficca una freccia nel braccio."
+   "Sylvaris ti carica a bruciapelo e ti rifila una spinta violenta che ti spacca le labbra contro i denti."
   ],
   "crit": [
    "Sylvaris tende l'arco dorato al massimo, esaltando la propria figura statuaria prima di trapassarti il torace con una saetta stellare!",
@@ -14615,8 +14615,8 @@ export const ENEMY_EVENTS = {
    "Gli occhi smeraldo di Sylvaris brillano mentre il suo dardo celeste ti colpisce al cuore, spezzando ogni difesa!",
    "Con una capriola acrobatica e seducente, la Dea della Caccia scocca a bruciapelo un colpo devastante nel tuo fianco!",
    "Nessun riparo regge: la freccia infallibile di Sylvaris esplode in luce stellare contro il tuo petto!",
-   "Sylvaris ti salta addosso sudata, ti sbatte giù e ti pianta una freccia d'argento nel petto!",
-   "Stringendoti tra le cosce toniche per sbilanciarti, Sylvaris ti frusta il volto con l'arco d'oro!"
+   "Dopo una lotta furibonda, Sylvaris ti aggancia il collo col braccio nudo e ti pianta una freccia nella spalla.",
+   "Ti abbatte con una spazzata secca alle caviglie e ti spacca il naso col legno dell'arco dorato."
   ],
   "whiff": [
    "Alzi la tua guardia appena in tempo e spezzi a mezz'aria la freccia d'argento scoccata da Sylvaris.",
@@ -14626,7 +14626,7 @@ export const ENEMY_EVENTS = {
    "Anticipi la mira infallibile di Sylvaris con uno scarto secco, costringendo la Dea a mordere il labbro.",
    "Una finta improvvisa confonde per un battito gli occhi smeraldo di Sylvaris, mandando a vuoto il suo tiro.",
    "Scivoli sotto la traiettoria della freccia stellata e costringi la cacciatrice a retrocedere.",
-   "Devi il dardo d'argento di Sylvaris con la tua arma e balzi addosso alla cacciatrice."
+   "Scivoli via sotto il fendente dell'arco e le blocchi il gomito fino a farle ringhiare di dolore."
   ],
   "win": [
    "L'arco ricurvo d'oro cade dalle mani di Sylvaris, che si accascia sul fianco senza più forza per tendere la corda.",
@@ -14635,7 +14635,7 @@ export const ENEMY_EVENTS = {
    "La tiara di corna di cervo scivola dal capo di Sylvaris mentre la cacciatrice diventa preda sconfitta.",
    "Senza più vigore nelle gambe scolpite, la Dea dei Boschi Stellati si abbatte immobile davanti a te.",
    "Una scia di polvere stellare si dissolve sul corpo vinto di Sylvaris, ponendo fine alla sua caccia.",
-   "Sylvaris giace supina col corsetto rotto e il sangue che le cola sulle curve abbronzate."
+   "Le trecce bionde si sporcano di terra e sangue mentre Sylvaris cede immobile accanto all'arco rotto."
   ],
   "lose": [
    "Una freccia d'argento di Sylvaris ti trafigge la gola mentre cadi al suolo sotto il suo sguardo implacabile.",
@@ -14643,7 +14643,7 @@ export const ENEMY_EVENTS = {
    "Senza più fiato nella tua difesa, incassi l'ultimo dardo celeste della Dea Cacciatrice e crolli nel buio.",
    "La punta d'argento di Sylvaris non ha fallito: il tuo sangue bagna la terra mentre la Dea abbassa l'arco.",
    "Vinto dalla mira divina di Sylvaris, chiudi gli occhi mentre le trecce biondo-argento scompaiono nella notte.",
-   "Sylvaris ti schiaccia il petto col ginocchio nudo e ti pianta l'ultima freccia in mezzo alla gola."
+   "Sylvaris ti strappa via il respiro col ginocchio sulle costole, poi ti finisce con una freccia in pieno occhio."
   ]
  },
  "e184": {
@@ -14813,7 +14813,7 @@ export const ENEMY_EVENTS = {
    "Con un gesto elegante del bastone lunare, Lunarys fa ondeggiare la gonna di velluto blu notte dal doppio spacco ardito sui fianchi scoperti.",
    "La pelle lattea di Lunarys risplende come perla mentre ti sfida con uno sguardo ipnotico e seducente.",
    "Illusioni argentee danzano attorno alle lunghe gambe di Lunarys, pronte ad accecare i tuoi occhi mortali.",
-   "Lunarys solleva la gonna di velluto blu notte dal doppio spacco, facendo brillare il corpetto scollato."
+   "Lo spacco di velluto blu si apre sul passo di Lunarys mentre le punte d'argento brillano gelide."
   ],
   "hurt": [
    "Il tuo colpo dissipa un velo illusorio e raggiunge il braccio pallido di Lunarys con un guizzo d'argento.",
@@ -14821,13 +14821,13 @@ export const ENEMY_EVENTS = {
    "Con un affondo deciso sorprendi Lunarys e graffi il suo fianco scoperto oltre la gonna di seta.",
    "La tua arma urta il bastone a falce di luna di Lunarys, facendola arretrare sui suoi alti sandali d'argento.",
    "Spezzando il sortilegio di luce, il tuo colpo sfiora la spalla candida della Dea della Luna.",
-   "Il tuo colpo lacera la gonna di velluto di Lunarys e le graffia a sangue l'anca nuda."
+   "Graffi la pelle pallida sul fianco di Lunarys, facendole uscire sangue scuro sotto la luce lunare."
   ],
   "hurtCrit": [
    "Il tuo affondo distrugge lo specchio lunare e squarcia il corpetto blu notte di Lunarys, macchiando d'oro e sangue la sua pelle lattea!",
    "Un tuo colpo micidiale colpisce in pieno il diadema a falce di luna, stordendo Lunarys tra schegge d'argento!",
    "La tua arma fende l'illusione e ferisce duramente il ventre cinto dalle catene stellari della Dea della Luna!",
-   "La tua arma squarcia il corpetto blu notte di Lunarys, macchiando di sangue la sua pelle lattea!"
+   "Le spezzi la guardia sullo scettro a falce e la schianti a terra con un colpo sordo sullo sterno."
   ],
   "dodge": [
    "Lunarys si dissolve in un miraggio argenteo mentre il tuo colpo attraversa solo il vuoto lucente.",
@@ -14837,7 +14837,7 @@ export const ENEMY_EVENTS = {
    "Tre copie illusorie della Dea della Luna ti confondono mentre la vera Lunarys ti sorride illesa alle spalle.",
    "Con passo danzante sui sandali d'argento, Lunarys scarta dal tuo attacco lasciando tintinnare le sue stelle.",
    "Il bastone lunare intercetta la tua arma e devia la forza del colpo in una spirale di polvere d'argento.",
-   "Lunarys ti abbaglia con un incanto lunare e scivola via esponendo le cosce pallide."
+   "Lunarys inclina le spalle all'indietro lasciando passare il colpo vicino al suo collo freddo."
   ],
   "atk": [
    "Lunarys ruota i fianchi scoperti in una danza ipnotica, poi ti scaglia contro una lama di luce lunare.",
@@ -14847,7 +14847,7 @@ export const ENEMY_EVENTS = {
    "Un'illusione della Dea ti coglie alle spalle mentre la vera Lunarys ti ferisce con un fendente lunare.",
    "Le catene stellari sul ventre di Lunarys scintillano prima che un'onda gelida d'argento ti colpisca al petto.",
    "Con grazia incantatrice, Lunarys ti sfiora la difesa e scarica una folgore pallida nel tuo fianco.",
-   "L'illusione sensuale di Lunarys ti ferma un istante mentre il suo bastone ti spacca la spalla."
+   "Un colpo tagliente del bastone lunare ti spacca l'orecchio e ti fa colare sangue lungo la mascella."
   ],
   "crit": [
    "Lunarys solleva il bastone a falce di luna e avvolge il campo in un'eclissi accecante, colpendoti al cuore nel buio totale!",
@@ -14855,8 +14855,8 @@ export const ENEMY_EVENTS = {
    "Un raggio concentrato di luna piena esplode dal diadema di Lunarys e ti squarcia la guardia con violenza gelida!",
    "Dieci lame illusorie d'argento guidate dalla Dea della Luna ti trafiggono simultaneamente da ogni lato!",
    "Con un sorriso enigmatico sulle labbra pallide, Lunarys spezza la tua difesa in una pioggia tagliente di cristalli lunari!",
-   "Lunarys ti attira col fascino lunare, ti butta a terra e ti pesta il petto coi sandali d'argento!",
-   "Sudata e furiosa, Lunarys ti squarcia il fianco col bastone a falce mentre i suoi occhi brillano!"
+   "Accecato dal suo incanto d'argento, subisci il tacco freddo sul tuo sterno sanguinante mentre ti spacca le costole.",
+   "Lunarys ti serra la gola con una mano gelida, sollevandoti il mento per poi abbatterti la falce sul petto."
   ],
   "whiff": [
    "Distogli lo sguardo dai riflessi seducenti di Lunarys e alzi la tua guardia deviando la sua folgore d'argento.",
@@ -14866,7 +14866,7 @@ export const ENEMY_EVENTS = {
    "Con un passo rapido eviti l'onda lunare che sfiora il terreno senza toccarti.",
    "Non cadi nell'inganno delle figure illusorie e devi la falce del bastone lontano dal tuo petto.",
    "Mantieni salda la guardia contro l'incanto di Lunarys, costringendo la Dea a retrocedere stupita.",
-   "Spezzi l'incanto seducente di Lunarys e devii la falce d'argento lontano dal tuo collo."
+   "Ti divincoli dal bagliore ipnotico di Lunarys e le spazzi via le gambe da sotto."
   ],
   "win": [
    "Il bastone a falce di luna scivola dalle dita di Lunarys e le sue illusioni si dissolvono in cenere d'argento.",
@@ -14875,7 +14875,7 @@ export const ENEMY_EVENTS = {
    "Con un ultimo sospiro argenteo, Lunarys chiude gli occhi e cade immobile davanti alla tua arma.",
    "Le catene stellari tintinnano un'ultima volta sul ventre immobile della Dea della Luna sconfitta.",
    "Ogni miraggio svanisce e Lunarys giace vinta nella quiete della notte eterna.",
-   "Lunarys giace immobile tra il velluto strappato e le catene stellari intrise del suo sangue chiaro."
+   "Il velluto blu notte si macchia di sangue scuro e Lunarys crolla spezzando il diadema d'argento."
   ],
   "lose": [
    "Accecato dallo splendore lunare di Lunarys, cadi in ginocchio mentre i suoi sortilegi spengono il tuo respiro.",
@@ -14883,7 +14883,7 @@ export const ENEMY_EVENTS = {
    "Un ultimo raggio gelido dal bastone a falce di luna ti spezza la guardia e ti condanna all'oblio argenteo.",
    "Vinto dal fascino letale e dalle magie della Dea della Luna, sprofondi in un sonno senza risveglio.",
    "Lunarys ti guarda dall'alto con gelida grazia prima che il buio dell'eclissi cali su di te.",
-   "Lunarys ti incanta lo sguardo e ti schiaccia la gola sotto la falce d'argento mentre muori."
+   "Lunarys ti solleva il volto col sandalo d'argento prima che una lama di luna ti recida la trachea."
   ]
  },
  "e187": {
@@ -15053,7 +15053,7 @@ export const ENEMY_EVENTS = {
    "Con sguardo verde necrotico carico di gelida seduzione, la Dea del Trapasso muove i fianchi scoperti cinti da catene di teschi.",
    "Morvath fa roteare la nera falce d'acciaio scoprendo il ventre tonico e le lunghe gambe sopra gli stivali corazzati dal tacco slanciato.",
    "Nessun legame terreno sopravvive al passo sinuoso di Morvath, venuta a recidere il filo della tua esistenza.",
-   "Morvath avanza col corpetto d'ossidiana stretto e la maglia strappata sulle cosce, la falce nera bassa."
+   "Morvath fa strisciare la lama curva della falce nera sulle pietre, lo sguardo verde fisso sulla tua giugulare."
   ],
   "hurt": [
    "Il tuo colpo spezza l'aura funerea di Morvath, incidendo la pelle candida lungo il braccio.",
@@ -15061,13 +15061,13 @@ export const ENEMY_EVENTS = {
    "La tua arma devia il manico della falce nera e colpisce il fianco scoperto della Dea della Morte.",
    "Sorprendi Morvath tra un movimento e l'altro, lasciando un taglio rosso sopra i suoi stivali corazzati.",
    "Il tuo colpo scalfisce le catene di teschi attorno alla vita di Morvath, costringendola ad arretrare.",
-   "Il tuo colpo lacera la gonna di maglia e cuoio di Morvath, segnando di rosso l'anca bianca."
+   "Il tuo colpo apre un taglio netto lungo la coscia pallida sopra lo stivale corazzato di Morvath."
   ],
   "hurtCrit": [
    "Il tuo colpo brutale sfonda il corpetto d'ossidiana e osso di Morvath, squarciando il suo petto d'alabastro in un grido d'oltretomba!",
    "Un tuo affondo micidiale raggiunge la corona di teschi in ferro nero di Morvath, facendola vacillare in una scia d'ombra!",
    "La tua arma fende in profondità il ventre nudo di Morvath, incrinando l'inflessibile freddezza della Dea!",
-   "La tua arma spezza il corpetto d'ossidiana di Morvath, lasciandola ansimare ferita a petto mezzo nudo!"
+   "Le afferri il manico della falce e le rifili una gomitata in pieno zigomo che le fa schizzare sangue scuro."
   ],
   "dodge": [
    "Morvath piega la schiena con flessuosità macabra e lascia che il tuo colpo tagli l'aria sopra il corpetto scollato.",
@@ -15077,7 +15077,7 @@ export const ENEMY_EVENTS = {
    "Morvath ruota sui fianchi scoperti lasciando tintinnare le catene di teschi mentre scivola fuori portata.",
    "Con eleganza funebre, la Dea della Morte si abbassa oltre la tua arma esponendo per un soffio la spalla d'alabastro.",
    "Una nuvola di polvere d'ossa si alza ai piedi di Morvath quando svanisce lateralmente al tuo attacco.",
-   "Morvath inarca i fianchi pallidi, schivando il colpo mentre le catene di teschi sbattono nude."
+   "Morvath ruota il fianco stretto dalle catene di teschi e lascia fischiare il tuo attacco a vuoto."
   ],
   "atk": [
    "Morvath avanza ondeggiando con passo sinuoso e ti squarcia il petto con un arco rapido della falce nera.",
@@ -15087,7 +15087,7 @@ export const ENEMY_EVENTS = {
    "Le catene di teschi sulla cintura di cuoio e maglia risuonano mentre Morvath affonda la punta nera oltre la tua guardia.",
    "Un miasma d'oblio avvolge la lama di Morvath quando taglia la tua difesa con precisione crudele.",
    "Con movimento seducente e spietato, la Dea della Morte ti aggancia la spalla con la curva della falce.",
-   "Morvath ti tira per la maglia e ti apre il fianco con un taglio rapido della falce."
+   "La lama nera della falce di Morvath ti aggancia il mento aprendoti una striscia rossa sulla gola."
   ],
   "crit": [
    "Morvath inarca la figura statuaria tra le catene di teschi e gli alti stivali corazzati, abbattendo la nera falce da carnefice dritto sul tuo collo!",
@@ -15095,8 +15095,8 @@ export const ENEMY_EVENTS = {
    "Con una piroetta letale, la Dea del Trapasso recide ogni tua difesa e ti condanna all'oblio con un fendente devastante!",
    "Morvath ti attira nel raggio della propria bellezza funerea e affonda l'acciaio nero fino a spezzarti il fiato!",
    "Un colpo circolare della falce di Morvath solleva sangue scuro e frantuma la tua armatura senza pietà!",
-   "Morvath ti sbatte a terra sudata e ti pianta uno stivale corazzato sulla gola sanguinante!",
-   "Con un sorriso crudele, Morvath ti squarcia il petto con la falce e ti strappa il fiato!"
+   "Morvath ti aggancia il collo con la curva della falce, ti tira brutalmente petto contro petto e ti spacca il fianco.",
+   "Un calcio spietato dello stivale corazzato ti manda in frantumi il ginocchio mentre il ferro ti squarcia la schiena."
   ],
   "whiff": [
    "Resisti al fascino macabro di Morvath e abbassi il capo mentre la falce nera sibila nel vuoto.",
@@ -15106,7 +15106,7 @@ export const ENEMY_EVENTS = {
    "Anticipi lo scatto della Dea del Trapasso e scivoli fuori dal raggio mortale della falce.",
    "Deviando il colpo con la tua arma, lasci che la lama nera di Morvath incida inutilmente il terreno.",
    "Mantieni salda la guardia davanti allo sguardo necrotico di Morvath, vanificando la sua mietitura.",
-   "Devi il manico della falce nera di Morvath e strappi le sue catene di teschi."
+   "Devi la falce nera lontano dalla gola e le sbatti la spalla contro il petto per guadagnare spazio."
   ],
   "win": [
    "La falce nera da carnefice cade al suolo mentre Morvath si accascia sul fianco senza più luce negli occhi verdi.",
@@ -15115,7 +15115,7 @@ export const ENEMY_EVENTS = {
    "Spezzato il corpetto d'ossidiana e osso, la mietitrice delle anime cade sconfitta dalla tua forza mortale.",
    "Le catene di teschi ammutoliscono sui fianchi inerti di Morvath mentre l'oblio reclama lei stessa.",
    "Morvath chiude gli occhi per l'ultima volta, incapace di recidere il filo della tua vita.",
-   "Morvath crolla sul fianco col corpetto rotto, il sangue scuro sparso sulla pelle d'alabastro nuda."
+   "Morvath crolla sul manico nero della falce, il volto d'alabastro solcato da sangue scuro."
   ],
   "lose": [
    "La falce da carnefice di Morvath recide l'ultimo tuo legame terreno mentre cadi ai piedi degli stivali neri.",
@@ -15123,7 +15123,7 @@ export const ENEMY_EVENTS = {
    "Morvath si china con posa sinuosa sul tuo corpo esanime, accogliendo la tua anima nell'oblio.",
    "Nessun respiro sopravvive al colpo finale di Morvath, che richiama la propria falce macchiata di rosso.",
    "Vinto dal fascino funereo di Morvath, sprofondi nel silenzio infinito della morte.",
-   "Morvath ti sovrasta con le cosce scoperte e ti recide la gola con la falce nera."
+   "Morvath appoggia lo stivale sul tuo petto spezzato e ti mozza l'ultimo respiro con un taglio netto."
   ]
  },
  "e190": {
