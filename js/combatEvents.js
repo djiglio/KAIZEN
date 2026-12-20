@@ -11772,62 +11772,62 @@ export const ENEMY_EVENTS = {
  },
  "e147": {
   "intro": [
-   "Occhi bistrati di kohl ti fissano sotto una corona d'oro a cobra: l'Alta Sacerdotessa delle Dune ti attende.",
+   "I veli neri scivolano lenti sulle spalle nude dell'Alta Sacerdotessa delle Dune: lo sguardo bistrato di kohl ti promette dolore e sottomissione.",
    "L'Alta Sacerdotessa delle Dune fa tintinnare le catenelle d'oro sul ventre nudo mentre solleva lo scettro antico.",
    "Avvolta in veli neri trasparenti dall'alto spacco sui fianchi nudi, l'Alta Sacerdotessa delle Dune evoca un miraggio.",
-   "La pelle scura dell'Alta Sacerdotessa delle Dune brilla nel corsetto cerimoniale d'oro ed ebano dalla scollatura profonda.",
+   "Con la pelle scura lucente di sudore e il corsetto d'oro ed ebano stretto sul seno, l'Alta Sacerdotessa delle Dune ti fissa come una preda già sua.",
    "Con un sorriso enigmatico e sensuale, l'Alta Sacerdotessa delle Dune solleva sul palmo una sfera d'oro lucente.",
    "L'Alta Sacerdotessa delle Dune solleva la sfera d'oro tra i veli neri mentre la sabbia sibila sotto i piedi."
   ],
   "hurt": [
-   "La tua arma fende i veli neri trasparenti dell'Alta Sacerdotessa delle Dune e le incide il braccio.",
-   "Il tuo colpo raggiunge il fianco dell'Alta Sacerdotessa delle Dune, spezzando alcune catenelle d'oro.",
+   "La tua lama squarcia i veli neri fino all'anca, lasciandole la pelle nuda esposta alla sabbia rovente mentre un lampo di paura le attraversa gli occhi.",
+   "Un fendente netto spezza le catenelle d'oro sul ventre nudo dell'Alta Sacerdotessa delle Dune, strappandole un sussulto strozzato.",
    "Superi l'illusione e colpisci la spalla dell'Alta Sacerdotessa delle Dune, strappandole un sibilo.",
    "Con un affondo deciso urti lo scettro dell'Alta Sacerdotessa delle Dune e fai tremolare la sfera dorata sul suo palmo.",
-   "La tua arma sfiora il petto dell'Alta Sacerdotessa delle Dune vicino al corsetto d'oro ed ebano, facendola arretrare.",
-   "Ferisci la pelle scura sotto le catenelle d'oro dell'Alta Sacerdotessa delle Dune, spezzandole la concentrazione.",
+   "Il colpo fa cedere i lacci laterali del corsetto d'ebano: l'Alta Sacerdotessa delle Dune arretra scoprendo il fianco nudo e ansimando di rabbia.",
+   "La schianti contro una colonna di pietra afferrandola per il polso: il petto scuro si alza affannato contro il tuo braccio mentre il suo controllo vacilla.",
    "La tua presa strappa di netto i veli neri e spezza le catenelle d'oro sul suo petto: lei ansima furiosa prima che tu la mandi a terra."
   ],
   "hurtCrit": [
-   "Il tuo colpo squarcia il miraggio protettivo e colpisce duramente l'Alta Sacerdotessa delle Dune al ventre!",
+   "Le strappi via i veli neri di dosso mandandola a terra seminuda nella sabbia: per un istante negli occhi dell'Alta Sacerdotessa delle Dune splende solo terrore!",
    "Un affondo micidiale fa inclinare la corona a cobra dell'Alta Sacerdotessa delle Dune e ne spezza l'incanto!",
-   "Travolgi la sua aura arcana con la tua arma, scagliando l'Alta Sacerdotessa delle Dune sulle dune calde!",
+   "La inchiodi al suolo con una leva spietata sulla spalla scoperta, schiacciandole il volto nella polvere finché il suo orgoglio non si incrina!",
    "Le spazzi via i piedi con uno sgambetto brutale e la schianti di faccia contro la pietra arroventata."
   ],
   "dodge": [
-   "La tua arma attraversa soltanto un miraggio mentre l'Alta Sacerdotessa delle Dune ride poco più in là.",
+   "L'Alta Sacerdotessa delle Dune si libera dalla tua presa lasciandoti solo un lembo di velo nero tra le dita, il fianco nudo che sfugge a un soffio.",
    "L'Alta Sacerdotessa delle Dune ondeggia i fianchi scoperti con grazia ipnotica e lascia passare a vuoto il tuo colpo.",
    "Le catenelle d'oro sul ventre nudo tintinnano mentre l'Alta Sacerdotessa delle Dune scivola via tra i veli.",
    "L'Alta Sacerdotessa delle Dune piega il busto mostrando la scollatura profonda, confondendoti la mira all'ultimo.",
    "Un lampo della sfera dorata disorienta i tuoi sensi e fa sfuggire l'Alta Sacerdotessa delle Dune.",
-   "I veli neri trasparenti dell'Alta Sacerdotessa delle Dune svolazzano sulle lunghe gambe mentre lei evade l'affondo.",
+   "Con un sussulto felino si inarca all'indietro tra i veli spalancati sulle cosce nude, ridendo sprezzante mentre il tuo colpo manca la carne.",
    "Con uno sguardo ammaliante carico di kohl, l'Alta Sacerdotessa delle Dune svia la tua arma nel vuoto.",
-   "L'Alta Sacerdotessa delle Dune ruota tra i veli scuri, lasciando che il tuo colpo tagli solo aria calda.",
+   "Scivola contro il tuo torace con il corpo caldo e sudato per spezzarti il ritmo, poi si stacca prima che tu possa chiudere la presa.",
    "L'Alta Sacerdotessa delle Dune ti lancia polvere speziata negli occhi e scivola via tra i veli neri ridendo a bassa voce."
   ],
   "atk": [
    "L'Alta Sacerdotessa delle Dune recide la tua mente con un miraggio e ti colpisce con lo scettro dalla testa di cobra.",
    "Mentre fissi le catenelle d'oro sul suo ventre nudo, l'Alta Sacerdotessa delle Dune scaglia un dardo di polvere.",
-   "Un flusso di energia dalla sfera luminosa dell'Alta Sacerdotessa delle Dune supera la tua difesa e ti ustiona.",
+   "Il calore del suo corpo quasi nudo ti soffoca nel corpo a corpo mentre l'Alta Sacerdotessa delle Dune ti serra la gola e ti spinge indietro.",
    "L'Alta Sacerdotessa delle Dune si accosta sinuosa tra i veli trasparenti e ti ferisce con un tocco arcano.",
    "Le visioni evocate dall'Alta Sacerdotessa delle Dune ti fanno vacillare, esponendoti al suo attacco.",
-   "Lo scettro d'oro dell'Alta Sacerdotessa delle Dune cala sulla tua guardia con forza inaspettata.",
-   "L'Alta Sacerdotessa delle Dune lancia sabbia rovente che taglia le tue protezioni al volto e al petto.",
+   "Con disprezzo gelido ti afferra la mascella costringendoti a fissarla negli occhi carichi di kohl, poi ti sferza il petto con lo scettro d'oro.",
+   "Ti blocca il braccio contro il proprio fianco scoperto e ti preme la testa di cobra dello scettro sotto il mento per assaporare la tua paura.",
    "La testa di cobra dello scettro d'oro ti colpisce secca sulla clavicola con uno scricchiolio doloroso.",
    "Mentre il miraggio ti stordisce, lei ti afferra brutalmente per l'inguine strappandoti un sussulto, poi ti colpisce la tempia con lo scettro."
   ],
   "crit": [
    "L'Alta Sacerdotessa delle Dune ti avvolge in un'allucinazione sensuale e letale, poi ti trafigge la mente senza pietà!",
-   "La sfera d'oro esplode in una tempesta psichica con cui l'Alta Sacerdotessa delle Dune annienta la tua guardia!",
+   "Il suo incanto ti paralizza mentre si china su di te tra i veli aperti, stringendoti il collo fino a farti tremare sotto il suo dominio assoluto!",
    "Sedotto per un attimo dal suo corpo quasi svelato tra i veli, incassi il colpo devastante dell'Alta Sacerdotessa delle Dune!",
-   "La corona a cobra brilla di magia oscura mentre l'Alta Sacerdotessa delle Dune ti piega in un tormento atroce!",
+   "Ti atterra con una spazzata secca e ti pianta il piede nudo sullo sterno, godendosi il tuo respiro rotto e il panico nei tuoi occhi prima di colpire!",
    "L'Alta Sacerdotessa delle Dune ride dolcemente mentre i suoi miraggi ti lacerano dall'interno!",
    "Stordito dal miraggio che ti annebbia gli occhi, senti il suo fiato caldo sull'orecchio mentre ti spacca le costole con lo scettro.",
    "L'Alta Sacerdotessa delle Dune ti blocca in ginocchio con una malìa e ti calpesta le dita col piede nudo.",
    "Ti piega in ginocchio con una leva al polso, incollando il corpo quasi nudo alla tua schiena mentre ti sussurra maledizioni roventi sull'orecchio."
   ],
   "whiff": [
-   "Chiudi gli occhi ai miraggi dell'Alta Sacerdotessa delle Dune e pari lo scettro con la tua arma.",
+   "Le blocchi il polso prima che lo scettro ti raggiunga, costringendo l'Alta Sacerdotessa delle Dune a indietreggiare con un fremito di rabbia.",
    "Resisti al richiamo delle sue forme tra i veli neri trasparenti e schivi il raggio della sfera dorata.",
    "La tua difesa regge salda all'onda mentale scatenata dall'Alta Sacerdotessa delle Dune.",
    "Scarti di lato appena prima che la luce della sfera d'oro dell'Alta Sacerdotessa delle Dune ti investa.",
@@ -11837,8 +11837,8 @@ export const ENEMY_EVENTS = {
    "Ti strappi via dall'incanto con uno schiaffo d'aria fredda e spezzi lo slancio del suo scettro."
   ],
   "win": [
-   "La sfera d'oro si spegne e l'Alta Sacerdotessa delle Dune crolla tra i suoi veli neri strappati.",
-   "Le catenelle d'oro restano immobili sul corpo esanime dell'Alta Sacerdotessa delle Dune.",
+   "I veli strappati e le catenelle d'oro spezzate lasciano l'Alta Sacerdotessa delle Dune seminuda e tremante nella sabbia, privata di ogni potere.",
+   "Senza più magia né arroganza, l'Alta Sacerdotessa delle Dune crolla ai tuoi piedi col corsetto squarciato e il terrore spento negli occhi.",
    "Svaniti i miraggi, l'Alta Sacerdotessa delle Dune china la corona a cobra nella sabbia per sempre.",
    "Hai reciso gli incanti della veggente: l'Alta Sacerdotessa delle Dune chiude gli occhi bistrati di kohl.",
    "Lo scettro d'oro cade nella polvere accanto ai piedi nudi cinti da cavigliere d'oro dell'Alta Sacerdotessa delle Dune.",
@@ -11850,7 +11850,7 @@ export const ENEMY_EVENTS = {
    "Perso nei miraggi dell'Alta Sacerdotessa delle Dune, cadi ai suoi piedi mentre lei sorride ammaliante.",
    "L'Alta Sacerdotessa delle Dune ti sfiora il volto con lo scettro mentre la tua mente sprofonda nella polvere.",
    "Avvolto dal profumo dei suoi veli e dalla luce dorata della sua sfera, ti arrendi all'Alta Sacerdotessa delle Dune.",
-   "La tua volontà si spezza davanti allo sguardo ipnotico dell'Alta Sacerdotessa delle Dune.",
+   "Paralizzato dal terrore e dalla sua volontà implacabile, crolli in ginocchio davanti al suo corpo svelato mentre lei ti tiene per il mento in pugno.",
    "L'Alta Sacerdotessa delle Dune danza leggera sulle dune sopra il tuo corpo ormai sconfitto.",
    "Immobile nel miraggio, senti l'Alta Sacerdotessa delle Dune recidere con calma la tua ultima vena.",
    "Ti costringe a terra tenendoti la testa stretta contro il proprio fianco nudo, accarezzandoti i capelli con disprezzo mentre ti spegne il respiro."
