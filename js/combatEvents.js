@@ -27,7 +27,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo brutale squarcia il collo del Lupo Grigio, tingendo di cremisi la sua folta pelliccia grigia.",
    "La tua arma frantuma la zampa anteriore del Lupo Grigio con uno schiocco secco che ne stronca l'agilità.",
    "Un affondo micidiale centra in pieno il petto del Lupo Grigio, lasciandolo ansimante in una pozza di sangue.",
-   "La tua arma sfonda il fianco del Lupo Grigio, macchiando di rosso vivo la zampa anteriore fasciata."
+   "La tua arma sfonda il fianco del Lupo Grigio, macchiando di rosso vivo la zampa anteriore fasciata.",
+   "Un colpo brutale spacca la mandibola al Lupo Grigio, lasciandola penzolare tra brandelli di lingua e denti spezzati!"
   ],
   "dodge": [
    "Il Lupo Grigio balza di lato tra i cespugli con agilità felina, lasciando che il tuo colpo fenda il vuoto.",
@@ -75,7 +76,8 @@ export const ENEMY_EVENTS = {
    "Un brivido percorre il corpo muscoloso del Lupo Grigio prima che il suo ringhio muoia in un silenzio definitivo.",
    "Con le zanne ancora scoperte, il Lupo Grigio si abbatte sul fianco senza più forza per rialzarsi.",
    "Sconfitto sul suo stesso territorio, il Lupo Grigio esala l'ultimo respiro lasciando il sottobosco silenzioso.",
-   "Col petto squarciato, il Lupo Grigio sputa sangue sulle foglie e spegne gli occhi rossi."
+   "Col petto squarciato, il Lupo Grigio sputa sangue sulle foglie e spegne gli occhi rossi.",
+   "Pianti il ginocchio sulla groppa irsuta del Lupo Grigio, gli afferri le fauci insanguinate e gli spezzi le vertebre del collo con uno schiocco secco sul muschio."
   ],
   "lose": [
    "Le forze ti abbandonano e il Lupo Grigio ti sovrasta, affondando le zanne mentre il bosco si fa nero.",
@@ -107,7 +109,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo devastante abbatte il Goblin Frugatore al suolo, spezzandogli il fiato e facendogli schizzare sangue verdastro.",
    "Colpisci la mano del Goblin Frugatore con violenza inaudita, spappolando le nocche attorno all'impugnatura arrugginita.",
    "La tua arma apre un profondo squarcio sul torace del Goblin Frugatore, riducendo i suoi stracci a brandelli.",
-   "La tua arma spacca il naso adunco del Goblin Frugatore, facendolo crollare in una pozza di sangue."
+   "La tua arma spacca il naso adunco del Goblin Frugatore, facendolo crollare in una pozza di sangue.",
+   "Un affondo fulmineo squarcia la guancia scarna del Goblin Frugatore, strappandogli via un orecchio e scoprendo le gengive tra i denti marci."
   ],
   "dodge": [
    "Il Goblin Frugatore si getta a terra rotolando tra i rifiuti e schiva il tuo colpo per puro istinto da sciacallo.",
@@ -155,7 +158,8 @@ export const ENEMY_EVENTS = {
    "Il Goblin Frugatore cerca di strisciare via ma crolla immobile sui suoi stessi stracci luridi.",
    "Un rantolo acuto sfugge dalle labbra del Goblin Frugatore prima che la sua testa ricada nella polvere.",
    "Sconfitto nella mischia, il Goblin Frugatore giace esanime accanto alla sua lama spezzata.",
-   "Il Goblin Frugatore muore nel proprio fango, le dita rattrappite sul sacco macchiato di sangue."
+   "Il Goblin Frugatore muore nel proprio fango, le dita rattrappite sul sacco macchiato di sangue.",
+   "Torci il polso al Goblin Frugatore fino a sentirne l'osso cedere, gli porti via il coltello dentellato e glielo pianti sotto il mento fino al manico, facendolo soffocare nel proprio sangue verdastro."
   ],
   "lose": [
    "Cadi in ginocchio esausto e il Goblin Frugatore ti si avventa sopra ridacchiando per finirti.",
@@ -187,7 +191,8 @@ export const ENEMY_EVENTS = {
    "La tua arma spacca in due il guscio chitinoso del Ragno Cacciatore con uno scricchiolio raccapricciante.",
    "Con un colpo folgorante recidi di netto due zampe al Ragno Cacciatore, che si contorce nell'icore.",
    "Il tuo affondo trapassa il capo del Ragno Cacciatore tra gli otto occhi, inondando il terreno di veleno.",
-   "Il tuo colpo spappola due occhi neri del Ragno Cacciatore e gli spezza una zanna velenosa."
+   "Il tuo colpo spappola due occhi neri del Ragno Cacciatore e gli spezza una zanna velenosa.",
+   "Schianti un colpo devastante sul Ragno Cacciatore, sfondandogli l'addome gonfio tra spruzzi di veleno verde e viscere dalle fenditure della chitina!"
   ],
   "dodge": [
    "Il Ragno Cacciatore scatta di lato su otto zampe velocissime, lasciando il tuo colpo a schiantarsi sul tronco.",
@@ -235,7 +240,8 @@ export const ENEMY_EVENTS = {
    "Il Ragno Cacciatore si accascia in una pozza di icore e veleno verde, ormai ridotto a un guscio vuoto.",
    "Dopo un fremito violento delle setole, il Ragno Cacciatore cessa di muoversi tra le radici spezzate.",
    "La carcassa del Ragno Cacciatore rimane impigliata nella sua stessa ragnatela, vinta per sempre.",
-   "Con il carapace sfondato, il Ragno Cacciatore si accartoccia nell'icore verde e cessa di tremare."
+   "Con il carapace sfondato, il Ragno Cacciatore si accartoccia nell'icore verde e cessa di tremare.",
+   "Con tutta la furia dello stivale sfondi il cefalotorace del Ragno Cacciatore, riducendo gli otto occhi neri e le zanne in una poltiglia fumante di icore e veleno."
   ],
   "lose": [
    "Il veleno del Ragno Cacciatore ti paralizza gli arti mentre l'ombra delle sue otto zampe ti copre la vista.",
@@ -267,7 +273,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo micidiale si abbatte sul cranio del Cinghiale Selvatico, spezzando una delle sue zanne d'avorio.",
    "Con forza tremenda squarci il ventre del Cinghiale Selvatico, facendo stramazzare la bestia nel fango.",
    "La tua arma penetra in profondità dietro la spalla del Cinghiale Selvatico, raggiungendogli il cuore furioso.",
-   "La tua arma si pianta fino in fondo nella gola tozza del Cinghiale Selvatico, strappando un rantolo."
+   "La tua arma si pianta fino in fondo nella gola tozza del Cinghiale Selvatico, strappando un rantolo.",
+   "Senza esitare, cacci la tua arma nel grugno piatto del Cinghiale Selvatico fino alle cavità nasali, spaccandogli il setto tra sbuffi di sangue scuro!"
   ],
   "dodge": [
    "La pelle spessa e fangosa del Cinghiale Selvatico fa scivolare via il tuo colpo senza quasi scalfirlo.",
@@ -315,7 +322,8 @@ export const ENEMY_EVENTS = {
    "Le zampe del Cinghiale Selvatico cedono sotto il peso dei suoi muscoli e la furia si placa nella morte.",
    "Il Cinghiale Selvatico scivola sulle sue stesse tracce di sangue, restando esanime ai piedi degli alberi.",
    "Sfiancato dai tuoi colpi, il Cinghiale Selvatico chiude gli occhi piccoli e cessa ogni movimento.",
-   "Il Cinghiale Selvatico vomita sangue nel fango e crolla pesante sugli zoccoli immobili."
+   "Il Cinghiale Selvatico vomita sangue nel fango e crolla pesante sugli zoccoli immobili.",
+   "Blocchi la carica finale e abbatti la tua arma sul Cinghiale Selvatico tra gli occhi piccoli, spaccandogli il cranio spesso in due metà tra le setole infangate."
   ],
   "lose": [
    "Travolto dall'ennesima carica, vieni scagliato a terra mentre il Cinghiale Selvatico finisce l'opera.",
@@ -347,7 +355,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo spacca il legno dello scudo cerchiato e travolge il petto del Bandito Disperato con forza brutale.",
    "La tua arma lacera il volto sfregiato del Bandito Disperato, lasciandolo stordito e coperto di sangue.",
    "Un affondo impeccabile trafigge la spalla del Bandito Disperato attraverso il cuoio logoro.",
-   "La tua arma spezza il legno dello scudo e spacca la spalla del Bandito Disperato."
+   "La tua arma spezza il legno dello scudo e spacca la spalla del Bandito Disperato.",
+   "Un urto devastante sfonda il costato al Bandito Disperato sotto il corpetto di cuoio, strappandogli un rigurgito di bile e sangue."
   ],
   "dodge": [
    "Il Bandito Disperato solleva lo scudo di legno cerchiato in ferro, deviando il tuo colpo con un tonfo sordo.",
@@ -395,7 +404,8 @@ export const ENEMY_EVENTS = {
    "Con il corpetto di cuoio intriso di sangue, il Bandito Disperato esala un ultimo sospiro e cessa di lottare.",
    "Avvolto nel suo cappuccio scuro e lacero, il Bandito Disperato giace immobile al margine della strada.",
    "La fame e la disperazione del Bandito Disperato trovano infine silenzio nella polvere.",
-   "Il Bandito Disperato affoga nel proprio sangue, il cappuccio scuro calato sul volto sfregiato."
+   "Il Bandito Disperato affoga nel proprio sangue, il cappuccio scuro calato sul volto sfregiato.",
+   "Schianti il suo stesso scudo cerchiato contro la gola al Bandito Disperato, frantumandogli la laringe prima di spaccargli la nuca sul sentiero con un colpo secco del tallone."
   ],
   "lose": [
    "Cadi stremato sulla strada e il Bandito Disperato ti sovrasta con la lama alzata per il colpo di grazia.",
@@ -427,7 +437,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo spietato squarcia il nucleo di radici dello Spirito del Muschio, liberando un gemito ultraterreno.",
    "La tua arma tronca di netto il braccio nodoso dello Spirito del Muschio tra schianti di legno secco.",
    "Un affondo devastante colpisce tra gli occhi azzurri dello Spirito del Muschio, frantumando la corteccia del capo.",
-   "La tua arma spacca il cranio nodoso tra gli occhi azzurri dello Spirito del Muschio."
+   "La tua arma spacca il cranio nodoso tra gli occhi azzurri dello Spirito del Muschio.",
+   "Sventri con brutalità il torace di corteccia marcia dello Spirito del Muschio, strappando fasci di rovi grondanti linfa nerastra e putrida!"
   ],
   "dodge": [
    "I rovi intrecciati dello Spirito del Muschio si flettono all'impatto, assorbendo il tuo colpo senza danno.",
@@ -475,7 +486,8 @@ export const ENEMY_EVENTS = {
    "Privo della forza che lo animava, lo Spirito del Muschio si affloscia come semplice legname marcio.",
    "Le radici dello Spirito del Muschio rilasciano la presa sulla terra e restano immobili tra le foglie.",
    "Con un ultimo scricchiolio secco, lo Spirito del Muschio si dissolve in muschio morto e schegge.",
-   "Tra schianti di legno morto, lo Spirito del Muschio crolla in un mucchio di spine inerti."
+   "Tra schianti di legno morto, lo Spirito del Muschio crolla in un mucchio di spine inerti.",
+   "Afferri per i rovi del capo lo Spirito del Muschio, gli sviti di forza la testa di corteccia dal tronco e ne frantumi sotto lo stivale le orbite cave ancora crepitanti di luce azzurra."
   ],
   "lose": [
    "Avvinghiato dalle radici secolari dello Spirito del Muschio, senti il respiro spegnersi nella stretta.",
@@ -594,7 +606,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo tremendo lacera così a fondo il Troll Piccolo che la sua carne rigenerante fatica a rimarginarsi.",
    "La tua arma fracassa la mascella zannuta del Troll Piccolo, facendolo crollare in ginocchio con un ululato.",
    "Un affondo micidiale trapassa il ventre del Troll Piccolo, lasciando una ferita fumante nella pelle verde.",
-   "La tua arma si affonda così a fondo nel Troll Piccolo che la carne non riesce a richiudersi."
+   "La tua arma si affonda così a fondo nel Troll Piccolo che la carne non riesce a richiudersi.",
+   "Anticipi la carica goffa e colpisci il Troll Piccolo in piena orbita sinistra, spappolandogli l'occhio giallo prima che la carne verrucosa possa richiudersi!"
   ],
   "dodge": [
    "Il Troll Piccolo interpone il legno nodoso della clava chiodata, deviando il tuo colpo con un tonfo secco.",
@@ -642,7 +655,8 @@ export const ENEMY_EVENTS = {
    "Il Troll Piccolo tenta un ultimo ruggito ma le sue gambe cedono, lasciandolo esanime tra le foglie.",
    "Le ferite mortali hanno la meglio sulla natura del Troll Piccolo, che muore in un lago di sangue scuro.",
    "Con gli occhi gialli spenti e i piedi artigliati immobili, il Troll Piccolo non rappresenta più alcuna minaccia.",
-   "Il Troll Piccolo crolla sul mantello lacero, incapace di rimarginare lo squarcio mortale."
+   "Il Troll Piccolo crolla sul mantello lacero, incapace di rimarginare lo squarcio mortale.",
+   "Neutralizzi la presa goffa, rovesci indietro la clava chiodata del Troll Piccolo e gliela schianti a due mani sul cranio, conficcandogli gli spuntoni di ferro fino in fondo al cervello."
   ],
   "lose": [
    "Ogni tua ferita al Troll Piccolo sembra svanire mentre la sua clava chiodata ti abbatte al suolo.",
@@ -674,7 +688,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo devastante spacca il teschio di cervo in cima al bastone del Druido Corrotto, travolgendolo.",
    "La tua arma travolge la guardia del Druido Corrotto e incrina il suo bastone nodoso aprendogli il petto.",
    "Un affondo letale spezza il ritmo del rituale e trafigge il cuore corrotto del Druido Corrotto.",
-   "La tua arma spezza il bastone nodoso e apre il petto pallido del Druido Corrotto."
+   "La tua arma spezza il bastone nodoso e apre il petto pallido del Druido Corrotto.",
+   "Maciulli la mano ossuta del Druido Corrotto mentre incanala il sortilegio, facendogli esplodere sulle dita spezzate la sua stessa linfa ustionante!"
   ],
   "dodge": [
    "Il Druido Corrotto interpone il bastone di legno contorto, deviando il tuo colpo con le corna del teschio.",
@@ -722,7 +737,8 @@ export const ENEMY_EVENTS = {
    "Sconfitto dal suo stesso potere corrotto, il Druido Corrotto giace esanime sul tappeto di muschio.",
    "Un ultimo sussurro blasfemo muore sulle labbra pallide del Druido Corrotto prima del silenzio.",
    "I talismani d'osso tacciono per sempre sul petto ormai fermo del Druido Corrotto.",
-   "Il sangue scuro sporca la barba grigia mentre il Druido Corrotto si accascia morto."
+   "Il sangue scuro sporca la barba grigia mentre il Druido Corrotto si accascia morto.",
+   "Spezzi in due il bastone nodoso del Druido Corrotto e gli conficchi il moncone scheggiato nella gola attraverso la barba grigia, inchiodandogli la nuca al muschio."
   ],
   "lose": [
    "Il veleno del Druido Corrotto ti scorre nelle vene mentre cadi in ginocchio davanti al suo sguardo freddo.",
@@ -754,7 +770,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo micidiale squarcia la gola dell'Orso Bruno, soffocando il suo ruggito in un fiotto scarlatto.",
    "La tua arma penetra in profondità nel fianco dell'Orso Bruno, facendo vacillare l'intero colosso.",
    "Con forza straordinaria fratturi la zampa anteriore dell'Orso Bruno, strappandogli un urlo straziante.",
-   "Il tuo colpo squarcia l'amuleto di pietra e apre la gola dell'Orso Bruno."
+   "Il tuo colpo squarcia l'amuleto di pietra e apre la gola dell'Orso Bruno.",
+   "L'Orso Bruno incassa in pieno muso un urto devastante che gli spacca le cartilagini nasali e lo acceca in una maschera cremisi."
   ],
   "dodge": [
    "La massa di muscoli e pelliccia folta dell'Orso Bruno assorbe l'impatto del tuo colpo senza che la bestia arretri.",
@@ -802,7 +819,8 @@ export const ENEMY_EVENTS = {
    "Il ruggito dell'Orso Bruno si spegne in un rantolo sordo mentre la vita abbandona il suo corpo immane.",
    "Abbattuto nonostante la stazza titanica, l'Orso Bruno giace esanime come una montagna silenziosa.",
    "Gli artigli simili a ferro dell'Orso Bruno si rilassano definitivamente nella terra umida.",
-   "L'Orso Bruno vomita sangue nero sul terreno e crolla immobile come un masso."
+   "L'Orso Bruno vomita sangue nero sul terreno e crolla immobile come un masso.",
+   "Mentre spalanca le fauci per l'ultimo ruggito, cacci la tua arma in bocca all'Orso Bruno, sfondandogli il palato fino a spappolargli il cervello dall'interno."
   ],
   "lose": [
    "La tua difesa si frantuma sotto gli urti dell'Orso Bruno, che ti sovrasta con un ruggito vittorioso.",
@@ -834,7 +852,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo fulmineo squarcia la mezza maschera del Ladro della Foresta e gli apre il volto in un fiotto di sangue.",
    "La tua arma trapassa la tunica verde del Ladro della Foresta, facendogli quasi sfuggire il pugnale.",
    "Un affondo impeccabile spezza l'agilità del Ladro della Foresta, colpendolo in pieno petto durante l'agguato.",
-   "La tua arma spacca la mezza maschera di cuoio, aprendo il volto del Ladro della Foresta."
+   "La tua arma spacca la mezza maschera di cuoio, aprendo il volto del Ladro della Foresta.",
+   "Sfondi con violenza lo spallaccio di bronzo del Ladro della Foresta, conficcandogli il metallo spezzato dentro la clavicola frantumata!"
   ],
   "dodge": [
    "Il Ladro della Foresta interpone la lama del suo pugnale e devia il tuo colpo con un tintinnio secco.",
@@ -882,7 +901,8 @@ export const ENEMY_EVENTS = {
    "L'agguato fallisce definitivamente: il Ladro della Foresta giace immobile tra quegli stessi rovi che lo celavano.",
    "Con un ultimo scatto vano delle dita, il Ladro della Foresta rimane esanime sui suoi stivali silenziosi.",
    "Sconfitto in campo aperto, il Ladro della Foresta non colpirà mai più alcun viandante alle spalle.",
-   "Il Ladro della Foresta crolla muto sul proprio sangue, i due pugnali di scorta ancora al fianco."
+   "Il Ladro della Foresta crolla muto sul proprio sangue, i due pugnali di scorta ancora al fianco.",
+   "Estrai uno dei pugnali di scorta dalla cintura del Ladro della Foresta e glielo conficchi senza pietà nell'orbita dell'occhio verde fino a sfondargli il cranio."
   ],
   "lose": [
    "Un colpo silenzioso alle spalle ti spezza le ginocchia mentre il Ladro della Foresta svanisce sopra di te.",
@@ -914,7 +934,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo tremendo frantuma la mascella slogata dello Spirito Urlante, troncandogli l'urlo in gola.",
    "La tua arma trapassa il petto dello Spirito Urlante liberando una raffica di nebbia gelida e grida strozzate.",
    "Un affondo micidiale recide il braccio scheletrico dello Spirito Urlante, che si contorce nell'aria gelida.",
-   "La tua arma sfonda il petto scarno dello Spirito Urlante e gli tronca l'urlo in gola."
+   "La tua arma sfonda il petto scarno dello Spirito Urlante e gli tronca l'urlo in gola.",
+   "Fai esplodere le orbite spettrali dello Spirito Urlante con un urto secco, crepandone il cranio incorporeo tra scintille di cenere gelida e brandelli di sudario!"
   ],
   "dodge": [
    "Lo Spirito Urlante scivola lateralmente avvolto nei suoi sudari laceri, lasciando che il tuo colpo fenda il vuoto.",
@@ -962,7 +983,8 @@ export const ENEMY_EVENTS = {
    "Le mani scheletriche ricadono inerti e la pace torna finalmente intorno allo Spirito Urlante sconfitto.",
    "Un ultimo stridio esile vibra nell'aria prima che lo Spirito Urlante sprofondi nel silenzio eterno.",
    "Vinto dal tuo coraggio, lo Spirito Urlante si dissolve infine nel vuoto della foresta.",
-   "I sudari si afflosciano vuoti mentre gli occhi azzurri dello Spirito Urlante si spengono."
+   "I sudari si afflosciano vuoti mentre gli occhi azzurri dello Spirito Urlante si spengono.",
+   "Afferri a due mani il cranio etereo allo Spirito Urlante e glielo schianti sul ginocchio alzato, mandando in frantumi la mascella slogata in una nube di cenere muta."
   ],
   "lose": [
    "L'urlo incessante dello Spirito Urlante ti spezza la mente mentre cadi a terra con le mani sulle orecchie.",
@@ -994,7 +1016,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo micidiale sfonda il cuoio bollito borchiato sul petto del Goblin Capo, facendolo arretrare vomitando sangue.",
    "La tua arma squarcia la spalla del Goblin Capo con violenza inaudita, quasi strappandogli il braccio dell'ascia.",
    "Un affondo devastante colpisce la gola scoperta del Goblin Capo sopra la corazza, spezzandone l'arroganza.",
-   "La tua arma sfonda le borchie sul petto del Goblin Capo facendogli sputare sangue scuro."
+   "La tua arma sfonda le borchie sul petto del Goblin Capo facendogli sputare sangue scuro.",
+   "Cali a piombo sulla rotula scoperta del Goblin Capo con la tua arma, spaccandola in frammenti d'osso e facendolo crollare con un urlo rauco."
   ],
   "dodge": [
    "Le borchie di ferro sul cuoio bollito del Goblin Capo deviano il tuo colpo con una pioggia di scintille.",
@@ -1042,7 +1065,8 @@ export const ENEMY_EVENTS = {
    "Senza più forza nelle braccia larghe, il Goblin Capo cade riverso tra gli arbusti del bosco.",
    "Le cicatrici sul volto verde del Goblin Capo restano immobili per sempre sotto il peso della sconfitta.",
    "Abbattuto il loro capo tirannico, il Goblin Capo giace esanime accanto alla sua ascia scheggiata.",
-   "Il Goblin Capo stramazza morto sui propri trofei d'osso, la corazza spaccata dal sangue."
+   "Il Goblin Capo stramazza morto sui propri trofei d'osso, la corazza spaccata dal sangue.",
+   "Dopo avergli spezzato l'equilibrio, volti contro il Goblin Capo la sua stessa ascia da battaglia intaccata e gli stacchi di netto la testa dalle spalle larghe, facendola rotolare tra i trofei d'osso."
   ],
   "lose": [
    "La tua guardia cede infine all'urto titanico dell'ascia del Goblin Capo, che ti abbatte nel fango.",
@@ -1074,7 +1098,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo devastante squarcia la gola del Lupo Alfa sotto il collare chiodato, tingendo di rosso il pelo bruno.",
    "La tua arma si abbatte sul fianco del Lupo Alfa con tale violenza da spezzargli le costole con uno schiocco.",
    "Un affondo micidiale centra il petto dominante del Lupo Alfa, disperdendo per un istante l'aura fumosa.",
-   "La tua arma sfonda la gola del Lupo Alfa in una pioggia scarlatta tra faville scure."
+   "La tua arma sfonda la gola del Lupo Alfa in una pioggia scarlatta tra faville scure.",
+   "Pieghi con violenza il collare chiodato al Lupo Alfa, conficcando gli spuntoni di ferro nella sua stessa gola tra schizzi di sangue e fumo!"
   ],
   "dodge": [
    "Con la rapidità di un predatore supremo, il Lupo Alfa balza di lato evitando il tuo colpo con facilità.",
@@ -1122,7 +1147,8 @@ export const ENEMY_EVENTS = {
    "Le enormi mascelle del Lupo Alfa si schiudono senza più forza mentre il fumo oscuro svanisce nell'aria.",
    "Il corpo possente del Lupo Alfa trema un istante prima di giacere immobile nella radura.",
    "Sconfitto il signore indiscusso dei lupi, il Lupo Alfa non caccerà mai più sotto le fronde.",
-   "Il fumo si dirada sul corpo immobile del Lupo Alfa, il collare chiodato intriso di sangue."
+   "Il fumo si dirada sul corpo immobile del Lupo Alfa, il collare chiodato intriso di sangue.",
+   "Tiri a te la catena spezzata al collo del Lupo Alfa fino a soffocarne il respiro, poi gli fracassi il cranio contro la terra sotto lo stivale finché il fumo oscuro non si dissolve."
   ],
   "lose": [
    "Travolto dalla potenza del Lupo Alfa, cadi supino mentre il capobranco affonda il morso fatale.",
@@ -1154,7 +1180,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo spietato spezza il meccanismo della balestra del Cacciatore Rinnegato e gli squarcia il petto.",
    "La tua arma trapassa il mantello verde e il pettorale di ferro del Cacciatore Rinnegato fino alla carne viva.",
    "Un affondo micidiale raggiunge la mano destra del Cacciatore Rinnegato, maciullando le dita sul grilletto.",
-   "La tua arma spacca il legno della balestra e trapassa il pettorale del Cacciatore Rinnegato."
+   "La tua arma spacca il legno della balestra e trapassa il pettorale del Cacciatore Rinnegato.",
+   "Un affondo spacca la maschera del Cacciatore Rinnegato proprio sul ponte del naso, sfondandogli gli zigomi e inondandogli il cappuccio di rosso vivo."
   ],
   "dodge": [
    "Il Cacciatore Rinnegato rotola agilmente tra le radici, evitando il tuo colpo e armando un nuovo dardo.",
@@ -1202,7 +1229,8 @@ export const ENEMY_EVENTS = {
    "Il coltello al fianco tintinna un'ultima volta mentre il Cacciatore Rinnegato si abbatte senza vita.",
    "Lo sguardo freddo sotto il cappuccio si fissa nel vuoto sopra la balestra ormai inerte.",
    "La caccia del Cacciatore Rinnegato si conclude per sempre nel silenzio tra gli alberi.",
-   "Il Cacciatore Rinnegato si accascia morto tra i quadrelli sparsi e la balestra spezzata."
+   "Il Cacciatore Rinnegato si accascia morto tra i quadrelli sparsi e la balestra spezzata.",
+   "Sotto il cappuccio squarciato, afferri un quadrello avvelenato dalla faretra e lo pianti a forza nell'occhio al Cacciatore Rinnegato attraverso la maschera, inchiodandogli la testa contro le radici."
   ],
   "lose": [
    "Un dardo della balestra ti inchioda a terra mentre il Cacciatore Rinnegato estrae il coltello per finirti.",
@@ -1234,7 +1262,8 @@ export const ENEMY_EVENTS = {
    "La tua arma trapassa il volto di teschio dello Spirito del Sangue, spezzandone la coesione cremisi!",
    "Un tuo affondo devastante squarcia il nucleo pulsante dello Spirito del Sangue in una pioggia scarlatta!",
    "Colpisci con furia letale lo Spirito del Sangue, disintegrando fasci di carne e sangue raggrumato!",
-   "La tua arma spacca il volto di teschio dello Spirito del Sangue in un fiotto bollente."
+   "La tua arma spacca il volto di teschio dello Spirito del Sangue in un fiotto bollente.",
+   "Sfondi con furia brutale lo Spirito del Sangue al centro del torso, strappandone i fasci di vene pulsanti in un'eruzione di grumi bollenti!"
   ],
   "dodge": [
    "Lo Spirito del Sangue si liquefa per un battito, lasciando che il tuo colpo fenda solo aria rossa.",
@@ -1282,7 +1311,8 @@ export const ENEMY_EVENTS = {
    "Il teschio scarlatto dello Spirito del Sangue si crepa e il miasma cremisi si dissolve.",
    "Hai domato l'orrore dei massacri: dello Spirito del Sangue non resta che fango rossastro.",
    "Lo Spirito del Sangue evapora in una nebbia ferrosa, sconfitto dal tuo ultimo fendente.",
-   "Lo Spirito del Sangue si sfalda in una pozza nera e muta, assorbita dal fango."
+   "Lo Spirito del Sangue si sfalda in una pozza nera e muta, assorbita dal fango.",
+   "Abbatti il tallone con rabbia sul volto di teschio dello Spirito del Sangue, spaccando l'osso poroso in schegge e disperdendo il suo nucleo di sangue bollente nella terra."
   ],
   "lose": [
    "Crolli esangue al suolo mentre lo Spirito del Sangue assorbe l'ultima goccia del tuo calore.",
@@ -1314,7 +1344,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo colpisce in pieno il petto dell'Orso Notturno, facendolo barcollare con un boato!",
    "Un tuo affondo letale squarcia la gola dell'Orso Notturno sotto la pelliccia notturna!",
    "Abbatti la tua arma con forza brutale sul cranio dell'Orso Notturno, stordendo la belva!",
-   "La tua arma si affonda nella gola dell'Orso Notturno, soffocando il suo ruggito nel sangue."
+   "La tua arma si affonda nella gola dell'Orso Notturno, soffocando il suo ruggito nel sangue.",
+   "Fracassi il gomito dell'Orso Notturno proprio mentre solleva la zampa, strappando tendini spessi come funi e facendo spuntare l'osso bianco dal pelo nero!"
   ],
   "dodge": [
    "L'Orso Notturno ruota sulla massa possente e il tuo colpo strappa appena qualche pelo nero.",
@@ -1362,7 +1393,8 @@ export const ENEMY_EVENTS = {
    "Il ruggito dell'Orso Notturno si spegne in un rantolo profondo nella notte.",
    "Hai abbattuto il signore delle tenebre: l'Orso Notturno giace immobile ai tuoi piedi.",
    "La pelliccia nera dell'Orso Notturno s'intride di sangue mentre la bestia cede definitivamente.",
-   "L'Orso Notturno si schianta morto sul muschio, gli occhi rossi finalmente spenti."
+   "L'Orso Notturno si schianta morto sul muschio, gli occhi rossi finalmente spenti.",
+   "L'Orso Notturno crolla sotto un ultimo urto devastante sulla nuca che gli spezza la colonna vertebrale di netto, lasciando il colosso corvino in una pozza fumante di sangue nero."
   ],
   "lose": [
    "Sotto l'ombra immensa dell'Orso Notturno, la tua resistenza si spezza per sempre.",
@@ -1394,7 +1426,8 @@ export const ENEMY_EVENTS = {
    "Spazzi via lo scudo rotondo e colpisci in pieno petto il Guerriero Goblin!",
    "Il tuo affondo trapassa le maglie di ferro del Guerriero Goblin con precisione micidiale!",
    "Un colpo brutale della tua arma spacca i rivetti dell'elmo del Guerriero Goblin, stordendolo!",
-   "La tua arma spacca i rivetti dell'elmo conico e spacca la tempia del Guerriero Goblin."
+   "La tua arma spacca i rivetti dell'elmo conico e spacca la tempia del Guerriero Goblin.",
+   "Infili un affondo fulmineo sotto il bordo dell'elmo conico del Guerriero Goblin, spaccandogli metà mascella e facendogli sputare denti gialli sulla cotta di maglia."
   ],
   "dodge": [
    "Il Guerriero Goblin solleva lo scudo rotondo rivestito di pelliccia e devia il tuo colpo con un tonfo sordo.",
@@ -1442,7 +1475,8 @@ export const ENEMY_EVENTS = {
    "La disciplina del Guerriero Goblin si spezza davanti alla tua arma e il goblin cade.",
    "Il Guerriero Goblin rotola nella polvere, vinto e disarmato per sempre.",
    "Un colpo decisivo spegne la ferocia negli occhi gialli del Guerriero Goblin.",
-   "Il Guerriero Goblin crolla nello schiniere logoro, la lancia persa nel proprio sangue."
+   "Il Guerriero Goblin crolla nello schiniere logoro, la lancia persa nel proprio sangue.",
+   "Deviata la punta, strappi la lancia corta al Guerriero Goblin e gliela conficchi a due mani nella gola, facendo sporgere il ferro insanguinato dalla nuca sotto l'elmo conico."
   ],
   "lose": [
    "La lancia corta del Guerriero Goblin ti inchioda al suolo mentre la vista si oscura.",
@@ -1474,7 +1508,8 @@ export const ENEMY_EVENTS = {
    "Anticipi lo scatto della belva e affondi la tua arma dritto nel petto del Mannaro!",
    "Il tuo colpo squarcia con violenza la spalla del Mannaro, strappando un ululato di dolore!",
    "Una stoccata fulminea colpisce un punto vitale del Mannaro, piegandone la furia maledetta!",
-   "La tua arma si conficca a fondo nella spalla del Mannaro strappando un ululato rauco."
+   "La tua arma si conficca a fondo nella spalla del Mannaro strappando un ululato rauco.",
+   "Scardini le costole al Mannaro con uno scricchiolio umido d'ossa spezzate, perforandogli un polmone e facendogli sputare schiuma scarlatta!"
   ],
   "dodge": [
    "I riflessi disumani del Mannaro lo fanno scattare lateralmente un attimo prima del tuo colpo.",
@@ -1522,7 +1557,8 @@ export const ENEMY_EVENTS = {
    "Gli artigli del Mannaro si aprono inerti mentre la maledizione si placa nella morte.",
    "Hai domato i riflessi disumani del Mannaro, che ora giace immobile nella polvere.",
    "Con un gemito ferino, il Mannaro cede alle ferite e non si muove più.",
-   "Il Mannaro stramazza morto tra il tintinnio delle catene di ferro e del sangue."
+   "Il Mannaro stramazza morto tra il tintinnio delle catene di ferro e del sangue.",
+   "Strattoni le catene di ferro alla vita del Mannaro, lo pieghi con una ginocchiata al mento e gli sfondi la cassa toracica con la tua arma, spappolandogli il cuore tra le costole aperte."
   ],
   "lose": [
    "Il Mannaro ti sovrasta ringhiando mentre il tuo sangue tinge la terra sotto la luna.",
@@ -1641,7 +1677,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo si conficca a fondo tra le spalle ciclopiche del Troll del Bosco, facendolo muggire!",
    "Un tuo affondo preciso spezza una delle zanne ricurve del Troll del Bosco in un fiotto di sangue!",
    "Colpisci con violenza tremenda il cranio del Troll del Bosco, facendogli quasi cadere la clava!",
-   "La tua arma spacca una zanna ricurva del Troll del Bosco in un fiotto di sangue."
+   "La tua arma spacca una zanna ricurva del Troll del Bosco in un fiotto di sangue.",
+   "Colpisci con furia la giuntura del ginocchio del Troll del Bosco, lacerando legamenti spessi come corde tra brandelli di pelle coriacea e sangue denso."
   ],
   "dodge": [
    "Il Troll del Bosco interpone il tronco di quercia che assorbe l'urto del tuo colpo.",
@@ -1689,7 +1726,8 @@ export const ENEMY_EVENTS = {
    "Hai abbattuto il gigante: il Troll del Bosco giace immenso e immobile sul terreno.",
    "Con un ultimo muggito cavernoso, il Troll del Bosco cede sotto i tuoi colpi.",
    "La pelle simile a corteccia del Troll del Bosco non ha retto alla tua furia finale.",
-   "Come un albero marcio, il Troll del Bosco crolla morto sul muschio intriso di sangue."
+   "Come un albero marcio, il Troll del Bosco crolla morto sul muschio intriso di sangue.",
+   "Gli sfondi le ginocchia e lasci che il suo stesso tronco di quercia sradicato si schianti sul capo del Troll del Bosco, spappolandogli il cranio e le zanne tra il muschio e le radici."
   ],
   "lose": [
    "Schiacciato sotto il peso del tronco del Troll del Bosco, perdi ogni conoscenza.",
@@ -1721,7 +1759,8 @@ export const ENEMY_EVENTS = {
    "Fendi la guardia della Guardia Rinnegata e la colpisci duramente alla giuntura della spalla!",
    "Un tuo affondo micidiale trapassa la sopravveste lacera e la maglia della Guardia Rinnegata!",
    "Sbilanci lo scudo della Guardia Rinnegata e le infliggi un colpo tremendo al petto!",
-   "La tua arma sfonda lo scudo graffiato e apre la spalla della Guardia Rinnegata."
+   "La tua arma sfonda lo scudo graffiato e apre la spalla della Guardia Rinnegata.",
+   "Spruzzi scarlatti schizzano dalla Guardia Rinnegata quando il tuo colpo le spacca il setto nasale dentro l'elmo d'acciaio ammaccato!"
   ],
   "dodge": [
    "La Guardia Rinnegata assorbe il tuo colpo sullo scudo metallico con un clangore secco.",
@@ -1769,7 +1808,8 @@ export const ENEMY_EVENTS = {
    "Con un'ultima imprecazione soffocata, la Guardia Rinnegata cede alle ferite.",
    "Hai battuto la lama esperta sul suo stesso terreno: la Guardia Rinnegata non si rialza più.",
    "Il respiro della Guardia Rinnegata si spegne sotto la sua sopravveste scura insanguinata.",
-   "La Guardia Rinnegata cade in ginocchio, vomitando sangue sotto l'elmo d'acciaio ammaccato."
+   "La Guardia Rinnegata cade in ginocchio, vomitando sangue sotto l'elmo d'acciaio ammaccato.",
+   "Sotto il peso del tuo assalto fai volare lo scudo, giri verso la gola la spada lunga della Guardia Rinnegata e gliela pianti sotto il mento con la punta d'acciaio che buca la calotta dell'elmo."
   ],
   "lose": [
    "La Guardia Rinnegata ti finisce con un colpo freddo e impeccabile mentre sei a terra.",
@@ -1801,7 +1841,8 @@ export const ENEMY_EVENTS = {
    "La tua arma fende l'elmo corroso e il teschio del Fantasma del Bosco, scatenando un urlo d'oltretomba!",
    "Un colpo carico di determinazione squarcia la corazza eterea del Fantasma del Bosco!",
    "Colpisci il nucleo maledetto del Fantasma del Bosco, facendone vacillare la forma di fumo e ferro!",
-   "La tua arma spacca l'elmo corroso e incrina il teschio del Fantasma del Bosco."
+   "La tua arma spacca l'elmo corroso e incrina il teschio del Fantasma del Bosco.",
+   "Un affondo trapassa la cotta di maglia lacera del Fantasma del Bosco, spezzando le radici secche annidate nel costato e frantumando le vertebre di fumo e osso."
   ],
   "dodge": [
    "La tua arma passa oltre la scia di fumo del Fantasma del Bosco come fosse aria gelida.",
@@ -1849,7 +1890,8 @@ export const ENEMY_EVENTS = {
    "Hai spezzato la condanna del cavaliere: del Fantasma del Bosco resta solo ferro vuoto e foglie secche.",
    "Lo spettro vacilla un'ultima volta e il Fantasma del Bosco si disperde nell'aria della foresta.",
    "Il gelo si ritira dal sentiero mentre il Fantasma del Bosco viene finalmente esorcizzato.",
-   "Il ferro vuoto e le radici morte cadono a terra: il Fantasma del Bosco svanisce."
+   "Il ferro vuoto e le radici morte cadono a terra: il Fantasma del Bosco svanisce.",
+   "Sradichi dal collo spettrale l'elmo corroso del Fantasma del Bosco e ne sfondi il teschio scoperto con lo stivale, mandandolo in frantumi in una nube gelida di cenere d'ossa."
   ],
   "lose": [
    "Il freddo assoluto della lama del Fantasma del Bosco ferma il battito del tuo cuore.",
@@ -1881,7 +1923,8 @@ export const ENEMY_EVENTS = {
    "Arrestato lo slancio della carica, colpisci in pieno petto il Centauro Selvaggio!",
    "Un tuo affondo micidiale ferisce profondamente il Centauro Selvaggio sotto il costato!",
    "Il tuo colpo fa piegare le zampe anteriori al Centauro Selvaggio con un urlo di furore!",
-   "La tua arma affonda sotto il costato equino del Centauro Selvaggio strappando un nitrito."
+   "La tua arma affonda sotto il costato equino del Centauro Selvaggio strappando un nitrito.",
+   "Spezzi di netto lo stinco anteriore al Centauro Selvaggio con un impatto basso, facendo spuntare il moncone d'osso equino tra schizzi di sangue sull'erba!"
   ],
   "dodge": [
    "Con un galoppo fulmineo, il Centauro Selvaggio scarta lateralmente e lascia a vuoto il tuo colpo.",
@@ -1929,7 +1972,8 @@ export const ENEMY_EVENTS = {
    "Hai spezzato la carica del Centauro Selvaggio, che giace sconfitto nella polvere.",
    "Il torso tatuato e la corona di corna del Centauro Selvaggio si abbattono senza più vita.",
    "La foga selvaggia del Centauro Selvaggio si spegne sotto il tuo colpo decisivo.",
-   "Il Centauro Selvaggio crolla di schianto sull'erba, la corona di corna rossa del suo sangue."
+   "Il Centauro Selvaggio crolla di schianto sull'erba, la corona di corna rossa del suo sangue.",
+   "Spezzi l'asta della sua stessa lancia e ne conficchi la punta di pietra scheggiata nella gola tatuata del Centauro Selvaggio, recidendogli la carotide mentre crolla con gli zoccoli all'aria."
   ],
   "lose": [
    "Calpestato dagli zoccoli del Centauro Selvaggio, non riesci più a rialzarti.",
@@ -1961,7 +2005,8 @@ export const ENEMY_EVENTS = {
    "Colpisci in pieno cuore della guardia il Mannaro Alfa, facendolo barcollare tra schizzi di sangue!",
    "Un tuo affondo devastante squarcia la gola poderosa del Mannaro Alfa sotto la catena del mantello!",
    "La tua arma abbatte una ferita tremenda sulla spalla del Mannaro Alfa, spezzandone il ruggito!",
-   "La tua arma apre la gola poderosa del Mannaro Alfa, macchiando le ossa alla cintura."
+   "La tua arma apre la gola poderosa del Mannaro Alfa, macchiando le ossa alla cintura.",
+   "Stronchi quasi di netto il polso artigliato al Mannaro Alfa, lasciandogli la zampa penzoloni dai tendini recisi mentre il sangue macchia il mantello cremisi."
   ],
   "dodge": [
    "Il Mannaro Alfa intercetta il tuo colpo col bracciale di cuoio sull'avambraccio e ringhia.",
@@ -2009,7 +2054,8 @@ export const ENEMY_EVENTS = {
    "Le fauci insanguinate del Mannaro Alfa toccano la polvere in un ultimo respiro.",
    "Il capobranco non si rialza più: le ossa alla cintura tacciono sul corpo esanime.",
    "La pelliccia bruna e il mantello cremisi del Mannaro Alfa si macchiano di sconfitta.",
-   "Il Mannaro Alfa si schianta a terra con la corona spezzata nel proprio sangue."
+   "Il Mannaro Alfa si schianta a terra con la corona spezzata nel proprio sangue.",
+   "Ti issi sul petto villoso del Mannaro Alfa, gli spezzi un palco di cervo dalla corona e glielo pianti nell'orbita dell'occhio rosso, sfondandogli il cervello finché non smette di respirare."
   ],
   "lose": [
    "Sotto la zampa pesante del Mannaro Alfa, senti ogni osso cedere prima del buio.",
@@ -2041,7 +2087,8 @@ export const ENEMY_EVENTS = {
    "Superi il bordo dello scudo rotondo e trafiggi in pieno la maglia di ferro del Capitano Bandito!",
    "Un tuo colpo letale spacca le cinghie della cintura e ferisce a fondo il Capitano Bandito!",
    "Colpisci duramente alla gola scoperta sotto il cappuccio verde il Capitano Bandito, facendolo vacillare!",
-   "La tua arma fende sotto la barba folta e apre la gola del Capitano Bandito."
+   "La tua arma fende sotto la barba folta e apre la gola del Capitano Bandito.",
+   "Un urto tremendo della tua arma sfonda lo zigomo del Capitano Bandito sotto il cappuccio, spaccando l'orbita dell'occhio rosso dentro la barba folta!"
   ],
   "dodge": [
    "Il Capitano Bandito interpone lo scudo rotondo cerchiato in ferro e respinge il tuo colpo.",
@@ -2089,7 +2136,8 @@ export const ENEMY_EVENTS = {
    "Hai abbattuto il capo dei briganti: il Capitano Bandito non darà più ordini al passo.",
    "Lo scudo rotondo e lo spadone scivolano dalle mani del Capitano Bandito nel silenzio.",
    "La tirannia del Capitano Bandito finisce tra maglia spezzata e sangue.",
-   "Il Capitano Bandito si accascia morto sul mantello verde lacero, lo spadone infitto nel fango."
+   "Il Capitano Bandito si accascia morto sul mantello verde lacero, lo spadone infitto nel fango.",
+   "Sfrutti lo slancio del suo ultimo assalto per strappare lo spadone a due mani al Capitano Bandito e piantargliene il ferro colossale nel ventre, inchiodandogli la schiena al fango."
   ],
   "lose": [
    "Sotto la lama pesante del Capitano Bandito, la tua difesa si spezza definitivamente.",
@@ -2121,7 +2169,8 @@ export const ENEMY_EVENTS = {
    "Spegni le fiamme verdi in cima al bastone e colpisci in pieno lo Sciamano Goblin!",
    "Un tuo affondo fulmineo trafigge il petto dello Sciamano Goblin tra collane e ratti appesi!",
    "Scaraventi indietro lo Sciamano Goblin con un colpo tremendo che gli fa barcollare il copricapo cornuto!",
-   "La tua arma spacca il teschio cornuto e sbalza indietro lo Sciamano Goblin nel sangue."
+   "La tua arma spacca il teschio cornuto e sbalza indietro lo Sciamano Goblin nel sangue.",
+   "Laceri la faccia rugosa dello Sciamano Goblin sotto le corna del copricapo, strappandogli metà labbro e intridendo di sangue i lunghi capelli bianchi."
   ],
   "dodge": [
    "Una lingua di fuoco verde esplode davanti a te, accecandoti mentre lo Sciamano Goblin si sposta.",
@@ -2169,7 +2218,8 @@ export const ENEMY_EVENTS = {
    "Con un ultimo sibilo strozzato, la magia oscura abbandona lo Sciamano Goblin per sempre.",
    "Hai zittito il manipolatore di spiriti: lo Sciamano Goblin giace esanime ai tuoi piedi.",
    "Le collane e le piume tacciono un'ultima volta mentre gli occhi verdi dello Sciamano Goblin si chiudono.",
-   "Lo Sciamano Goblin crolla tra i feticci e le piume, il fuoco verde spento nel fango."
+   "Lo Sciamano Goblin crolla tra i feticci e le piume, il fuoco verde spento nel fango.",
+   "Abbatti lo stivale sul petto scarno dello Sciamano Goblin, gli strappi le collane e gli cacci le corna infuocate del suo stesso bastone dentro la bocca fino a bruciargli la gola dall'interno."
   ],
   "lose": [
    "Paralizzato dalle maledizioni dello Sciamano Goblin, crolli incapace persino di alzare lo sguardo.",
@@ -2201,7 +2251,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo spacca una delle corna ramificate dello Spirito della Foresta in un fragore di legno!",
    "Un tuo affondo preciso fende le rune ardenti nel cuore dello Spirito della Foresta!",
    "Colpisci con violenza tremenda il teschio di cervo dello Spirito della Foresta, incrinando l'osso!",
-   "La tua arma spacca una delle gigantesche corna ramificate dello Spirito della Foresta."
+   "La tua arma spacca una delle gigantesche corna ramificate dello Spirito della Foresta.",
+   "Lo Spirito della Foresta barcolla quando la tua arma gli squarcia il petto di legno contorto, liberando frammenti ardenti e linfa incandescente dalle rune spezzate!"
   ],
   "dodge": [
    "La tua arma rimbalza contro i nodi di legno durissimo incrostati sullo Spirito della Foresta.",
@@ -2249,7 +2300,8 @@ export const ENEMY_EVENTS = {
    "Con uno schianto di quercia centenaria, lo Spirito della Foresta si abbatte immobile.",
    "Il guardiano corrotto torna alla terra: lo Spirito della Foresta non si rialza più.",
    "Un ultimo scricchiolio profondo segna la fine definitiva dello Spirito della Foresta.",
-   "Il teschio di cervo si spacca e lo Spirito della Foresta crolla in legna morta."
+   "Il teschio di cervo si spacca e lo Spirito della Foresta crolla in legna morta.",
+   "Torci per le corna gigantesche il collo di radici allo Spirito della Foresta fino a spezzarlo di netto, poi sfondi con il tallone il teschio di cervo tra scintille spente di brace."
   ],
   "lose": [
    "Le radici e i rami dello Spirito della Foresta ti trascinano giù nella terra umida.",
@@ -2281,7 +2333,8 @@ export const ENEMY_EVENTS = {
    "Disarcioni quasi lo spettro corazzato con un colpo micidiale al petto della Caccia Selvaggia!",
    "Un tuo affondo fulmineo spacca una delle corna sul cappuccio della Caccia Selvaggia!",
    "Colpisci con furia letale il collo marcescente del destriero, abbattendo l'impeto della Caccia Selvaggia!",
-   "La tua arma spacca un corno sul cappuccio della Caccia Selvaggia e la fa sbandare."
+   "La tua arma spacca un corno sul cappuccio della Caccia Selvaggia e la fa sbandare.",
+   "Il tuo colpo esplode tra le costole scoperte del destriero marcio della Caccia Selvaggia, triturandone la spina dorsale e schiacciando la gamba corazzata nella caduta."
   ],
   "dodge": [
    "La Caccia Selvaggia sprona il destriero putrefatto e sfreccia via oltre il tuo colpo.",
@@ -2329,7 +2382,8 @@ export const ENEMY_EVENTS = {
    "Hai respinto i mietitori di anime: della Caccia Selvaggia restano solo frammenti d'ossa.",
    "Gli occhi verdi sotto il cappuccio cornuto si spengono mentre la Caccia Selvaggia svanisce.",
    "Il galoppo spettrale della Caccia Selvaggia si arresta definitivamente sotto il tuo ultimo fendente.",
-   "Il destriero si sfascia in ossa e la Caccia Selvaggia si svuota in cenere fredda."
+   "Il destriero si sfascia in ossa e la Caccia Selvaggia si svuota in cenere fredda.",
+   "Disarcioni la Caccia Selvaggia strappandola dalla sella marcescente, le pianti la sua stessa lancia da caccia dentro la mascella del teschio e ne polverizzi le ossa sotto lo stivale."
   ],
   "lose": [
    "La lancia della Caccia Selvaggia ti inchioda al suolo mentre la tua anima cede al gelo.",
@@ -2448,7 +2502,8 @@ export const ENEMY_EVENTS = {
    "La tua arma cala con furia devastante sul cranio del Ratto delle Miniere, spezzandogli uno degli incisivi ferrigni!",
    "Un tuo affondo micidiale trapassa il ventre del Ratto delle Miniere, facendolo contorcere in una pozza di sangue nero!",
    "Il tuo colpo colpisce in pieno la schiena gibbosa del Ratto delle Miniere con uno schianto tremendo d'ossa incrinate!",
-   "La tua arma sfonda il muso del Ratto delle Miniere, sputando schegge d'incisivo e sangue nero!"
+   "La tua arma sfonda il muso del Ratto delle Miniere, sputando schegge d'incisivo e sangue nero!",
+   "Schiacci il fianco gibboso al Ratto delle Miniere con la tua arma, facendo scoppiare i bubboni purulenti tra schizzi di sangue nerastro e viscere!"
   ],
   "dodge": [
    "Il Ratto delle Miniere scatta di lato tra le travi marce e il tuo colpo si schianta sulla pietra.",
@@ -2496,7 +2551,8 @@ export const ENEMY_EVENTS = {
    "Dopo l'ultimo fendente, il Ratto delle Miniere trema un istante e si accascia definitivamente nella polvere.",
    "Hai avuto la meglio sul Ratto delle Miniere: la galleria torna silenziosa, rotta solo dal gocciolio dell'acqua.",
    "Il Ratto delle Miniere stramazza al suolo con le zampe contratte, sconfitto dalla tua ostinazione.",
-   "Il Ratto delle Miniere crolla in una pozza nera, la coda squamosa scossa dall'ultimo spasmo."
+   "Il Ratto delle Miniere crolla in una pozza nera, la coda squamosa scossa dall'ultimo spasmo.",
+   "Blocchi col ginocchio la schiena gibbosa del Ratto delle Miniere e cali il tallone con tutta la furia sulla nuca, schiacciandogli il cranio contro le rocce tra sangue nero e materia cerebrale."
   ],
   "lose": [
    "Il Ratto delle Miniere ti trascina a terra mentre la tua difesa cede sotto il peso dei suoi morsi implacabili.",
@@ -2528,7 +2584,8 @@ export const ENEMY_EVENTS = {
    "La tua arma si abbatte con precisione spietata tra due file di aculei, spezzando la schiena corazzata della Talpa Spinata!",
    "Un tuo affondo micidiale raggiunge la gola scoperta della Talpa Spinata, sollevando uno spruzzo di sangue scuro!",
    "Il tuo colpo frantuma diverse spine ossee della Talpa Spinata e affonda in profondità nella sua massa muscolare!",
-   "La tua arma spacca il cranio squamoso della Talpa Spinata, schizzando sangue scuro sul pietrisco!"
+   "La tua arma spacca il cranio squamoso della Talpa Spinata, schizzando sangue scuro sul pietrisco!",
+   "Abbatti la tua arma sull'enorme artiglio a vanga della Talpa Spinata, spaccandole il polso fino all'osso e storcendole la zampa sanguinante all'indietro!"
   ],
   "dodge": [
    "La Talpa Spinata si raggomitola e il tuo colpo rimbalza innocuo sulla sua cresta di aculei d'osso.",
@@ -2576,7 +2633,8 @@ export const ENEMY_EVENTS = {
    "La cresta d'osso della Talpa Spinata giace spezzata sul terreno franoso della galleria.",
    "Sconfitta dal tuo assalto, la Talpa Spinata affonda immobile nella buca che aveva scavato.",
    "La Talpa Spinata esala l'ultimo respiro tra polvere e sangue, incapace di scavare oltre.",
-   "La Talpa Spinata si rovescia esanime, gli aculei d'osso spezzati e il muso squarciato."
+   "La Talpa Spinata si rovescia esanime, gli aculei d'osso spezzati e il muso squarciato.",
+   "Rovesci sul dorso la Talpa Spinata e le sfondi il ventre morbido con la tua arma, mentre i suoi stessi aculei d'osso le si conficcano nella schiena schiacciata sulla roccia."
   ],
   "lose": [
    "Il tunnel frana sotto la carica della Talpa Spinata, che ti seppellisce tra pietre e artigli insanguinati.",
@@ -2608,7 +2666,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo spacca in pieno il cranio calvo e ricucito del Minatore Non-Morto, facendone vacillare i bagliori negli occhi!",
    "Un tuo affondo devastante sfonda del tutto le costole del Minatore Non-Morto, mandandolo a schiantarsi contro la roccia!",
    "La tua arma trancia quasi di netto il polso putrefatto del Minatore Non-Morto, facendogli vacillare il piccone!",
-   "La tua arma apre a metà il cranio ricucito del Minatore Non-Morto e spegne il bagliore negli occhi!"
+   "La tua arma apre a metà il cranio ricucito del Minatore Non-Morto e spegne il bagliore negli occhi!",
+   "Con la forza bruta strappi i punti di sutura sul volto mummificato del Minatore Non-Morto, facendogli penzolare la mascella in una nuvola di polvere e marciume."
   ],
   "dodge": [
    "Il tuo colpo cozza contro gli schinieri di ferro del Minatore Non-Morto, sollevando solo polvere secca.",
@@ -2656,7 +2715,8 @@ export const ENEMY_EVENTS = {
    "Hai spezzato la maledizione che muoveva il Minatore Non-Morto, riducendolo a un mucchio di stracci e ossa.",
    "Il piccone cade con un clangore metallico accanto alle spoglie ormai inerti del Minatore Non-Morto.",
    "Il Minatore Non-Morto si dissolve in un silenzio polveroso, sconfitto per sempre.",
-   "Il Minatore Non-Morto si sfascia sul grembiule di cuoio, il piccone sepolto sotto le ossa."
+   "Il Minatore Non-Morto si sfascia sul grembiule di cuoio, il piccone sepolto sotto le ossa.",
+   "Con un calcio al gomito disarmi il Minatore Non-Morto del suo piccone e glielo conficchi a due mani dritto nella fronte ricucita, spaccandogli il cranio marcio contro la parete della galleria."
   ],
   "lose": [
    "Il piccone del Minatore Non-Morto cala su di te un'ultima volta, lasciandoti a giacere accanto ai suoi resti.",
@@ -2688,7 +2748,8 @@ export const ENEMY_EVENTS = {
    "La tua arma squarcia da parte a parte l'ala portante del Pipistrello Gigante, facendolo precipitare tra le rocce!",
    "Un tuo affondo micidiale trapassa il petto del Pipistrello Gigante al culmine della picchiata!",
    "Il tuo colpo colpisce in pieno il cranio del Pipistrello Gigante, spezzandone una zanna tossica contro la roccia!",
-   "La tua arma inchioda in volo il Pipistrello Gigante e gli spezza la mandibola grondante tossina!"
+   "La tua arma inchioda in volo il Pipistrello Gigante e gli spezza la mandibola grondante tossina!",
+   "Sfondi e laceri la membrana dell'ala al Pipistrello Gigante fino alla spalla, spezzandone le ossa sottili e lasciando colare il sangue sulle rocce!"
   ],
   "dodge": [
    "Il Pipistrello Gigante vira bruscamente in aria e il tuo colpo fende soltanto le correnti d'aria.",
@@ -2736,7 +2797,8 @@ export const ENEMY_EVENTS = {
    "Un fremito attraversa gli artigli del Pipistrello Gigante prima che la creatura delle volte spiri per sempre.",
    "Hai domato i cieli sotterranei: il Pipistrello Gigante non potrà più cacciare nel buio.",
    "Il corpo del Pipistrello Gigante rotola immobile ai tuoi piedi, sconfitto dalla tua precisione.",
-   "Il Pipistrello Gigante precipita con le ali sfondate e sputa schiuma nera prima di morire."
+   "Il Pipistrello Gigante precipita con le ali sfondate e sputa schiuma nera prima di morire.",
+   "Schiacci sotto lo stivale il Pipistrello Gigante abbattuto, gli strappi dalle scapole le vaste ali venate di rosso e gli calpesti la testa piatta fino a sentirne il cranio cedere."
   ],
   "lose": [
    "Il veleno del Pipistrello Gigante ti paralizza le membra mentre l'ombra delle sue ali ti copre per sempre.",
@@ -2855,7 +2917,8 @@ export const ENEMY_EVENTS = {
    "La tua arma cala con precisione letale alla base della coda dello Scorpione di Caverna, recidendone quasi il segmento!",
    "Un tuo affondo devastante spacca in due la piastra centrale dello Scorpione di Caverna, inondando il suolo di icore!",
    "Il tuo colpo frantuma una delle grandi tenaglie dello Scorpione di Caverna con uno schianto assordante!",
-   "La tua arma mozza una chela seghettata dello Scorpione di Caverna in un fiotto di linfa nera!"
+   "La tua arma mozza una chela seghettata dello Scorpione di Caverna in un fiotto di linfa nera!",
+   "Spacchi la giuntura tra le fauci dello Scorpione di Caverna con uno scricchiolio secco, schizzando veleno azzurro e icore nero dalle placche di chitina crepate!"
   ],
   "dodge": [
    "Il tuo colpo rimbalza con un suono secco sulle placche di chitina corazzata dello Scorpione di Caverna.",
@@ -2903,7 +2966,8 @@ export const ENEMY_EVENTS = {
    "Hai abbattuto lo Scorpione di Caverna: le enormi tenaglie si aprono un'ultima volta e restano immobili.",
    "Un fremito percorre il carapace dello Scorpione di Caverna prima che la bestia soccomba alla tua arma.",
    "Lo Scorpione di Caverna giace sconfitto, la sua minaccia velenosa spezzata per sempre.",
-   "Lo Scorpione di Caverna si ribalta con le otto zampe contratte e la coda spezzata nel sangue."
+   "Lo Scorpione di Caverna si ribalta con le otto zampe contratte e la coda spezzata nel sangue.",
+   "Intercetti al volo la coda uncinata, la spezzi di netto e pianti il suo stesso pungiglione tra gli occhi allo Scorpione di Caverna, lasciando che il veleno azzurro gli sciolga le viscere."
   ],
   "lose": [
    "Il veleno paralizzante dello Scorpione di Caverna ti blocca ogni muscolo mentre le chele ti trascinano nell'ombra.",
@@ -2935,7 +2999,8 @@ export const ENEMY_EVENTS = {
    "La tua arma colpisce una fessura vitale nel petto dell'Elementale di Pietra, provocando una crepa profonda con bagliori d'ambra!",
    "Un tuo affondo formidabile fa esplodere in mille schegge l'avambraccio dell'Elementale di Pietra!",
    "Il tuo colpo abbatte con violenza inaudita il volto scolpito dell'Elementale di Pietra, spezzandone la mascella rocciosa!",
-   "La tua arma sfonda la venatura arancione sul torso dell'Elementale di Pietra con uno schianto secco!"
+   "La tua arma sfonda la venatura arancione sul torso dell'Elementale di Pietra con uno schianto secco!",
+   "Infili la tua arma dentro la fessura ardente al ginocchio e pieghi l'Elementale di Pietra, facendo esplodere il giunto di roccia in frammenti di ardesia."
   ],
   "dodge": [
    "Il tuo colpo rimbalza con un clangore assordante contro i massi compatti dell'Elementale di Pietra.",
@@ -2983,7 +3048,8 @@ export const ENEMY_EVENTS = {
    "Con un ultimo fragore simile a una frana, l'Elementale di Pietra crolla davanti a te ridotto in polvere e sassi.",
    "Hai mandato in frantumi l'Elementale di Pietra: solo silenzio e detriti restano nella caverna.",
    "L'ultima venatura minerale dell'Elementale di Pietra si spezza, lasciando soltanto pietre spente sul pavimento.",
-   "Gli occhi ambra dell'Elementale di Pietra muoiono e la sua mole crolla in un mucchio di sassi."
+   "Gli occhi ambra dell'Elementale di Pietra muoiono e la sua mole crolla in un mucchio di sassi.",
+   "Balzi sulle spalle sgretolate dell'Elementale di Pietra e gli sfondi con tutta la forza la cima della testa rocciosa, frantumandone il nucleo d'ambra in una pioggia di schegge incandescenti."
   ],
   "lose": [
    "Il maglio roccioso dell'Elementale di Pietra ti schiaccia al suolo, seppellendo ogni tuo tentativo di rialzarti.",
@@ -3015,7 +3081,8 @@ export const ENEMY_EVENTS = {
    "La tua arma spacca una fibbia della corazza del Nano Rinnegato e affonda in profondità nel suo petto massiccio!",
    "Un tuo affondo fulmineo squarcia la gola scoperta sopra il gorgierino del Nano Rinnegato, facendolo barcollare!",
    "Il tuo colpo sbatte sullo spallaccio ornato d'ossa del Nano Rinnegato con un boato metallico che lo lascia stordito e sanguinante!",
-   "La tua arma apre un taglio brutale sul volto sfregiato del Nano Rinnegato e lo fa barcollare!"
+   "La tua arma apre un taglio brutale sul volto sfregiato del Nano Rinnegato e lo fa barcollare!",
+   "La tua arma sfonda le piastre arrugginite sulla coscia del Nano Rinnegato, spaccandogli il femore e strappandogli un ruggito tra fiotti di sangue caldo!"
   ],
   "dodge": [
    "Il Nano Rinnegato ruota l'asta ferrata della lancia e devia il tuo colpo con maestria brutale.",
@@ -3063,7 +3130,8 @@ export const ENEMY_EVENTS = {
    "Hai abbattuto il Nano Rinnegato: l'acciaio della sua corazza risuona un'ultima volta nella caverna.",
    "Esiliato dai clan e ora vinto, il Nano Rinnegato giace immobile ai tuoi piedi tra il martello alla cintura e la sua lancia.",
    "Il Nano Rinnegato esala l'ultimo respiro sfidandoti ancora dallo sguardo, poi resta immobile per sempre.",
-   "Il Nano Rinnegato crolla sulle ginocchia, sputando sangue nella barba nera sopra la lancia caduta."
+   "Il Nano Rinnegato crolla sulle ginocchia, sputando sangue nella barba nera sopra la lancia caduta.",
+   "Bloccato il suo assalto, afferri per l'asta la sua stessa lancia di ferro al Nano Rinnegato e gliela cacci a fondo sopra il gorgierino, spezzandogli la spina cervicale contro la roccia e inzuppandogli di sangue la barba nera."
   ],
   "lose": [
    "La lancia ferrata del Nano Rinnegato cala su di te un'ultima volta, spaccando ogni tua speranza di vittoria.",
@@ -3095,7 +3163,8 @@ export const ENEMY_EVENTS = {
    "La tua arma affonda in profondità sotto le scaglie ventrali della Larva di Drago, strappandole un ruggito stridulo!",
    "Un tuo affondo micidiale trapassa il palato della Larva di Drago quando spalanca le fauci per morderti!",
    "Il tuo colpo spacca la corazza dorsale della Larva di Drago, lasciandola contorcersi convulsamente tra le rocce!",
-   "La tua arma trapassa il palato della Larva di Drago, spezzando denti seghettati e ossa!"
+   "La tua arma trapassa il palato della Larva di Drago, spezzando denti seghettati e ossa!",
+   "Un urto violento fa a pezzi il fianco maculato della Larva di Drago, strappandole via due zampe artigliate tra schizzi di sangue scuro e brandelli di carne!"
   ],
   "dodge": [
    "Il tuo colpo rimbalza sulle spesse scaglie color pietra della Larva di Drago senza penetrare.",
@@ -3143,7 +3212,8 @@ export const ENEMY_EVENTS = {
    "Con la corazza squamosa spezzata, la Larva di Drago crolla esanime sulle pietre della caverna.",
    "Un ultimo sibilo si perde nell'aria mentre la Larva di Drago cessa per sempre di strisciare.",
    "La Larva di Drago soccombe alla tua arma, abbandonando per sempre la caccia nelle tenebre.",
-   "La Larva di Drago muore contorta sul pietrisco, le piccole ali membranose strappate nel sangue."
+   "La Larva di Drago muore contorta sul pietrisco, le piccole ali membranose strappate nel sangue.",
+   "Afferrata per le placche del collo, sbatti la testa della Larva di Drago contro uno spuntone di roccia finché la corazza non cede e il muso scoppia in un mucchio di denti spezzati."
   ],
   "lose": [
    "Gli artigli della Larva di Drago ti trascinano dentro la fessura rocciosa mentre l'oscurità ti inghiotte.",
@@ -3175,7 +3245,8 @@ export const ENEMY_EVENTS = {
    "La tua arma affonda fin dentro l'anello vitale dietro la testa del Verme Perforatore, squarciandolo con violenza!",
    "Un tuo affondo micidiale entra tra i denti rotanti del Verme Perforatore e ne distrugge il palato molle!",
    "Il tuo colpo apre un lungo squarcio lungo tre segmenti del Verme Perforatore, spargendo pietrisco e sangue!",
-   "La tua arma squarcia la bocca rotante del Verme Perforatore, spargendo denti e icore acre!"
+   "La tua arma squarcia la bocca rotante del Verme Perforatore, spargendo denti e icore acre!",
+   "Sfruttando la sua stessa foga, pianti la tua arma tra due anelli corazzati del Verme Perforatore e gli sventri i muscoli interni sul pietrisco!"
   ],
   "dodge": [
    "Il tuo colpo rimbalza sulle placche anulari spesse del Verme Perforatore come su ferro battuto.",
@@ -3223,7 +3294,8 @@ export const ENEMY_EVENTS = {
    "Con la bocca circolare spaccata e la coda a trivella ferma, il Verme Perforatore si accascia sul pietrisco.",
    "Un ultimo fiotto di vapore e sangue esce dalle fauci del Verme Perforatore prima che spiri definitivamente.",
    "Il Verme Perforatore giace immobile come una galleria crollata, sconfitto dalla tua arma.",
-   "Il Verme Perforatore crolla sgonfio tra le macerie, le mandibole a corona aperte nella morte."
+   "Il Verme Perforatore crolla sgonfio tra le macerie, le mandibole a corona aperte nella morte.",
+   "Balzato oltre le zanne rotanti, squarci la gola del Verme Perforatore dall'interno finché gli anelli non esplodono in un fiume bollente di icore e sassi."
   ],
   "lose": [
    "Le mandibole a corona del Verme Perforatore ti travolgono e ti triturano insieme alla roccia del tunnel.",
@@ -3255,7 +3327,8 @@ export const ENEMY_EVENTS = {
    "La tua arma colpisce in pieno il petto del Nano Sciamano, spezzando i suoi amuleti d'osso e togliendogli il fiato!",
    "Un tuo affondo micidiale raggiunge la mano del Nano Sciamano, squarciando il sacchetto di rune e ferendolo a fondo!",
    "Il tuo colpo colpisce con furia la fronte tatuata di rune del Nano Sciamano, lasciandolo stordito e sanguinante!",
-   "La tua arma apre in due la fronte tatuata di rune del Nano Sciamano, inondandolo di sangue!"
+   "La tua arma apre in due la fronte tatuata di rune del Nano Sciamano, inondandolo di sangue!",
+   "La tua arma si abbatte sulla clavicola del Nano Sciamano con uno schiocco secco d'osso rotto, soffocandogli il canto in gola tra denti sputati e sangue!"
   ],
   "dodge": [
    "Il Nano Sciamano percuote il terreno col bastone e un sussulto della roccia ti fa deviare il colpo.",
@@ -3303,7 +3376,8 @@ export const ENEMY_EVENTS = {
    "Hai vinto la resistenza del Nano Sciamano: le vibrazioni della caverna si placano all'istante.",
    "Il teschio cornuto del bastone giace tra piume e funghi spezzati accanto al corpo ormai immobile del Nano Sciamano.",
    "Senza più potere da evocare, il Nano Sciamano si accascia nella polvere dei suoi cunicoli.",
-   "Il Nano Sciamano cade morto sulle pellicce, la runa azzurra del teschio ormai spenta."
+   "Il Nano Sciamano cade morto sulle pellicce, la runa azzurra del teschio ormai spenta.",
+   "Strappi il bastone nodoso al Nano Sciamano e gli fracassi lo sterno col teschio cornuto, inchiodandolo al pavimento tra le ossa della sua stessa barba."
   ],
   "lose": [
    "Le vibrazioni della roccia ti spezzano le ginocchia mentre il Nano Sciamano intona il canto funebre.",
@@ -3335,7 +3409,8 @@ export const ENEMY_EVENTS = {
    "La tua arma spezza un blocco portante del Golem di Carbone, facendo crollare parte del suo torso ardente!",
    "Un tuo affondo micidiale colpisce dritto nella fornace interna del Golem di Carbone, scatenando una pioggia di braci!",
    "Il tuo colpo frantuma in mille schegge nere la testa massiccia del Golem di Carbone con un boato sordo!",
-   "La tua arma squarcia la fornace nel petto del Golem di Carbone in una pioggia di tizzoni!"
+   "La tua arma squarcia la fornace nel petto del Golem di Carbone in una pioggia di tizzoni!",
+   "Con un calcio mirato al ginocchio spinato spezzi l'appoggio al Golem di Carbone, liberando una cascata di tizzoni accesi e schegge d'antracite!"
   ],
   "dodge": [
    "Il tuo colpo rimbalza sulle punte aguzze di antracite del Golem di Carbone senza riuscire a scalfirle.",
@@ -3383,7 +3458,8 @@ export const ENEMY_EVENTS = {
    "Hai mandato in frantumi il Golem di Carbone: il calore soffocante si dirada finalmente nella galleria.",
    "Senza più fuoco ad animarlo, il Golem di Carbone rovina a terra come una catasta di pietre morte.",
    "Il Golem di Carbone si spezza sotto il tuo colpo finale, ridotto a polvere nera e braci spente.",
-   "Le braci del Golem di Carbone muoiono nel vapore e l'antracite si sgretola sul suolo."
+   "Le braci del Golem di Carbone muoiono nel vapore e l'antracite si sgretola sul suolo.",
+   "Incastri la tua arma nella schiena spaccata del Golem di Carbone e gli divelli il nucleo di brace a strappi, lasciando crollare la testa nera in polvere e cenere."
   ],
   "lose": [
    "Il fumo asfissiante del Golem di Carbone ti strappa l'ultimo respiro mentre crolli sotto il suo peso rovente.",
@@ -3415,7 +3491,8 @@ export const ENEMY_EVENTS = {
    "La tua arma sfonda la guardia a due mani e affonda tra le piastre d'acciaio nel petto del Lanciere Nanico!",
    "Un tuo affondo magistrale supera l'asta della picca e trafigge il giunto del braccio del Lanciere Nanico!",
    "Il tuo colpo devia la lancia con tale violenza da piegare il braccio del Lanciere Nanico e ferirne il fianco esposto!",
-   "La tua arma spezza la guardia a due mani e trafigge il fianco del Lanciere Nanico!"
+   "La tua arma spezza la guardia a due mani e trafigge il fianco del Lanciere Nanico!",
+   "Una spallata brutale contro il nasale dell'elmo schiaccia il setto al Lanciere Nanico, spaccandogli gli zigomi mentre il sangue cola nella barba intrecciata!"
   ],
   "dodge": [
    "Il Lanciere Nanico incrocia di traverso l'asta della picca e il tuo colpo muore sull'acciaio scuro.",
@@ -3463,7 +3540,8 @@ export const ENEMY_EVENTS = {
    "Un ultimo scricchiolio d'acciaio accompagna la caduta immobile del Lanciere Nanico sul pavimento della sala.",
    "L'elmo con nasale tocca la pietra fredda, segnando la fine del dovere millenario del Lanciere Nanico.",
    "Oltrepassata la guardia d'asta, hai abbattuto il Lanciere Nanico lasciando il passaggio finalmente aperto.",
-   "Il Lanciere Nanico crolla sulle ginocchia, la lunga picca cade tintinnando sul pavimento freddo."
+   "Il Lanciere Nanico crolla sulle ginocchia, la lunga picca cade tintinnando sul pavimento freddo.",
+   "Deviata l'asta d'acciaio, strappi di mano la picca al Lanciere Nanico e gliela conficchi sotto il mento fino a vederne la punta uscire dietro la nuca."
   ],
   "lose": [
    "La picca del Lanciere Nanico ti inchioda a terra oltre la tua difesa spezzata, compiendo il suo dovere.",
@@ -3495,7 +3573,8 @@ export const ENEMY_EVENTS = {
    "La tua arma affonda fin sotto le costole del Troll delle Caverne, facendolo urlare di furia cieca!",
    "Un tuo affondo micidiale trancia i tendini del polso del Troll delle Caverne, mandandone a vuoto la foga!",
    "Il tuo colpo si abbatte sulle fauci irte di zanne del Troll delle Caverne con una violenza che gli spacca la mascella!",
-   "La tua arma fracassa la mascella zannuta del Troll delle Caverne in un boato di sangue!"
+   "La tua arma fracassa la mascella zannuta del Troll delle Caverne in un boato di sangue!",
+   "Un tuo affondo spinge una piastra arrugginita dentro il ventre del Troll delle Caverne, conficcandogli i chiodi ritorti nelle viscere tra grugniti atroci!"
   ],
   "dodge": [
    "Guidato dal rumore dei tuoi piedi, il Troll delle Caverne scarta di colpo lasciando il tuo colpo nel vuoto.",
@@ -3543,7 +3622,8 @@ export const ENEMY_EVENTS = {
    "Un ultimo tremito percorre le braccia artigliate del Troll delle Caverne prima del silenzio definitivo.",
    "Sotto il tuo assalto finale, il Troll delle Caverne crolla schiacciato dal suo stesso peso.",
    "Il Troll delle Caverne esala un sospiro profondo e fetido, sconfitto per sempre nelle profondità.",
-   "Il Troll delle Caverne crolla morto sul ventre grigio, la mazza chiodata affondata nel sangue."
+   "Il Troll delle Caverne crolla morto sul ventre grigio, la mazza chiodata affondata nel sangue.",
+   "Gli tranci i tendini di un polpaccio per farlo crollare in ginocchio, poi impugni la mazza cerchiata di ferro del Troll delle Caverne e gli spappoli la nuca sulla pietra."
   ],
   "lose": [
    "Un singolo passo falso tradisce la tua posizione al Troll delle Caverne, che ti schiaccia senza pietà.",
@@ -3575,7 +3655,8 @@ export const ENEMY_EVENTS = {
    "La tua arma sfonda le scaglie vulcaniche della Salamandra di Lava, aprendo uno squarcio ardente nel petto!",
    "Un tuo affondo fulmineo colpisce le fauci della Salamandra di Lava mentre accumula fiamme, facendola esplodere di dolore!",
    "Il tuo colpo recide quasi del tutto una delle zampe artigliate della Salamandra di Lava in un fiotto di lava!",
-   "La tua arma squarcia la gola infuocata della Salamandra di Lava in un getto di brace!"
+   "La tua arma squarcia la gola infuocata della Salamandra di Lava in un getto di brace!",
+   "Scagli un colpo fulmineo sotto la gola della Salamandra di Lava, squarciandole la sacca magmatica in un fiotto bollente di brace e budella fumanti!"
   ],
   "dodge": [
    "Il tuo colpo rimbalza sulle scaglie di roccia vulcanica nera della Salamandra di Lava tra scintille roventi.",
@@ -3623,7 +3704,8 @@ export const ENEMY_EVENTS = {
    "La coda vulcanica ricade pesante tra i sassi mentre la vita abbandona gli occhi infuocati della Salamandra di Lava.",
    "Spento il fuoco che le ardeva in corpo, la Salamandra di Lava giace come una statua di basalto ai tuoi piedi.",
    "La Salamandra di Lava cessa di muoversi tra le sacche magmatiche, domata definitivamente dalla tua arma.",
-   "La Salamandra di Lava si spegne in un blocco nero e freddo, il muso spaccato sul basalto."
+   "La Salamandra di Lava si spegne in un blocco nero e freddo, il muso spaccato sul basalto.",
+   "Calpesti con forza la coda vulcanica della Salamandra di Lava per impedirle di fuggire, poi le dividi il torace a metà lasciando colare lava e sangue nero sul basalto."
   ],
   "lose": [
    "La pietra fusa vomitata dalla Salamandra di Lava ti travolge mentre la tua difesa cede al calore infernale.",
@@ -3742,7 +3824,8 @@ export const ENEMY_EVENTS = {
    "Un fendente devastante del tuo colpo spacca a metà la corazza ferrea sul dorso del Ragno Minerario!",
    "Il tuo affondo trapassa le mandibole del Ragno Minerario e ne frantuma il cranio corazzato!",
    "Con la tua arma tranci di netto una zampa a lama del Ragno Minerario, facendolo urlare di dolore!",
-   "La tua arma trancia di netto una zampa a lama del Ragno Minerario tra scintille e sangue!"
+   "La tua arma trancia di netto una zampa a lama del Ragno Minerario tra scintille e sangue!",
+   "Schianti la lanterna ardente contro gli ingranaggi sul dorso del Ragno Minerario, ficcandogli schegge di ferro e vetro dentro l'addome squarciato!"
   ],
   "dodge": [
    "Il Ragno Minerario scatta sulla parete di roccia e il tuo colpo colpisce soltanto la pietra.",
@@ -3790,7 +3873,8 @@ export const ENEMY_EVENTS = {
    "Le filiere del Ragno Minerario si spengono e il predatore delle gallerie giace immobile.",
    "Spezzato dai tuoi colpi, il Ragno Minerario precipita dai propri fili e resta senza vita.",
    "La minaccia del Ragno Minerario finisce in un cumulo di ferro rotto, lanterna infranta e sangue nero.",
-   "Il Ragno Minerario si accascia morto tra la lanterna infranta e i suoi fili d'acciaio tagliati."
+   "Il Ragno Minerario si accascia morto tra la lanterna infranta e i suoi fili d'acciaio tagliati.",
+   "Gli spezzi due zampe a lama con un calcio secco alla giuntura, rovesci il Ragno Minerario sul dorso e gli trapani il petto di ferro fino a farlo svuotare di icore."
   ],
   "lose": [
    "Imprigionato nei cavi taglienti del Ragno Minerario, senti le forze abbandonarti mentre il predatore si avvicina.",
@@ -3822,7 +3906,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo apre una crepa profonda nel torso dell'Elementale di Ferro, liberando un fiotto di metallo fuso!",
    "Con furia implacabile, la tua arma spacca il nucleo incandescente dell'Elementale di Ferro!",
    "Un tuo affondo micidiale manda in frantumi la giuntura centrale dell'Elementale di Ferro!",
-   "La tua arma spacca una spalla spinata dell'Elementale di Ferro e versa metallo fuso!"
+   "La tua arma spacca una spalla spinata dell'Elementale di Ferro e versa metallo fuso!",
+   "Un impatto spaventoso spezza le catene attorno al polso dell'Elementale di Ferro, lacerandogli l'avambraccio rovente tra sbuffi di vapore e ferro fuso!"
   ],
   "dodge": [
    "La tua arma scivola con un fischio ardente sulla corazza di ghisa dell'Elementale di Ferro.",
@@ -3870,7 +3955,8 @@ export const ENEMY_EVENTS = {
    "Le fessure ardenti dell'Elementale di Ferro si oscurano mentre il colosso si sbriciola a terra.",
    "Privo di energia, l'Elementale di Ferro si abbatte al suolo con un tonfo assordante.",
    "Restano solo scorie fumanti là dove torreggiava l'Elementale di Ferro.",
-   "Il nucleo dell'Elementale di Ferro si spegne di colpo e la ghisa si sfascia fumando a terra."
+   "Il nucleo dell'Elementale di Ferro si spegne di colpo e la ghisa si sfascia fumando a terra.",
+   "Avvolgi le sue stesse catene arroventate attorno al collo dell'Elementale di Ferro e tiri con tutto il peso finché la testa di ghisa non si schianta a terra fumando."
   ],
   "lose": [
    "L'Elementale di Ferro ti schiaccia sotto il suo pugno rovente, lasciandoti esanime tra le scorie.",
@@ -3902,7 +3988,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo si abbatte sullo spallaccio col teschio del Sergente Goblin, piegandolo e facendolo sanguinare!",
    "Con un affondo spietato trapassi la guardia del Sergente Goblin e gli laceri il petto!",
    "La tua arma sfonda la parata della lancia del Sergente Goblin e lo colpisce al petto con violenza inaudita!",
-   "La tua arma squarcia la faccia sfregiata del Sergente Goblin e lo manda a sputare sangue!"
+   "La tua arma squarcia la faccia sfregiata del Sergente Goblin e lo manda a sputare sangue!",
+   "Con un colpo feroce spezzi l'osso del gomito al Sergente Goblin e gli pianti il ginocchio tra le costole scoperte, facendogli vomitare sangue sulla mezza armatura!"
   ],
   "dodge": [
    "Il Sergente Goblin interpone l'asta della sua lancia e devia il tuo colpo con maestria.",
@@ -3950,7 +4037,8 @@ export const ENEMY_EVENTS = {
    "Senza più ordini da urlare, il Sergente Goblin si accascia esanime nella polvere.",
    "La mezza armatura del Sergente Goblin risuona sorda quando il veterano sbatte al suolo sconfitto.",
    "Hai spezzato la ferocia e la disciplina del Sergente Goblin, lasciandolo immobile a terra.",
-   "Il Sergente Goblin muore tra le chiavi tintinnanti, il vessillo a teschio imbevuto del suo sangue."
+   "Il Sergente Goblin muore tra le chiavi tintinnanti, il vessillo a teschio imbevuto del suo sangue.",
+   "Spezzi sul muro l'asta del vessillo a teschio del Sergente Goblin e gli pianti il troncone acuminato dritto nell'occhio arancione, inchiodandolo alla trincea."
   ],
   "lose": [
    "Il Sergente Goblin ti calpesta col suo stivale ferrato mentre giaci vinto nella polvere.",
@@ -3982,7 +4070,8 @@ export const ENEMY_EVENTS = {
    "Un tuo colpo spietato spacca la cresta ossea sul capo del Demone del Pozzo e lo fa barcollare!",
    "Il tuo affondo penetra a fondo nel torso del Demone del Pozzo, facendolo urlare tra fiamme nere!",
    "Con furia implacabile, la tua arma squarcia la carne infernale del Demone del Pozzo!",
-   "La tua arma spacca la cresta ossea sul capo del Demone del Pozzo in un urlo d'abisso!"
+   "La tua arma spacca la cresta ossea sul capo del Demone del Pozzo in un urlo d'abisso!",
+   "La tua arma squarcia l'ala membranosa del Demone del Pozzo fino alla spalla, recidendogli fasce di nervi e muscoli in uno spruzzo d'icore sulfureo!"
   ],
   "dodge": [
    "Il Demone del Pozzo spicca un balzo con le ali lacere e il tuo colpo fende soltanto l'aria sulfurea.",
@@ -4030,7 +4119,8 @@ export const ENEMY_EVENTS = {
    "Privato della vitalità rubata, il Demone del Pozzo crolla al suolo e cessa di respirare.",
    "Le vene violacee del Demone del Pozzo si spengono in un grigio morto mentre la bestia spira.",
    "Hai ricacciato nell'abisso il Demone del Pozzo: la sua carcassa fuma immobile ai tuoi piedi.",
-   "Il Demone del Pozzo sputa cenere nera e si accascia morto tra le crepe dell'abisso."
+   "Il Demone del Pozzo sputa cenere nera e si accascia morto tra le crepe dell'abisso.",
+   "Gli torci un polso fino a spezzare l'osso, strappi un lungo artiglio necrotico al Demone del Pozzo e gli sventri la gola lasciando il capo appeso a un filo di pelle."
   ],
   "lose": [
    "Il Demone del Pozzo ti prosciuga l'ultimo soffio vitale e ti lascia esanime tra le crepe della roccia.",
@@ -4062,7 +4152,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo abbatte la testa crestata del Basilisco e apre una profonda ferita tra le squame!",
    "Con un affondo cieco ma letale, la tua arma squarcia il ventre meno protetto del Basilisco!",
    "Un colpo tremendo della tua arma fracassa la mascella sibilante del Basilisco!",
-   "La tua arma spacca la mascella sibilante del Basilisco, spargendo veleno e sangue!"
+   "La tua arma spacca la mascella sibilante del Basilisco, spargendo veleno e sangue!",
+   "Centri con precisione atroce uno degli occhi gialli del Basilisco, spappolandogli l'orbita tra schizzi di sangue caldo e veleno denso!"
   ],
   "dodge": [
    "La tua arma rimbalza sulle squame dure come granito del Basilisco.",
@@ -4110,7 +4201,8 @@ export const ENEMY_EVENTS = {
    "Hai abbattuto il Basilisco: la sua corona di spuntoni giace spezzata tra la polvere della cripta.",
    "L'aura pietrificante svanisce nel momento stesso in cui il Basilisco esala l'ultimo respiro.",
    "La carcassa corazzata del Basilisco resta distesa e inoffensiva ai tuoi piedi.",
-   "Il Basilisco crolla rigido sul ventre squamoso, gli occhi gialli chiusi per sempre."
+   "Il Basilisco crolla rigido sul ventre squamoso, gli occhi gialli chiusi per sempre.",
+   "Gli chiudi le fauci con una presa d'acciaio sul muso, poi strappi la corona di spuntoni ossei al Basilisco aprendogli la calotta cranica in un mare di bava verde."
   ],
   "lose": [
    "Incroci infine lo sguardo del Basilisco: un freddo di pietra ti sale dai piedi fino al cuore.",
@@ -4142,7 +4234,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo colpisce con forza sismica il petto del Golem di Granito, spaccando un intero blocco centrale!",
    "Con un affondo formidabile fai esplodere una giuntura di pietra del Golem di Granito!",
    "La tua arma sfonda i massi pettorali del Golem di Granito in una pioggia di frammenti e scintille!",
-   "La tua arma spacca un giunto ardente del Golem di Granito in una pioggia di pietra!"
+   "La tua arma spacca un giunto ardente del Golem di Granito in una pioggia di pietra!",
+   "Un tuo colpo spacca una fessura sull'avambraccio del Golem di Granito, facendogli saltare via metà pugno in una raffica di schegge taglienti!"
   ],
   "dodge": [
    "La tua arma rimbalza sul petto del Golem di Granito come su una montagna viva, senza lasciare segno.",
@@ -4190,7 +4283,8 @@ export const ENEMY_EVENTS = {
    "Con un ultimo bagliore spento, il Golem di Granito perde vita e torna semplice pietra.",
    "La testa scolpita del Golem di Granito rotola tra le macerie del suo corpo distrutto.",
    "Hai abbattuto il guardiano monolitico: del Golem di Granito resta solo polvere e pietrisco.",
-   "Le braci del Golem di Granito si spengono e il gigante crolla in massi silenziosi."
+   "Le braci del Golem di Granito si spengono e il gigante crolla in massi silenziosi.",
+   "Ti scagli con tutto il peso sul petto incrinato del Golem di Granito fino a scardinargli la testa scolpita, poi schiacci il nucleo rosso tra i massi a colpi di tacco."
   ],
   "lose": [
    "Schiacciato dal pugno tonante del Golem di Granito, non riesci più a rialzarti dalle macerie.",
@@ -4222,7 +4316,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo squarcia una giuntura d'acciaio dell'Orco d'Assalto e penetra in profondità nella carne!",
    "Con un affondo micidiale fai barcollare l'Orco d'Assalto, strappandogli un urlo di dolore!",
    "La tua arma colpisce in pieno il petto dell'Orco d'Assalto, ammaccando le sue piastre sul corpo!",
-   "La tua arma sfonda il petto corazzato dell'Orco d'Assalto e gli strappa un urlo strozzato!"
+   "La tua arma sfonda il petto corazzato dell'Orco d'Assalto e gli strappa un urlo strozzato!",
+   "Un montante feroce sotto le zanne dell'Orco d'Assalto gli schianta la mascella contro il collare di ferro, riempiendogli la bocca di sangue e schegge d'osso!"
   ],
   "dodge": [
    "La tua arma scivola con un rumore metallico sulle pesanti lamiere dell'Orco d'Assalto.",
@@ -4270,7 +4365,8 @@ export const ENEMY_EVENTS = {
    "La carica dell'Orco d'Assalto si infrange per sempre: il guerriero giace immobile a terra.",
    "Con un tonfo metallico che echeggia nel tunnel, l'Orco d'Assalto crolla sconfitto.",
    "Le zanne dell'Orco d'Assalto affondano nella polvere mentre ogni forza lascia il suo corpo.",
-   "L'Orco d'Assalto stramazza morto sul mantello nero lacero, il martello perso nel sangue."
+   "L'Orco d'Assalto stramazza morto sul mantello nero lacero, il martello perso nel sangue.",
+   "Gli fai saltare la presa con un calcio al gomito, sollevi il martello chiodato dell'Orco d'Assalto e gli sfondi la cassa toracica fin dentro alla spina dorsale."
   ],
   "lose": [
    "L'Orco d'Assalto alza il suo martello insanguinato ruggendo vittoria sopra il tuo corpo abbattuto.",
@@ -4302,7 +4398,8 @@ export const ENEMY_EVENTS = {
    "Un tuo colpo perfetto centra la faglia naturale dell'Elementale di Cristallo, spaccandolo con un boato vitreo!",
    "La tua arma frantuma il nucleo prismatico dell'Elementale di Cristallo in una pioggia di schegge!",
    "Il tuo affondo trapassa il petto di quarzo dell'Elementale di Cristallo, spegnendone metà dei riflessi!",
-   "La tua arma spacca il petto di quarzo dell'Elementale di Cristallo con un boato vitreo!"
+   "La tua arma spacca il petto di quarzo dell'Elementale di Cristallo con un boato vitreo!",
+   "Un colpo chirurgico trancia un artiglio di quarzo dell'Elementale di Cristallo e fa esplodere tre dei suoi occhi scarlatti in una pioggia tagliente!"
   ],
   "dodge": [
    "Il tuo colpo scivola via sulla superficie levigata e adamantina dell'Elementale di Cristallo.",
@@ -4350,7 +4447,8 @@ export const ENEMY_EVENTS = {
    "L'ultimo bagliore d'ametista svanisce mentre l'Elementale di Cristallo si sgretola a terra.",
    "Dell'Elementale di Cristallo resta soltanto un tappeto silenzioso di frammenti infranti.",
    "Hai mandato in pezzi la struttura perfetta dell'Elementale di Cristallo.",
-   "L'Elementale di Cristallo esplode in frammenti silenziosi attorno al nucleo purpureo spento."
+   "L'Elementale di Cristallo esplode in frammenti silenziosi attorno al nucleo purpureo spento.",
+   "Infili la tua arma nella faglia aperta sull'Elementale di Cristallo, strappi via il nucleo purpureo facendo leva e lo sbricioli sotto lo stivale con uno schianto assordante."
   ],
   "lose": [
    "Trafitto dalle punte di quarzo dell'Elementale di Cristallo, crolli sotto i suoi sei occhi scarlatti.",
@@ -4382,7 +4480,8 @@ export const ENEMY_EVENTS = {
    "Un tuo colpo fulmineo recide una delle catene spirituali del Fantasma del Prigioniero, che urla straziato!",
    "La tua arma squarcia il nucleo d'agonia del Fantasma del Prigioniero, facendolo tremolare violentemente!",
    "Il tuo affondo trapassa da parte a parte il Fantasma del Prigioniero in una folata di cenere fredda!",
-   "La tua arma taglia il petto etereo del Fantasma del Prigioniero in una folata di gelo!"
+   "La tua arma taglia il petto etereo del Fantasma del Prigioniero in una folata di gelo!",
+   "Calci la pesante palla di ferro dritta contro il volto del Fantasma del Prigioniero, spaccandogli la mascella eterea in brandelli di brina livida!"
   ],
   "dodge": [
    "La tua arma attraversa il corpo evanescente del Fantasma del Prigioniero senza fargli alcun danno.",
@@ -4430,7 +4529,8 @@ export const ENEMY_EVENTS = {
    "I ceppi restano vuoti sul pavimento della galleria: il Fantasma del Prigioniero non tormenterà più nessuno.",
    "L'ultima eco di rabbia del Fantasma del Prigioniero si spegne tra le pareti umide.",
    "Hai infranto per sempre la prigionia e l'odio del Fantasma del Prigioniero.",
-   "I ceppi arrugginiti cadono vuoti a terra mentre il Fantasma del Prigioniero svanisce."
+   "I ceppi arrugginiti cadono vuoti a terra mentre il Fantasma del Prigioniero svanisce.",
+   "Raccogli le catene spezzate del Fantasma del Prigioniero, gliele stringi attorno alla gola diafana e lo strattoni sui ceppi fino a recidergli il capo in cenere fredda."
   ],
   "lose": [
    "Senza più respiro, crolli sotto la morsa gelida del Fantasma del Prigioniero mentre le catene ti circondano.",
@@ -4462,7 +4562,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo spacca una grossa scaglia di pietra sul petto del Giovane Drago di Pietra, facendolo sanguinare!",
    "Un tuo affondo micidiale colpisce alla gola il Giovane Drago di Pietra, soffocandogli il ruggito!",
    "Con forza implacabile, la tua arma scheggia un corno di pietra del Giovane Drago di Pietra!",
-   "La tua arma spacca una scaglia grigia sul petto del Giovane Drago di Pietra e affonda nella carne!"
+   "La tua arma spacca una scaglia grigia sul petto del Giovane Drago di Pietra e affonda nella carne!",
+   "Colpisci in pieno l'attaccatura alare del Giovane Drago di Pietra, spezzandogli l'osso portante con uno schiocco brutale mentre il sangue cola sull'ardesia!"
   ],
   "dodge": [
    "La tua arma rimbalza con scintille vive sulle scaglie granitiche del Giovane Drago di Pietra.",
@@ -4510,7 +4611,8 @@ export const ENEMY_EVENTS = {
    "La corazza grigia del Giovane Drago di Pietra giace immobile mentre la coda spinata ricade a terra.",
    "Hai abbattuto il Giovane Drago di Pietra: l'ultimo soffio di fumo gli esce dalle narici spente.",
    "Sconfitto dai tuoi colpi, il Giovane Drago di Pietra resta senza vita a guardia del nulla.",
-   "Il Giovane Drago di Pietra crolla esanime sulla roccia, le ali di pietra inerti."
+   "Il Giovane Drago di Pietra crolla esanime sulla roccia, le ali di pietra inerti.",
+   "Afferrate entrambe le corna del Giovane Drago di Pietra, gli spezzi l'osso del collo con una torsione violenta e gli frantumi le fauci contro i sassi della tana."
   ],
   "lose": [
    "Il Giovane Drago di Pietra ti schiaccia sotto la zampa artigliata, tornando a vegliare sul suo tesoro.",
@@ -4542,7 +4644,8 @@ export const ENEMY_EVENTS = {
    "Un tuo colpo possente sfonda la piastra pettorale del Colosso di Guardia, spezzando il basalto sottostante!",
    "Con furia millimetrica, la tua arma frantuma le giunture del braccio destro del Colosso di Guardia!",
    "Il tuo affondo colpisce in pieno l'elmo dalla croce rossa del Colosso di Guardia, facendone vacillare il bagliore!",
-   "La tua arma sfonda il teschio scolpito sul petto del Colosso di Guardia e spacca il basalto!"
+   "La tua arma sfonda il teschio scolpito sul petto del Colosso di Guardia e spacca il basalto!",
+   "Sbricioli la ginocchiera spinata del Colosso di Guardia con un colpo basso che tritura il ferro nero e spezza il pilastro di basalto sottostante!"
   ],
   "dodge": [
    "La tua arma rimbalza senza effetto sulle spesse piastre nere che proteggono il Colosso di Guardia.",
@@ -4590,7 +4693,8 @@ export const ENEMY_EVENTS = {
    "Le giunture di ferro cedono e il Colosso di Guardia crolla immobile dinanzi alla porta che difendeva.",
    "La strada verso la camera reale è aperta: il Colosso di Guardia è ridotto a macerie.",
    "Hai abbattuto il Colosso di Guardia in un turbine di polvere nera e ferro infranto.",
-   "La fessura rossa si spegne e il Colosso di Guardia crolla morto tra le ossa del mantello."
+   "La fessura rossa si spegne e il Colosso di Guardia crolla morto tra le ossa del mantello.",
+   "Sfruttando lo slancio a vuoto dell'automa, strappi lo spadone nero al Colosso di Guardia e glielo cali in mezzo alla croce rossa dell'elmo, spaccandolo fino al petto."
   ],
   "lose": [
    "Il Colosso di Guardia ti abbatte dinanzi alla soglia reale e riprende immoto la sua veglia eterna.",
@@ -4709,7 +4813,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo abbatte la guardia regale e lascia una profonda ammaccatura sull'armatura del Re Nanico delle Miniere!",
    "Con un affondo spietato fai saltare un frammento d'oro dall'elmo cornuto del Re Nanico delle Miniere!",
    "La tua arma penetra sotto lo spallaccio dorato del Re Nanico delle Miniere, facendolo ruggire!",
-   "La tua arma scheggia l'elmo cornuto d'oro e fa sputare sangue al Re Nanico delle Miniere!"
+   "La tua arma scheggia l'elmo cornuto d'oro e fa sputare sangue al Re Nanico delle Miniere!",
+   "La tua arma maciulla il guanto d'arme del Re Nanico delle Miniere, schiacciandogli le dita sull'impugnatura e aprendogli uno squarcio profondo sopra l'occhio!"
   ],
   "dodge": [
    "Con maestria millenaria, il Re Nanico delle Miniere devia il tuo colpo col manico del martello degli avi.",
@@ -4757,7 +4862,8 @@ export const ENEMY_EVENTS = {
    "Le rune del martello si spengono e il Re Nanico delle Miniere raggiunge i suoi antenati.",
    "Sotto il peso dell'età e delle ferite, il Re Nanico delle Miniere cade senza più rialzarsi.",
    "Il regno sotterraneo tace: hai sconfitto il Re Nanico delle Miniere.",
-   "L'elmo cornuto d'oro rotola nel sangue mentre il Re Nanico delle Miniere muore sul trono."
+   "L'elmo cornuto d'oro rotola nel sangue mentre il Re Nanico delle Miniere muore sul trono.",
+   "Gli strappi dal capo l'elmo cornuto fregiato d'oro, pianti un corno nella gola del Re Nanico delle Miniere e gli sfasci le costole con un colpo del suo stesso martello."
   ],
   "lose": [
    "Il Re Nanico delle Miniere appoggia il martello a terra e guarda severo il tuo corpo sconfitto.",
@@ -4789,7 +4895,8 @@ export const ENEMY_EVENTS = {
    "Un tuo colpo eroico spezza una scaglia d'ossidiana sul petto del Drago delle Profondità e affonda nella carne!",
    "Con un affondo furioso trafiggi la base dell'ala del Drago delle Profondità, facendolo urlare di dolore!",
    "La tua arma colpisce con violenza una delle zanne a stalattite del Drago delle Profondità, spaccandola!",
-   "La tua arma spacca una scaglia d'ossidiana sul petto del Drago delle Profondità e cava sangue!"
+   "La tua arma spacca una scaglia d'ossidiana sul petto del Drago delle Profondità e cava sangue!",
+   "Sprofondi la tua arma tra le scaglie d'ossidiana sotto il mento del Drago delle Profondità, squarciandogli le sacche sulfuree in un getto di sangue e fuoco!"
   ],
   "dodge": [
    "La tua arma rimbalza impotente sulle scaglie d'ossidiana del Drago delle Profondità.",
@@ -4837,7 +4944,8 @@ export const ENEMY_EVENTS = {
    "Con un ultimo ruggito che muore in un sibilo, il Drago delle Profondità chiude gli occhi ancestrali.",
    "Hai abbattuto il terrore delle viscere della terra: il Drago delle Profondità giace vinto ai tuoi piedi.",
    "La carcassa colossale del Drago delle Profondità fuma silenziosa nel buio ormai quieto.",
-   "Il Drago delle Profondità crolla morto tra il fumo nero, le immense ali d'ossidiana squarciate."
+   "Il Drago delle Profondità crolla morto tra il fumo nero, le immense ali d'ossidiana squarciate.",
+   "Incastri la tua arma tra le fauci spalancate del Drago delle Profondità, poi spezzi una zanna a stalattite con un calcio e gliela conficchi attraverso il palato nel cranio."
   ],
   "lose": [
    "Le fauci cavernose del Drago delle Profondità ti avvolgono tra fiamme sulfuree mentre tutto diventa cenere.",
@@ -4869,7 +4977,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo squarcia la sutura centrale del Granchio Gigante, spaccando il guscio con un boato sordo!",
    "Un affondo micidiale tra gli occhi peduncolati acceca parzialmente e devasta il Granchio Gigante!",
    "La tua arma spezza di netto l'articolazione della tenaglia maggiore del Granchio Gigante, facendolo barcollare!",
-   "Il tuo colpo sfonda il guscio sotto gli occhi peduncolati del Granchio Gigante in una pioggia d'ossa e polpa!"
+   "Il tuo colpo sfonda il guscio sotto gli occhi peduncolati del Granchio Gigante in una pioggia d'ossa e polpa!",
+   "Recidi di netto due zampe destre al Granchio Gigante e sventri la membrana morbida sotto il guscio, inondando gli scogli di polpa bianca e viscere!"
   ],
   "dodge": [
    "Il tuo colpo rimbalza con scintille sul dorso spinoso del Granchio Gigante senza scalfirlo.",
@@ -4917,7 +5026,8 @@ export const ENEMY_EVENTS = {
    "Il Granchio Gigante trema un istante e poi si rovescia sul dorso, sconfitto dal tuo colpo implacabile.",
    "Hai domato la bestia degli scogli: del Granchio Gigante resta solo un cumulo di corazza infranta.",
    "Le tenaglie del Granchio Gigante si schiudono inerti sulla sabbia mentre il mare ne lava via il sangue.",
-   "Spaccato dal tuo colpo, il Granchio Gigante crolla nella risacca mentre il sangue nero cola dal carapace."
+   "Spaccato dal tuo colpo, il Granchio Gigante crolla nella risacca mentre il sangue nero cola dal carapace.",
+   "Montato sul carapace incrostato del Granchio Gigante, gli stacchi la chela maggiore alla radice e gliela pianti a fondo dentro il ventre aperto triturandogli gli organi."
   ],
   "lose": [
    "Le chele mastodontiche del Granchio Gigante si chiudono su di te, trascinando il tuo corpo nei fondali.",
@@ -4949,7 +5059,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo mozza quasi di netto il braccio marcio del Pirata Annegato, strappandogli un gorgoglio atroce!",
    "Un affondo tremendo sfonda la gabbia toracica scarnificata del Pirata Annegato, svuotandolo di fango abissale!",
    "La tua arma spacca il tricorno e fende il cranio scarnificato del Pirata Annegato con violenza letale!",
-   "La tua arma sfonda il torace scarnificato del Pirata Annegato, vomitando fuori fango putrido e ossa spezzate!"
+   "La tua arma sfonda il torace scarnificato del Pirata Annegato, vomitando fuori fango putrido e ossa spezzate!",
+   "Un urto devastante scardina la mandibola marcia del Pirata Annegato e gli spezza tre vertebre cervicali, lasciandogli penzolare il collo tra crostacei e alghe!"
   ],
   "dodge": [
    "Il tuo colpo passa attraverso il pastrano lacero del Pirata Annegato senza trovare carne viva.",
@@ -4997,7 +5108,8 @@ export const ENEMY_EVENTS = {
    "Hai restituito al mare il suo morto: il Pirata Annegato giace immobile tra i relitti.",
    "La morsa gelida si scioglie e il Pirata Annegato si disgrega in un cumulo di alghe e ossa.",
    "Dopo il tuo ultimo affondo, il Pirata Annegato non si rialzerà mai più per infestare queste coste.",
-   "Il cranio del Pirata Annegato cede sotto la tua arma e il cadavere ripiomba morto tra le alghe."
+   "Il cranio del Pirata Annegato cede sotto la tua arma e il cadavere ripiomba morto tra le alghe.",
+   "Spezzato il polso scheletrico al Pirata Annegato, prendi la sua sciabola arrugginita e gli tagli la faccia dal tricorno al mento in un mucchio di ossa e alghe marce."
   ],
   "lose": [
    "Il Pirata Annegato ti trascina nei flutti gelidi finché i tuoi polmoni non si riempiono d'acqua nera.",
@@ -5116,7 +5228,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo spacca un corno dell'elmo del Guerriero Vichingo e gli apre la fronte con un fiotto rosso!",
    "Un affondo devastante trapassa la corazza di cuoio e maglia del Guerriero Vichingo, strappandogli un ruggito strozzato!",
    "La tua arma colpisce in pieno il torace del Guerriero Vichingo, facendolo piegare sulle ginocchia!",
-   "La tua arma spacca l'elmo cornuto del Guerriero Vichingo e gli schianta il sangue giù per la barba bionda!"
+   "La tua arma spacca l'elmo cornuto del Guerriero Vichingo e gli schianta il sangue giù per la barba bionda!",
+   "Schianti il bordo del suo stesso scudo contro il volto del Guerriero Vichingo, sfondandogli lo zigomo in un fiotto rosso giù per la barba bionda!"
   ],
   "dodge": [
    "Il Guerriero Vichingo ruota lo scudo rotondo di legno dalle spalle e blocca con forza bruta il tuo colpo.",
@@ -5164,7 +5277,8 @@ export const ENEMY_EVENTS = {
    "Hai abbattuto il razziatore del nord: il Guerriero Vichingo giace immobile accanto al suo scudo rotondo.",
    "Le forze abbandonano il corpo imponente del Guerriero Vichingo, vinto dalla tua arma.",
    "L'elmo cornuto rotola lontano mentre il Guerriero Vichingo incontra finalmente il suo destino.",
-   "Sgozzato dal tuo colpo, il Guerriero Vichingo crolla accanto allo scudo rotondo in un lago di sangue nero."
+   "Sgozzato dal tuo colpo, il Guerriero Vichingo crolla accanto allo scudo rotondo in un lago di sangue nero.",
+   "Schiacci il braccio armato del Guerriero Vichingo sotto lo stivale, gli togli l'ascia bipenne di mano e gli stacchi la testa di netto dall'elmo cornuto in un arco di sangue."
   ],
   "lose": [
    "L'ascia bipenne del Guerriero Vichingo ti abbatte al suolo in una pozza di sangue caldo.",
@@ -5196,7 +5310,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo trancia di netto un intero tentacolo del Polpo di Scogliera, che si dibatte nella schiuma!",
    "Un affondo micidiale penetra fino al cervello molle del Polpo di Scogliera, facendolo impazzire di dolore!",
    "La tua arma spacca il becco chitinoso del Polpo di Scogliera in una pioggia di umori scuri!",
-   "Il tuo colpo taglia di netto un tentacolo del Polpo di Scogliera, che si torce sputando ventose e viscere!"
+   "Il tuo colpo taglia di netto un tentacolo del Polpo di Scogliera, che si torce sputando ventose e viscere!",
+   "Tranci la cresta spinosa sopra gli occhi torvi del Polpo di Scogliera, squarciandogli il sifone in una raffica densa di sangue azzurro e muco viscido!"
   ],
   "dodge": [
    "La pelle gommosa del Polpo di Scogliera si contrae all'istante e il tuo colpo scivola via senza effetto.",
@@ -5244,7 +5359,8 @@ export const ENEMY_EVENTS = {
    "Hai spezzato la bestia dei fondali: il Polpo di Scogliera non ghermirà mai più nessun marinaio.",
    "Dopo il tuo ultimo affondo, il corpo flaccido del Polpo di Scogliera scivola via trasportato dalla risacca.",
    "Il sangue azzurro del Polpo di Scogliera tinge la battigia mentre la creatura esala l'ultimo spasmo.",
-   "Con il becco spaccato e i tentacoli mozzi, il Polpo di Scogliera muore affogando nel proprio inchiostro nero."
+   "Con il becco spaccato e i tentacoli mozzi, il Polpo di Scogliera muore affogando nel proprio inchiostro nero.",
+   "Gli stritoli il becco chitinoso con un calcio diretto nella bocca, poi strappi il mantello del Polpo di Scogliera lungo gli scogli finché i suoi organi interni non scoppiano in una pozza nera."
   ],
   "lose": [
    "Avvolto completamente dalle spire del Polpo di Scogliera, vieni trascinato negli abissi senza scampo.",
@@ -5276,7 +5392,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo fa saltare la pistola di mano al Corsaro Maledetto e gli squarcia l'avambraccio!",
    "Un affondo impeccabile trafigge la spalla del Corsaro Maledetto, strappandogli un ringhio di dolore!",
    "La tua arma fende il petto del Corsaro Maledetto spargendo polvere nera e sangue caldo sul legno!",
-   "La tua arma gli apre la gola sotto il tricorno piumato, facendo barcollare il Corsaro Maledetto in un gorgoglio!"
+   "La tua arma gli apre la gola sotto il tricorno piumato, facendo barcollare il Corsaro Maledetto in un gorgoglio!",
+   "Con un calcio laterale pieghi all'indietro il ginocchio del Corsaro Maledetto, facendo detonare la polvere nera sul fianco tra pastrano strappato e carne viva!"
   ],
   "dodge": [
    "Il Corsaro Maledetto para con la sciabola ricurva e devia il tuo colpo con agilità da schermidore.",
@@ -5324,7 +5441,8 @@ export const ENEMY_EVENTS = {
    "La polvere nera si posa sul cadavere silenzioso del Corsaro Maledetto, sconfitto senza appello.",
    "Hai vinto il duello: gli occhi del Corsaro Maledetto si chiudono per sempre nella notte marina.",
    "Un ultimo ghigno si spegne sul volto del Corsaro Maledetto mentre la vita gli sfugge.",
-   "Con il petto aperto, il Corsaro Maledetto cade sui suoi teschi mentre il sangue gli sporca il pastrano."
+   "Con il petto aperto, il Corsaro Maledetto cade sui suoi teschi mentre il sangue gli sporca il pastrano.",
+   "Blocchi la mano sana del Corsaro Maledetto, gli ficchi tra i denti la sua pistola a pietra focaia e premi il grilletto finché la testa non salta via sotto il tricorno."
   ],
   "lose": [
    "Un ultimo sparo a bruciapelo del Corsaro Maledetto ti stende al suolo senza più scampo.",
@@ -5356,7 +5474,8 @@ export const ENEMY_EVENTS = {
    "Un colpo carico di determinazione squarcia a metà lo Spirito del Naufrago in un lampo di luce fredda!",
    "Il tuo affondo centra il cuore tormentato dello Spirito del Naufrago, facendone tremolare l'intera forma!",
    "La tua arma fa saltare i bottoni incrostati di conchiglie dello Spirito del Naufrago, indebolendolo terribilmente!",
-   "Il tuo colpo spezza la presa della rete da pesca e squarcia il petto diafano dello Spirito del Naufrago!"
+   "Il tuo colpo spezza la presa della rete da pesca e squarcia il petto diafano dello Spirito del Naufrago!",
+   "Un tuo affondo recide quasi per intero la spalla spettrale dello Spirito del Naufrago, lacerando la giubba di cirripedi in uno sbuffo gelido di bruma!"
   ],
   "dodge": [
    "Il tuo colpo attraversa lo Spirito del Naufrago come pura nebbia marina senza lasciargli segno.",
@@ -5404,7 +5523,8 @@ export const ENEMY_EVENTS = {
    "Hai spezzato la condanna degli abissi: dello Spirito del Naufrago non resta più traccia.",
    "La forma diafana dello Spirito del Naufrago si frantuma in mille gocce brillanti che ricadono in mare.",
    "Il silenzio torna sulla costa mentre lo Spirito del Naufrago trova riposo sotto la tua arma.",
-   "Il tuo ultimo colpo squarcia lo Spirito del Naufrago, lasciando solo l'ancora arrugginita e alghe sporche."
+   "Il tuo ultimo colpo squarcia lo Spirito del Naufrago, lasciando solo l'ancora arrugginita e alghe sporche.",
+   "Gli strappi l'ancora arrugginita dalla presa morta e la pianti con tutta la forza nel petto diafano dello Spirito del Naufrago, sfracellandolo in acqua marcia e gelo."
   ],
   "lose": [
    "Il gelo assoluto dello Spirito del Naufrago ti congela il cuore fino a spegnere la tua vista.",
@@ -5436,7 +5556,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo spacca in due lo scudo di corallo del Tritone Guerriero e gli lacera il braccio!",
    "Un affondo micidiale penetra sopra la gorgiera di scaglie sul collo del Tritone Guerriero, facendolo barcollare!",
    "La tua arma fende in pieno il torace scoperto del Tritone Guerriero tra spruzzi di sangue!",
-   "La tua arma sfonda la gorgiera di scaglie e apre la gola del Tritone Guerriero in un fiotto scarlatto!"
+   "La tua arma sfonda la gorgiera di scaglie e apre la gola del Tritone Guerriero in un fiotto scarlatto!",
+   "Un colpo tremendo nel fianco nudo del Tritone Guerriero gli spezza tre costole di netto e spappola il granchio sullo spallaccio in un impasto rosso!"
   ],
   "dodge": [
    "Il Tritone Guerriero solleva lo scudo di corallo rosso e conchiglie bloccando di netto il tuo colpo.",
@@ -5484,7 +5605,8 @@ export const ENEMY_EVENTS = {
    "Hai vinto il duello marziale: il Tritone Guerriero giace immobile sulle rocce lambite dalla schiuma.",
    "Il respiro del Tritone Guerriero si spegne per sempre dopo il tuo ultimo, implacabile affondo.",
    "La guardia del Tritone Guerriero cede infine per sempre sotto il peso della tua arma vittoriosa.",
-   "Lo scudo di corallo si spacca e il Tritone Guerriero muore boccheggiando sangue tra le proprie scaglie."
+   "Lo scudo di corallo si spacca e il Tritone Guerriero muore boccheggiando sangue tra le proprie scaglie.",
+   "Frantumi lo scudo di corallo con una ginocchiata, strappi il tridente di bronzo al Tritone Guerriero e gli inchiodi il cranio agli scogli attraverso tutti e tre i rebbi."
   ],
   "lose": [
    "I tre rebbi del tridente del Tritone Guerriero ti inchiodano agli scogli mentre il buio ti avvolge.",
@@ -5516,7 +5638,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo si abbatte sulla pinna dorsale dello Squalo Gigante, squarciandone il dorso fino all'osso!",
    "Un affondo tremendo trafigge uno degli occhi neri dello Squalo Gigante, mandandolo in preda al panico!",
    "La tua arma squarcia le fessure branchiali sul collo massiccio dello Squalo Gigante con una ferita devastante!",
-   "Il tuo colpo squarcia le branchie dello Squalo Gigante, facendolo urlare tra zampilli densi di sangue!"
+   "Il tuo colpo squarcia le branchie dello Squalo Gigante, facendolo urlare tra zampilli densi di sangue!",
+   "Affondi il colpo dentro una vecchia cicatrice dello Squalo Gigante, aprendogli i muscoli del petto fino all'osso e facendogli saltare mezza fila di zanne!"
   ],
   "dodge": [
    "La pelle dura e abrasiva dello Squalo Gigante devia di striscio il tuo colpo senza aprirsi.",
@@ -5564,7 +5687,8 @@ export const ENEMY_EVENTS = {
    "Hai abbattuto il terrore delle coste: lo Squalo Gigante giace senza vita con la rete da pesca lacera.",
    "Con gli occhi neri ormai spenti, lo Squalo Gigante cede al tuo ultimo colpo e si abbatte al suolo.",
    "La grande pinna dorsale dello Squalo Gigante resta immobile sulla sabbia rossa mentre la vittoria è tua.",
-   "Il tuo colpo sfonda il cranio dello Squalo Gigante, che crolla morto tra la rete lacera e il sangue."
+   "Il tuo colpo sfonda il cranio dello Squalo Gigante, che crolla morto tra la rete lacera e il sangue.",
+   "Avvolgi la sua pesante catena attorno alle fauci dello Squalo Gigante, tiri all'indietro la mascella inferiore finché non si strappa e lo lasci affogare nel sangue."
   ],
   "lose": [
    "Le fauci seghettate dello Squalo Gigante ti inghiottono a metà, trascinando il resto nelle correnti nere.",
@@ -5596,7 +5720,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo spacca in due il tricorno e fende la barba intrecciata del Capitano Spettrale!",
    "Un affondo micidiale raggiunge il cuore spettrale nel petto del Capitano Spettrale facendolo urlare!",
    "La tua arma spezza la bandoliera e squarcia il torace coperto d'alghe del Capitano Spettrale che barcolla!",
-   "Il tuo colpo trapassa la fascia rossa e il ventre del Capitano Spettrale in uno spruzzo di gelo nero!"
+   "Il tuo colpo trapassa la fascia rossa e il ventre del Capitano Spettrale in uno spruzzo di gelo nero!",
+   "Trapassi la giubba verdastra e la spalla del Capitano Spettrale, frantumando l'articolazione eterea in schegge di ghiaccio nero e brandelli d'alghe!"
   ],
   "dodge": [
    "Con eleganza letale da duellante, il Capitano Spettrale para di sciabola il tuo colpo deviandolo via.",
@@ -5644,7 +5769,8 @@ export const ENEMY_EVENTS = {
    "Hai abbattuto il comandante dei morti: il Capitano Spettrale scompare in un ultimo sospiro freddo.",
    "La giubba lacera si affloscia vuota a terra insieme alle chiavi mentre il Capitano Spettrale cede al riposo.",
    "Sconfitto sul ponte immaginario dei flutti, il Capitano Spettrale spegne per sempre gli occhi azzurri.",
-   "Spezzato dal tuo colpo, il Capitano Spettrale crolla vuoto tra le chiavi, il tricorno e la pistola."
+   "Spezzato dal tuo colpo, il Capitano Spettrale crolla vuoto tra le chiavi, il tricorno e la pistola.",
+   "Disarmatolo con un calcio al gomito, calpesti la fascia rossa squarciata del Capitano Spettrale e gli strappi il torso in due tronconi fumanti di gelo."
   ],
   "lose": [
    "La sciabola maledetta del Capitano Spettrale ti attraversa il cuore mentre ti arruola nella sua ciurma morta.",
@@ -5676,7 +5802,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo sprofonda sotto gli occhi peduncolati del Granchio Colossale, squarciandolo dall'interno!",
    "Un affondo micidiale spezza i tendini interni della chela d'assedio del Granchio Colossale!",
    "La tua arma incrina la piastra centrale del Granchio Colossale con un fragore simile a un naufragio!",
-   "La tua arma frantuma la giuntura della chela d'assedio del Granchio Colossale in un boato di schegge!"
+   "La tua arma frantuma la giuntura della chela d'assedio del Granchio Colossale in un boato di schegge!",
+   "Incastri la tua arma sotto una piastra laterale del Granchio Colossale e la divelli di schianto, strappando carne viva e cirripedi in un urlo crostaceo!"
   ],
   "dodge": [
    "Il tuo colpo rimbalza con un suono metallico sul carapace simile a paratia del Granchio Colossale.",
@@ -5724,7 +5851,8 @@ export const ENEMY_EVENTS = {
    "Hai compiuto l'impossibile abbattendo il Granchio Colossale, la cui paratia si spacca ai tuoi piedi.",
    "Un fiume d'icore abissale scorre sotto le piastre spezzate del Granchio Colossale finalmente vinto.",
    "La montagna di guscio e spine non trema più: il Granchio Colossale è sconfitto.",
-   "Spaccato fino al midollo dalla tua arma, il Granchio Colossale crolla morto allagando la sabbia di icore."
+   "Spaccato fino al midollo dalla tua arma, il Granchio Colossale crolla morto allagando la sabbia di icore.",
+   "Scali la tenaglia d'assedio per calarti dentro la breccia sul dorso del Granchio Colossale, maciullandone i gangli vitali fino a far crollare la fortezza in un fiume d'icore."
   ],
   "lose": [
    "Schiacciato sotto il peso inarrestabile del Granchio Colossale, non lasci neppure un grido nella sabbia.",
@@ -5756,7 +5884,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo sfonda le incisioni runiche sullo scudo rotondo e raggiunge il petto del Vichingo Non-Morto!",
    "Un affondo devastante trapassa l'elmo nasale corroso, spaccando il cranio gelido del Vichingo Non-Morto!",
    "La tua arma affonda nella vecchia piaga aperta al ginocchio del Vichingo Non-Morto facendolo cedere!",
-   "La tua arma sfonda l'elmo nasale corroso e fende il cranio marcio del Vichingo Non-Morto fino agli occhi!"
+   "La tua arma sfonda l'elmo nasale corroso e fende il cranio marcio del Vichingo Non-Morto fino agli occhi!",
+   "Un colpo secco spacca l'usbergo corroso sull'avambraccio del Vichingo Non-Morto, frantumando l'osso congelato in due monconi che penzolano dai tendini morti!"
   ],
   "dodge": [
    "Il Vichingo Non-Morto interpone lo scudo bordato di ferro bloccando il tuo colpo con un boato sordo.",
@@ -5804,7 +5933,8 @@ export const ENEMY_EVENTS = {
    "L'ascia cade dalla presa pietrificata del Vichingo Non-Morto, che torna polvere gelida.",
    "Hai fermato l'inarrestabile draugr: il Vichingo Non-Morto non seminerà più carneficina.",
    "Con l'elmo nasale spezzato, il Vichingo Non-Morto si accascia immobile sotto il cielo nordico.",
-   "Senza più luce nelle orbite, il Vichingo Non-Morto crolla a pezzi accanto allo scudo intagliato."
+   "Senza più luce nelle orbite, il Vichingo Non-Morto crolla a pezzi accanto allo scudo intagliato.",
+   "Incastri lo scudo intagliato sotto la mascella del Vichingo Non-Morto e spingi con tutto il peso finché il collo marcio non si stacca, facendo rotolare il capo nella neve."
   ],
   "lose": [
    "Il Vichingo Non-Morto ti abbatte al suolo e resta impassibile mentre il gelo invade le tue vene.",
@@ -5836,7 +5966,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo centra il nucleo vorticoso dell'Elementale d'Acqua, facendolo esplodere in migliaia di spruzzi!",
    "Un affondo formidabile spezza l'equilibrio della corrente interna dell'Elementale d'Acqua!",
    "La tua arma fende con tanta forza da scindere a metà la sagoma torreggiante dell'Elementale d'Acqua!",
-   "Il tuo colpo sfonda il nucleo dell'Elementale d'Acqua, facendolo esplodere in un getto furente!"
+   "Il tuo colpo sfonda il nucleo dell'Elementale d'Acqua, facendolo esplodere in un getto furente!",
+   "Trapassi il volto scolpito nelle onde dell'Elementale d'Acqua con un colpo che manda in cavitazione il flusso, lacerandogli metà spalla tra conchiglie rotte e schiuma!"
   ],
   "dodge": [
    "Il tuo colpo attraversa l'Elementale d'Acqua sollevando solo schiuma senza fargli alcun danno.",
@@ -5884,7 +6015,8 @@ export const ENEMY_EVENTS = {
    "Hai domato la furia del mare: l'Elementale d'Acqua non è più che una pozza silenziosa.",
    "Con un ultimo scroscio sconfitto, la colonna vivente dell'Elementale d'Acqua crolla al suolo.",
    "La tua arma vittoriosa dissipa fino all'ultima goccia l'essenza dell'Elementale d'Acqua.",
-   "Spezzato dal tuo colpo, l'Elementale d'Acqua collassa in una pozza sporca di alghe e sangue."
+   "Spezzato dal tuo colpo, l'Elementale d'Acqua collassa in una pozza sporca di alghe e sangue.",
+   "Infili la tua arma nel cuore vorticoso dell'Elementale d'Acqua e lo laceri con un sussulto brutale, facendo esplodere l'intera colonna liquida in pioggia rossa, conchiglie spezzate e alghe strappate."
   ],
   "lose": [
    "Inghiottito dal vortice implacabile dell'Elementale d'Acqua, perdi conoscenza soffocato dai flutti.",
@@ -6003,7 +6135,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo recide di netto uno dei tre colli dell'Idra Marina, anche se il moncone già ribolle!",
    "Un affondo devastante squarcia il petto dell'Idra Marina proprio dove convergono i tre lunghi colli!",
    "La tua arma sfonda il cranio della testa sinistra dell'Idra Marina facendola contorcere per il dolore!",
-   "Il tuo colpo mozza la testa centrale dell'Idra Marina, lasciando il moncone a vomitare sangue nero!"
+   "Il tuo colpo mozza la testa centrale dell'Idra Marina, lasciando il moncone a vomitare sangue nero!",
+   "Un colpo brutale strappa la cresta pinnata sul collo destro dell'Idra Marina e le lacera le branchie dall'interno, facendole vomitare acqua nera e sangue denso!"
   ],
   "dodge": [
    "Mentre miri a una testa, le altre due dell'Idra Marina deviano il tuo colpo con un urto laterale.",
@@ -6051,7 +6184,8 @@ export const ENEMY_EVENTS = {
    "Hai vinto la bestia policipite: del corpo immane dell'Idra Marina resta solo una carcassa silente.",
    "Il sangue scuro dell'Idra Marina tinge l'acqua mentre i tre capi si adagiano inerti sugli scogli.",
    "Nessun collo si rialzerà mai più: la tua arma ha reciso l'immortalità dell'Idra Marina.",
-   "Il tuo ultimo colpo squarcia il petto dell'Idra Marina e tutte e tre le gole si spengono nel sangue."
+   "Il tuo ultimo colpo squarcia il petto dell'Idra Marina e tutte e tre le gole si spengono nel sangue.",
+   "Sfasci sotto lo stivale il cranio dell'ultima testa dell'Idra Marina contro gli scogli, poi ti getti sul punto dove i tre colli convergono e li sventri fino alle vertebre."
   ],
   "lose": [
    "Dilaniato da tre direzioni nello stesso istante, cadi senza scampo tra le fauci dell'Idra Marina.",
@@ -6083,7 +6217,8 @@ export const ENEMY_EVENTS = {
    "La tua arma affonda in pieno nel mantello del Calamaro Abissale, spaccando la cartilagine interna!",
    "Un tuo colpo micidiale fende il becco adunco del Calamaro Abissale, facendolo sussultare in una nube d'inchiostro!",
    "Il tuo affondo trafigge il ganglio centrale del Calamaro Abissale, paralizzandogli metà dei tentacoli!",
-   "La tua arma spacca il becco ricurvo del Calamaro Abissale, facendolo contorcere in una pozza d'inchiostro!"
+   "La tua arma spacca il becco ricurvo del Calamaro Abissale, facendolo contorcere in una pozza d'inchiostro!",
+   "Sfondi senza pietà uno degli enormi occhi freddi del Calamaro Abissale e gli squarci la corona di tentacoli uncinati, facendolo sussultare tra umor vitreo e inchiostro!"
   ],
   "dodge": [
    "Il Calamaro Abissale erutta un denso miasma d'inchiostro che acceca la tua vista e vanifica il tuo colpo!",
@@ -6131,7 +6266,8 @@ export const ENEMY_EVENTS = {
    "Il corpo colossale del Calamaro Abissale crolla senza più forza, sconfitto dalla tua arma.",
    "Il becco del Calamaro Abissale si chiude in un ultimo scatto prima che il gigante degli abissi spiri.",
    "La nube di miasmi si dirada sul cadavere immobile del Calamaro Abissale.",
-   "Squarciato il mantello dalla tua arma, il Calamaro Abissale muore in un lago fetido d'inchiostro nero."
+   "Squarciato il mantello dalla tua arma, il Calamaro Abissale muore in un lago fetido d'inchiostro nero.",
+   "Pianti lo stivale sul becco spezzato del Calamaro Abissale, gli squarci il mantello viola-ardesia per tutta la lunghezza e ne strappi via le viscere in un fiume fetido d'inchiostro."
   ],
   "lose": [
    "I tentacoli del Calamaro Abissale ti avvolgono completamente, trascinandoti in un buio soffocante.",
@@ -6163,7 +6299,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo spezza un teschio sugli spallacci del Signore degli Squali e affonda nella spalla!",
    "Con un affondo implacabile trafiggi il torace muscoloso del Signore degli Squali fino al vivo!",
    "La tua arma colpisce in pieno la mascella del Signore degli Squali, stordendolo con un ringhio furioso!",
-   "Il tuo colpo sfonda la mascella dello squalo e manda il Signore degli Squali a sputare denti e sangue!"
+   "Il tuo colpo sfonda la mascella dello squalo e manda il Signore degli Squali a sputare denti e sangue!",
+   "Il tuo tallone schianta lo spallaccio a teschio del Signore degli Squali dentro la carne viva, spaccandogli la clavicola tra schegge d'osso e sangue!"
   ],
   "dodge": [
    "Il Signore degli Squali para il tuo colpo con l'asta del tridente di ferro avvolto d'alghe!",
@@ -6211,7 +6348,8 @@ export const ENEMY_EVENTS = {
    "Il mantello lacero e la rete da pesca del Signore degli Squali coprono il suo corpo ormai vinto.",
    "Con un ruggito strozzato, il Signore degli Squali si abbatte al suolo davanti alla tua arma.",
    "I predatori evocati dal Signore degli Squali si disperdono nel momento in cui il loro padrone cade.",
-   "Tra i teschi spezzati, il Signore degli Squali crolla morto col tridente piantato nel fango rosso."
+   "Tra i teschi spezzati, il Signore degli Squali crolla morto col tridente piantato nel fango rosso.",
+   "Strappi il tridente di ferro dalle mani del Signore degli Squali, glielo pianti sotto il mento fino a sfondargli il palato e lo inchiodi al suolo tra i suoi teschi infranti."
   ],
   "lose": [
    "Il Signore degli Squali ti sovrasta e cala il colpo finale con il suo tridente di ferro.",
@@ -6243,7 +6381,8 @@ export const ENEMY_EVENTS = {
    "La tua arma penetra tra due scaglie del collo del Drago di Mare, spegnendone il soffio in un fiotto scuro!",
    "Un tuo colpo devastante squarcia l'ala palmata del Drago di Mare, facendolo stramazzare di lato!",
    "Il tuo affondo colpisce in pieno le corna ricurve del Drago di Mare, spaccandone una di netto!",
-   "La tua arma squarcia l'ala membranosa del Drago di Mare e gli spacca una delle corna ricurve!"
+   "La tua arma squarcia l'ala membranosa del Drago di Mare e gli spacca una delle corna ricurve!",
+   "Un affondo brutale trapassa le membrane morbide sotto il collo del Drago di Mare, squarciando la sacca del vapore in un getto ribollente di sangue e nebbia ustionante."
   ],
   "dodge": [
    "Il Drago di Mare sbatte le ali palmate e si solleva sopra il tuo colpo!",
@@ -6291,7 +6430,8 @@ export const ENEMY_EVENTS = {
    "Le scaglie iridescenti del Drago di Mare perdono ogni bagliore sotto il tuo colpo finale.",
    "Il Drago di Mare crolla con un tonfo sordo, spezzato dall'inesorabile forza della tua arma.",
    "Un filo di fumo sale dalle fauci immobili del Drago di Mare ormai sconfitto.",
-   "Il Drago di Mare stramazza al suolo con la gola squarciata e il vapore che si spegne nel sangue."
+   "Il Drago di Mare stramazza al suolo con la gola squarciata e il vapore che si spegne nel sangue.",
+   "Sali sul dorso del Drago di Mare ormai piegato, gli spezzi di netto un corno ricurvo e glielo affondi nell'orbita oculare finché il cranio non scricchiola e il vapore gli si spegne morto in gola."
   ],
   "lose": [
    "Un ultimo getto di vapore ustionante del Drago di Mare ti travolge finché non cedi.",
@@ -6323,7 +6463,8 @@ export const ENEMY_EVENTS = {
    "Un tuo colpo tremendo squarcia il gilet strappato e la bandoliera dell'Ammiraglio Spettrale!",
    "La tua arma colpisce in pieno il cranio sotto il tricorno piumato dell'Ammiraglio Spettrale, scheggiando l'osso!",
    "Con un affondo folgorante spezzi la presa dell'Ammiraglio Spettrale e ne squarci lo spirito!",
-   "Il tuo colpo fende il tricorno piumato e spacca il cranio scheletrico dell'Ammiraglio Spettrale in schegge!"
+   "Il tuo colpo fende il tricorno piumato e spacca il cranio scheletrico dell'Ammiraglio Spettrale in schegge!",
+   "La tua arma sfonda lo sterno cavo dell'Ammiraglio Spettrale oltre la bandoliera, spaccando costole incrostate di sale e brandelli di marsina marcia!"
   ],
   "dodge": [
    "L'Ammiraglio Spettrale devia la tua arma con la guardia a cesto della sua sciabola!",
@@ -6371,7 +6512,8 @@ export const ENEMY_EVENTS = {
    "La luce fredda nelle orbite dell'Ammiraglio Spettrale si spegne per l'eternità.",
    "I galeoni fantasma svaniscono nel nulla mentre l'Ammiraglio Spettrale crolla sconfitto.",
    "Sotto il tuo ultimo colpo, l'Ammiraglio Spettrale si sgretola in polvere di sale e ossa.",
-   "Spaccato dalla tua arma, l'Ammiraglio Spettrale cade in un mucchio d'ossa dentro la marsina lacera."
+   "Spaccato dalla tua arma, l'Ammiraglio Spettrale cade in un mucchio d'ossa dentro la marsina lacera.",
+   "Sotto il tuo stivale crolla l'Ammiraglio Spettrale: gli scardini la mandibola scheletrica, gli strappi la sciabola da arrembaggio e gli inchiodi il cranio al suolo tra schegge d'osso."
   ],
   "lose": [
    "L'Ammiraglio Spettrale abbassa la sciabola sul tuo corpo caduto, decretando il tuo naufragio.",
@@ -6403,7 +6545,8 @@ export const ENEMY_EVENTS = {
    "La tua arma frantuma le conchiglie sullo sterno nudo del Re dei Tritoni!",
    "Un tuo colpo fulmineo fa quasi volare la corona di conchiglie dal capo del Re dei Tritoni!",
    "Il tuo affondo apre una ferita profonda nella guardia del Re dei Tritoni, spezzando il suo mulinello!",
-   "La tua arma sfonda le conchiglie sullo sterno e quasi spezza la corona del Re dei Tritoni!"
+   "La tua arma sfonda le conchiglie sullo sterno e quasi spezza la corona del Re dei Tritoni!",
+   "Colpisci con violenza selvaggia le branchie laterali sul collo del Re dei Tritoni, strappando carne viva mentre le fasce di perle si inondano di sangue!"
   ],
   "dodge": [
    "Il Re dei Tritoni devia il tuo colpo con un agile roteare del tridente avvolto d'alghe!",
@@ -6451,7 +6594,8 @@ export const ENEMY_EVENTS = {
    "Le perle sul petto del Re dei Tritoni si spargono a terra prima che il sovrano spiri.",
    "Il Re dei Tritoni abbassa lo sguardo fiero, vinto dalla tenacia della tua arma.",
    "Con un ultimo sospiro salmastro, il Re dei Tritoni perde il dominio delle maree.",
-   "Senza più forza, il Re dei Tritoni muore tra le sue perle rotte e la corona di conchiglie sporca."
+   "Senza più forza, il Re dei Tritoni muore tra le sue perle rotte e la corona di conchiglie sporca.",
+   "Inchiodi a terra la coda squamosa del Re dei Tritoni col tallone, gli strappi la corona di punte ossee dal capo e gliela schianti dentro la gola fino a spezzargli la nuca."
   ],
   "lose": [
    "Il Re dei Tritoni abbassa il tridente dorato su di te, ponendo fine alla tua sfida.",
@@ -6483,7 +6627,8 @@ export const ENEMY_EVENTS = {
    "La tua arma affonda in pieno dietro le corna ricurve dello Squalo Demoniaco, strappandogli un ruggito!",
    "Con un colpo tremendo spezzi una zanna nelle fauci insanguinate dello Squalo Demoniaco!",
    "Il tuo affondo penetra tra le catene sul petto dello Squalo Demoniaco, liberando una vampata rossa!",
-   "Il tuo colpo sfonda le corna ricurve dello Squalo Demoniaco, strappandogli sangue nero e brace!"
+   "Il tuo colpo sfonda le corna ricurve dello Squalo Demoniaco, strappandogli sangue nero e brace!",
+   "Sventri la carne ribollente lungo le cicatrici di brace dello Squalo Demoniaco, facendo eruttare sangue nero e fumo di zolfo dalle viscere squarciate!"
   ],
   "dodge": [
    "Lo Squalo Demoniaco scatta con furia bestiale e para il tuo colpo con la mannaia seghettata!",
@@ -6531,7 +6676,8 @@ export const ENEMY_EVENTS = {
    "Con un gemito infernale, lo Squalo Demoniaco cessa di muoversi e i suoi occhi neri si velano.",
    "La tua arma mette fine alla furia mutata dello Squalo Demoniaco tra le catene spezzate.",
    "Le grandi corna dello Squalo Demoniaco battono al suolo mentre la bestia spira.",
-   "Le cicatrici di brace si spengono e lo Squalo Demoniaco crolla morto tra le sue catene e i teschi."
+   "Le cicatrici di brace si spengono e lo Squalo Demoniaco crolla morto tra le sue catene e i teschi.",
+   "Afferri le catene incrociate sullo Squalo Demoniaco per tirarlo giù, gli sfondi il cranio col ginocchio e gli squarci le fauci in due usando la sua stessa mannaia seghettata."
   ],
   "lose": [
    "Lo Squalo Demoniaco affonda le zanne nella tua carne finché il calore dello zolfo non ti spegne.",
@@ -6563,7 +6709,8 @@ export const ENEMY_EVENTS = {
    "Un tuo colpo titanico spacca a metà un ammasso di corallo rosso nel torace del Colosso di Corallo!",
    "La tua arma frantuma lo sperone della spalla del Colosso di Corallo con uno schianto!",
    "Con un affondo preciso fendi il nucleo corallino del Colosso di Corallo, facendolo crepitare!",
-   "La tua arma spacca lo sperone corallino sulla spalla del Colosso di Corallo facendolo vacillare!"
+   "La tua arma spacca lo sperone corallino sulla spalla del Colosso di Corallo facendolo vacillare!",
+   "Schianti la tua arma sulla giuntura d'arenaria al ginocchio del Colosso di Corallo, polverizzando conchiglie incrostate e spugne vive in una pioggia tagliente di calcare!"
   ],
   "dodge": [
    "La tua arma rimbalza sul corallo calcificato del Colosso di Corallo senza scalfirlo!",
@@ -6611,7 +6758,8 @@ export const ENEMY_EVENTS = {
    "I pugni artigliati di corallo rosso del Colosso di Corallo si spaccano al suolo per non rialzarsi più.",
    "Il Colosso di Corallo, gigante delle barriere sommerse, tace per sempre davanti alla tua vittoria.",
    "Polvere di corallo rosso e arancione si posa sui resti immobili del Colosso di Corallo.",
-   "Fessurato dalla tua arma, il Colosso di Corallo si sbriciola in un mucchio di roccia e cozze spezzate."
+   "Fessurato dalla tua arma, il Colosso di Corallo si sbriciola in un mucchio di roccia e cozze spezzate.",
+   "Ti issi sul braccio fessurato del Colosso di Corallo, gli strappi uno sperone di corallo dal dorso e glielo conficchi nel nucleo del torace finché la testa d'arenaria non esplode in mille pezzi."
   ],
   "lose": [
    "Un ultimo pugno titanico del Colosso di Corallo ti inchioda a terra senza più vita.",
@@ -6643,7 +6791,8 @@ export const ENEMY_EVENTS = {
    "Un tuo colpo folgorante fende il capo luminescente del Fantasma del Kraken, squarciandone lo spettro!",
    "La tua arma recide un fascio di catene d'ancora e ferisce a fondo il Fantasma del Kraken!",
    "Il tuo affondo trapassa il cuore d'ombra del Fantasma del Kraken, facendolo contorcere in agonia!",
-   "Il tuo colpo trancia un fascio di catene d'ancora e squarcia il capo del Fantasma del Kraken!"
+   "Il tuo colpo trancia un fascio di catene d'ancora e squarcia il capo del Fantasma del Kraken!",
+   "Un colpo rabbioso scaglia un'ancora arrugginita contro il becco spettrale del Fantasma del Kraken, strappando brandelli d'ectoplasma nero e un boato agghiacciante."
   ],
   "dodge": [
    "Il tuo colpo attraversa il Fantasma del Kraken come fumo gelido senza trovare carne!",
@@ -6691,7 +6840,8 @@ export const ENEMY_EVENTS = {
    "I tentacoli fantasma del Fantasma del Kraken si sfilacciano nell'aria sotto il tuo ultimo colpo.",
    "L'ombra mastodontica del Fantasma del Kraken si ritira per sempre dai relitti sommersi.",
    "Sotto la tua arma, l'ultimo frammento spirituale del Fantasma del Kraken si spegne in silenzio.",
-   "Senza più luce negli occhi bianchi, il Fantasma del Kraken svanisce lasciando solo catene e alghe."
+   "Senza più luce negli occhi bianchi, il Fantasma del Kraken svanisce lasciando solo catene e alghe.",
+   "Tiri le catene di relitto del Fantasma del Kraken fino a stritolarne il mantello, poi gli trapassi il becco con un urto devastante finché lo spettro non implode in cenere azzurra."
   ],
   "lose": [
    "Il Fantasma del Kraken ti avvolge nel gelo eterno mentre le catene ti inchiodano a terra.",
@@ -6723,7 +6873,8 @@ export const ENEMY_EVENTS = {
    "La tua arma affonda tra due placche ventrali del Serpente di Mare, facendolo contorcere in un boato!",
    "Un tuo colpo micidiale spezza una zanna da coccodrillo nelle fauci del Serpente di Mare!",
    "Con un affondo devastante squarci la spira principale del Serpente di Mare fino all'osso!",
-   "La tua arma gli spezza una zanna da coccodrillo e squarcia il muso corazzato del Serpente di Mare!"
+   "La tua arma gli spezza una zanna da coccodrillo e squarcia il muso corazzato del Serpente di Mare!",
+   "Scardini la giuntura della mandibola al Serpente di Mare con un colpo micidiale, strappando i tendini del muso in un fiume di bava e sangue scuro!"
   ],
   "dodge": [
    "Le pesanti scaglie verde-ardesia del Serpente di Mare respingono il tuo colpo come acciaio!",
@@ -6771,7 +6922,8 @@ export const ENEMY_EVENTS = {
    "Le scaglie verde-ardesia del Serpente di Mare giacciono immobili dopo l'ultimo tuo colpo mortale.",
    "Il Serpente di Mare, titano capace di spezzare galeoni, non si muoverà mai più dopo il tuo colpo.",
    "La coda interminabile del Serpente di Mare smette di vibrare in una pozza di sangue scuro.",
-   "Il capo cornuto del Serpente di Mare sbatte a terra e le lunghe spire smettono di fremere nel sangue."
+   "Il capo cornuto del Serpente di Mare sbatte a terra e le lunghe spire smettono di fremere nel sangue.",
+   "Balzi sul collo del Serpente di Mare, spezzi una delle sue pinne dorsali spinose e gliela pianti tra le placche nucali finché il midollo non cede con un violento schianto."
   ],
   "lose": [
    "Le spire del Serpente di Mare si serrano attorno al tuo corpo finché tutto diventa nero.",
@@ -6803,7 +6955,8 @@ export const ENEMY_EVENTS = {
    "Un tuo colpo preciso squarcia la pelle spessa del ventre solcato del Leviatano Giovane!",
    "La tua arma spezza di netto uno degli artigli massicci sulla pinna del Leviatano Giovane!",
    "Con un affondo devastante trafiggi la gola del Leviatano Giovane prima che possa serrare le zanne!",
-   "Il tuo colpo spezza un lungo artiglio sulla pinna del Leviatano Giovane e gli squarcia il ventre!"
+   "Il tuo colpo spezza un lungo artiglio sulla pinna del Leviatano Giovane e gli squarcia il ventre!",
+   "Sotto una piega corazzata sul fianco del Leviatano Giovane penetra il tuo affondo, lacerando cartilagine viva e facendo sputare al mostro fiotti di bile salmastra."
   ],
   "dodge": [
    "Il Leviatano Giovane rotea in un gorgo improvviso, facendo mancare il bersaglio al tuo colpo!",
@@ -6851,7 +7004,8 @@ export const ENEMY_EVENTS = {
    "La pelle grigio-azzurra del Leviatano Giovane si macchia del suo stesso sangue sotto il tuo colpo finale.",
    "Il Leviatano Giovane chiude per sempre le fauci uncinate, vinto dalla tua arma.",
    "Con un gemito primordiale, il Leviatano Giovane crolla senza più forza.",
-   "Squarciato dal tuo colpo, il Leviatano Giovane crolla in una pozza scura tra le sue piastre corazzate."
+   "Squarciato dal tuo colpo, il Leviatano Giovane crolla in una pozza scura tra le sue piastre corazzate.",
+   "Sfondi col ginocchio le fauci uncinate del Leviatano Giovane, gli spezzi uno degli artigli dalla pinna e lo affondi fino alla radice dentro il suo palato squarciandogli il cervello."
   ],
   "lose": [
    "Il gorgo del Leviatano Giovane ti inghiotte proprio come una scialuppa infranta.",
@@ -6883,7 +7037,8 @@ export const ENEMY_EVENTS = {
    "Un tuo colpo magistrale apre la guardia del Capitano dei Corsari e gli squarcia il petto corazzato!",
    "La tua arma colpisce con violenza inaudita lo spallaccio del Capitano dei Corsari, facendolo piegare!",
    "Con un affondo fulmineo trafiggi il fianco del Capitano dei Corsari, strappandogli un ruggito furioso!",
-   "Il tuo colpo apre una breccia sull'armatura e squarcia il petto corazzato del Capitano dei Corsari!"
+   "Il tuo colpo apre una breccia sull'armatura e squarcia il petto corazzato del Capitano dei Corsari!",
+   "Il tuo colpo scavalca il colletto di ferro salmastro e sfonda la mascella del Capitano dei Corsari, spaccandogli denti e gengive in un fiotto di sangue caldo!"
   ],
   "dodge": [
    "Con maestria da duellante, il Capitano dei Corsari para il tuo colpo con l'elsa dello spadone!",
@@ -6931,7 +7086,8 @@ export const ENEMY_EVENTS = {
    "Il Capitano dei Corsari, terrore delle rotte commerciali, cade sconfitto davanti alla tua arma.",
    "Il teschio appeso alla cintura del Capitano dei Corsari tintinna a terra mentre l'uomo spira.",
    "Un silenzio solenne cala sul cadavere del Capitano dei Corsari, sconfitto in singolar tenzone.",
-   "Con l'armatura sfondata, il Capitano dei Corsari crolla morto sul teschio della cintura sporco di sangue."
+   "Con l'armatura sfondata, il Capitano dei Corsari crolla morto sul teschio della cintura sporco di sangue.",
+   "Deviando lo spadone a due mani del Capitano dei Corsari, gli spezzi il polso con un urto devastante e gli conficchi la sua stessa arma attraverso la gola fino a inchiodargli la nuca a terra."
   ],
   "lose": [
    "Il Capitano dei Corsari poggia lo stivale sul tuo petto e cala il colpo di grazia.",
@@ -6963,7 +7119,8 @@ export const ENEMY_EVENTS = {
    "Un tuo colpo poderoso spezza una delle chiavi al petto e apre un taglio profondo al Guardiano del Faro!",
    "La tua arma infrange il vetro della lanterna sul bastone del Guardiano del Faro con una pioggia di scintille!",
    "Con un affondo devastante colpisci oltre il tomo di cuoio e fai piegare sulle ginocchia il Guardiano del Faro!",
-   "Il tuo colpo spacca la lanterna sul bastone nodoso e apre un taglio profondo al Guardiano del Faro!"
+   "Il tuo colpo spacca la lanterna sul bastone nodoso e apre un taglio profondo al Guardiano del Faro!",
+   "Fracassi le piccole lanterne d'ottone sul fianco del Guardiano del Faro, conficcandogli schegge di vetro e gusci taglienti nella carne viva tra un urlo strozzato!"
   ],
   "dodge": [
    "Il Guardiano del Faro para con agilità insospettabile frapponendo il fusto nodoso del suo bastone!",
@@ -7011,7 +7168,8 @@ export const ENEMY_EVENTS = {
    "La barba grigia si posa sul mantello lacero mentre il Guardiano del Faro esala l'ultimo respiro.",
    "Il bastone nodoso incrostato di conchiglie rotola sulla pietra accanto al Guardiano del Faro vinto.",
    "Nessuno custodirà più la costa ora che il Guardiano del Faro giace senza vita.",
-   "Sconfitto dalla tua arma, il Guardiano del Faro muore tra il tomo caduto, le chiavi e le boe rotte."
+   "Sconfitto dalla tua arma, il Guardiano del Faro muore tra il tomo caduto, le chiavi e le boe rotte.",
+   "Sbilanci il Guardiano del Faro spezzandogli uno stinco, gli strappi il bastone nodoso mentre crolla al suolo, gli fracassi la tempia col calcio incrostato di conchiglie e gli ficchi i vetri ardenti della lanterna dentro il petto aperto."
   ],
   "lose": [
    "Il bastone nodoso del Guardiano del Faro cala su di te ponendo fine alla tua ascesa.",
@@ -7043,7 +7201,8 @@ export const ENEMY_EVENTS = {
    "Un tuo colpo leggendario sfonda le fenditure azzurro-ghiaccio sul petto del Drago Marino Antico!",
    "La tua arma squarcia profondamente la spalla corazzata del Drago Marino Antico con un boato di dolore!",
    "Con un affondo implacabile colpisci sotto la gola corazzata del Drago Marino Antico!",
-   "Il tuo colpo sfonda la cresta pinnata sull'avambraccio e apre il collo del Drago Marino Antico!"
+   "Il tuo colpo sfonda la cresta pinnata sull'avambraccio e apre il collo del Drago Marino Antico!",
+   "Infili la tua arma in una delle vecchie cicatrici ancestrali sul muso del Drago Marino Antico, strappando di netto mezza scaglia ardesia proprio sotto l'orbita."
   ],
   "dodge": [
    "Con saggezza millenaria, il Drago Marino Antico prevede il tuo colpo e si sottrae con agilità!",
@@ -7091,7 +7250,8 @@ export const ENEMY_EVENTS = {
    "Le venature azzurro-ghiaccio del Drago Marino Antico si spengono dopo il tuo colpo finale.",
    "Il Drago Marino Antico cede il passo, sconfitto da una volontà più forte della sua.",
    "Un sospiro profondo quanto l'oceano accompagna la caduta definitiva del Drago Marino Antico.",
-   "Le venature azzurro-ghiaccio si spengono e il Drago Marino Antico crolla esanime nel proprio sangue."
+   "Le venature azzurro-ghiaccio si spengono e il Drago Marino Antico crolla esanime nel proprio sangue.",
+   "Quando il Drago Marino Antico crolla sulle scaglie insanguinate, gli schianti la mandibola contro la roccia viva e gli sfondi il cranio tra le venature azzurro-ghiaccio finché non spira nel proprio sangue."
   ],
   "lose": [
    "Il Drago Marino Antico piega un'ultima volta le acque sopra di te, spegnendo il tuo respiro.",
@@ -7123,7 +7283,8 @@ export const ENEMY_EVENTS = {
    "Un tuo colpo preciso raggiunge l'unico occhio spettrale del Ciclope Fantasma, facendolo urlare nel buio!",
    "La tua arma affonda in pieno nella spalla marcia del Ciclope Fantasma, spaccando tendini e osso!",
    "Con un affondo devastante trapassi il torace del Ciclope Fantasma, liberando una nube di nebbia!",
-   "Il tuo colpo si pianta nell'unico occhio azzurro del Ciclope Fantasma facendolo urlare nel buio!"
+   "Il tuo colpo si pianta nell'unico occhio azzurro del Ciclope Fantasma facendolo urlare nel buio!",
+   "Piombi con un colpo mostruoso sotto lo spallaccio di ferro del Ciclope Fantasma, frantumando la scapola marcia in schegge nere e tendini strappati tra le catene!"
   ],
   "dodge": [
    "Il Ciclope Fantasma interpone la clava di legno nodoso bloccando in pieno il tuo colpo!",
@@ -7171,7 +7332,8 @@ export const ENEMY_EVENTS = {
    "Le catene di naufragio tintinnano un'ultima volta sul petto immobile del Ciclope Fantasma.",
    "La tua vittoria dissolve per sempre l'incubo solitario del Ciclope Fantasma.",
    "Con un tonfo che fa vibrare la terra, il Ciclope Fantasma cade vinto.",
-   "Il Ciclope Fantasma crolla tra gli stracci e le catene, l'unico occhio spento per sempre nel fango."
+   "Il Ciclope Fantasma crolla tra gli stracci e le catene, l'unico occhio spento per sempre nel fango.",
+   "Abbatti in ginocchio il Ciclope Fantasma spezzandogli uno stinco, gli stringi le catene di naufragio attorno al collo marcio e tiri finché il cranio non si spacca contro la sua stessa clava nodosa."
   ],
   "lose": [
    "L'enorme clava del Ciclope Fantasma cala su di te ponendo fine alla tua resistenza.",
@@ -7203,7 +7365,8 @@ export const ENEMY_EVENTS = {
    "Un tuo colpo leggendario penetra nel mantello corazzato del Kraken Primordiale, scuotendo il titano!",
    "La tua arma squarcia in pieno uno degli occhi rossi ardenti del Kraken Primordiale con un urlo abissale!",
    "Con un affondo supremo recidi i tendini di un tentacolo colossale del Kraken Primordiale!",
-   "Il tuo colpo sfonda uno degli occhi rossi ardenti del Kraken Primordiale strappandogli un boato atroce!"
+   "Il tuo colpo sfonda uno degli occhi rossi ardenti del Kraken Primordiale strappandogli un boato atroce!",
+   "Frantumi i cirripedi taglienti sul mantello del Kraken Primordiale e affondi nella massa muscolare viva, scatenando una fontana di sangue nero e visceri abissali!"
   ],
   "dodge": [
    "Il mantello corazzato e coperto di cirripedi del Kraken Primordiale respinge senza sforzo il tuo colpo!",
@@ -7251,7 +7414,8 @@ export const ENEMY_EVENTS = {
    "La bocca cavernosa si richiude nel silenzio definitivo dopo la disfatta del Kraken Primordiale.",
    "Hai compiuto l'impossibile abbattendo il titano supremo noto come il Kraken Primordiale.",
    "Le fosse oceaniche tacciono in segno di rispetto davanti al cadavere del Kraken Primordiale.",
-   "Con gli occhi rossi spenti, il Kraken Primordiale collassa morto lasciando un mare di sangue nero."
+   "Con gli occhi rossi spenti, il Kraken Primordiale collassa morto lasciando un mare di sangue nero.",
+   "Ti scagli nella bocca cavernosa del Kraken Primordiale, gli fracassi dall'interno il becco corneo a colpi furibondi e gli squarci il cervello finché gli otto tentacoli non piombano morti nell'abisso."
   ],
   "lose": [
    "I tentacoli del Kraken Primordiale ti trascinano giù nell'abisso insieme a tutto ciò che ami.",
@@ -7283,7 +7447,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo devastante travolge il Lupo della Neve in pieno petto, scagliandolo contro una roccia ghiacciata!",
    "Colpisci con violenza brutale il muso già sfregiato del Lupo della Neve, spaccandogli una zanna e facendolo barcollare!",
    "La tua arma affonda in profondità tra le costole del Lupo della Neve, lasciando una scia scarlatta sulla neve immacolata!",
-   "La tua arma sfonda le costole del Lupo della Neve, facendolo crollare con un guaito spezzato nella neve rossa!"
+   "La tua arma sfonda le costole del Lupo della Neve, facendolo crollare con un guaito spezzato nella neve rossa!",
+   "Schivi il morso e schianti il ginocchio sulla zampa anteriore del Lupo della Neve, spezzando l'omero di netto mentre l'osso bianco squarcia la pelle nella bufera!"
   ],
   "dodge": [
    "Il Lupo della Neve si fonde con il turbinio della neve e il tuo colpo fende soltanto aria gelida.",
@@ -7331,7 +7496,8 @@ export const ENEMY_EVENTS = {
    "Il corpo massiccio del Lupo della Neve resta immobile tra le fessure ghiacciate, vinto dalla tua furia.",
    "Con un ultimo gemito strozzato, il Lupo della Neve si accascia nella neve che si arrossa attorno a lui.",
    "Il silenzio torna sulla tormenta: hai domato e ucciso il Lupo della Neve.",
-   "Sgozzi il Lupo della Neve: la belva bianca rantola un'ultima volta mentre il suo sangue si gela nella tormenta."
+   "Sgozzi il Lupo della Neve: la belva bianca rantola un'ultima volta mentre il suo sangue si gela nella tormenta.",
+   "Inchiodi il muso del Lupo della Neve nella bufera con lo stivale e con uno strappo rabbioso gli scardini la mandibola fino a spezzargli le vertebre cervicali in un lago di sangue."
   ],
   "lose": [
    "Il Lupo della Neve ti schiaccia sotto le sue zampe mentre il tuo sangue riscalda per un attimo la neve.",
@@ -7363,7 +7529,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo tremendo sfonda la piastra corrosa dell'Esploratore Congelato e gli spezza metà del costato!",
    "La tua arma si abbatte con forza inaudita sull'elmo di ferro dell'Esploratore Congelato, ammaccando il metallo e spaccando il ghiaccio!",
    "Con un affondo micidiale trapassi il petto dell'Esploratore Congelato, facendolo piegare sotto una pioggia di brina!",
-   "La tua arma cala sull'elmo dell'Esploratore Congelato, spaccando il nasale e sfondandogli metà del cranio gelato!"
+   "La tua arma cala sull'elmo dell'Esploratore Congelato, spaccando il nasale e sfondandogli metà del cranio gelato!",
+   "Un calcio spietato colpisce dietro il ginocchio dell'Esploratore Congelato, facendo esplodere la rotula cristallizzata in schegge d'osso grigio e ghiaccio sporco."
   ],
   "dodge": [
    "Nonostante il corpo irrigidito, l'Esploratore Congelato devia il tuo colpo con il piatto dell'ascia arrugginita.",
@@ -7411,7 +7578,8 @@ export const ENEMY_EVENTS = {
    "L'ascia arrugginita scivola dalle dita livide dell'Esploratore Congelato mentre lo abbatti definitivamente.",
    "Hai ridato la morte all'Esploratore Congelato: solo neve e ferraglia restano ai tuoi piedi.",
    "Sotto i tuoi colpi, il corpo irrigidito dell'Esploratore Congelato si disfa sulla roccia alpina.",
-   "Frantumi il petto dell'Esploratore Congelato: solo ferraglia corrosa, pellicce marce e ossa spezzate restano nella neve."
+   "Frantumi il petto dell'Esploratore Congelato: solo ferraglia corrosa, pellicce marce e ossa spezzate restano nella neve.",
+   "Mentre l'Esploratore Congelato vacilla, gli sfili la scure intaccata dalle dita livide e gliela abbatti sul collo finché la testa incrostata di ghiaccioli non rotola sul pendio."
   ],
   "lose": [
    "L'Esploratore Congelato ti abbatte con la sua ascia e il freddo eterno ti reclama come suo pari.",
@@ -7443,7 +7611,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo micidiale spezza le penne maestre dell'Aquila Gigante, facendola precipitare pesantemente sulle rocce!",
    "La tua arma colpisce in pieno petto l'Aquila Gigante durante la picchiata, sbalzandola all'indietro con violenza!",
    "Con precisione letale squarci la spalla dell'Aquila Gigante, tingendo di sangue il suo piumaggio dorato!",
-   "La tua arma spezza di netto l'ala dell'Aquila Gigante, facendola schiantare urlando sulle rocce aguzze!"
+   "La tua arma spezza di netto l'ala dell'Aquila Gigante, facendola schiantare urlando sulle rocce aguzze!",
+   "Intercetti la picchiata dell'Aquila Gigante con un urto devastante e le frantumi gli artigli di una zampa come vetro, strappandole falangi intere tra piume e sangue!"
   ],
   "dodge": [
    "Con un potente battito d'ali, l'Aquila Gigante si innalza e il tuo colpo taglia soltanto l'aria.",
@@ -7491,7 +7660,8 @@ export const ENEMY_EVENTS = {
    "Hai domato i cieli: l'Aquila Gigante non solleverà mai più il suo volo sopra queste vette.",
    "Il corpo possente dell'Aquila Gigante scivola lungo il pendio ghiacciato, ormai privo di vita.",
    "Colpita a morte, l'Aquila Gigante ripiega per sempre le grandi ali bruno-oro.",
-   "Spezzi il collo dell'Aquila Gigante: il suo sangue macchia le piume dorate mentre le ali si afflosciano sulla neve."
+   "Spezzi il collo dell'Aquila Gigante: il suo sangue macchia le piume dorate mentre le ali si afflosciano sulla neve.",
+   "Schiacci il becco dell'Aquila Gigante contro la roccia con lo stivale, le spezzi le ossa alari con un colpo brutale e le squarci la gola finché il collo non pende reciso."
   ],
   "lose": [
    "L'Aquila Gigante ti solleva tra gli artigli immensi e ti lascia cadere sulle rocce sottostanti.",
@@ -7523,7 +7693,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo schianta lo scudo di roccia contro il petto del Goblin di Montagna, sfondandogli il fiato!",
    "La tua arma aggira la guardia di pietra e squarcia profondamente il torso del Goblin di Montagna!",
    "Un affondo folgorante trapassa cuoio e pellicce, abbattendo sulle ginocchia il Goblin di Montagna tra urli acuti!",
-   "La tua arma spacca il bordo dello scudo di roccia e sfonda il petto del Goblin di Montagna tra strilli acuti!"
+   "La tua arma spacca il bordo dello scudo di roccia e sfonda il petto del Goblin di Montagna tra strilli acuti!",
+   "Con una ginocchiata spietata rispedisci lo scudo di pietra grigia dritto sul muso del Goblin di Montagna, sfondandogli il setto nasale in un fiotto di sangue scuro!"
   ],
   "dodge": [
    "Il Goblin di Montagna interpone il pesante scudo di roccia grigia cerchiato di ferro, facendo scintillare il tuo colpo sulla pietra.",
@@ -7571,7 +7742,8 @@ export const ENEMY_EVENTS = {
    "Con un ultimo gemito rabbioso, il Goblin di Montagna rotola giù dal costone, sconfitto per sempre.",
    "Hai zittito gli agguati del Goblin di Montagna: la sua lancia giace spezzata accanto al cadavere.",
    "Il piccolo predatore delle rocce non tenderà più trappole: il Goblin di Montagna è morto.",
-   "Abbatti il Goblin di Montagna: il sangue scuro cola sulle pellicce di capra mentre lo scudo di pietra si spacca."
+   "Abbatti il Goblin di Montagna: il sangue scuro cola sulle pellicce di capra mentre lo scudo di pietra si spacca.",
+   "Calpesti con lo stivale le costole del Goblin di Montagna finché non scricchiolano, gli strappi il giavellotto di selce acuminata e glielo pianti in un occhio fino a inchiodarlo alla pietra."
   ],
   "lose": [
    "Il Goblin di Montagna ride stridulo sopra il tuo corpo mentre la punta di selce compie l'opera.",
@@ -7603,7 +7775,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo devastante squarcia il petto titanico dello Yeti, strappandogli un urlo che fa tremare il ghiaccio!",
    "Con impeto eroico affondi la tua arma in pieno ventre dello Yeti, facendolo piegare sulle ginocchia!",
    "Il tuo affondo trapassa muscoli e pelliccia dello Yeti, scagliando la belva contro un banco di neve!",
-   "La tua arma affonda in pieno ventre dello Yeti, facendolo piegare con un boato che smuove il ghiaccio!"
+   "La tua arma affonda in pieno ventre dello Yeti, facendolo piegare con un boato che smuove il ghiaccio!",
+   "Mentre lo Yeti cala la manata, il tuo colpo gli spezza il polso di netto, facendo schizzare schegge di radio e ulna tra gli artigli neri e il pelo candido!"
   ],
   "dodge": [
    "La pelle spessa e il pelo incrostato di ghiaccio dello Yeti ammortizzano il tuo colpo senza danni.",
@@ -7651,7 +7824,8 @@ export const ENEMY_EVENTS = {
    "Con un ultimo ruggito che si perde nella tormenta, lo Yeti cade vinto dalla tua arma.",
    "Gli artigli neri dello Yeti si rilassano nella neve arrossata: il terrore delle alture è morto.",
    "Sovrastato dalla tua tenacia, lo Yeti si abbatte al suolo sollevando un ultimo nembo di brina.",
-   "Lo Yeti crolla nella neve scarlatta: le zanne si serrano e gli artigli neri si aprono inerti per sempre."
+   "Lo Yeti crolla nella neve scarlatta: le zanne si serrano e gli artigli neri si aprono inerti per sempre.",
+   "Spezzi le ginocchia dello Yeti con un urto devastante, gli strappi due artigli neri dalla zampa rotta e glieli conficchi a forza nelle orbite finché il colosso non crolla morto nella neve."
   ],
   "lose": [
    "Lo Yeti ti schiaccia sotto un pugno immane, seppellendoti sotto la neve e le rocce franate.",
@@ -7683,7 +7857,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo squarcia il centro stesso del ciclone dell'Elementale del Vento, facendolo esplodere in una pioggia di brina!",
    "La tua arma trapassa l'occhio del turbine dell'Elementale del Vento, squilibrando l'intera tempesta!",
    "Con feroce determinazione colpisci l'Elementale del Vento in pieno nucleo, lacerandone i venti portanti!",
-   "La tua arma squarcia il nucleo stesso dell'Elementale del Vento, lacerando la tempesta in una pioggia di brina!"
+   "La tua arma squarcia il nucleo stesso dell'Elementale del Vento, lacerando la tempesta in una pioggia di brina!",
+   "Fai esplodere la mascella scolpita nella tormenta dell'Elementale del Vento con un colpo secco, rispedendogli le sue schegge di ghiaccio dentro il turbine!"
   ],
   "dodge": [
    "Il tuo colpo attraversa solo aria vorticosa mentre l'Elementale del Vento si ricompone un passo più in là.",
@@ -7731,7 +7906,8 @@ export const ENEMY_EVENTS = {
    "Hai placato la tempesta: dell'Elementale del Vento non resta che una brezza immobile.",
    "Il volto di neve dell'Elementale del Vento si sgretola e il suo potere si spegne nel silenzio.",
    "Un colpo risolutivo frantuma la spirale dell'Elementale del Vento, restituendo la quiete al passo.",
-   "Spezzi la spirale dell'Elementale del Vento: le schegge ricadono mute sulla neve ormai insanguinata."
+   "Spezzi la spirale dell'Elementale del Vento: le schegge ricadono mute sulla neve ormai insanguinata.",
+   "Carichi nel cuore del mulinello dell'Elementale del Vento, gli strappi il nucleo di ghiaccio vivo dal petto vorticoso con la tua arma e lo frantumi sotto lo stivale finché il turbine non esplode in brina muta."
   ],
   "lose": [
    "Il vortice dell'Elementale del Vento ti solleva e ti scaglia esanime nel fondo della forra.",
@@ -7763,7 +7939,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo spezza una runa vitale della Sentinella di Pietra, facendo crollare interi blocchi di granito!",
    "Con potenza straordinaria sfondi il petto roccioso della Sentinella di Pietra, aprendo una crepa immensa!",
    "La tua arma si abbatte sull'articolazione della Sentinella di Pietra, frantumandole metà della spalla!",
-   "La tua arma spacca una runa vitale sul fianco della Sentinella di Pietra, aprendo una crepa profonda nella roccia!"
+   "La tua arma spacca una runa vitale sul fianco della Sentinella di Pietra, aprendo una crepa profonda nella roccia!",
+   "Con violenza sorda colpisci il ginocchio della Sentinella di Pietra, spezzando una runa portante e strappando schegge di granito vivo e muschio gelido."
   ],
   "dodge": [
    "La tua arma rimbalza con un clangore sordo sul granito impenetrabile della Sentinella di Pietra.",
@@ -7811,7 +7988,8 @@ export const ENEMY_EVENTS = {
    "Con un boato che riecheggia nella valle, la Sentinella di Pietra si sgretola per non rialzarsi più.",
    "La testa scolpita della Sentinella di Pietra rotola nella neve, privata per sempre della sua magia antica.",
    "Il colosso di granito è stato abbattuto: il passaggio oltre la Sentinella di Pietra è finalmente libero.",
-   "Spacchi il torace della Sentinella di Pietra: gli occhi pallidi si spengono e il golem crolla in macerie."
+   "Spacchi il torace della Sentinella di Pietra: gli occhi pallidi si spengono e il golem crolla in macerie.",
+   "Fai crollare la Sentinella di Pietra con un calcio dietro la caviglia di granito, le strappi l'enorme alabarda rocciosa e gliela abbatti sul collo finché la testa scolpita non esplode in una pioggia di scintille e macerie."
   ],
   "lose": [
    "L'alabarda di granito cala per l'ultima volta e la Sentinella di Pietra ti riduce in polvere sul valico.",
@@ -7930,7 +8108,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo devastante colpisce in pieno il petto del Grifone, spezzandone lo slancio e strappandogli un ruggito di dolore!",
    "La tua arma squarcia con violenza l'attaccatura dell'ala del Grifone, facendolo stramazzare sulla roccia!",
    "Con precisione micidiale affondi nel fianco leonino del Grifone, facendolo piegare sulle zampe posteriori!",
-   "La tua arma affonda nell'attaccatura dell'ala del Grifone, spezzandogli lo slancio e facendolo rovinare sulle pietre!"
+   "La tua arma affonda nell'attaccatura dell'ala del Grifone, spezzandogli lo slancio e facendolo rovinare sulle pietre!",
+   "Spezzi di netto il tendine su una zampa leonina del Grifone con un colpo spietato, strappando carne e pelo fulvo tra schizzi di sangue bollente!"
   ],
   "dodge": [
    "Il Grifone balza indietro con le potenti zampe leonine e il tuo colpo fende l'aria.",
@@ -7978,7 +8157,8 @@ export const ENEMY_EVENTS = {
    "Tra piume spezzate e pelo fulvo arrossato, il Grifone esala l'ultimo respiro sulla vetta.",
    "Con un colpo risolutivo spezzi la furia del Grifone, che stramazza immobile nella neve.",
    "Il silenzio scende sul picco: il Grifone è caduto sotto la tua superiorità in battaglia.",
-   "Abbatti il Grifone: il becco adunco ricade insanguinato sulla pietra mentre il suo ultimo ruggito muore nel vento."
+   "Abbatti il Grifone: il becco adunco ricade insanguinato sulla pietra mentre il suo ultimo ruggito muore nel vento.",
+   "Stringi nella tua presa il collo del Grifone durante l'assalto, gli sfondi il petto con un affondo mortale fino alle costole e gli schianti il becco d'oro contro la roccia viva finché il cranio non si spacca a metà."
   ],
   "lose": [
    "Il Grifone posa un rostro vittorioso sul tuo petto mentre l'ultimo respiro ti sfugge tra la neve.",
@@ -8097,7 +8277,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo tremendo affonda in pieno petto nell'Orso delle Nevi, strappandogli un urlo bestiale che scuote il passo!",
    "La tua arma squarcia profondamente il collo coriaceo dell'Orso delle Nevi, facendolo crollare su un ginocchio!",
    "Con un affondo spietato trapassi la guardia naturale dell'Orso delle Nevi, aprendo una ferita enorme!",
-   "La tua arma squarcia il ventre dell'Orso delle Nevi, facendolo crollare con un ruggito che scuote i picchi!"
+   "La tua arma squarcia il ventre dell'Orso delle Nevi, facendolo crollare con un ruggito che scuote i picchi!",
+   "Un tuo colpo brutale si abbatte sul muso sfregiato dell'Orso delle Nevi, sfondando le ossa nasali in un fiotto di sangue caldo che acceca la belva!"
   ],
   "dodge": [
    "La pelle durissima e il pelo folto dell'Orso delle Nevi attutiscono il tuo colpo senza fargli danno.",
@@ -8145,7 +8326,8 @@ export const ENEMY_EVENTS = {
    "Le zampe immense dell'Orso delle Nevi si stendono inerti sul terreno che aveva difeso fino alla morte.",
    "Con un ultimo colpo risolutivo fermi per sempre il cuore feroce dell'Orso delle Nevi.",
    "Il territorio è finalmente tuo: il corpo immenso dell'Orso delle Nevi riposa senza vita nella brina.",
-   "Sventri l'Orso delle Nevi: il colosso bianco frana sul fianco, soffocando nel proprio sangue fumante."
+   "Sventri l'Orso delle Nevi: il colosso bianco frana sul fianco, soffocando nel proprio sangue fumante.",
+   "Quando l'Orso delle Nevi si rizza per stritolarti, gli affondi la tua arma nella bocca spalancata fino a sfondargli il fondo della gola, spingendo finché la nuca non cede in una pozza fumante."
   ],
   "lose": [
    "L'Orso delle Nevi ti travolge con tutta la sua mole e le sue fauci pongono fine alla tua resistenza.",
@@ -8177,7 +8359,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo micidiale spezza una punta dei palchi e squarcia profondamente la spalla dell'Alce Gigante!",
    "La tua arma affonda con forza brutale nel costato dell'Alce Gigante, piegandone la carica imperiosa!",
    "Con un fendente devastante apri un taglio profondo sul petto dell'Alce Gigante, facendolo barcollare!",
-   "La tua arma spezza una punta del palco d'osso e apre un profondo squarcio nella spalla sfregiata dell'Alce Gigante!"
+   "La tua arma spezza una punta del palco d'osso e apre un profondo squarcio nella spalla sfregiata dell'Alce Gigante!",
+   "Scatti sotto i palchi d'osso e spezzi lo stinco anteriore dell'Alce Gigante con un colpo secco, facendo spuntare l'osso bianco fuori dalla pelle lacerata!"
   ],
   "dodge": [
    "L'Alce Gigante abbassa la corona di palchi d'osso e intercetta la tua arma con un secco schiocco osseo.",
@@ -8225,7 +8408,8 @@ export const ENEMY_EVENTS = {
    "Hai vinto il sovrano delle foreste alpine: l'Alce Gigante giace esanime sul manto candido.",
    "Il manto bruno dell'Alce Gigante si tinge di rosso mentre il colosso crolla senza più vita.",
    "Privato delle forze dal tuo ultimo colpo, l'Alce Gigante reclina il capo coronato nella morte.",
-   "L'Alce Gigante piega le zampe anteriori e crolla morto nella neve intrisa del suo sangue."
+   "L'Alce Gigante piega le zampe anteriori e crolla morto nella neve intrisa del suo sangue.",
+   "Ti aggrappi ai palchi d'osso dell'Alce Gigante per schiantargli il muso sulle rocce gelate, strappi un ramo spezzato della sua corona e glielo pianti tra le orbite fino al cervello."
   ],
   "lose": [
    "L'Alce Gigante ti calpesta con gli zoccoli poderosi e solleva i palchi insanguinati verso il cielo.",
@@ -8257,7 +8441,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo titanico attraversa il nucleo dell'Elementale di Ghiaccio, propagando crepe profonde in tutto il corpo!",
    "La tua arma frantuma in mille schegge una delle braccia a lama dell'Elementale di Ghiaccio!",
    "Con forza esplosiva sfondi il torace glaciale dell'Elementale di Ghiaccio, facendolo barcollare tra cristalli spezzati!",
-   "La tua arma sfonda il petto traslucido dell'Elementale di Ghiaccio, propagando crepe profonde in tutto il torso!"
+   "La tua arma sfonda il petto traslucido dell'Elementale di Ghiaccio, propagando crepe profonde in tutto il torso!",
+   "Fai saltare gli spuntoni di ghiaccio dalla spalla dell'Elementale di Ghiaccio con un urto devastante, aprendo una crepa bluastra che gli spacca mezza faccia scolpita."
   ],
   "dodge": [
    "La tua arma scivola sulla superficie liscia e durissima dell'Elementale di Ghiaccio senza incidere.",
@@ -8305,7 +8490,8 @@ export const ENEMY_EVENTS = {
    "Le crepe si allargano di colpo finché l'Elementale di Ghiaccio non si sgretola sotto il tuo ultimo colpo.",
    "Il freddo assoluto si placa mentre riduci in briciole lucenti il corpo dell'Elementale di Ghiaccio.",
    "Con un colpo risolutivo spezzi il cuore glaciale dell'Elementale di Ghiaccio per sempre.",
-   "Spacchi il cuore di cristallo dell'Elementale di Ghiaccio: il colosso esplode in schegge mute sulla neve."
+   "Spacchi il cuore di cristallo dell'Elementale di Ghiaccio: il colosso esplode in schegge mute sulla neve.",
+   "Mandando in pezzi un braccio dell'Elementale di Ghiaccio, ne afferri il moncone aguzzo al volo e glielo pianti nel volto di permafrost finché la testa non esplode in schegge mute."
   ],
   "lose": [
    "Il freddo assoluto dell'Elementale di Ghiaccio ti ferma il battito mentre crolli congelato nella neve.",
@@ -8337,7 +8523,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo folgorante sfiora l'unico occhio ardente del Ciclope Corazzato, strappandogli un muggito assordante!",
    "La tua arma spezza i rivetti del pettorale e affonda profondamente nel torace del Ciclope Corazzato!",
    "Con forza formidabile colpisci il Ciclope Corazzato alla giuntura della spalla, facendogli quasi cadere la clava!",
-   "La tua arma sfonda il pettorale rivettato del Ciclope Corazzato, aprendo uno squarcio profondo nella carne!"
+   "La tua arma sfonda il pettorale rivettato del Ciclope Corazzato, aprendo uno squarcio profondo nella carne!",
+   "Dal basso risali contro le zanne sporgenti del Ciclope Corazzato, spezzandole alla radice mentre il gigante sputa brandelli di gengiva e sangue scuro!"
   ],
   "dodge": [
    "La tua arma rimbalza con un boato metallico sulla pesante corazza rivettata del Ciclope Corazzato.",
@@ -8385,7 +8572,8 @@ export const ENEMY_EVENTS = {
    "Hai abbattuto il colosso: le catene e l'armatura rivettata del Ciclope Corazzato non si muoveranno più.",
    "Con un ultimo gemito cavernoso, il Ciclope Corazzato stramazza nella neve macchiata di rosso.",
    "La tua arma ha avuto ragione della forza bruta del Ciclope Corazzato, ormai sconfitto ai tuoi piedi.",
-   "Il Ciclope Corazzato crolla di schianto: l'unico occhio ardente si spegne nella neve arrossata."
+   "Il Ciclope Corazzato crolla di schianto: l'unico occhio ardente si spegne nella neve arrossata.",
+   "Arrampicandoti sulle catene del Ciclope Corazzato, gli spacchi l'arcata sopracciliare col tallone sulla fronte sfregiata e gli affondi la tua arma dentro l'unico occhio ardente finché il cervello non sprizza fuori."
   ],
   "lose": [
    "La clava chiodata del Ciclope Corazzato cala per l'ultima volta, riducendoti in poltiglia tra il ferro e la neve.",
@@ -8417,7 +8605,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo magistrale sfonda la giuntura del pettorale d'acciaio, ferendo gravemente il Capitano Gigante!",
    "La tua arma si abbatte sull'elmo cornuto del Capitano Gigante, spezzando un corno e stordendo il comandante!",
    "Con impeto travolgente superi la guardia marziale del Capitano Gigante e gli squarci la coscia sotto i cosciali!",
-   "La tua arma si abbatte sull'elmo cornuto del Capitano Gigante, spezzando un corno e facendolo barcollare!"
+   "La tua arma si abbatte sull'elmo cornuto del Capitano Gigante, spezzando un corno e facendolo barcollare!",
+   "Tra la gorgiera e l'elmo cornuto del Capitano Gigante s'infila un affondo micidiale che gli squarcia la giugulare in un getto caldo sull'acciaio!"
   ],
   "dodge": [
    "Con maestria militare, il Capitano Gigante devia la tua arma sul piatto della sua immensa ascia d'acciaio.",
@@ -8465,7 +8654,8 @@ export const ENEMY_EVENTS = {
    "L'elmo cornuto rotola sul ghiaccio mentre l'ultimo respiro abbandona il corpo possente del Capitano Gigante.",
    "Senza più ranghi né gloria, il Capitano Gigante soccombe alla tua arma sulle nevi che comandava.",
    "Con un ultimo colpo risolutivo abbatti la guardia eterna del Capitano Gigante per sempre.",
-   "Abbatti il Capitano Gigante: il colosso crolla in un fragore d'acciaio mentre il sangue cola dall'elmo cornuto."
+   "Abbatti il Capitano Gigante: il colosso crolla in un fragore d'acciaio mentre il sangue cola dall'elmo cornuto.",
+   "Dopo avergli sfondato le ginocchia, salti sul pettorale d'acciaio del Capitano Gigante e gli affondi un corno strappato dal suo elmo nella gola scoperta finché non soffoca nel proprio sangue."
   ],
   "lose": [
    "Il Capitano Gigante appoggia il piede corazzato sul tuo corpo esanime e richiama all'ordine le sue schiere.",
@@ -8497,7 +8687,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo micidiale squarcia il petto del Fantasma della Vetta, dissipando per un istante la nebbia che lo avvolge.",
    "La tua arma spezza una delle piccozze del Fantasma della Vetta e gli apre un profondo squarcio nella carne livida.",
    "Un affondo devastante travolge il Fantasma della Vetta, scagliandolo contro le rocce innevate con un gemito agghiacciante.",
-   "La tua arma spezza una piccozza del Fantasma della Vetta e gli squarcia il costato tra brandelli di corda!"
+   "La tua arma spezza una piccozza del Fantasma della Vetta e gli squarcia il costato tra brandelli di corda!",
+   "Strappi le corde di canapa sul collo del Fantasma della Vetta con un colpo rabbioso e gli sfondi la clavicola annerita, facendo scricchiolare ossa gelate e stalattiti in una pioggia livida."
   ],
   "dodge": [
    "Il Fantasma della Vetta si dissolve nella nebbia gelida e ricompare a lato, lasciando il tuo colpo a vuoto.",
@@ -8545,7 +8736,8 @@ export const ENEMY_EVENTS = {
    "La tormenta si placa attorno al Fantasma della Vetta, la cui anima perduta sprofonda finalmente nel nulla.",
    "Con la barba di ghiaccio infranta al suolo, il Fantasma della Vetta cessa per sempre di infestare la cresta.",
    "Il tuo colpo finale pone fine all'eterna scalata del Fantasma della Vetta, che svanisce tra i fiocchi di neve.",
-   "Abbatti il Fantasma della Vetta: il cadavere annerito si accascia esanime tra le corde spezzate e le sue lame."
+   "Abbatti il Fantasma della Vetta: il cadavere annerito si accascia esanime tra le corde spezzate e le sue lame.",
+   "Torci il polso gelido del Fantasma della Vetta fino a spezzarlo, gli strappi una piccozza di ferro e gliela pianti tra gli occhi anneriti dal gelo finché la punta non esce dal retro del cranio."
   ],
   "lose": [
    "Avvolto dalle nebbie del Fantasma della Vetta, perdi l'orientamento e cadi sotto i colpi spietati delle sue piccozze.",
@@ -8577,7 +8769,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo devastante squarcia la base dell'ala del Grifone Albino, inchiodandolo a terra in un lago di sangue.",
    "La tua arma affonda in pieno nel petto bianco del Grifone Albino, facendo vacillare il colosso alato.",
    "Un affondo impeccabile colpisce il collo del Grifone Albino, strappandogli un verso strozzato di agonia.",
-   "La tua arma affonda nella base dell'ala del Grifone Albino, inchiodandolo a terra in una pozza di sangue!"
+   "La tua arma affonda nella base dell'ala del Grifone Albino, inchiodandolo a terra in una pozza di sangue!",
+   "Di sbieco centri il volto del Grifone Albino con tutta la tua forza, spaccando il becco a metà e macchiando di vermiglio le piume d'avorio!"
   ],
   "dodge": [
    "Con un possente colpo d'ali, il Grifone Albino si solleva di scatto e rende vano il tuo colpo.",
@@ -8625,7 +8818,8 @@ export const ENEMY_EVENTS = {
    "Privato delle forze, il Grifone Albino piega le zampe leonine e muore tra le sue stesse penne insanguinate.",
    "Il Grifone Albino, pur così maestoso, non si rialza più dall'ultimo affondo e lascia il silenzio sulle vette.",
    "Un brivido percorre il corpo imponente del Grifone Albino prima che il suo becco cada definitivamente sulla roccia.",
-   "Il Grifone Albino crolla nella neve scarlatta, gli occhi rosso rubino velati di morte."
+   "Il Grifone Albino crolla nella neve scarlatta, gli occhi rosso rubino velati di morte.",
+   "Premi lo stivale sul dorso del Grifone Albino abbattuto, gli spezzi un'ala d'avorio piegandola in un urlo d'ossa rotte e gli affondi la tua arma in bocca fino al cervello."
   ],
   "lose": [
    "Gli artigli del Grifone Albino si chiudono sulle tue spalle e ti trascinano oltre le nubi verso una fine certa.",
@@ -8657,7 +8851,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo tremendo spezza le cinghie di bronzo e le catene sul petto azzurro del Gigante del Gelo, aprendo una ferita profonda.",
    "La tua arma fende la spalla scoperta del Gigante del Gelo con violenza tale da fargli vacillare il martello.",
    "Un affondo micidiale raggiunge la gola del Gigante del Gelo, spruzzando sangue gelato sulla sua barba intrecciata.",
-   "La tua arma spezza le cinghie di bronzo sul petto del Gigante del Gelo, squarciando la carne viva sottostante!"
+   "La tua arma spezza le cinghie di bronzo sul petto del Gigante del Gelo, squarciando la carne viva sottostante!",
+   "Sotto le pelli di mammut sul fianco del Gigante del Gelo arriva un urto devastante che gli sfonda tre costole azzurre tra schizzi di sangue semigelato!"
   ],
   "dodge": [
    "Nonostante la mole imponente, il Gigante del Gelo ruota il busto e devia il tuo colpo con l'asta del martello.",
@@ -8705,7 +8900,8 @@ export const ENEMY_EVENTS = {
    "La luce azzurra negli occhi del Gigante del Gelo si spegne e la sua mole giace immobile sotto le pelli di mammut.",
    "Una valanga di neve sollevata dalla sua caduta seppellisce in parte il corpo senza vita del Gigante del Gelo.",
    "Hai domato la forza millenaria del Gigante del Gelo, che non scuoterà mai più la terra coi suoi passi.",
-   "Il Gigante del Gelo cade in ginocchio e crolla morto; il sangue scorre tra i ghiaccioli della barba bianca."
+   "Il Gigante del Gelo cade in ginocchio e crolla morto; il sangue scorre tra i ghiaccioli della barba bianca.",
+   "Abbatti in ginocchio il Gigante del Gelo spezzandogli una rotula, poi ti arrampichi sulle pelli di mammut, gli tiri indietro la barba intrecciata e gli schianti la trachea col tallone finché le vertebre cervicali non cedono."
   ],
   "lose": [
    "Sotto un ultimo colpo del Gigante del Gelo la tua arma vola via e la montagna si tinge del tuo sangue.",
@@ -8737,7 +8933,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo devastante attraversa la barriera di brina e squarcia il petto dello Stregone Gigante.",
    "La tua arma colpisce in pieno il braccio dello Stregone Gigante che regge lo scettro, strappandogli un urlo roco.",
    "Con un affondo mortale trafiggi la spalla dello Stregone Gigante, disperdendo l'energia arcana intorno a lui.",
-   "La tua arma centra in pieno il braccio dello scettro, strappando allo Stregone Gigante un urlo roco e sangue caldo!"
+   "La tua arma centra in pieno il braccio dello scettro, strappando allo Stregone Gigante un urlo roco e sangue caldo!",
+   "Polverizzi le tavolette runiche sul petto dello Stregone Gigante, spingendo schegge aguzze di pietra dentro le costole in un rantolo umido."
   ],
   "dodge": [
    "Lo Stregone Gigante evoca un muro di ghiaccio istantaneo sul quale il tuo colpo si infrange in scintille.",
@@ -8785,7 +8982,8 @@ export const ENEMY_EVENTS = {
    "Senza più potere per invocare tempeste, lo Stregone Gigante chiude gli occhi nel silenzio della montagna.",
    "La collana di teschi tintinna un'ultima volta mentre lo Stregone Gigante cade sconfitto sotto i tuoi colpi.",
    "Le bufere obbediscono ancora per un istante, poi si dissolvono insieme all'anima dello Stregone Gigante.",
-   "Lo scettro d'osso si spezza: lo Stregone Gigante stramazza morto tra i teschi rotti e le pelli bianche."
+   "Lo scettro d'osso si spezza: lo Stregone Gigante stramazza morto tra i teschi rotti e le pelli bianche.",
+   "Sotto i tuoi colpi lo Stregone Gigante crolla sulle ginocchia: gli strappi la collana di teschi e gli pianti il moncone spezzato del suo scettro d'osso fossile dritto nell'occhio fino alla nuca."
   ],
   "lose": [
    "Travolto dalla valanga evocata dallo Stregone Gigante, rimani intrappolato nel ghiaccio mentre il freddo ti uccide.",
@@ -8817,7 +9015,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo brutale recide di netto l'estremità della coda della Viverna, privandola del pungiglione velenoso.",
    "La tua arma squarcia il ventre meno protetto della Viverna, lasciandola agonizzante tra le proprie ali.",
    "Un affondo micidiale penetra tra le fauci spalancate della Viverna, trapassandole il palato con violenza.",
-   "La tua arma trancia di netto la punta della coda della Viverna, strappandole un sibilo strozzato di agonia!"
+   "La tua arma trancia di netto la punta della coda della Viverna, strappandole un sibilo strozzato di agonia!",
+   "Un tuo colpo implacabile si schianta sull'articolazione dell'ala membranosa della Viverna, frantumando l'osso alare in una pioggia di cartilagine strappata e sangue scuro!"
   ],
   "dodge": [
    "La Viverna sbatte le ali membranose e si solleva di qualche palmo, lasciando il tuo colpo nel vuoto.",
@@ -8865,7 +9064,8 @@ export const ENEMY_EVENTS = {
    "Le squame rosso sangue perdono lucentezza quando il corpo della Viverna smette finalmente di contorcersi.",
    "Hai abbattuto il terrore alato delle alture: la Viverna giace esanime ai tuoi piedi.",
    "Con un battito convulso delle ali lacerate, la Viverna esala l'ultimo respiro sulle vette ventose.",
-   "Le squame cremisi si spengono di sangue nero mentre la Viverna muore con le ali lacerate ripiegate."
+   "Le squame cremisi si spengono di sangue nero mentre la Viverna muore con le ali lacerate ripiegate.",
+   "Calpesti il collo squamoso della Viverna contro le pietre, le strappi il pungiglione dalla coda muscolosa e glielo pianti in un occhio finché il suo stesso veleno nerastro non le frigge il cervello."
   ],
   "lose": [
    "Il veleno della Viverna si sparge rapido nel tuo sangue e crolli a terra senza riuscire a muovere un muscolo.",
@@ -8897,7 +9097,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo micidiale frantuma una delle piastre d'acciaio sul petto del Re dei Giganti, ferendolo in profondità.",
    "La tua arma raggiunge il volto sotto la corona frastagliata del Re dei Giganti, aprendo un solco sanguinante.",
    "Un affondo tremendo penetra nella giuntura dell'armatura del Re dei Giganti, strappando al sovrano un ruggito di rabbia.",
-   "La tua arma sfonda una piastra sul petto del Re dei Giganti, strappando al sovrano un ruggito iroso!"
+   "La tua arma sfonda una piastra sul petto del Re dei Giganti, strappando al sovrano un ruggito iroso!",
+   "Penetri con un affondo feroce sotto i fermagli a teschio del Re dei Giganti, squarciandogli la clavicola fino all'osso sopra le spesse piastre d'acciaio!"
   ],
   "dodge": [
    "Il Re dei Giganti frappone la propria clava cerchiata di ferro, deviando il tuo colpo con facilità regale.",
@@ -8945,7 +9146,8 @@ export const ENEMY_EVENTS = {
    "Le piastre d'acciaio e i fermagli a teschio si incrinano nell'ultima caduta del Re dei Giganti, sconfitto per sempre.",
    "Con lo sguardo fiero ancora fisso all'orizzonte, il Re dei Giganti esala l'ultimo respiro da guerriero.",
    "Il silenzio cala sui bastioni di pietra quando l'immensa figura del Re dei Giganti non si muove più.",
-   "La corona frastagliata rotola nella neve scarlatta quando il Re dei Giganti crolla morto ai tuoi piedi."
+   "La corona frastagliata rotola nella neve scarlatta quando il Re dei Giganti crolla morto ai tuoi piedi.",
+   "Frantumi il ginocchio del Re dei Giganti finché non crolla alla tua altezza, poi gli strappi la corona di ferro e oro frastagliato e gliela schianti in faccia finché le punte non gli sfondano il cranio."
   ],
   "lose": [
    "La clava del Re dei Giganti si abbatte senza ostacoli sulla tua difesa infranta, spezzandoti la vita.",
@@ -8977,7 +9179,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo brutale sfonda una piastra sul petto del Gigante di Fuoco, squarciando le vene di magma sottostanti.",
    "La tua arma colpisce in pieno la gola del Gigante di Fuoco, facendo eruttare fiamme e sangue nero.",
    "Un affondo devastante trapassa la giuntura del ginocchio del Gigante di Fuoco, facendolo crollare su un fianco.",
-   "La tua arma sfonda il petto del Gigante di Fuoco, squarciando le vene di lava sotto un urlo sulfureo!"
+   "La tua arma sfonda il petto del Gigante di Fuoco, squarciando le vene di lava sotto un urlo sulfureo!",
+   "Spacchi la crosta d'ossidiana sull'avambraccio del Gigante di Fuoco con un colpo brutale, frantumando l'osso nero tra schizzi incandescenti di sangue lavico e scintille!"
   ],
   "dodge": [
    "Il Gigante di Fuoco frappone la lama larga dello spadone vulcanico, deviando il tuo colpo in una pioggia di faville.",
@@ -9025,7 +9228,8 @@ export const ENEMY_EVENTS = {
    "La tua arma ha spento per sempre la fornace vivente del Gigante di Fuoco, che giace sconfitto ai tuoi piedi.",
    "Il pesante elmo del Gigante di Fuoco rotola lontano mentre il gigante esala l'ultimo respiro infuocato.",
    "Le fiamme si estinguono intorno al corpo imponente del Gigante di Fuoco, domato sui crateri della vetta.",
-   "Le vene di magma si spengono di cenere quando il Gigante di Fuoco stramazza esanime nella neve fumante."
+   "Le vene di magma si spengono di cenere quando il Gigante di Fuoco stramazza esanime nella neve fumante.",
+   "Spezzate entrambe le caviglie d'ossidiana con la tua arma, fai schiantare il Gigante di Fuoco sul suo stesso spadone vulcanico, poi gli calpesti la nuca col tallone spingendogli la bocca rovente sul metallo incandescente tra fumo sulfureo e cenere."
   ],
   "lose": [
    "Le fiamme dello spadone del Gigante di Fuoco ti avvolgono completamente mentre la tua difesa cede al calore.",
@@ -9144,7 +9348,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo tremendo frantuma lo spallaccio di bronzo del Guardiano del Picco, squarciando la sua essenza spettrale.",
    "La tua arma affonda in pieno nell'elmo arcaico del Guardiano del Picco, spezzando il sigillo che lo sostiene.",
    "Un affondo devastante trapassa il cuore corazzato del Guardiano del Picco, facendolo vacillare nella bufera.",
-   "La tua arma spacca lo spallaccio del Guardiano del Picco e lacera l'essenza spettrale sotto il ferro!"
+   "La tua arma spacca lo spallaccio del Guardiano del Picco e lacera l'essenza spettrale sotto il ferro!",
+   "Infili un affondo nella fessura ghiacciata sotto la visiera del Guardiano del Picco, squarciando il vapore livido e le vertebre di brina che reggono l'elmo!"
   ],
   "dodge": [
    "Il Guardiano del Picco fa roteare il lungo falcione runico e devia con maestria millenaria il tuo colpo.",
@@ -9192,7 +9397,8 @@ export const ENEMY_EVENTS = {
    "Il vincolo millenario è spezzato: il Guardiano del Picco lascia la vetta solitaria nel silenzio.",
    "La luce fredda dietro l'elmo del Guardiano del Picco si spegne mentre l'antico guerriero crolla sconfitto.",
    "Un sospiro di vento placa la tormenta mentre i resti del Guardiano del Picco si adagiano sulla roccia.",
-   "Spacchi il sigillo dell'elmo del Guardiano del Picco: l'armatura cade vuota sotto gli stendardi inerti."
+   "Spacchi il sigillo dell'elmo del Guardiano del Picco: l'armatura cade vuota sotto gli stendardi inerti.",
+   "Strappi il falcione runico dalla morsa gelata del Guardiano del Picco, glielo conficchi sotto il mento attraverso l'elmo e ne sventri l'essenza spettrale in una nube di schegge di brina e metallo."
   ],
   "lose": [
    "Il falcione del Guardiano del Picco ti trafigge al centro del petto, lasciandoti a morire solo sulla cima.",
@@ -9224,7 +9430,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo devastante penetra sotto la gola del Drago delle Nevi, interrompendo con sangue il suo soffio glaciale.",
    "La tua arma spezza una delle corna di ghiaccio del Drago delle Nevi e apre una profonda ferita sul cranio.",
    "Un affondo micidiale raggiunge il petto del Drago delle Nevi tra le scaglie sollevate, facendolo crollare su un fianco.",
-   "La tua arma affonda sotto la gola del Drago delle Nevi, spezzando con sangue il soffio glaciale!"
+   "La tua arma affonda sotto la gola del Drago delle Nevi, spezzando con sangue il soffio glaciale!",
+   "Un urto devastante sfonda l'orbita sinistra del Drago delle Nevi, facendo esplodere il bulbo vitreo tra schizzi di sangue fumante e frammenti di ghiaccio."
   ],
   "dodge": [
    "Il Drago delle Nevi sbatte le vaste ali e si mimetizza per un attimo nella bufera bianca, eludendo il tuo colpo.",
@@ -9272,7 +9479,8 @@ export const ENEMY_EVENTS = {
    "Un silenzio solenne avvolge le vette immacolate quando gli occhi glaciali del Drago delle Nevi si chiudono.",
    "La tempesta cessa intorno alle spoglie bianche del Drago delle Nevi, abbattuto dalla tua implacabile forza.",
    "Il Drago delle Nevi esala l'ultimo respiro sulle vette immacolate, lasciando sul candore l'impronta della tua vittoria.",
-   "Le scaglie candide si tingono di rosso scuro mentre il Drago delle Nevi esala il suo ultimo soffio gelido."
+   "Le scaglie candide si tingono di rosso scuro mentre il Drago delle Nevi esala il suo ultimo soffio gelido.",
+   "Ti arrampichi sul muso insanguinato del Drago delle Nevi, spezzi uno dei suoi corni di ghiaccio col tallone e glielo pianti a fondo tra le fauci fino a inchiodargli il cranio al ghiacciaio."
   ],
   "lose": [
    "Il soffio pietrificante del Drago delle Nevi ti trasforma in una statua immobile di ghiaccio sulla cima.",
@@ -9391,7 +9599,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo tremendo spacca in due una runa vitale sul petto del Titano di Granito, aprendo una crepa profonda.",
    "La tua arma si incunea con violenza nella spalla fessurata del Titano di Granito, spezzandone metà del braccio roccioso.",
    "Un affondo micidiale penetra tra le placche di pietra del collo del Titano di Granito, scuotendo l'intero monolite.",
-   "La tua arma spacca una runa vitale sul petto del Titano di Granito, facendo crollare metà della spalla!"
+   "La tua arma spacca una runa vitale sul petto del Titano di Granito, facendo crollare metà della spalla!",
+   "La tua arma si incastra nella giuntura del ginocchio del Titano di Granito e ne sbriciola la rotula di roccia viva, sprigionando schegge taglienti e linfa azzurra bollente!"
   ],
   "dodge": [
    "La tua arma rimbalza con un suono sordo sul torace di granito impenetrabile del Titano di Granito.",
@@ -9439,7 +9648,8 @@ export const ENEMY_EVENTS = {
    "Il braccio roccioso si stacca di netto mentre il Titano di Granito crolla per tornare al suo sonno eterno.",
    "Hai compiuto l'impossibile frantumando la corazza vivente del Titano di Granito.",
    "Tra nuvole di polvere di pietra e neve, i resti del Titano di Granito giacciono immobili sulla cima.",
-   "Le rune azzurre si spengono e il Titano di Granito si spacca in un mucchio di macigni inerti."
+   "Le rune azzurre si spengono e il Titano di Granito si spacca in un mucchio di macigni inerti.",
+   "Afferri le catene spezzate avvolte ai polsi del Titano di Granito, gli strappi via la mascella di pietra e gli sfondi il cranio scolpito a colpi ripetuti finché il cuore runico non esplode in polvere e detriti."
   ],
   "lose": [
    "Il pugno del Titano di Granito si abbatte un'ultima volta sopra di te, cancellando ogni tua traccia sulla montagna.",
@@ -9471,7 +9681,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo micidiale squarcia il petto leonino del Signore dei Grifoni, facendolo barcollare tra le sue piume.",
    "La tua arma colpisce in pieno la giuntura dell'ala del Signore dei Grifoni, spezzando il suo dominio aereo.",
    "Un affondo devastante raggiunge la gola del Signore dei Grifoni, tingendo di sangue l'oro delle sue piume.",
-   "La tua arma sfonda la giuntura dell'ala del Signore dei Grifoni, facendolo crollare in una pozza di sangue!"
+   "La tua arma sfonda la giuntura dell'ala del Signore dei Grifoni, facendolo crollare in una pozza di sangue!",
+   "Con un colpo brutale scardini il becco adunco del Signore dei Grifoni, spaccandogli la mandibola superiore in un fiotto di sangue caldo e piume strappate!"
   ],
   "dodge": [
    "Con una virata fulminea a mezz'aria, il Signore dei Grifoni si sottrae al tuo colpo sfiorandoti appena.",
@@ -9519,7 +9730,8 @@ export const ENEMY_EVENTS = {
    "Il petto cicatrizzato del Signore dei Grifoni si placa per sempre tra le proprie piume macchiate di sangue.",
    "Hai abbattuto il sovrano dei cieli montani: il Signore dei Grifoni non spiccherà mai più il volo.",
    "Sconfitto nella propria gloria, il Signore dei Grifoni si accascia immobile sulla cresta battuta dal vento.",
-   "La cresta d'oro si intride di sangue nero quando il Signore dei Grifoni crolla morto sulla cresta rocciosa."
+   "La cresta d'oro si intride di sangue nero quando il Signore dei Grifoni crolla morto sulla cresta rocciosa.",
+   "Monti sulla schiena del Signore dei Grifoni, gli spezzi entrambe le ali piegandole all'indietro finché le ossa cave non sfondano la carne e poi gli fracassi la nuca contro la roccia con lo stivale."
   ],
   "lose": [
    "Il Signore dei Grifoni ti ghermisce tra gli artigli dorati e ti lascia cadere dalle altezze verso la morte.",
@@ -9551,7 +9763,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo micidiale sfonda una placca d'ardesia sul petto del Drago Antico della Vetta, ferendo il cuore millenario.",
    "La tua arma penetra sotto la mascella del Drago Antico della Vetta con tale violenza da farlo arretrare stordito.",
    "Un affondo impeccabile trafigge la spalla segnata del Drago Antico della Vetta, facendo sgorgare sangue antico.",
-   "La tua arma penetra sotto la mascella del Drago Antico della Vetta, facendo sgorgare sangue antico!"
+   "La tua arma penetra sotto la mascella del Drago Antico della Vetta, facendo sgorgare sangue antico!",
+   "Colpisci una vecchia cicatrice aperta sul fianco del Drago Antico della Vetta, squarciando le spesse scaglie d'ardesia fino a esporre le costole e i polmoni ansanti."
   ],
   "dodge": [
    "Con saggezza guerriera millenaria, il Drago Antico della Vetta inclina le scaglie d'argento deviando il tuo colpo.",
@@ -9599,7 +9812,8 @@ export const ENEMY_EVENTS = {
    "Gli occhi antichi e fieri del Drago Antico della Vetta si spengono lasciando libero il passaggio del varco.",
    "Le scaglie d'ardesia e argento si tingono del sangue dell'ultimo combattimento del Drago Antico della Vetta.",
    "Hai vinto il patriarca dei draghi di montagna: la mole immortale del Drago Antico della Vetta giace ora sconfitta davanti a te.",
-   "Il Drago Antico della Vetta reclina il capo cornuto nel sangue e chiude gli occhi dopo millenni di guardia."
+   "Il Drago Antico della Vetta reclina il capo cornuto nel sangue e chiude gli occhi dopo millenni di guardia.",
+   "Ti aggrappi alla corona di corna frastagliate del Drago Antico della Vetta, gli sprofondi lo stivale nell'orbita e gli squarci la giugulare con la tua arma finché l'arteria non svuota l'intero petto d'ardesia sulla pietra."
   ],
   "lose": [
    "Il Drago Antico della Vetta difende ancora una volta il varco celeste, abbattendoti senza scampo sulla roccia.",
@@ -9631,7 +9845,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo devastante frantuma la placca runica centrale sul petto del Padre dei Giganti, aprendo una ferita profonda.",
    "La tua arma fende in pieno la spalla scoperta del Padre dei Giganti, facendo tremare la presa sul grande maglio.",
    "Un affondo micidiale raggiunge la gola sopra la lunga barba intrecciata del Padre dei Giganti, spargendo sangue antico.",
-   "La tua arma spacca la placca runica sul petto del Padre dei Giganti, strappandogli un ruggito che spacca la roccia!"
+   "La tua arma spacca la placca runica sul petto del Padre dei Giganti, strappandogli un ruggito che spacca la roccia!",
+   "Un colpo secco lacera il tendine d'Achille del Padre dei Giganti, facendo cedere il calcagno sotto il suo stesso peso in uno schianto di ossa e carne!"
   ],
   "dodge": [
    "Il Padre dei Giganti interpone il colossale maglio a due mani, deviando con facilità titanica il tuo colpo.",
@@ -9679,7 +9894,8 @@ export const ENEMY_EVENTS = {
    "Le rune azzurre sull'armatura e sul grande maglio si spengono quando il Padre dei Giganti esala l'ultimo respiro.",
    "Il sole torna a splendere sulle creste quando il Padre dei Giganti crolla definitivamente vinto.",
    "Un silenzio solenne e reverenziale avvolge i monti davanti al corpo sconfitto del Padre dei Giganti.",
-   "Le rune azzurre si spengono: il Padre dei Giganti crolla in ginocchio e muore con la barba intrisa di sangue."
+   "Le rune azzurre si spengono: il Padre dei Giganti crolla in ginocchio e muore con la barba intrisa di sangue.",
+   "Dopo avergli frantumato entrambe le ginocchia, costringi il Padre dei Giganti a crollare sul suo stesso maglio di pietra e gli calpesti la nuca con lo stivale fino a conficcargli le punte della corona di ferro nel cervello."
   ],
   "lose": [
    "Il maglio del Padre dei Giganti cala come il giudizio finale sulla tua difesa spezzata, togliendoti la vita.",
@@ -9711,7 +9927,8 @@ export const ENEMY_EVENTS = {
    "Il tuo affondo squarcia una fessura vitale sotto l'addome dello Scorpione del Deserto, facendolo contorcere.",
    "La tua arma si abbatte con violenza inaudita sul dorso dello Scorpione del Deserto e ne spacca la chitina.",
    "Un colpo devastante recide parte della coda segmentata dello Scorpione del Deserto in uno spruzzo di veleno.",
-   "Il tuo colpo sfonda il ventre dello Scorpione del Deserto, squarciandolo in uno spruzzo di veleno bollente."
+   "Il tuo colpo sfonda il ventre dello Scorpione del Deserto, squarciandolo in uno spruzzo di veleno bollente.",
+   "Trapassi la membrana molle tra la chela destra e il torace dello Scorpione del Deserto, strappandogli il muscolo dell'articolazione in un rigurgito d'icore giallo."
   ],
   "dodge": [
    "Lo Scorpione del Deserto scatta di lato sulle otto zampe e il tuo colpo fende soltanto l'aria.",
@@ -9759,7 +9976,8 @@ export const ENEMY_EVENTS = {
    "Sotto la furia del tuo affondo, lo Scorpione del Deserto si rovescia sul dorso e smette di muoversi.",
    "Hai abbattuto lo Scorpione del Deserto: le sue zampe corazzate tremano un istante prima dell'immobilità.",
    "Spaccata la testa di chitina, lo Scorpione del Deserto giace sconfitto ai tuoi piedi.",
-   "Spaccato il carapace ocra, lo Scorpione del Deserto si contorce nel proprio veleno e muore."
+   "Spaccato il carapace ocra, lo Scorpione del Deserto si contorce nel proprio veleno e muore.",
+   "Blocchi con uno stivale le chele dello Scorpione del Deserto, gli pieghi la coda segmentata all'indietro e gli conficchi il suo stesso pungiglione tra gli occhi compositi finché il veleno caustico non gli scioglie il cervello."
   ],
   "lose": [
    "Il veleno caustico dello Scorpione del Deserto ti paralizza gli arti mentre le sue chele ti finiscono.",
@@ -9791,7 +10009,8 @@ export const ENEMY_EVENTS = {
    "La tua arma sfonda la corazza corrosa del Guerriero Mummia e gli squarcia il torace imbalsamato.",
    "Con un affondo brutale spezzi le giunture del Guerriero Mummia, strappando bende e geroglifici.",
    "Il tuo colpo devastante abbatte quasi a terra il Guerriero Mummia, scheggiando profondamente il suo bronzo.",
-   "La tua arma sfonda il pettorale di bronzo corroso e spacca lo sterno del Guerriero Mummia."
+   "La tua arma sfonda il pettorale di bronzo corroso e spacca lo sterno del Guerriero Mummia.",
+   "Sfondi la cassa toracica del Guerriero Mummia con un urto devastante, sbriciolando le costole essiccate e strappando le bende marce impastate di resina nera."
   ],
   "dodge": [
    "Il Guerriero Mummia alza il khopesh cerimoniale e devia il tuo colpo con disciplina antica.",
@@ -9839,7 +10058,8 @@ export const ENEMY_EVENTS = {
    "Un ultimo affondo dissolve l'anima antica che muoveva il Guerriero Mummia.",
    "Il Guerriero Mummia cade in ginocchio e si sbriciola sotto il peso della tua vittoria.",
    "Hai annientato il Guerriero Mummia: le sue piastre corrose risuonano a terra per l'ultima volta.",
-   "Il tuo ultimo colpo spacca il cranio fasciato del Guerriero Mummia in un cumulo d'ossa."
+   "Il tuo ultimo colpo spacca il cranio fasciato del Guerriero Mummia in un cumulo d'ossa.",
+   "Sfili a forza il khopesh di bronzo dalle mani del Guerriero Mummia, gli spezzi la spina dorsale con una ginocchiata e gli squarci il cranio secco afferrando mascella e zigomi finché la testa non si apre a metà tra polvere di ossa e bitume."
   ],
   "lose": [
    "La sciabola di bronzo del Guerriero Mummia abbatte la tua difesa e ti condanna al sonno dei sepolcri.",
@@ -9871,7 +10091,8 @@ export const ENEMY_EVENTS = {
    "Il tuo affondo penetra tra le scaglie del collo del Serpente delle Sabbie, strappandogli un sibilo strozzato.",
    "La tua arma colpisce in pieno la testa del Serpente delle Sabbie, spezzandogli una zanna.",
    "Un colpo tremendo squarcia le spire centrali del Serpente delle Sabbie, piegandone la furia.",
-   "Il tuo colpo squarcia la gola del Serpente delle Sabbie e gli schianta una zanna velenosa."
+   "Il tuo colpo squarcia la gola del Serpente delle Sabbie e gli schianta una zanna velenosa.",
+   "Pianti lo stivale dietro la testa del Serpente delle Sabbie e con la tua arma gli squarci le ghiandole del veleno sotto la mandibola, facendogli vomitare tossina mista a sangue."
   ],
   "dodge": [
    "Il Serpente delle Sabbie scivola sotto un velo di polvere e il tuo colpo colpisce la duna vuota.",
@@ -9919,7 +10140,8 @@ export const ENEMY_EVENTS = {
    "Sotto il tuo affondo finale, il Serpente delle Sabbie affonda esanime nella sabbia calda.",
    "Hai abbattuto il Serpente delle Sabbie: gli occhi d'ambra si velano e le zanne restano immobili.",
    "Vinto dal tuo ultimo colpo, il Serpente delle Sabbie giace disteso senza più veleno né vita.",
-   "Sventrato a fondo, il Serpente delle Sabbie srotola le spire immobili nel proprio sangue scuro."
+   "Sventrato a fondo, il Serpente delle Sabbie srotola le spire immobili nel proprio sangue scuro.",
+   "Spalanchi a forza le fauci del Serpente delle Sabbie finché la mandibola non si stacca di netto, poi gli squarci tutto il ventre lungo le spire muscolose, lasciando le sue viscere a fumare sulla sabbia bollente."
   ],
   "lose": [
    "Le spire del Serpente delle Sabbie ti stritolano il respiro mentre le zanne ti danno il colpo fatale.",
@@ -9951,7 +10173,8 @@ export const ENEMY_EVENTS = {
    "Il tuo affondo trapassa le giunture dell'armatura e inchioda la Guardia del Faraone con un urto tremendo.",
    "La tua arma spezza la protezione dello scudo e abbatte un colpo brutale sulla Guardia del Faraone.",
    "Un colpo devastante frantuma parte del pettorale della Guardia del Faraone, facendola barcollare.",
-   "La tua arma sfonda la corazza della Guardia del Faraone e le squarcia il costato essiccato."
+   "La tua arma sfonda la corazza della Guardia del Faraone e le squarcia il costato essiccato.",
+   "Schianti il bordo inferiore del grande scudo contro il volto della Guardia del Faraone con un urto devastante, frantumandole il naso mummificato e gli zigomi sotto il nemes."
   ],
   "dodge": [
    "La Guardia del Faraone solleva il grande scudo inciso di geroglifici e respinge il tuo colpo.",
@@ -9999,7 +10222,8 @@ export const ENEMY_EVENTS = {
    "Vinta dal tuo affondo decisivo, la Guardia del Faraone lascia cadere la lancia d'oro e si spegne.",
    "Hai sconfitto la Guardia del Faraone: la sua armatura a scaglie giace immobile tra la polvere.",
    "Sotto la furia del tuo colpo finale, la Guardia del Faraone si frantuma in silenzio.",
-   "Spezzato il nemes d'oro e lapislazzuli, la Guardia del Faraone crolla morta nella polvere."
+   "Spezzato il nemes d'oro e lapislazzuli, la Guardia del Faraone crolla morta nella polvere.",
+   "Divelli dalle mani della Guardia del Faraone la lunga lancia dalla punta d'oro, le spezzi i legamenti delle ginocchia e la impali attraverso la gola fino a inchiodarle il cranio secco contro il suo stesso scudo spezzato."
   ],
   "lose": [
    "La Guardia del Faraone ti trafigge con la lancia dorata e ti lascia a dissanguarti nella necropoli.",
@@ -10031,7 +10255,8 @@ export const ENEMY_EVENTS = {
    "La tua arma trapassa il cuore compatto dell'Elementale di Sabbia, facendolo esplodere in schegge di pietra.",
    "Un affondo formidabile spacca a metà il torace di arenaria dell'Elementale di Sabbia.",
    "Il tuo colpo critico disintegra una spalla dell'Elementale di Sabbia in una pioggia di polvere.",
-   "La tua arma sfonda il torace dell'Elementale di Sabbia, mandandolo in frantumi di pietra."
+   "La tua arma sfonda il torace dell'Elementale di Sabbia, mandandolo in frantumi di pietra.",
+   "Con la tua arma perfori il braccio di arenaria dentellata dell'Elementale di Sabbia e gli squarci il fianco vetrificato dal calore, spargendo schegge roventi e sabbia fusa!"
   ],
   "dodge": [
    "L'Elementale di Sabbia apre la propria massa in un mulinello e lascia passare a vuoto il tuo colpo.",
@@ -10079,7 +10304,8 @@ export const ENEMY_EVENTS = {
    "Colpito al centro del vortice, l'Elementale di Sabbia crolla in mille blocchi di arenaria.",
    "Hai domato la tempesta dell'Elementale di Sabbia, lasciando solo sabbia immobile ai tuoi piedi.",
    "Un affondo finale disperde per sempre la furia dell'Elementale di Sabbia.",
-   "Frantumato il nucleo d'arenaria, l'Elementale di Sabbia crolla in polvere morta ai tuoi piedi."
+   "Frantumato il nucleo d'arenaria, l'Elementale di Sabbia crolla in polvere morta ai tuoi piedi.",
+   "Ti lanci dentro la tempesta dell'Elementale di Sabbia, gli conficchi il gomito nella mascella di pietra sgretolandogli le orbite cave e gli strappi dal petto il vortice incandescente, che implode polverizzandone l'intero corpo in cenere vetrosa."
   ],
   "lose": [
    "Sepolto vivo sotto il peso dell'Elementale di Sabbia, perdi ogni respiro tra i granelli ardenti.",
@@ -10111,7 +10337,8 @@ export const ENEMY_EVENTS = {
    "La tua arma fende il petto del Sacerdote Mummia, strappando il collare sacro e le bende interne.",
    "Un affondo spietato spezza a metà il bastone del sole in mano al Sacerdote Mummia, ferendolo a morte.",
    "Il tuo colpo critico abbatte in ginocchio il Sacerdote Mummia, facendogli perdere il rotolo.",
-   "Il tuo colpo schianta il collare solare e spacca il torace del Sacerdote Mummia."
+   "Il tuo colpo schianta il collare solare e spacca il torace del Sacerdote Mummia.",
+   "Frantumi le mani ossute del Sacerdote Mummia con un impatto brutale, stritolandogli le falangi secche e conficcandogli le schegge del bastone del sole nell'avambraccio marcio."
   ],
   "dodge": [
    "Il Sacerdote Mummia interpone l'asta dorata e devia la traiettoria del tuo colpo.",
@@ -10159,7 +10386,8 @@ export const ENEMY_EVENTS = {
    "Sotto il tuo ultimo affondo, il Sacerdote Mummia crolla in silenzio accanto ai vasi canopi.",
    "Hai ridotto al silenzio il Sacerdote Mummia: le sue vesti sacre giacciono immobili nella polvere.",
    "Con un colpo risolutivo infrangi il potere solare del Sacerdote Mummia.",
-   "Spaccata la maschera da sciacallo, il Sacerdote Mummia brucia nella propria cenere antica."
+   "Spaccata la maschera da sciacallo, il Sacerdote Mummia brucia nella propria cenere antica.",
+   "Sbatti il Sacerdote Mummia contro i vasi canopi, gli strappi la lingua nera e mummificata per soffocarne la litania e gli sfondi il cranio col suo stesso bastone del sole finché la testa non scoppia in polvere di ossa e lino bruciato."
   ],
   "lose": [
    "Le fiamme del sole invocate dal Sacerdote Mummia ti inceneriscono senza lasciare scampo.",
@@ -10191,7 +10419,8 @@ export const ENEMY_EVENTS = {
    "La tua arma sfonda una giuntura dorsale dello Scarabeo Gigante, spezzandone l'ossidiana corazzata.",
    "Un affondo potentissimo si conficca sotto la corazza dello Scarabeo Gigante e ne scuote la mole.",
    "Il tuo colpo critico frantuma una delle grandi mandibole dello Scarabeo Gigante.",
-   "La tua arma spacca in due il carapace d'ossidiana dello Scarabeo Gigante con uno schianto."
+   "La tua arma spacca in due il carapace d'ossidiana dello Scarabeo Gigante con uno schianto.",
+   "Un affondo micidiale penetra sotto le elitre sollevate dello Scarabeo Gigante, strappandogli le ali membranose nascoste e facendo schizzare umore verde e viscere bollenti."
   ],
   "dodge": [
    "Il tuo colpo rimbalza con una scintilla sul guscio iridescente dello Scarabeo Gigante.",
@@ -10239,7 +10468,8 @@ export const ENEMY_EVENTS = {
    "Sotto il tuo colpo decisivo, le zampe dello Scarabeo Gigante si chiudono in un ultimo spasmo.",
    "Hai abbattuto lo Scarabeo Gigante: la sua corazza iridescente giace spenta nella polvere.",
    "Vinto dal tuo assalto finale, lo Scarabeo Gigante smette di divorare i sepolcri.",
-   "Sfinito e sventrato, lo Scarabeo Gigante si rovescia sul guscio spaccato e smette di fremere."
+   "Sfinito e sventrato, lo Scarabeo Gigante si rovescia sul guscio spaccato e smette di fremere.",
+   "Infili le mani sotto le enormi mandibole dentellate dello Scarabeo Gigante, gli scardini la testa dal torace con uno strappo brutale e gli schiacci il cervello esposto sotto il peso del tuo stivale finché le zampe non smettono di raschiare la pietra."
   ],
   "lose": [
    "Le mandibole d'ossidiana dello Scarabeo Gigante si chiudono su di te, spezzandoti le ossa.",
@@ -10271,7 +10501,8 @@ export const ENEMY_EVENTS = {
    "Il tuo affondo trapassa il pettorale ornato di trofei d'osso e lascia il Cacciatore del Deserto senza fiato.",
    "La tua arma colpisce in pieno il Cacciatore del Deserto, spezzandogli quasi l'arco tra le mani.",
    "Un colpo devastante apre una ferita profonda sul petto del Cacciatore del Deserto.",
-   "Il tuo colpo sfonda il pettorale d'ossa e butta sangue nero sul Cacciatore del Deserto."
+   "Il tuo colpo sfonda il pettorale d'ossa e butta sangue nero sul Cacciatore del Deserto.",
+   "Il tuo colpo travolge la mano tesa sull'arco del Cacciatore del Deserto, fracassandogli le dita contro il legno e conficcandogli la sua stessa freccia avvelenata nella spalla!"
   ],
   "dodge": [
    "Il Cacciatore del Deserto rotola giù dalla duna e il tuo colpo colpisce la sabbia vuota.",
@@ -10319,7 +10550,8 @@ export const ENEMY_EVENTS = {
    "Sotto il tuo ultimo affondo, il Cacciatore del Deserto si accascia senza un lamento tra le dune.",
    "Hai vinto il duello contro il Cacciatore del Deserto, spezzandone per sempre la mira.",
    "Il Cacciatore del Deserto cade vinto sulle sabbie ardenti che un tempo dominava.",
-   "Sgozzato tra le dune, il Cacciatore del Deserto molla l'arco e annega nel proprio sangue."
+   "Sgozzato tra le dune, il Cacciatore del Deserto molla l'arco e annega nel proprio sangue.",
+   "Tiri via la sciarpa di lino dal volto del Cacciatore del Deserto, gli spezzi il polso con un calcio e gli conficchi una manciata delle sue frecce verdi dentro la gola e le orbite finché non soffoca tra gli spasmi del suo stesso veleno di vipera."
   ],
   "lose": [
    "Il veleno di vipera ti annebbia la vista mentre un'altra freccia del Cacciatore del Deserto ti abbatte.",
@@ -10351,7 +10583,8 @@ export const ENEMY_EVENTS = {
    "Il tuo affondo penetra a fondo tra le costole squamose dell'Uomo-Cobra, piegandone di colpo la furia.",
    "La tua arma colpisce in pieno l'Uomo-Cobra, spaccandogli un bracciale e lacerandogli il petto.",
    "Un colpo devastante piega le spire possenti dell'Uomo-Cobra in uno schianto tremendo.",
-   "La tua arma trancia i bracciali di bronzo e sfonda il petto squamoso dell'Uomo-Cobra."
+   "La tua arma trancia i bracciali di bronzo e sfonda il petto squamoso dell'Uomo-Cobra.",
+   "Sferri un colpo nelle costole espanse del cappuccio dell'Uomo-Cobra, spaccandogli il collo squamoso e lacerando le sacche di veleno tra getti di sangue caldo."
   ],
   "dodge": [
    "L'Uomo-Cobra scivola lateralmente sulla lunga coda di serpente e il tuo colpo va a vuoto.",
@@ -10399,7 +10632,8 @@ export const ENEMY_EVENTS = {
    "Sotto la forza del tuo affondo finale, l'Uomo-Cobra si srotola inerme al suolo.",
    "Hai sconfitto l'Uomo-Cobra: i suoi bracciali di bronzo risuonano a terra nel silenzio.",
    "Un ultimo colpo decisivo mette fine alla ferocia ibrida dell'Uomo-Cobra.",
-   "Mozzato il cappuccio squamoso, l'Uomo-Cobra crolla sulle spire inerti in una pozza scura."
+   "Mozzato il cappuccio squamoso, l'Uomo-Cobra crolla sulle spire inerti in una pozza scura.",
+   "Schiacci sotto lo stivale le spire verde oliva dell'Uomo-Cobra, gli strappi la lancia rovente dalle mani e gliela conficchi in bocca con tanta violenza da fargli uscire la larga punta dorata dalla nuca tra carne bruciata e sangue."
   ],
   "lose": [
    "Le spire dell'Uomo-Cobra ti immobilizzano mentre la lancia di fuoco ti consuma le carni.",
@@ -10431,7 +10665,8 @@ export const ENEMY_EVENTS = {
    "La tua arma squarcia il petto incorporeo del Fantasma del Faraone, facendo tremare la sua corona.",
    "Un affondo folgorante infrange l'aura regale del Fantasma del Faraone in un turbine di polvere.",
    "Il tuo colpo critico strappa uno stridio spettrale al Fantasma del Faraone, spezzandone la posa.",
-   "Il tuo colpo squarcia il volto essiccato del Fantasma del Faraone con uno stridio sepolcrale."
+   "Il tuo colpo squarcia il volto essiccato del Fantasma del Faraone con uno stridio sepolcrale.",
+   "Squarci il torace diafano del Fantasma del Faraone con la tua arma, strappandogli filamenti di ectoplasma nero e spezzando l'immagine spettrale delle sue costole con uno schianto raggelante!"
   ],
   "dodge": [
    "Il tuo colpo attraversa soltanto l'aria vuota quando il Fantasma del Faraone si fa nebbia.",
@@ -10479,7 +10714,8 @@ export const ENEMY_EVENTS = {
    "Sotto il tuo affondo decisivo, la presenza regale del Fantasma del Faraone si spegne nel nulla.",
    "Hai esorcizzato il Fantasma del Faraone: restano solo vesti vuote a posarsi sul pavimento.",
    "Vinto dalla tua determinazione, il Fantasma del Faraone torna al silenzio eterno dei morti.",
-   "Spaccata la corona annerita, il Fantasma del Faraone si dissolve in cenere e silenzio."
+   "Spaccata la corona annerita, il Fantasma del Faraone si dissolve in cenere e silenzio.",
+   "Ghermisci il cobra d'oro annerito sulla fronte del Fantasma del Faraone, gli strappi la mascella incorporea fino a spaccargli il volto in due e ne laceri la trama spettrale a brandelli finché non urla dissolvendosi in nebbia nera."
   ],
   "lose": [
    "La polvere dei secoli evocata dal Fantasma del Faraone ti soffoca fino a spegnerti la vita.",
@@ -10511,7 +10747,8 @@ export const ENEMY_EVENTS = {
    "La tua arma si abbatte sul petto leonino della Manticora, aprendo una ferita profonda e fumante.",
    "Un affondo tremendo trancia parte dell'ala membranosa della Manticora, inchiodandola a terra.",
    "Il tuo colpo critico spacca la mascella della Manticora, facendola barcollare.",
-   "La tua arma spacca la mascella zannuta della Manticora in un fiotto di sangue caldo."
+   "La tua arma spacca la mascella zannuta della Manticora in un fiotto di sangue caldo.",
+   "Un impatto tremendo sfonda il fianco fulvo della Manticora, spezzandole tre costole verso l'interno e perforandole un polmone mentre tossisce grumi di sangue."
   ],
   "dodge": [
    "Con un battito potente delle ali di pipistrello, la Manticora si solleva ed evita il tuo colpo.",
@@ -10559,7 +10796,8 @@ export const ENEMY_EVENTS = {
    "Sotto il tuo ultimo affondo, la Manticora esala un ruggito spezzato e smette di muoversi.",
    "Hai piegato la Manticora: la sua mole fulva giace immobile ai tuoi piedi.",
    "Con un colpo mortale tra le corna, poni fine al terrore della Manticora.",
-   "Squarciata al cuore e con le ali rotte, la Manticora muore annegando nel sangue."
+   "Squarciata al cuore e con le ali rotte, la Manticora muore annegando nel sangue.",
+   "Le spezzi entrambe le zampe anteriori con un calcio sotto le giunture, poi afferri la coda uncinata della Manticora e gliela sbatti con furia nelle sue stesse fauci finché gli aculei velenosi non le trapassano il palato e il cervello."
   ],
   "lose": [
    "La Manticora ti straccia con gli artigli e ti finisce tra le sue fauci piene di denti aguzzi.",
@@ -10591,7 +10829,8 @@ export const ENEMY_EVENTS = {
    "La tua arma sfonda la corazza di bronzo e ferro del Guardiano della Cripta, facendolo vacillare.",
    "Un affondo devastante penetra sotto la gorgiera del Guardiano della Cripta e ne squassa la mole.",
    "Il tuo colpo critico scheggia gravemente l'elmo da sciacallo del Guardiano della Cripta.",
-   "Il tuo colpo sfonda la gorgiera e spacca l'elmo da sciacallo del Guardiano della Cripta."
+   "Il tuo colpo sfonda la gorgiera e spacca l'elmo da sciacallo del Guardiano della Cripta.",
+   "Piegandogli il braccio armato all'indietro, schiacci il guanto d'arme del Guardiano della Cripta contro il suo stesso pettorale e gli frantumi polso e dita tra il ferro nero."
   ],
   "dodge": [
    "La tua arma rimbalza con un clangore assordante sulle piastre pesanti del Guardiano della Cripta.",
@@ -10639,7 +10878,8 @@ export const ENEMY_EVENTS = {
    "Sotto il tuo affondo risolutivo, l'armatura funeraria del Guardiano della Cripta si accascia vuota.",
    "Hai abbattuto il Guardiano della Cripta: le sue piastre nere risuonano per l'ultima volta.",
    "Vinto dal tuo colpo finale, il Guardiano della Cripta torna a giacere tra i segreti sepolti.",
-   "Sfondata la corazza funeraria, il Guardiano della Cripta crolla in un tonfo di ferro vuoto."
+   "Sfondata la corazza funeraria, il Guardiano della Cripta crolla in un tonfo di ferro vuoto.",
+   "Sradichi dalle dita irrigidite del Guardiano della Cripta la sua pesante mannaia sacra e gliela cali con tutta la tua furia sul collo corazzato, spaccando il bronzo, le vertebre e il muso da sciacallo fino a fargli rotolare l'elmo pieno d'ossa sul pavimento."
   ],
   "lose": [
    "La mannaia sacra del Guardiano della Cripta ti spezza in due la difesa e pone fine al tuo cammino.",
@@ -10671,7 +10911,8 @@ export const ENEMY_EVENTS = {
    "La tua arma spezza un talismano di bronzo centrale, facendo franare il torace del Golem di Sabbia.",
    "Un affondo formidabile frantuma uno dei blocchi portanti del Golem di Sabbia in polvere fine.",
    "Il tuo colpo critico spacca la spalla rocciosa del Golem di Sabbia, ritardandone la ricomposizione.",
-   "La tua arma spezza il talismano di bronzo e fa franare il torace del Golem di Sabbia."
+   "La tua arma spezza il talismano di bronzo e fa franare il torace del Golem di Sabbia.",
+   "Conficchi la tua arma dentro una fessura del cranio squadrato del Golem di Sabbia, facendo esplodere metà del volto di arenaria in una pioggia di detriti incandescenti."
   ],
   "dodge": [
    "Il Golem di Sabbia assorbe il tuo colpo tra gli strati mobili, ricompattandosi subito dopo.",
@@ -10719,7 +10960,8 @@ export const ENEMY_EVENTS = {
    "Sotto il tuo ultimo affondo, i blocchi del Golem di Sabbia si disperdono senza potersi più ricompattare.",
    "Hai abbattuto il Golem di Sabbia: restano solo piastre di bronzo spente tra la polvere.",
    "Vinto dal tuo assalto, il Golem di Sabbia perde la propria forma e tace per sempre.",
-   "Spezzato l'ultimo sigillo, il Golem di Sabbia frana in un mucchio di pietra morta."
+   "Spezzato l'ultimo sigillo, il Golem di Sabbia frana in un mucchio di pietra morta.",
+   "Svelli le bande di bronzo talismanico conficcate nei fianchi del Golem di Sabbia come tendini metallici, poi gli scagli un calcio al ginocchio facendolo franare in avanti e gli sbricioli il cranio di arenaria contro il suo stesso pugno di pietra dorata."
   ],
   "lose": [
    "Sotto i pugni implacabili del Golem di Sabbia, la tua difesa cede e vieni schiacciato al suolo.",
@@ -10751,7 +10993,8 @@ export const ENEMY_EVENTS = {
    "La tua arma fende il vento infuocato e colpisce in pieno petto il Genio del Deserto, spegnendone il riso.",
    "Un affondo folgorante squarcia la guardia doppia del Genio del Deserto e lo ferisce gravemente.",
    "Il tuo colpo critico fa volare via il turbante cornuto del Genio del Deserto con un taglio profondo.",
-   "Il tuo colpo squarcia il corsetto di cuoio del Genio del Deserto e gli fa volare il turbante."
+   "Il tuo colpo squarcia il corsetto di cuoio del Genio del Deserto e gli fa volare il turbante.",
+   "Aggiri in un lampo le scimitarre del Genio del Deserto e gli squarci l'avambraccio destro sopra il bracciale d'oro, strappando i tendini in uno spruzzo di sangue bollente come brace!"
   ],
   "dodge": [
    "Il Genio del Deserto incrocia le due scimitarre runiche e respinge con scintille il tuo colpo.",
@@ -10799,7 +11042,8 @@ export const ENEMY_EVENTS = {
    "Sotto il tuo ultimo affondo, il Genio del Deserto crolla senza più fiamme né vento.",
    "Hai domato il Genio del Deserto: i suoi bracciali d'oro e i lunghi capelli scuri restano spenti sulla sabbia.",
    "Vinto dal tuo colpo finale, lo spirito del Genio del Deserto svanisce nel nulla.",
-   "Spezzate le lame infuocate, il Genio del Deserto crolla col sangue sulla seta cremisi."
+   "Spezzate le lame infuocate, il Genio del Deserto crolla col sangue sulla seta cremisi.",
+   "Prendi per i lunghi capelli scuri il Genio del Deserto per piegargli la testa all'indietro, gli sfili una delle sue scimitarre runiche e gliela pianti tra le clavicole affondando la lama ricurva fino al cuore tra fiotti di sangue rovente e faville."
   ],
   "lose": [
    "Avvolto nel ciclone di fuoco e sabbia del Genio del Deserto, bruci fino a perdere i sensi.",
@@ -10831,7 +11075,8 @@ export const ENEMY_EVENTS = {
    "La tua arma si conficca a fondo in una fenditura vitale, spaccando un intero blocco della Statua Colossale.",
    "Un affondo tremendo distrugge i sigilli sul torace della Statua Colossale con un boato di pietra.",
    "Il tuo colpo critico frantuma il ginocchio di granito della Statua Colossale, facendola inclinare.",
-   "La tua arma spacca il ginocchio di granito e fa inclinare la Statua Colossale."
+   "La tua arma spacca il ginocchio di granito e fa inclinare la Statua Colossale.",
+   "Spacchi la caviglia di granito nero della Statua Colossale con un colpo spietato, staccando enormi schegge di roccia e spezzando le vene runiche che ne muovono il peso."
   ],
   "dodge": [
    "La tua arma rimbalza senza lasciare traccia sul granito nero della Statua Colossale.",
@@ -10879,7 +11124,8 @@ export const ENEMY_EVENTS = {
    "Sotto il tuo ultimo affondo, il granito nero della Statua Colossale si sbriciola per sempre.",
    "Hai abbattuto la Statua Colossale: il suo spadone di pietra giace spezzato tra i detriti.",
    "Spento ogni antico sigillo, la Statua Colossale resta un monumento spezzato sopra i propri piedistalli.",
-   "Con la maschera barbuta in pezzi, la Statua Colossale crolla in macerie mute."
+   "Con la maschera barbuta in pezzi, la Statua Colossale crolla in macerie mute.",
+   "Fai cedere la gamba portante della Statua Colossale con un urto al tallone, poi salti sul suo gigantesco spadone di pietra per usarlo come leva e schiantarle la corona cilindrica e la barba scolpita in una valanga di granito nero polverizzato."
   ],
   "lose": [
    "Schiacciato sotto il passo tonante della Statua Colossale, scompari tra polvere e pietra.",
@@ -10911,7 +11157,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo squarcia il petto squamoso dell'Idra del Deserto, facendo contorcere i suoi cinque colli in preda allo spasimo!",
    "Un affondo micidiale con la tua arma recide quasi di netto una testa dell'Idra del Deserto, che urla in preda al terrore!",
    "Superi ogni fauci e affondi la tua arma nel ventre rettiliano dell'Idra del Deserto con un impatto devastante!",
-   "La tua arma trancia quasi di netto una testa dell'Idra del Deserto in un getto rovente."
+   "La tua arma trancia quasi di netto una testa dell'Idra del Deserto in un getto rovente.",
+   "Incroci la carica di due colli dell'Idra del Deserto e squarci la giunzione dove i muscoli si innestano sul dorso, lasciando una delle teste a penzolare su un solo tendine insanguinato!"
   ],
   "dodge": [
    "L'Idra del Deserto ritrae il collo centrale con uno scatto fulmineo e il tuo colpo fende soltanto l'aria arroventata.",
@@ -10959,7 +11206,8 @@ export const ENEMY_EVENTS = {
    "Hai abbattuto ogni testa dell'Idra del Deserto: il flagello delle dune giace immobile nella sabbia dorata.",
    "Con un ultimo spasmo della coda, l'Idra del Deserto esala il fiato e il silenzio torna sul deserto.",
    "Le scaglie cornee dell'Idra del Deserto si macchiano del suo stesso sangue mentre la bestia perisce ai tuoi piedi.",
-   "Con tutte le gole squarciate, l'Idra del Deserto muore affondando nel sangue e nella sabbia."
+   "Con tutte le gole squarciate, l'Idra del Deserto muore affondando nel sangue e nella sabbia.",
+   "Spezzi a colpi di tallone una delle zampe coriacee dell'Idra del Deserto per inchiodarla a terra, poi le squarci il torace fino alle viscere proprio dove convergono le cinque trachee, soffocandola in un geyser di sangue nero e bile acida."
   ],
   "lose": [
    "Le cinque fauci dell'Idra del Deserto si disputano il tuo corpo esanime sopra la sabbia riarsa.",
@@ -10991,7 +11239,8 @@ export const ENEMY_EVENTS = {
    "La tua arma si abbatte con furia sul petto del Capitano della Cripta, mandando in frantumi gli intarsi di corniola!",
    "Un tuo colpo devastante squarcia l'armatura antica del Capitano della Cripta, spezzandone la postura eterna!",
    "Trapassi la difesa sacra e il tuo affondo fa barcollare il Capitano della Cripta contro le colonne del sepolcro!",
-   "La tua arma sfonda la corazza del Capitano della Cripta e gli spezza la maschera d'oro."
+   "La tua arma sfonda la corazza del Capitano della Cripta e gli spezza la maschera d'oro.",
+   "Con uno schianto brutale conficchi i frammenti di corniola dentro la spalla del Capitano della Cripta, lussandogli l'omero e lacerando la giuntura tra bronzo e ossa!"
   ],
   "dodge": [
    "Il Capitano della Cripta intercetta il tuo colpo con il piatto dello spadone dorato, deviandolo con maestria.",
@@ -11039,7 +11288,8 @@ export const ENEMY_EVENTS = {
    "Hai vinto la guardia eterna del Capitano della Cripta: il sepolcro giace finalmente aperto davanti a te.",
    "Con un cenno sconfitto del capo crestato, il Capitano della Cripta si accascia a difesa ormai vana del faraone.",
    "La luce fredda negli occhi del Capitano della Cripta si estingue per sempre tra gli scarabei infranti.",
-   "Crollato tra l'oro e le schegge, il Capitano della Cripta tace per sempre nel sepolcro."
+   "Crollato tra l'oro e le schegge, il Capitano della Cripta tace per sempre nel sepolcro.",
+   "Scagli il Capitano della Cripta contro una colonna, gli pieghi l'elmo crestato fino a spezzargli le vertebre cervicali e gli schiacci la maschera d'oro sul cranio col suo stesso spadone benedetto finché ossa e metallo non si fondono sul pavimento."
   ],
   "lose": [
    "Il Capitano della Cripta pulisce la lama d'oro e resta immobile a vegliare sul tuo corpo caduto.",
@@ -11158,7 +11408,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo spezza l'articolazione dell'ala del Drago del Deserto, facendolo precipitare pesantemente nella sabbia!",
    "Affondi la tua arma tra le piastre ventrali del Drago del Deserto, aprendo una ferita profonda e fumante!",
    "Con forza tremenda squarci la base del collo del Drago del Deserto, strappandogli un urlo che scuote le dune!",
-   "Il tuo colpo spezza un corno d'osso e apre uno squarcio fumante nel collo del Drago del Deserto."
+   "Il tuo colpo spezza un corno d'osso e apre uno squarcio fumante nel collo del Drago del Deserto.",
+   "Dal basso verso l'alto sfondi la mandibola del Drago del Deserto, conficcandogli i suoi stessi denti d'avorio nel palato tra fiotti di sangue schiumoso e sabbia rovente."
   ],
   "dodge": [
    "Il Drago del Deserto scompare per un istante nel polverone ocra e il tuo colpo taglia soltanto l'aria.",
@@ -11206,7 +11457,8 @@ export const ENEMY_EVENTS = {
    "Le scaglie mimetiche del Drago del Deserto non bastano più a celarne la disfatta sotto il cielo infuocato.",
    "Con le corna d'osso spezzate nella sabbia, il Drago del Deserto cessa di terrorizzare il deserto.",
    "Hai abbattuto il leviatano alato: il corpo colossale del Drago del Deserto rimane immobile tra le dune.",
-   "Con la gola sfondata, il Drago del Deserto precipita immobile tra le dune insanguinate."
+   "Con la gola sfondata, il Drago del Deserto precipita immobile tra le dune insanguinate.",
+   "Laceri le membrane delle ali del Drago del Deserto per inchiodarlo nella duna, poi gli sprofondi il ginocchio dietro la nuca spaccando la sacca ardente del soffio vetrificante, che gli fonde la gola e il cervello dall'interno."
   ],
   "lose": [
    "Sotto una pioggia di sabbia vetrificante, cadi mentre il Drago del Deserto ruggisce vittorioso.",
@@ -11238,7 +11490,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo schianta il bastone dei cobra d'oro e sbalza indietro l'Alto Sacerdote Mummia!",
    "Con un affondo folgorante fai inclinare l'alta corona solare d'oro dell'Alto Sacerdote Mummia e ne incrini le costole!",
    "La tua arma travolge le vesti funerarie dell'Alto Sacerdote Mummia, disperdendo un'ondata di cenere maledetta!",
-   "La tua arma schianta l'ankh e fa volare storta la corona dell'Alto Sacerdote Mummia."
+   "La tua arma schianta l'ankh e fa volare storta la corona dell'Alto Sacerdote Mummia.",
+   "Laceri il volto mummificato dell'Alto Sacerdote Mummia da tempia a tempia, strappando la carne secca come pergamena e scoprendo i denti gialli sotto l'oro!"
   ],
   "dodge": [
    "L'Alto Sacerdote Mummia traccia un sigillo con l'ankh e una barriera secca respinge il tuo colpo.",
@@ -11286,7 +11539,8 @@ export const ENEMY_EVENTS = {
    "Spezzi l'ultima maledizione sulle labbra secche dell'Alto Sacerdote Mummia, che crolla al suolo.",
    "Con un sospiro millenario, l'Alto Sacerdote Mummia restituisce alle sabbie il suo spirito corrotto.",
    "I paramenti funerari si afflosciano vuoti: hai posto fine al regno dell'Alto Sacerdote Mummia.",
-   "Caduta la corona solare, l'Alto Sacerdote Mummia si sbriciola in cenere e ossa spezzate."
+   "Caduta la corona solare, l'Alto Sacerdote Mummia si sbriciola in cenere e ossa spezzate.",
+   "Spezzi a metà sul tuo ginocchio il bastone dai due cobra d'oro dell'Alto Sacerdote Mummia, gli conficchi i due serpenti metallici nelle orbite vuote e poi gli strappi il cranio secco dalla spina dorsale in un turbine di polvere nera e bende recise."
   ],
   "lose": [
    "Il tuo sangue si prosciuga sotto la maledizione finale dell'Alto Sacerdote Mummia.",
@@ -11318,7 +11572,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo si abbatte sul petto bronzeo del Re Scorpione, spaccando la corazza regale in un fragore sordo!",
    "Un affondo micidiale recide parte della coda del Re Scorpione, facendolo urlare di rabbia e dolore!",
    "Travolgi la sua guardia doppia e la tua arma apre una breccia letale nella giunzione del Re Scorpione!",
-   "Il tuo colpo mozza parte della coda del Re Scorpione in un fiotto di icore velenoso."
+   "Il tuo colpo mozza parte della coda del Re Scorpione in un fiotto di icore velenoso.",
+   "Colpisci senza pietà il punto in cui il busto del Re Scorpione si fonde col carapace inferiore, facendo esplodere chitina, muscoli e costole in un fiotto d'icore nero."
   ],
   "dodge": [
    "Il Re Scorpione blocca la tua arma serrando l'enorme scudo-chela d'ebano con forza inaudita.",
@@ -11366,7 +11621,8 @@ export const ENEMY_EVENTS = {
    "Hai spezzato il dominio del Re Scorpione: la bestia regale giace immobile nel suo icore scuro.",
    "Le chele d'ebano si schiudono senza più forza mentre il Re Scorpione crolla sotto il peso della sconfitta.",
    "Un ultimo fremito attraversa la corazza nero e oro del Re Scorpione prima del silenzio definitivo.",
-   "Spaccata la corazza nero e oro, il Re Scorpione crolla morto tra il proprio icore."
+   "Spaccata la corazza nero e oro, il Re Scorpione crolla morto tra il proprio icore.",
+   "Spacchi il braccio corazzato del Re Scorpione per fargli cadere il khopesh, gli strappi la chela d'ebano dall'articolazione e gli torci la coda sopra la fronte, conficcando il suo stesso pungiglione dritto nell'orbita destra fino a spappolargli il cervello."
   ],
   "lose": [
    "Il veleno del Re Scorpione ti paralizza le membra mentre il tiranno ruggisce sopra il tuo corpo.",
@@ -11398,7 +11654,8 @@ export const ENEMY_EVENTS = {
    "La tua arma si abbatte sulla corona cornuta del Signore degli Scarabei, spaccandone il carapace cranico!",
    "Un colpo devastante sventra la corazza iridescente del Signore degli Scarabei e disperde lo sciame!",
    "Con un affondo micidiale recidi una delle quattro braccia chitinose del Signore degli Scarabei!",
-   "Il tuo colpo trancia un braccio al Signore degli Scarabei e gli spacca la corona cornuta."
+   "Il tuo colpo trancia un braccio al Signore degli Scarabei e gli spacca la corona cornuta.",
+   "Schianti un colpo preciso nella cavità ascellare tra due delle quattro braccia del Signore degli Scarabei, divellendo le giunture chitinose in un fiotto di linfa scura e scarabei schiacciati."
   ],
   "dodge": [
    "Uno strato mobile di scarabei si compatta sul punto d'impatto, assorbendo interamente il tuo colpo.",
@@ -11446,7 +11703,8 @@ export const ENEMY_EVENTS = {
    "Hai distrutto la corona cornuta del Signore degli Scarabei, spezzando l'onda nera per sempre.",
    "Il Signore degli Scarabei giace riverso sulla schiena, le lame spezzate e il ronzio finalmente muto.",
    "L'ultimo fremito delle zampe artigliate segna la fine definitiva del Signore degli Scarabei.",
-   "Sventrato il guscio iridescente, il Signore degli Scarabei muore abbandonato dallo sciame."
+   "Sventrato il guscio iridescente, il Signore degli Scarabei muore abbandonato dallo sciame.",
+   "Frantumi due polsi al Signore degli Scarabei per strappargli le sue stesse lame-mandibole seghettate, gliele conficchi ai lati della gola e tiri in direzioni opposte finché la testa cornuta non si stacca in un rigurgito di viscere nere e insetti impazziti."
   ],
   "lose": [
    "L'onda nera del Signore degli Scarabei ti sommerge completamente mentre perdi i sensi.",
@@ -11478,7 +11736,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo si abbatte sulla corona d'ottone del Genio del Fuoco, facendo vacillare il sovrano delle fiamme!",
    "Con forza tremenda squarci le vene di magma sul torso del Genio del Fuoco in un'esplosione di scintille!",
    "La tua arma travolge le lame arroventate e abbatte il Genio del Fuoco su un ginocchio!",
-   "Il tuo colpo squarcia le vene di magma sul petto del Genio del Fuoco con un boato."
+   "Il tuo colpo squarcia le vene di magma sul petto del Genio del Fuoco con un boato.",
+   "Sotto lo spallaccio dorato del Genio del Fuoco infili un colpo che gli scheggia la clavicola d'ossidiana, facendo schizzare magma incandescente dall'arteria aperta come sangue vivo!"
   ],
   "dodge": [
    "Il Genio del Fuoco incrocia i due spadoni d'ottone cremisi, fermando il tuo colpo in un lampo di calore.",
@@ -11526,7 +11785,8 @@ export const ENEMY_EVENTS = {
    "Hai estinto l'ardore eterno del Genio del Fuoco: restano soltanto cenere e ossidiana spezzata.",
    "Il sovrano delle fiamme si accascia in silenzio e la sabbia torna finalmente fresca attorno a te.",
    "Con un ultimo bagliore cremisi, la forza vitale del Genio del Fuoco si dissolve per sempre.",
-   "Raffreddate le vene di magma, il Genio del Fuoco crolla come pietra nera spenta."
+   "Raffreddate le vene di magma, il Genio del Fuoco crolla come pietra nera spenta.",
+   "Calci dietro il ginocchio il Genio del Fuoco finché non crolla sui propri stivali d'ottone, poi gli afferri le corna per sbattergli la faccia d'ossidiana contro uno dei suoi spadoni cremisi piantati a terra, spaccandogli il cranio vetrificato mentre il magma gli cola dagli occhi."
   ],
   "lose": [
    "Le fiamme del Genio del Fuoco inceneriscono la tua ultima difesa e ti riducono allo stremo.",
@@ -11558,7 +11818,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo raggiunge il palato interno del Verme del Deserto, facendolo arretrare in preda a uno spasmo furioso!",
    "Con tutta la tua forza spacchi la corazza di un segmento vitale del Verme del Deserto!",
    "Un affondo micidiale spezza una fila di zanne ossee del Verme del Deserto e ne squarcia le carni!",
-   "La tua arma sventra un anello vitale del Verme del Deserto in un getto d'umore nero."
+   "La tua arma sventra un anello vitale del Verme del Deserto in un getto d'umore nero.",
+   "Balzi dentro l'arco delle fauci circolari del Verme del Deserto e squarci la radice muscolare dei suoi denti d'osso, staccandone un intero settore in un getto di bava caustica e sangue nero."
   ],
   "dodge": [
    "Il Verme del Deserto sprofonda di colpo sotto la sabbia e il tuo colpo fende soltanto un cratere vuoto.",
@@ -11606,7 +11867,8 @@ export const ENEMY_EVENTS = {
    "Hai abbattuto il titano delle sabbie: gli anelli di arenaria del Verme del Deserto giacciono spezzati.",
    "Il deserto si placa all'improvviso quando il Verme del Deserto esala l'ultimo, cavernoso respiro.",
    "Dalle fauci senza vita del Verme del Deserto non emergerà mai più alcun terrore per le carovane.",
-   "Squarciato lungo le spire, il Verme del Deserto muore riverso in un lago di sangue scuro."
+   "Squarciato lungo le spire, il Verme del Deserto muore riverso in un lago di sangue scuro.",
+   "Ti getti a capofitto nella gola aperta del Verme del Deserto puntellando lo stivale contro le file di denti d'osso, poi ti apri la strada squarciandone i muscoli interni con la tua arma finché il colosso non si spacca in due tronconi convulsi sulla sabbia."
   ],
   "lose": [
    "Le fauci circolari del Verme del Deserto si richiudono sopra di te, inghiottendoti nell'oscurità.",
@@ -11638,7 +11900,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo infrange la guardia incrociata e sbalza il Predone delle Sabbie contro le pietre tombali!",
    "Un affondo fulmineo lacera il torace del Predone delle Sabbie, facendogli quasi sfuggire un falchion!",
    "La tua arma colpisce con furia implacabile il Predone delle Sabbie, piegandolo su un ginocchio nella polvere!",
-   "Il tuo colpo spacca la guardia incrociata e squarcia il petto del Predone delle Sabbie."
+   "Il tuo colpo spacca la guardia incrociata e squarcia il petto del Predone delle Sabbie.",
+   "Tra gli scialli strappati del Predone delle Sabbie piazzi un colpo obliquo che gli fracassa la clavicola destra, facendo sporgere l'osso scheggiato fuori dalla carne aperta!"
   ],
   "dodge": [
    "Il Predone delle Sabbie incrocia i due falchion curvi e devia la tua arma con scintille secche.",
@@ -11686,7 +11949,8 @@ export const ENEMY_EVENTS = {
    "Con gli occhi fissi sull'ingresso sacro, il Predone delle Sabbie esala l'ultimo fiato.",
    "I due falchion scivolano dalla presa del Predone delle Sabbie e si fermano nella sabbia rossa.",
    "Hai domato la furia del Predone delle Sabbie: gli amuleti d'oro tacciono finalmente sul suo petto.",
-   "Sgozzato davanti alle tombe, il Predone delle Sabbie molla i falchion nel sangue caldo."
+   "Sgozzato davanti alle tombe, il Predone delle Sabbie molla i falchion nel sangue caldo.",
+   "Sfondi una rotula al Predone delle Sabbie con un calcio frontale per inchiodarlo sulle ginocchia, poi gli afferri i polsi e gli incroci i suoi stessi falchion gemelli contro la gola, spingendoli fino a recidergli carotide e trachea davanti alle tombe."
   ],
   "lose": [
    "Il Predone delle Sabbie ti abbatte con un ultimo colpo spietato a guardia delle sue tombe.",
@@ -11892,7 +12156,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo si abbatte sulle corna a fulmine del Drago della Tempesta, spezzandone una punta metallica!",
    "Un affondo micidiale supera le ali e squarcia il petto ardente del Drago della Tempesta!",
    "Con forza tremenda abbatti la tua arma sul Drago della Tempesta, facendolo schiantare nella polvere rovente!",
-   "Il tuo colpo spezza un corno a fulmine e squarcia il petto ardente del Drago della Tempesta."
+   "Il tuo colpo spezza un corno a fulmine e squarcia il petto ardente del Drago della Tempesta.",
+   "Sollevi col tuo colpo un lembo delle scaglie metalliche sul fianco del Drago della Tempesta e gli sbrani i muscoli dell'ala tra archi elettrici d'ambra e getti di sangue fumante!"
   ],
   "dodge": [
    "Una folata di vento incandescente generata dal Drago della Tempesta respinge indietro il tuo colpo.",
@@ -11940,7 +12205,8 @@ export const ENEMY_EVENTS = {
    "Hai abbattuto il signore dei venti roventi: il Drago della Tempesta giace immobile sotto un cielo sereno.",
    "Un silenzio improvviso segue il tonfo della testa cornuta del Drago della Tempesta nella polvere.",
    "Le corna a forma di fulmine giacciono spezzate accanto al corpo senza vita del Drago della Tempesta.",
-   "Spenti i lampi nelle fauci, il Drago della Tempesta crolla pesante tra scaglie rotte e fumo."
+   "Spenti i lampi nelle fauci, il Drago della Tempesta crolla pesante tra scaglie rotte e fumo.",
+   "Inchiodi il muso del Drago della Tempesta nella polvere rovente calpestandogli il collo, poi gli svelli un corno a forma di fulmine e glielo pianti dritto nell'occhio fino al palato, facendo esplodere le scariche d'ambra dentro il suo cranio!"
   ],
   "lose": [
    "Le tue protezioni si fondono nella tempesta di polvere rovente scatenata dal Drago della Tempesta.",
@@ -11972,7 +12238,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo si abbatte sul nucleo cosmico nel petto del Custode della Piramide, spezzandone le rune!",
    "Con potenza devastante spacchi l'incastro d'oro sulla spalla del Custode della Piramide, facendolo vacillare!",
    "La tua arma apre una crepa profonda nel basalto nero del Custode della Piramide tra scintille d'energia arancione!",
-   "Il tuo colpo spacca il nucleo cosmico nel petto del Custode della Piramide tra lampi arancioni."
+   "Il tuo colpo spacca il nucleo cosmico nel petto del Custode della Piramide tra lampi arancioni.",
+   "Fai saltare con un colpo mirato i perni d'oro massiccio dal gomito del Custode della Piramide, spezzando il giunto di ossidiana lucida in una pioggia di scintille cosmiche."
   ],
   "dodge": [
    "L'asta massiccia dell'alabarda dorata del Custode della Piramide devia il tuo colpo come una trave.",
@@ -12020,7 +12287,8 @@ export const ENEMY_EVENTS = {
    "Hai distrutto il costrutto definitivo del faraone: il Custode della Piramide non muoverà più passo.",
    "Un ultimo bagliore arancione si dissolve tra le crepe del Custode della Piramide sconfitto.",
    "Il silenzio eterno torna nella piramide sulle spoglie infrante del Custode della Piramide.",
-   "Con la testa di sciacallo infranta, il Custode della Piramide crolla in basalto morto."
+   "Con la testa di sciacallo infranta, il Custode della Piramide crolla in basalto morto.",
+   "Togli a forza la doppia alabarda dorata dalla presa del Custode della Piramide, gli spezzi entrambe le caviglie di basalto per farlo precipitare e gli schianti l'asta d'oro sul muso da sciacallo fino a ridurgli il cranio d'ossidiana in schegge fumanti."
   ],
   "lose": [
    "L'alabarda dorata del Custode della Piramide cala su di te, compiendo il suo dovere millenario.",
@@ -12052,7 +12320,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo fa barcollare il sovrano immortale e incrina la Doppia Corona del Faraone Non-Morto!",
    "Un affondo micidiale trapassa le scaglie d'oro del Faraone Non-Morto, spezzandone la postura regale!",
    "Con furia eroica travolgi la difesa sacra e scaraventi il Faraone Non-Morto contro i gradini del trono!",
-   "Il tuo colpo incrina la Doppia Corona e spacca la maschera scheletrica del Faraone Non-Morto."
+   "Il tuo colpo incrina la Doppia Corona e spacca la maschera scheletrica del Faraone Non-Morto.",
+   "Frantumi con la tua arma la gabbia toracica rivestita d'oro del Faraone Non-Morto, conficcando le coste scheletriche spezzate dentro la colonna vertebrale in un crepitio d'ossa."
   ],
   "dodge": [
    "Il Faraone Non-Morto alza lo scettro regale e una barriera solare devia il tuo colpo.",
@@ -12100,7 +12369,8 @@ export const ENEMY_EVENTS = {
    "Lo scettro dal disco alato e sfera nera si spezza a metà mentre il Faraone Non-Morto crolla tra le insegne funerarie.",
    "La luce dorata nelle orbite scheletriche del Faraone Non-Morto si estingue sotto il tuo colpo finale.",
    "Le sabbie del tempo reclamano infine anche il Faraone Non-Morto, vinto ai tuoi piedi.",
-   "Rotolata via la Doppia Corona, il Faraone Non-Morto si sbriciola sul trono tra manto e ossa."
+   "Rotolata via la Doppia Corona, il Faraone Non-Morto si sbriciola sul trono tra manto e ossa.",
+   "Scaraventi il Faraone Non-Morto giù dai gradini del trono, gli strappi lo scettro regale e glielo conficchi con tutta la tua forza dentro lo sterno finché la sfera nera non gli spacca la spina dorsale, poi gli schiacci il cranio dentro la Doppia Corona sotto il tuo stivale."
   ],
   "lose": [
    "Il Faraone Non-Morto ti osserva dai gradini d'oro mentre crolli, nuovo suddito del suo regno eterno.",
@@ -12132,7 +12402,8 @@ export const ENEMY_EVENTS = {
    "Un affondo micidiale centra il cuore vacuo dell'Anima Perduta, facendola urlare mentre il suo sudario si lacera.",
    "La tua arma fende in pieno il volto piangente dell'Anima Perduta, frantumando la sua presa sul mondo dei vivi.",
    "Il tuo colpo brutale spezza i legami spettrali dell'Anima Perduta e la scaraventa indietro in una nube di cenere fredda.",
-   "Il tuo colpo spezza la mandibola dell'Anima Perduta, facendo schizzare cenere gelida dal suo volto piangente!"
+   "Il tuo colpo spezza la mandibola dell'Anima Perduta, facendo schizzare cenere gelida dal suo volto piangente!",
+   "Spezzi i polsi scheletrici dell'Anima Perduta con un colpo diretto, frantumandole le dita traslucide e facendo schizzare vapori lividi dalle articolazioni d'ombra!"
   ],
   "dodge": [
    "Dissolvendosi in un velo pallido, l'Anima Perduta lascia che il tuo colpo attraversi soltanto l'aria gelida.",
@@ -12180,7 +12451,8 @@ export const ENEMY_EVENTS = {
    "Le lacrime spettrali dell'Anima Perduta si spengono e la sua figura scompare lentamente tra le ombre del limbo.",
    "Dopo l'ultimo colpo, l'Anima Perduta si ripiega su se stessa e si disperde come brina al primo raggio.",
    "Il tormento dell'Anima Perduta giunge al termine: il suo lamento tace e l'aria torna finalmente immobile.",
-   "L'Anima Perduta si affloscia sui piedi nudi morti, le catene rotte spente nella pozza di cenere fredda."
+   "L'Anima Perduta si affloscia sui piedi nudi morti, le catene rotte spente nella pozza di cenere fredda.",
+   "Avvolgi le sue stesse catene spezzate attorno alle spalle dell'Anima Perduta, le pianti uno stivale nel petto diafano e tiri con tutta la forza finché non le strappi le braccia spettrali dal busto, lacerandole l'essenza in due metà urlanti che svaniscono in brina e cenere."
   ],
   "lose": [
    "Il gelo dell'Anima Perduta ti avvolge del tutto mentre l'ultimo barlume di calore ti viene strappato dal petto.",
@@ -12212,7 +12484,8 @@ export const ENEMY_EVENTS = {
    "Un affondo micidiale penetra tra le giunture dell'armatura della Guardia dei Morti, mandando in frantumi le ossa sotto il ferro.",
    "La tua arma spacca la visiera a teschio della Guardia dei Morti con un boato d'acciaio e schegge d'osso.",
    "Il tuo colpo brutale sfonda lo scudo a torre della Guardia dei Morti e le spezza la spalla corazzata.",
-   "La tua arma spacca lo scudo a torre della Guardia dei Morti e le sfonda le costole sotto la corazza!"
+   "La tua arma spacca lo scudo a torre della Guardia dei Morti e le sfonda le costole sotto la corazza!",
+   "Infili la tua arma sotto il bordo della gorgiera della Guardia dei Morti, frantumandole la mascella ossuta e strappando schegge di vertebre gelide dal ferro brunito!"
   ],
   "dodge": [
    "La Guardia dei Morti ruota con precisione militare e assorbe la tua arma di striscio sullo scudo a torre.",
@@ -12260,7 +12533,8 @@ export const ENEMY_EVENTS = {
    "Il gelo si spegne lungo l'asta della Guardia dei Morti mentre la sentinella si accascia per sempre.",
    "Privata della sua forza necromantica, la Guardia dei Morti cade a terra in un mucchio di ferro brunito e ossa.",
    "Le porte d'ebano restano incustodite: la Guardia dei Morti non si rialzerà più davanti al tuo cammino.",
-   "Il cranio spaccato della Guardia dei Morti rotola fuori dall'elmo mentre il ferro si abbatte nel sangue."
+   "Il cranio spaccato della Guardia dei Morti rotola fuori dall'elmo mentre il ferro si abbatte nel sangue.",
+   "Strappi di mano la lancia di gelo alla Guardia dei Morti e gliela conficchi con tutta la forza nella fessura della visiera a teschio, inchiodandole il cranio spaccato alla pietra mentre la gabbia toracica esplode in schegge dentro la corazza."
   ],
   "lose": [
    "La lancia intrisa di gelo della Guardia dei Morti ti trapassa il petto mentre la tua guardia cede al freddo.",
@@ -12292,7 +12566,8 @@ export const ENEMY_EVENTS = {
    "Un affondo micidiale trapassa il petto d'ossidiana dell'Ombra Divoratrice, spezzandole la presa vitale.",
    "La tua arma squarcia la bocca senza labbra dell'Ombra Divoratrice, facendola contorcere in un urlo muto.",
    "Il tuo colpo brutale abbatte l'Ombra Divoratrice a terra, aprendo uno squarcio profondo nella sua carne oscura.",
-   "Un fendente spietato squarcia il ventre dell'Ombra Divoratrice, facendola urlare mentre il sangue oscuro schizza ovunque!"
+   "Un fendente spietato squarcia il ventre dell'Ombra Divoratrice, facendola urlare mentre il sangue oscuro schizza ovunque!",
+   "Pianti un colpo brutale dritto nell'orbita cava dell'Ombra Divoratrice, sfondandole lo zigomo d'ossidiana e facendole sputare un fiotto di sangue nero e denti ad ago spezzati!"
   ],
   "dodge": [
    "Accovacciata rasoterra, l'Ombra Divoratrice scivola via sotto il tuo colpo come una macchia d'olio.",
@@ -12340,7 +12615,8 @@ export const ENEMY_EVENTS = {
    "I lunghi artigli dell'Ombra Divoratrice si sciolgono nella tenebra dopo l'ultimo colpo della tua arma.",
    "Sventrata dalla tua offensiva, l'Ombra Divoratrice perde consistenza e sparisce nel buio da cui strisciava.",
    "La minaccia dell'Ombra Divoratrice finisce in un cumulo di cenere scura che non può più divorare nulla.",
-   "L'Ombra Divoratrice crolla dissanguata nella propria tenebra, gli occhi violetti spenti sotto il tuo ultimo colpo."
+   "L'Ombra Divoratrice crolla dissanguata nella propria tenebra, gli occhi violetti spenti sotto il tuo ultimo colpo.",
+   "Afferri le corna dell'Ombra Divoratrice e le spalanchi a forza le mascelle fino a squarciarle la gola, poi le schiacci la nuca sotto lo stivale finché il cranio d'ossidiana non scoppia in una pozza di sangue denso e fumo nero."
   ],
   "lose": [
    "Il tocco dell'Ombra Divoratrice ti dissolve le ultime forze mentre i suoi occhi violetti ti fissano nell'agonia.",
@@ -12372,7 +12648,8 @@ export const ENEMY_EVENTS = {
    "Un affondo micidiale squarcia il petto del Demone Minore, facendolo crollare in ginocchio con un urlo bestiale.",
    "La tua arma spezza una delle corna d'ariete del Demone Minore e gli apre un profondo squarcio sulla fronte.",
    "Il tuo colpo brutale recide di netto la coda uncinata del Demone Minore, lasciandolo accecato dal dolore.",
-   "La tua arma trancia un corno d'ariete del Demone Minore e gli apre il cranio in due!"
+   "La tua arma trancia un corno d'ariete del Demone Minore e gli apre il cranio in due!",
+   "Un colpo basso trancia di netto i tendini sopra lo zoccolo del Demone Minore, facendolo crollare in avanti prima che la tua arma gli squarci a metà la schiena tra fiotti di sangue bollente."
   ],
   "dodge": [
    "Il Demone Minore scarta su due zoccoli rapidi, lasciando che il tuo colpo tagli soltanto l'aria.",
@@ -12420,7 +12697,8 @@ export const ENEMY_EVENTS = {
    "Sconfitto dalla tua forza, il Demone Minore esala un ultimo sbuffo di fumo sulfureo e muore.",
    "Le unghie uncinate del Demone Minore si rilassano per sempre mentre la bestia abissale giace vinta.",
    "La fame del Demone Minore si spegne in un silenzio definitivo ai piedi della tua arma vittoriosa.",
-   "Il Demone Minore crolla sventrato sugli zoccoli spezzati, soffocando nel proprio sangue cremisi e zolfo."
+   "Il Demone Minore crolla sventrato sugli zoccoli spezzati, soffocando nel proprio sangue cremisi e zolfo.",
+   "Blocchi il polso artigliato del Demone Minore, gli strappi la mannaia dentellata e gliela cali con violenza in mezzo al muso, segandogli i denti di selce e il palato finché non soffoca tra fiotti di bile e sangue sulfureo!"
   ],
   "lose": [
    "Stremato dal dolore, cadi sotto i colpi della mannaia del Demone Minore che reclama la sua preda.",
@@ -12452,7 +12730,8 @@ export const ENEMY_EVENTS = {
    "Un affondo micidiale sfonda la corazza gotica del Cavaliere Spettrale, spegnendo per un attimo il bagliore ciano.",
    "La tua arma frantuma lo spallaccio d'acciaio nero del Cavaliere Spettrale e lo fa barcollare sui sabatoni.",
    "Il tuo colpo brutale manda in frantumi la guardia dello spadone d'ossidiana e apre un varco mortale nell'elmo.",
-   "Un colpo brutale spezza la visiera chiodata del Cavaliere Spettrale, facendo esplodere schegge d'acciaio nero e osso!"
+   "Un colpo brutale spezza la visiera chiodata del Cavaliere Spettrale, facendo esplodere schegge d'acciaio nero e osso!",
+   "Sfondi la gomitiera scanalata del Cavaliere Spettrale con un urto devastante, stritolando l'osso dell'ulna dentro il ferro nero e facendogli esplodere schegge ciano dalla giuntura!"
   ],
   "dodge": [
    "Il Cavaliere Spettrale ruota con maestria antica, lasciando che il tuo colpo scivoli sulle piastre scanalate.",
@@ -12500,7 +12779,8 @@ export const ENEMY_EVENTS = {
    "L'acciaio nero scanalato del Cavaliere Spettrale giace vuoto mentre lo spirito abbandona per sempre la corazza.",
    "Il guerriero d'altri tempi china il capo chiodato un'ultima volta e resta immobile nella polvere.",
    "Spezzato il giuramento d'ombra, il Cavaliere Spettrale svanisce lasciando solo ferro silenzioso a terra.",
-   "Le luci ciano si spengono mentre il Cavaliere Spettrale crolla vuoto dentro l'acciaio nero frantumato."
+   "Le luci ciano si spengono mentre il Cavaliere Spettrale crolla vuoto dentro l'acciaio nero frantumato.",
+   "Spezzi la guardia al Cavaliere Spettrale, gli pianti lo stivale sullo sterno per schiantarlo supino e gli schiacci con il tallone l'elmo chiodato dentro la gabbia toracica, maciullando vertebre e ferro nero finché la luce ciano non si spegne tra polvere d'ossa!"
   ],
   "lose": [
    "Lo spadone d'ossidiana del Cavaliere Spettrale ti abbatte al suolo mentre le sue luci ciano ti sovrastano implacabili.",
@@ -12532,7 +12812,8 @@ export const ENEMY_EVENTS = {
    "Un affondo micidiale centra il petto dello Stregone dei Morti, schiantando i teschi umani cuciti alla veste.",
    "La tua arma spezza in due il bastone necromantico dello Stregone dei Morti, travolgendolo in un reflusso d'energia.",
    "Il tuo colpo brutale abbatte il cappuccio dello Stregone dei Morti e gli squarcia il volto necrotico.",
-   "La tua arma frantuma il teschio cornuto sul bastone dello Stregone dei Morti e gli squarcia il petto!"
+   "La tua arma frantuma il teschio cornuto sul bastone dello Stregone dei Morti e gli squarcia il petto!",
+   "La tua arma trancia di netto tre dita marcescenti allo Stregone dei Morti e gli sventra il costato esposto, rovesciando brandelli di pelle necrotica e visceri nerastri tra i feticci d'osso!"
   ],
   "dodge": [
    "Lo Stregone dei Morti agita il mantello lacero e si dissolve in un passo indietro, lasciando il tuo colpo nel vuoto.",
@@ -12580,7 +12861,8 @@ export const ENEMY_EVENTS = {
    "Un sospiro putrido sfugge alle labbra dello Stregone dei Morti prima che la sua forma necrotica resti immobile.",
    "Sconfitto dalla tua arma, lo Stregone dei Morti giace riverso mentre le ombre da lui evocate si dissolvono.",
    "Le ultime braci verdi attorno allo Stregone dei Morti muoiono nella polvere insieme al cultista.",
-   "Lo Stregone dei Morti rantola nel sangue marcio, schiacciato tra i teschi rotti delle sue vesti lacere."
+   "Lo Stregone dei Morti rantola nel sangue marcio, schiacciato tra i teschi rotti delle sue vesti lacere.",
+   "Spacchi sul tuo ginocchio il bastone cornuto strappato allo Stregone dei Morti e gliene conficchi il moncone scheggiato sotto il mento fino alla nuca, inchiodando il cranio spaccato tra i feticci d'osso zuppi di sangue marcio!"
   ],
   "lose": [
    "La putrefazione invocata dallo Stregone dei Morti ti paralizza le membra mentre crolli a terra senza respiro.",
@@ -12612,7 +12894,8 @@ export const ENEMY_EVENTS = {
    "Un affondo micidiale penetra la corazza del Cavaliere della Morte, spezzando le rune che ne sostengono la forza.",
    "La tua arma spacca l'elmo cornuto a teschio del Cavaliere della Morte, facendolo barcollare sui pesanti sabatoni.",
    "Il tuo colpo brutale sfonda la difesa del colossale scudo e squarcia il petto d'acciaio del Cavaliere della Morte.",
-   "Un colpo tremendo sfonda lo scudo del Cavaliere della Morte e gli spacca il petto sotto la corazza!"
+   "Un colpo tremendo sfonda lo scudo del Cavaliere della Morte e gli spacca il petto sotto la corazza!",
+   "Carichi tutto il peso in un colpo devastante sull'anca corazzata del Cavaliere della Morte, sfondando le piastre a teschi e conficcandogli schegge di ferro nero fin dentro il femore fracassato!"
   ],
   "dodge": [
    "Il Cavaliere della Morte ruota il pesante scudo e assorbe la tua arma senza nemmeno spostare un piede.",
@@ -12660,7 +12943,8 @@ export const ENEMY_EVENTS = {
    "L'elmo cornuto a teschio rotola nella polvere e il campione del vuoto giace inerte ai tuoi piedi.",
    "Un ultimo gemito metallico esce dal petto corazzato del Cavaliere della Morte prima del silenzio definitivo.",
    "Anche la forza consacrata al vuoto si è spezzata: il Cavaliere della Morte non calpesterà più nessuno.",
-   "Il Cavaliere della Morte crolla in un fragore d'acciaio spaccato, il mantello cremisi zuppo di sangue nero."
+   "Il Cavaliere della Morte crolla in un fragore d'acciaio spaccato, il mantello cremisi zuppo di sangue nero.",
+   "Avvolgi il mantello cremisi attorno al collo del Cavaliere della Morte per strattonarlo in ginocchio, poi sollevi il suo stesso spadone runico e glielo pianti verticalmente nella clavicola fino a spaccargli il petto e inchiodarlo al suolo in un lago di sangue nero!"
   ],
   "lose": [
    "Lo spadone runico del Cavaliere della Morte cala implacabile sulla tua testa, ponendo fine alla tua resistenza.",
@@ -12692,7 +12976,8 @@ export const ENEMY_EVENTS = {
    "Un affondo micidiale sfonda la maschera di ferro chiodata del Demone delle Catene, accecandolo di sangue.",
    "La tua arma trancia di netto una delle lunghe catene del Demone delle Catene e gli squarcia la spalla.",
    "Il tuo colpo brutale strappa via gli uncini dal petto del Demone delle Catene, lasciandolo urlare in ginocchio.",
-   "Un colpo brutale spezza la maschera chiodata del Demone delle Catene e gli strappa il volto in un urto di sangue!"
+   "Un colpo brutale spezza la maschera chiodata del Demone delle Catene e gli strappa il volto in un urto di sangue!",
+   "Agganci la tua arma a un anello conficcato nel torace del Demone delle Catene e tiri con furia bestiale, strappandogli via mezza cassa toracica di carne grigio-pallida insieme al lucchetto!"
   ],
   "dodge": [
    "Il Demone delle Catene sfrutta il contrappeso del ferro rotante per balzare di lato oltre il tuo colpo.",
@@ -12740,7 +13025,8 @@ export const ENEMY_EVENTS = {
    "I ganci da macellaio restano immobili sul terreno accanto alle mani artigliate ormai inerti del Demone delle Catene.",
    "Sotto il tuo ultimo colpo, i lucchetti cedono e il Demone delle Catene si abbatte vinto per sempre.",
    "Il tintinnio delle catene cessa di colpo: il Demone delle Catene non trascinerà mai più nessuno nel baratro.",
-   "Le catene fredde e arrugginite cadono pesanti sul corpo sventrato del Demone delle Catene immobile nella polvere."
+   "Le catene fredde e arrugginite cadono pesanti sul corpo sventrato del Demone delle Catene immobile nella polvere.",
+   "Incastrando lo stivale tra le scapole del Demone delle Catene, gli stringi attorno al collo i suoi stessi anelli roventi e tiri fino a segargli la trachea, lasciandolo rantolare strangolato tra i suoi uncini mentre gli spezzi le vertebre cervicali!"
   ],
   "lose": [
    "Avvinghiato dalle catene roventi del Demone delle Catene, vieni trascinato a terra senza più forza per lottare.",
@@ -12772,7 +13058,8 @@ export const ENEMY_EVENTS = {
    "Un affondo micidiale trapassa il petto incandescente del Cane Infernale, spegnendo le vene di lava nella carne.",
    "La tua arma squarcia la gola del Cane Infernale, soffocando il suo ruggito in un fiotto di brace.",
    "Il tuo colpo brutale spezza la schiena spinosa del Cane Infernale e lo schianta a terra guaiendo.",
-   "La tua arma spezza la mascella del Cane Infernale, soffocandogli in gola un ululato di brace e sangue!"
+   "La tua arma spezza la mascella del Cane Infernale, soffocandogli in gola un ululato di brace e sangue!",
+   "Incontri il balzo del Cane Infernale con un impatto ascendente sotto lo sterno, spaccandogli le costole anteriori e facendo schizzare sangue infuocato e aculei d'osso lungo tutta la schiena!"
   ],
   "dodge": [
    "Il Cane Infernale balza di lato con scatto felino, lasciando dietro di sé solo una scia di cenere calda.",
@@ -12820,7 +13107,8 @@ export const ENEMY_EVENTS = {
    "Il corpo massiccio del segugio si affloscia al suolo e la sua caccia spietata termina per sempre.",
    "Privo di forza, il Cane Infernale chiude le mascelle un'ultima volta e rimane steso senza vita.",
    "Il fuoco infernale abbandona gli occhi della belva: il Cane Infernale è ormai solo carcassa spenta.",
-   "Le vene di lava del Cane Infernale si spengono mentre la bestia crolla con la gola squarciata."
+   "Le vene di lava del Cane Infernale si spengono mentre la bestia crolla con la gola squarciata.",
+   "Bloccando tra le tue mani le fauci grondanti del Cane Infernale, gliele divarichi con forza disumana fino a spaccargli la mandibola a metà, poi gli pianti il ginocchio sul cranio carbonizzato sfondandolo in una cascata di lava e sangue bollente!"
   ],
   "lose": [
    "Travolto dal calore e dalle zanne del Cane Infernale, cadi al suolo incapace di difenderti oltre.",
@@ -12852,7 +13140,8 @@ export const ENEMY_EVENTS = {
    "Un affondo micidiale penetra tra le costole scoperte e colpisce il nucleo verde necrotico del Drago Non-Morto.",
    "La tua arma spacca la mascella inferiore del Drago Non-Morto, disperdendo la nebbia tossica che vi si addensava.",
    "Il tuo colpo brutale abbatte un'ala del Drago Non-Morto con uno schianto d'ossa e putredine.",
-   "Un affondo furioso spacca il nucleo verde tra le costole del Drago Non-Morto, facendolo crollare urlando!"
+   "Un affondo furioso spacca il nucleo verde tra le costole del Drago Non-Morto, facendolo crollare urlando!",
+   "Ti avventi sul collo scarnificato del Drago Non-Morto, strappando a forza squame marcescenti e cartilagine putrida fino a spaccare due vertebre cervicali tra fiotti di bile verde!"
   ],
   "dodge": [
    "Il Drago Non-Morto sbatte le ali lacere e solleva il busto fuori dalla portata del tuo colpo.",
@@ -12900,7 +13189,8 @@ export const ENEMY_EVENTS = {
    "Un ultimo sbuffo di nebbia verde sfugge alle fauci del Drago Non-Morto prima del silenzio definitivo.",
    "La gigantesca bestia non-morta giace vinta nella polvere, le corna spezzate davanti alla tua arma.",
    "Con un boato cupo, il Drago Non-Morto cessa di muoversi e la sua ombra alata non oscura più il campo.",
-   "Il Drago Non-Morto si sfascia in ossa spezzate e carne grigia, il nucleo verde spento per sempre."
+   "Il Drago Non-Morto si sfascia in ossa spezzate e carne grigia, il nucleo verde spento per sempre.",
+   "Salendo sul muso del Drago Non-Morto, gli divelgi una costola spezzata dal torace marcescente e gliela sfondi a due mani dritto dentro l'orbita fino al fondo del cranio, mandando in frantumi la spina dorsale mentre il nucleo verde scoppia tra le viscere putride!"
   ],
   "lose": [
    "La nebbia tossica del Drago Non-Morto spegne ogni tua fiamma vitale mentre crolli ai piedi delle sue zampe.",
@@ -12932,7 +13222,8 @@ export const ENEMY_EVENTS = {
    "Un affondo micidiale sfonda il pettorale nero e ottone del Comandante dei Demoni, spezzandone la superbia.",
    "La tua arma recide una delle grandi corna nere del Comandante dei Demoni con uno schianto tremendo.",
    "Il tuo colpo brutale apre un varco profondo nel fianco del Comandante dei Demoni, facendolo piegare.",
-   "La tua arma sfonda il petto nero e ottone del Comandante dei Demoni, facendolo piegare nel proprio sangue!"
+   "La tua arma sfonda il petto nero e ottone del Comandante dei Demoni, facendolo piegare nel proprio sangue!",
+   "Deviando lo spadone dentellato, sferri un urto devastante sotto la mascella del Comandante dei Demoni, frantumandogli i denti infernali e squarciandogli il volto cremisi da un orecchio all'altro!"
   ],
   "dodge": [
    "Il Comandante dei Demoni incrocia lo spadone da guerra e respinge il tuo colpo con arroganza militare.",
@@ -12980,7 +13271,8 @@ export const ENEMY_EVENTS = {
    "Con un ultimo sguardo incredulo, il signore infernale crolla sconfitto e le ombre attorno fuggono via.",
    "Il pettorale infernale resta squarciato e il Comandante dei Demoni giace immobile come un colosso abbattuto.",
    "La legione d'ombre perde la sua guida: il Comandante dei Demoni non impartirà mai più ordini.",
-   "Il Comandante dei Demoni crolla sgozzato sugli zoccoli ferrati, la spada incastrata nella pozza di sangue nero."
+   "Il Comandante dei Demoni crolla sgozzato sugli zoccoli ferrati, la spada incastrata nella pozza di sangue nero.",
+   "Con un calcio dietro il ginocchio pieghi a terra il Comandante dei Demoni, gli afferri le corna nere ricurve per esporgli la gola e usi il suo stesso spadone dentellato per segargli il collo fino alle vertebre, lasciando rotolare il cranio mozzato sull'ottone insanguinato!"
   ],
   "lose": [
    "La spada da guerra del Comandante dei Demoni spezza infine la tua arma e ti abbatte senza pietà.",
@@ -13012,7 +13304,8 @@ export const ENEMY_EVENTS = {
    "Un affondo micidiale trapassa il pettorale reale arrugginito dello Spettro del Re, spezzando il suo orgoglio.",
    "La tua arma fa volare via la corona di ferro dallo Spettro del Re, lasciandolo stordito e furioso.",
    "Il tuo colpo brutale apre uno squarcio profondo nel torace dello Spettro del Re, disperdendone le ombre.",
-   "Un colpo secco fa saltare la corona di ferro dallo Spettro del Re e gli spacca la fronte ossuta!"
+   "Un colpo secco fa saltare la corona di ferro dallo Spettro del Re e gli spacca la fronte ossuta!",
+   "Con uno schianto improvviso frantumi i bracciali arrugginiti dello Spettro del Re, spezzando di netto entrambi i polsi scarni e affondando la tua arma tra le costole essiccate sotto il velluto sfilacciato!"
   ],
   "dodge": [
    "Lo Spettro del Re alza il mantello sfilacciato e scarta di lato con la grazia di un duellante di corte.",
@@ -13060,7 +13353,8 @@ export const ENEMY_EVENTS = {
    "La corona di ferro dentellata rotola ai tuoi piedi, segno che il regno dello Spettro del Re è finito.",
    "Con un ultimo sguardo fiero e stanco, lo Spettro del Re si spegne tra le ombre del trono perduto.",
    "L'antico monarca crolla silenzioso e nessuna ombra risponderà mai più al suo comando.",
-   "Lo Spettro del Re si accascia nel velluto zuppo di polvere, la corona di ferro rotolata nel sangue."
+   "Lo Spettro del Re si accascia nel velluto zuppo di polvere, la corona di ferro rotolata nel sangue.",
+   "Sbalzando via la claymore allo Spettro del Re, gli strappi la corona di ferro dentellata dal capo e gliela schianti con entrambe le mani in pieno volto, spingendogli le punte arrugginite attraverso le orbite e la scatola cranica finché non crolla sfracellato sul velluto macchiato di sangue!"
   ],
   "lose": [
    "Inginocchiato davanti allo Spettro del Re, senti la claymore maledetta pronunciare la tua ultima condanna.",
@@ -13092,7 +13386,8 @@ export const ENEMY_EVENTS = {
    "Un affondo micidiale sfonda il petto del Cavaliere Senza Testa proprio sotto il moncone reciso, spezzandone la marcia.",
    "La tua arma colpisce con forza la mano sinistra del Cavaliere Senza Testa, facendogli quasi cadere la propria testa.",
    "Il tuo colpo brutale apre una fenditura larga nello spallaccio del Cavaliere Senza Testa, facendolo barcollare.",
-   "Un colpo brutale spezza le dita del Cavaliere Senza Testa, scaraventando la sua testa mozzata nella polvere!"
+   "Un colpo brutale spezza le dita del Cavaliere Senza Testa, scaraventando la sua testa mozzata nella polvere!",
+   "Affondi la tua arma dritto dentro il moncone reciso del Cavaliere Senza Testa, triturandogli le vertebre cervicali scoperte e facendo zampillare grumi di sangue rappreso lungo la corazza!"
   ],
   "dodge": [
    "Guidato dagli occhi della testa che tiene in mano, il Cavaliere Senza Testa scarta di lato evitando il tuo colpo.",
@@ -13140,7 +13435,8 @@ export const ENEMY_EVENTS = {
    "La presa sui capelli si allenta: la testa del Cavaliere Senza Testa rotola nella polvere accanto al corpo vinto.",
    "Sconfitto dalla tua arma, l'orrido guerriero giace in due parti silenziose sulla pietra nera.",
    "La marcia macabra del Cavaliere Senza Testa si ferma per sempre sotto il tuo ultimo colpo.",
-   "Il corpo del Cavaliere Senza Testa crolla in ginocchio mentre la sua testa rotola muta nel sangue."
+   "Il corpo del Cavaliere Senza Testa crolla in ginocchio mentre la sua testa rotola muta nel sangue.",
+   "Afferri per i capelli la testa mozzata stretta dal Cavaliere Senza Testa, gliela strappi di pugno e la scagli sul selciato per piantarci sopra lo stivale con tutto il peso, spappolandone il cranio in una poltiglia d'ossa e cervella mentre il corpo acefalo crolla convulso nel proprio sangue!"
   ],
   "lose": [
    "Cadi in ginocchio davanti al Cavaliere Senza Testa mentre lo spadone da boia cala per reclamare anche la tua testa.",
@@ -13172,7 +13468,8 @@ export const ENEMY_EVENTS = {
    "Un affondo micidiale frantuma le rune d'anima sul petto del Titano dell'Oltretomba, facendolo ruggire di dolore.",
    "La tua arma si conficca a fondo nella spalla di pietra del Titano dell'Oltretomba, strappandogli scaglie cineree.",
    "Il tuo colpo brutale abbatte il gigante su un ginocchio mentre il suo maglio colossale oscilla incontrollato.",
-   "Un colpo potente frantuma le rune sul petto del Titano dell'Oltretomba e lo fa crollare su un ginocchio!"
+   "Un colpo potente frantuma le rune sul petto del Titano dell'Oltretomba e lo fa crollare su un ginocchio!",
+   "Un urto devastante sfonda il cinto di bronzo e teschi del Titano dell'Oltretomba, spaccandogli il bacino di pietra cinerea e liberando un fiotto di polvere ardente dalle fessure del ventre!"
   ],
   "dodge": [
    "Il Titano dell'Oltretomba incassa il tuo colpo sull'orlo del bracciale di bronzo senza quasi muoversi.",
@@ -13220,7 +13517,8 @@ export const ENEMY_EVENTS = {
    "Abbattuto dalla tua tenacia, il Titano dell'Oltretomba cade riverso accanto ai fiumi infernali che custodiva.",
    "Il cinto di bronzo e teschi risuona cupo quando l'enorme corpo del Titano dell'Oltretomba smette di respirare.",
    "Anche un guardiano primordiale può cadere: il Titano dell'Oltretomba è ridotto a silenziosa roccia.",
-   "Il Titano dell'Oltretomba frana in un boato di pietra spaccata, il maglio di bronzo caduto nel silenzio."
+   "Il Titano dell'Oltretomba frana in un boato di pietra spaccata, il maglio di bronzo caduto nel silenzio.",
+   "Recidendo i tendini di pietra dietro le ginocchia al Titano dell'Oltretomba, lo fai franare bocconi, poi sollevi a fatica il suo stesso maglio di bronzo e lo schianti con tutto il peso sulla nuca del gigante, riducendogli il cranio in una frana di macerie e rune spente!"
   ],
   "lose": [
    "Schiacciato sotto il maglio del Titano dell'Oltretomba, senti le ossa cedere mentre il buio cala su di te.",
@@ -13339,7 +13637,8 @@ export const ENEMY_EVENTS = {
    "Il tuo affondo squarcia il petto d'ossidiana dell'Arcidemone, facendo divampare un fiotto di brace ardente dalla ferita!",
    "Con un colpo devastante spacchi la corazza naturale dell'Arcidemone e gli fai piegare gli zoccoli sotto il tuo peso!",
    "La tua arma si abbatte sul cuore abissale dell'Arcidemone, strappandogli un ululato che fa tremare le volte!",
-   "Un affondo spietato spacca il petto dell'Arcidemone, facendo eruttare fuoco arancione vivo dalla ferita!"
+   "Un affondo spietato spacca il petto dell'Arcidemone, facendo eruttare fuoco arancione vivo dalla ferita!",
+   "Sfruttando l'apertura del suo slancio, conficchi la tua arma nell'attaccatura muscolare dell'ala destra dell'Arcidemone, squarciandogli la carne d'ossidiana fino alla scapola tra tendini fumanti di brace!"
   ],
   "dodge": [
    "L'Arcidemone batte le grandi ali da pipistrello e balza indietro, lasciando che il tuo colpo tagli il vuoto.",
@@ -13387,7 +13686,8 @@ export const ENEMY_EVENTS = {
    "Hai spento il fuoco blasfemo dell'Arcidemone: le sue quattro corna si spezzano al suolo nel silenzio ritrovato.",
    "Ferito a morte, l'Arcidemone viene risucchiato dalle stesse tenebre che lo avevano generato.",
    "L'ultima scintilla cremisi si spegne negli occhi dell'Arcidemone, vinto per sempre dalla tua tenacia.",
-   "L'ascia arancione vivo si spegne mentre l'Arcidemone crolla dissanguato sulle grandi ali spezzate."
+   "L'ascia arancione vivo si spegne mentre l'Arcidemone crolla dissanguato sulle grandi ali spezzate.",
+   "Piegando con lo stivale all'indietro le ali membranose all'Arcidemone fino a spezzarle dalle scapole, gli strappi due delle quattro corna dal cranio rovente e gli cali la sua stessa ascia di fuoco in mezzo agli occhi, spaccandogli la testa fino al mento in un'eruzione di magma e ossa nere!"
   ],
   "lose": [
    "L'Arcidemone ti sovrasta tra le fiamme infernali, riducendo in cenere l'ultimo barlume della tua anima.",
@@ -13419,7 +13719,8 @@ export const ENEMY_EVENTS = {
    "Il tuo affondo si schianta sul volto scheletrico del Lich, facendo volare schegge d'osso sotto la corona d'oro scuro!",
    "Con un colpo devastante spacchi il sigillo arcano sul petto del Lich, liberando un'onda d'energia violacea!",
    "La tua arma trafigge le vesti del Lich e spezza la sua concentrazione con una violenza spietata!",
-   "La tua arma fracassa la mascella secca del Lich, facendo cadere schegge d'osso dalla corona d'oro scuro!"
+   "La tua arma fracassa la mascella secca del Lich, facendo cadere schegge d'osso dalla corona d'oro scuro!",
+   "Un colpo micidiale sfonda lo sterno disseccato del Lich, mandando in mille pezzi le costole ingiallite e strappando la gabbia toracica aperta tra scintille violacee e polvere d'ossa!"
   ],
   "dodge": [
    "Il Lich si smaterializza in una scia di rune violette, facendo passare il tuo colpo attraverso il nulla.",
@@ -13467,7 +13768,8 @@ export const ENEMY_EVENTS = {
    "Il bastone d'osso e ossidiana si spezza in due e l'eco immortale del Lich svanisce nel silenzio.",
    "Hai mandato in frantumi la superbia millenaria del Lich, liberando l'aria dal suo gelo.",
    "Tra l'ultimo sfrigolio delle sue gemme d'anima, il Lich cessa finalmente di esistere.",
-   "La corona d'oro scuro rotola tra le ossa frantumate del Lich, i bagliori violetti spenti per sempre."
+   "La corona d'oro scuro rotola tra le ossa frantumate del Lich, i bagliori violetti spenti per sempre.",
+   "Afferrato per le orbite il teschio del Lich, lo trascini giù dal suo volo e gli spappoli la scatola cranica sotto il tallone dentro la corona d'oro scuro, poi gli spezzi la spina dorsale in due conficcandoci il suo stesso bastone d'ossidiana!"
   ],
   "lose": [
    "Il Lich solleva il bastone mentre crolli a terra, pronto a sigillare il tuo spirito nel suo filatterio.",
@@ -13499,7 +13801,8 @@ export const ENEMY_EVENTS = {
    "Il tuo affondo sfonda la grata del torace del Colosso Infernale, facendo esplodere una pioggia di braci arancioni!",
    "Con un colpo tremendo spezzi i perni di ferro della spalla del Colosso Infernale, che barcolla con un clangore assordante!",
    "La tua arma affonda in profondità tra ingranaggi fusi e piastre infernali, mandando in tilt il cuore ardente del Colosso Infernale!",
-   "Un colpo tremendo sfonda la grata della fornace di ferro e ottone del Colosso Infernale!"
+   "Un colpo tremendo sfonda la grata della fornace di ferro e ottone del Colosso Infernale!",
+   "Incastri la tua arma tra le ossa fuse e gli ingranaggi del ginocchio del Colosso Infernale, tranciando i tendini di ferro e facendolo schiantare su un fianco tra schegge d'ottone rovente!"
   ],
   "dodge": [
    "La tua arma rimbalza con un suono metallico sulle spesse piastre di ferro del Colosso Infernale!",
@@ -13547,7 +13850,8 @@ export const ENEMY_EVENTS = {
    "Le braci arancioni si raffreddano in cenere grigia mentre il Colosso Infernale cede finalmente sotto i tuoi colpi.",
    "Un ruggito di vapore spento segna la fine del Colosso Infernale, abbattuto pezzo dopo pezzo.",
    "La testa cornuta del Colosso Infernale rotola al suolo, ponendo fine alla sua marcia infernale.",
-   "La fornace di ferro e ottone si spegne e il Colosso Infernale frana in un mucchio fumante di rottami."
+   "La fornace di ferro e ottone si spegne e il Colosso Infernale frana in un mucchio fumante di rottami.",
+   "Divelgi la grata rovente del Colosso Infernale, gli avvolgi la catena del suo stesso mazzafrusto attorno alle costole d'acciaio e gli sfondi la fornace nel petto con un urto devastante, facendo collassare il torace tra ossa calcinate, ingranaggi fusi e schizzi di brace spenta!"
   ],
   "lose": [
    "Il Colosso Infernale ti schiaccia sotto il suo piede di ferro nero, proseguendo la marcia senza esitazione.",
@@ -13579,7 +13883,8 @@ export const ENEMY_EVENTS = {
    "Il tuo affondo apre una breccia nell'acciaio annerito del Generale dei Morti, mandando in frantumi un teschio sbalzato!",
    "Con precisione chirurgica colpisci la gola esposta del Generale dei Morti, spezzando il suo comando tattico!",
    "La tua arma travolge la parata del Generale dei Morti e lo ferisce profondamente al torace!",
-   "La tua arma trapassa la gola scoperta del Generale dei Morti, facendo schizzare polvere d'ossa e ferro!"
+   "La tua arma trapassa la gola scoperta del Generale dei Morti, facendo schizzare polvere d'ossa e ferro!",
+   "Mandando in frantumi il guanto d'acciaio del Generale dei Morti contro la sua stessa spada bastarda, gli maciulli le falangi d'osso e gli squarci poi il fianco sotto le piastre annerite!"
   ],
   "dodge": [
    "Il Generale dei Morti devia il tuo colpo con la lama piatta della spada bastarda runica.",
@@ -13627,7 +13932,8 @@ export const ENEMY_EVENTS = {
    "Il corno da guerra rotola lontano dal corpo esanime del Generale dei Morti.",
    "Con un ultimo saluto d'acciaio, il Generale dei Morti si sbriciola in cenere d'ossa.",
    "Hai spezzato la marcia eterna del Generale dei Morti, lasciando la sua armatura annerita al suolo.",
-   "L'elmo piumato cade sporco di cenere mentre il Generale dei Morti si sbriciola dentro l'armatura vuota."
+   "L'elmo piumato cade sporco di cenere mentre il Generale dei Morti si sbriciola dentro l'armatura vuota.",
+   "Sotto la pressione della tua presa strappi il corno da guerra al Generale dei Morti e glielo conficchi con tutta la forza nella gola scoperta spaccandogli il collo dall'interno, poi gli stacchi l'elmo piumato insieme al cranio polverizzato con un calcio brutale!"
   ],
   "lose": [
    "Il Generale dei Morti abbatte la spada runica su di te e suona il corno della tua disfatta.",
@@ -13659,7 +13965,8 @@ export const ENEMY_EVENTS = {
    "Il tuo affondo sbalza via la corona di ferro nero del Principe Demone, strappandogli un grido d'orgoglio ferito!",
    "Con un colpo brutale squarci l'armatura gotica del Principe Demone e fai zampillare sangue infernale!",
    "La tua arma trapassa la posa da duellante del Principe Demone, inchiodandolo con una ferita tremenda!",
-   "Un affondo brutale fa volare la corona del Principe Demone e gli squarcia la guancia in un urlo!"
+   "Un affondo brutale fa volare la corona del Principe Demone e gli squarcia la guancia in un urlo!",
+   "Scagliandoti dentro la sua guardia, spingi a forza in gola al Principe Demone i gioielli maledetti del suo stesso collare, spaccandogli la mandibola tra fiotti di sangue infernale e schegge d'oro insanguinate!"
   ],
   "dodge": [
    "Con eleganza insultante, il Principe Demone ruota sui tacchi e schiva il tuo colpo di un soffio.",
@@ -13707,7 +14014,8 @@ export const ENEMY_EVENTS = {
    "Le corna regali del Principe Demone si incrinano al suolo insieme al suo ultimo respiro velenoso.",
    "Hai dimostrato che l'oro e l'inganno non bastano: il Principe Demone è ridotto a cenere.",
    "L'armatura gotica d'ossidiana si svuota di colpo quando l'orgoglio del Principe Demone si spegne.",
-   "Il Principe Demone affoga nel proprio sangue nero tra i frantumi dei suoi gioielli maledetti."
+   "Il Principe Demone affoga nel proprio sangue nero tra i frantumi dei suoi gioielli maledetti.",
+   "Torcendogli il gomito all'indietro fino a far sporgere l'osso dalla carne, strappi al Principe Demone la corona di ferro nero e gliela comprimi con entrambe le mani sul viso, spingendo le punte fin dentro il cervello mentre soffoca nel proprio sangue nero!"
   ],
   "lose": [
    "Il Principe Demone pulisce la lama con alterigia mentre la tua volontà si piega e crolli a terra.",
@@ -13739,7 +14047,8 @@ export const ENEMY_EVENTS = {
    "Il tuo affondo trapassa la membrana alare del Drago Spettrale e lo fa schiantare al suolo tra schegge di gelo!",
    "Con un colpo possente spacchi le scaglie sulla gola del Drago Spettrale, strappandogli un urlo d'oltretomba!",
    "La tua arma colpisce in pieno il cranio spettrale del Drago Spettrale, facendone vacillare la forma eterea!",
-   "Un colpo secco spacca le scaglie sul cranio del Drago Spettrale e lo schianta a terra!"
+   "Un colpo secco spacca le scaglie sul cranio del Drago Spettrale e lo schianta a terra!",
+   "Mentre inspira gelo polare, raggiungi con un affondo fulmineo le fauci spalancate del Drago Spettrale, squarciandogli il palato d'ossidiana e facendo esplodere brina e sangue ghiacciato dalle narici!"
   ],
   "dodge": [
    "Il Drago Spettrale diventa semitrasparente per un istante e il tuo colpo passa attraverso la nebbia gelida.",
@@ -13787,7 +14096,8 @@ export const ENEMY_EVENTS = {
    "Hai domato il terrore alato: gli occhi spettrali del Drago Spettrale si spengono nel buio.",
    "Il corpo d'ossidiana del Drago Spettrale si spezza al suolo, dissolto dal calore della tua vittoria.",
    "Un silenzio mite sostituisce il vento polare mentre i resti del Drago Spettrale evaporano nell'ombra.",
-   "Le ali ciano si strappano e il Drago Spettrale si spezza in polvere ghiacciata sotto i tuoi piedi."
+   "Le ali ciano si strappano e il Drago Spettrale si spezza in polvere ghiacciata sotto i tuoi piedi.",
+   "Inchiodando al suolo il muso del Drago Spettrale sotto il tuo peso, gli strappi a forza le membrane alari ciano dalle scapole con uno schianto di ghiaccio e sangue congelato, poi gli calpesti il cranio finché le scaglie blu notte non scoppiano in mille schegge di vetro nero!"
   ],
   "lose": [
    "Il gelo polare del Drago Spettrale ti pietrifica sul posto mentre l'oscurità cala su di te.",
@@ -13819,7 +14129,8 @@ export const ENEMY_EVENTS = {
    "Il tuo affondo sfonda la piastra pettorale del Re dei Morti, liberando l'eco delle anime che teneva prigioniere!",
    "Con un colpo irresistibile scagli all'indietro il Re dei Morti, facendogli tremare la corona sul cranio!",
    "La tua arma travolge la guardia regale del Re dei Morti e ne incrina gravemente lo scheletro reale!",
-   "Un colpo devastante incrina la corona del Re dei Morti e gli sfonda la gabbia toracica!"
+   "Un colpo devastante incrina la corona del Re dei Morti e gli sfonda la gabbia toracica!",
+   "Colpisci senza pietà l'incavo del fianco del Re dei Morti, spaccando le piastre funerarie e triturando l'osso del bacino fino a strappare un ruggito spezzato dalle sue orbite cave!"
   ],
   "dodge": [
    "Il Re dei Morti interpone la lama colossale dello spadone mieti-anime, bloccando di netto il tuo colpo.",
@@ -13867,7 +14178,8 @@ export const ENEMY_EVENTS = {
    "Hai rovesciato il sovrano della necropoli: il Re dei Morti giace sconfitto nel silenzio eterno.",
    "L'armatura reale si svuota in un soffio di cenere nera, segnando la fine del Re dei Morti.",
    "Nessun trono regge alla tua arma: l'era del Re dei Morti si chiude per sempre.",
-   "Il Re dei Morti si sbriciola dentro il mantello d'ermellino, la corona d'oro annerito rotolata via."
+   "Il Re dei Morti si sbriciola dentro il mantello d'ermellino, la corona d'oro annerito rotolata via.",
+   "Disarmi con un urto brutale il Re dei Morti, gli pianti lo stivale sullo sterno per inchiodarlo tra le pieghe del mantello d'ermellino e gli cali il suo stesso spadone mieti-anime verticalmente sulla corona d'oro annerito, spaccandogli il teschio reale fino al mento in una pioggia di schegge d'ossa!"
   ],
   "lose": [
    "Cadi in ginocchio davanti al Re dei Morti, mentre il suo spadone reclama la tua anima per la necropoli.",
@@ -13899,7 +14211,8 @@ export const ENEMY_EVENTS = {
    "Il tuo affondo manda in frantumi un teschio dell'arcibastone del Maestro Lich, che precipita a terra per un istante!",
    "Con un colpo furioso squarci i paramenti sacri del Maestro Lich, liberando un urlo d'energia necromantica!",
    "La tua arma spezza l'aura arcana attorno al Maestro Lich e gli squarcia il cranio sotto la mitra d'osso!",
-   "La tua arma fracassa la mitra d'osso e smeraldi del Maestro Lich, facendolo crollare a terra!"
+   "La tua arma fracassa la mitra d'osso e smeraldi del Maestro Lich, facendolo crollare a terra!",
+   "Raggiungi in pieno volo la schiena curva del Maestro Lich, spezzandogli tre vertebre con uno schiocco secco e conficcando le schegge dorate del mantello dentro le sue costole disseccate!"
   ],
   "dodge": [
    "Il Maestro Lich fluttua all'indietro con un pensiero, lasciando che il tuo colpo tagli soltanto il vuoto.",
@@ -13947,7 +14260,8 @@ export const ENEMY_EVENTS = {
    "Le leggi della natura tornano a scorrere libere quando l'ultima scintilla del Maestro Lich svanisce.",
    "Hai spezzato il vertice della necromanzia abbattendo il Maestro Lich nella sua arroganza.",
    "Il mantello di teschi dorati tintinna un'ultima volta sulla polvere muta del Maestro Lich.",
-   "I paramenti neri e oro ricadono afflosciati sulle ossa polverizzate del Maestro Lich vinto."
+   "I paramenti neri e oro ricadono afflosciati sulle ossa polverizzate del Maestro Lich vinto.",
+   "Agganci il mantello di teschi dorati del Maestro Lich per schiantarlo al suolo, gli strappi i due teschi dall'arcibastone e usi gli smeraldi taglienti della sua stessa mitra per segargli le vertebre del collo, riducendo il cranio secco a polvere d'ossa e schegge verdi sotto lo stivale!"
   ],
   "lose": [
    "Il Maestro Lich fluttua sopra il tuo corpo spezzato, pronto a rimodellare le tue ossa nella non-morte.",
@@ -13979,7 +14293,8 @@ export const ENEMY_EVENTS = {
    "Il tuo affondo squarcia il pettorale infernale del Signore dei Diavoli, facendo vacillare il colosso alato!",
    "Con un colpo tremendo ferisci la gola del Signore dei Diavoli proprio mentre stava per ruggire!",
    "La tua arma travolge le difese del Signore dei Diavoli e apre una ferita fumante sul suo torace cremisi!",
-   "Un colpo spietato taglia la gola del Signore dei Diavoli proprio mentre spalanca le fauci per ruggire!"
+   "Un colpo spietato taglia la gola del Signore dei Diavoli proprio mentre spalanca le fauci per ruggire!",
+   "Con una torsione violenta strappi due delle quattro corna al Signore dei Diavoli, scoperchiando parte della calotta ossea cremisi mentre una fontana di sangue bollente gli allaga gli occhi!"
   ],
   "dodge": [
    "Il Signore dei Diavoli avvolge la tua arma con la frusta uncinata e la strattona via dal bersaglio.",
@@ -14027,7 +14342,8 @@ export const ENEMY_EVENTS = {
    "Hai abbattuto il generale supremo delle legioni: l'armatura nera e oro del Signore dei Diavoli giace vuota.",
    "Le fiamme sui resti del Signore dei Diavoli muoiono in un filo di fumo nero.",
    "Nessun esercito infernale può salvare il Signore dei Diavoli dalla fine che gli hai inflitto.",
-   "Lo spadone ardente si spegne mentre il Signore dei Diavoli muore tra le sue ali spezzate."
+   "Lo spadone ardente si spegne mentre il Signore dei Diavoli muore tra le sue ali spezzate.",
+   "Attorcigliando la frusta uncinata del Signore dei Diavoli attorno alla sua stessa gola, gli pianti il ginocchio tra le scapole per spezzargli di netto entrambe le grandi ali e tiri con tutta la forza finché gli uncini non gli strappano la giugulare e la testa non ciondola sgozzata sull'armatura d'oro!"
   ],
   "lose": [
    "Il Signore dei Diavoli ti tiene al suolo con la frusta mentre il fuoco perenne ti consuma.",
@@ -14059,7 +14375,8 @@ export const ENEMY_EVENTS = {
    "Il tuo affondo salta oltre la piastra sul cranio e colpisce la mandibola del Drago Antico dei Morti, facendo schizzare fuoco smeraldo!",
    "Con un colpo possente spezzi una costola fossilizzata del Drago Antico dei Morti, facendolo crollare su una zampa!",
    "La tua arma squarcia la giuntura dell'ala del Drago Antico dei Morti con uno scricchiolio di secoli!",
-   "Un colpo possente frantuma la piastra inchiodata sul cranio del Drago Antico dei Morti!"
+   "Un colpo possente frantuma la piastra inchiodata sul cranio del Drago Antico dei Morti!",
+   "Calando dall'alto sull'artiglio anteriore del Drago Antico dei Morti, gli spacchi il polso fossilizzato e squarci la pelle necrotica fino a scoprire tendini neri intrecciati di fuoco smeraldo!"
   ],
   "dodge": [
    "Il tuo colpo rimbalza sulle ossa nere fossilizzate del Drago Antico dei Morti dure quanto la roccia.",
@@ -14107,7 +14424,8 @@ export const ENEMY_EVENTS = {
    "Hai ridotto al silenzio il wyrm millenario: il Drago Antico dei Morti è solo un mucchio di reliquie inerti.",
    "L'ombra immensa del Drago Antico dei Morti si dissolve mentre l'ultimo bagliore verde svanisce dalle sue orbite.",
    "Anche la creatura della notte dei tempi ha trovato la sua fine sotto la tua arma.",
-   "Il Drago Antico dei Morti frana in un mucchio di ossa nere e piastre rotte, il fuoco spento."
+   "Il Drago Antico dei Morti frana in un mucchio di ossa nere e piastre rotte, il fuoco spento.",
+   "Sfondi con lo stivale le costole già incrinate del Drago Antico dei Morti, affondi le mani nella gabbia toracica per strappargli via il cuore di fuoco smeraldo e lo schianti sotto il tallone davanti al muso, mentre gli spezzi la mandibola nera rovesciandola all'indietro sul cranio!"
   ],
   "lose": [
    "Il respiro del Drago Antico dei Morti ti trasforma in cenere spettrale portata via dal vento.",
@@ -14139,7 +14457,8 @@ export const ENEMY_EVENTS = {
    "Il tuo affondo squarcia il petto dell'Incarnazione della Morte, facendo vacillare persino la mietitrice del destino!",
    "Con un colpo tremendo spezzi l'equilibrio dell'Incarnazione della Morte e le incrini le costole sotto il manto!",
    "La tua arma colpisce in pieno la maschera ossea dell'Incarnazione della Morte, spaccandole il cappuccio!",
-   "Un affondo micidiale spacca la mascella del teschio sotto il cappuccio dell'Incarnazione della Morte!"
+   "Un affondo micidiale spacca la mascella del teschio sotto il cappuccio dell'Incarnazione della Morte!",
+   "Centri in pieno lo spallaccio d'osso dell'Incarnazione della Morte, spappolando la clavicola sbiancata e strappando via di netto metà del braccio scheletrico avvolto nelle vesti affilate!"
   ],
   "dodge": [
    "L'Incarnazione della Morte si dissolve in un lembo d'ombra e il tuo colpo fende il vuoto.",
@@ -14187,7 +14506,8 @@ export const ENEMY_EVENTS = {
    "Il teschio sbiancato si incrina in silenzio e l'Incarnazione della Morte si ritira dal tuo destino.",
    "Hai reciso la stretta della mietitrice: della presenza dell'Incarnazione della Morte non resta che calma.",
    "Spezzata dalla tua volontà di vivere, l'Incarnazione della Morte si dilegua nell'oscurità.",
-   "La falce cade senza rumore mentre il teschio dell'Incarnazione della Morte si crepa nella polvere."
+   "La falce cade senza rumore mentre il teschio dell'Incarnazione della Morte si crepa nella polvere.",
+   "Strappata la falce da carnefice dalle dita d'osso dell'Incarnazione della Morte, gliela agganci sotto la mandibola e tiri con tutta la forza fino a strapparle il teschio sbiancato dalla spina dorsale, schiacciandolo poi in frantumi sotto lo stivale!"
   ],
   "lose": [
    "L'Incarnazione della Morte compie un ultimo arco con la falce e recide per sempre il tuo filo vitale.",
@@ -14219,7 +14539,8 @@ export const ENEMY_EVENTS = {
    "Il tuo affondo spacca il pettorale inciso di rune dell'Araldo dell'Abisso, liberando uno sbuffo di vuoto cremisi!",
    "Con un colpo devastante colpisci le corna d'ossidiana dell'Araldo dell'Abisso, mandandolo a sbattere contro le proprie ali!",
    "La tua arma travolge la parata dell'alabarda abissale e squarcia la corazza dell'Araldo dell'Abisso!",
-   "Un colpo tremendo spacca le corna dell'elmo d'ossidiana dell'Araldo dell'Abisso e gli sfonda la guardia!"
+   "Un colpo tremendo spacca le corna dell'elmo d'ossidiana dell'Araldo dell'Abisso e gli sfonda la guardia!",
+   "Spezzi all'attaccatura due delle sei ali oscure all'Araldo dell'Abisso, strappando carne viva e brandelli di tendini cremisi dalle fessure dell'armatura nero-vuoto!"
   ],
   "dodge": [
    "L'Araldo dell'Abisso chiude due delle sei ali a scudo e respinge il tuo colpo senza sforzo.",
@@ -14267,7 +14588,8 @@ export const ENEMY_EVENTS = {
    "L'alabarda abissale si spezza in due e il messaggero del vuoto tace per sempre.",
    "Hai smentito l'annuncio di rovina: l'Araldo dell'Abisso si dissolve in cenere silenziosa.",
    "Sotto l'ultimo tuo colpo, l'Araldo dell'Abisso sprofonda nell'abisso da cui era giunto.",
-   "Le sei ali spezzate ricadono sul corpo frantumato dell'Araldo dell'Abisso, il corno muto nella polvere."
+   "Le sei ali spezzate ricadono sul corpo frantumato dell'Araldo dell'Abisso, il corno muto nella polvere.",
+   "Sfruttando l'alabarda abissale strappata all'Araldo dell'Abisso, gli inchiodi un ginocchio al suolo, gli spezzi una dopo l'altra tutte le sei ali oscure e gli spingi con il tallone il suo stesso corno di ferro dritto dentro l'elmo d'ossidiana, sfondandogli la testa senza volto in un fiotto di sangue cremisi!"
   ],
   "lose": [
    "L'Araldo dell'Abisso solleva il corno di ferro sopra il tuo corpo caduto e proclama la tua fine.",
@@ -14299,7 +14621,8 @@ export const ENEMY_EVENTS = {
    "Il tuo affondo frantuma la serratura della gabbia principale sul petto del Colosso delle Anime, facendolo barcollare tra mille lamenti!",
    "Con un colpo devastante spacchi la visiera a teschio del Colosso delle Anime e ne scuoti l'intera mole!",
    "La tua arma recide le catene portanti del braccio del Colosso delle Anime con uno schianto assordante!",
-   "Un colpo brutale sfonda la visiera a teschio del Colosso delle Anime tra schizzi di ferro e ossa!"
+   "Un colpo brutale sfonda la visiera a teschio del Colosso delle Anime tra schizzi di ferro e ossa!",
+   "Sfondi con tutta la tua furia un groviglio di volti urlanti sul fianco del Colosso delle Anime, maciullando decine di mascelle fuse e strappando costole fumanti attraverso le sbarre della gabbia!"
   ],
   "dodge": [
    "La tua arma si incastra per un attimo tra le sbarre delle gabbie del Colosso delle Anime senza colpirne il cuore.",
@@ -14347,7 +14670,8 @@ export const ENEMY_EVENTS = {
    "Le mille voci urlanti tacciono per sempre quando abbatti il cuore del Colosso delle Anime.",
    "Hai posto fine al tormento vivente: il Colosso delle Anime non si rialzerà mai più.",
    "Tra un ultimo sospiro corale, i resti del Colosso delle Anime si sbriciolano nella quiete.",
-   "Le gabbie esplodono aperte e il Colosso delle Anime crolla in un mucchio muto di ossa e ferro."
+   "Le gabbie esplodono aperte e il Colosso delle Anime crolla in un mucchio muto di ossa e ferro.",
+   "Scardini le sbarre roventi nel petto del Colosso delle Anime, affondi le braccia nella massa di corpi fusi per strapparne a pezzi il nucleo di spine dorsali e teschi urlanti, poi gli sbatti la testa con visiera contro le catene di ferro finché non esplode in una pioggia d'ossa macinate!"
   ],
   "lose": [
    "Il Colosso delle Anime ti schiaccia sotto i suoi pugni di ferro e ossa, soffocando il tuo ultimo grido.",
@@ -14379,7 +14703,8 @@ export const ENEMY_EVENTS = {
    "Il tuo affondo si schianta sulla corona dentellata del Signore dell'Oltretomba, facendo brillare di crepe un diamante d'anima!",
    "Con un colpo irresistibile apri una breccia nella corazza d'ossidiana e argento del Signore dell'Oltretomba!",
    "La tua arma travolge il bidente dell'oltretomba e infligge una ferita profonda al petto del giudice dei morti!",
-   "Un colpo devastante spacca un diamante d'anima sulla corona del Signore dell'Oltretomba e lo fa barcollare!"
+   "Un colpo devastante spacca un diamante d'anima sulla corona del Signore dell'Oltretomba e lo fa barcollare!",
+   "Un affondo brutale squarcia la gorgiera d'ossidiana e argento del Signore dell'Oltretomba, spaccandogli le clavicole sotto il mantello e aprendo una ferita profonda da cui schizza sangue denso!"
   ],
   "dodge": [
    "Il Signore dell'Oltretomba incrocia il bidente davanti a sé, bloccando la tua arma tra le due punte.",
@@ -14427,7 +14752,8 @@ export const ENEMY_EVENTS = {
    "Hai sfidato e sconfitto il giudice assoluto dei defunti: il Signore dell'Oltretomba non comanda più.",
    "Il pesante mantello scuro si adagia su un mucchio di cenere d'argento al termine della sfida.",
    "Con un ultimo sguardo inflessibile, il Signore dell'Oltretomba svanisce nell'oscurità che governava.",
-   "La corona di ferro nero si spezza mentre il Signore dell'Oltretomba muore nel suo mantello scuro."
+   "La corona di ferro nero si spezza mentre il Signore dell'Oltretomba muore nel suo mantello scuro.",
+   "Impadronendoti del bidente dell'oltretomba, ne affondi entrambe le punte sotto la mascella del Signore dell'Oltretomba fino a fargliele uscire dalla sommità della corona di ferro nero, sollevandolo un istante prima di schiantarlo a terra con il cranio spaccato tra i diamanti d'anima in frantumi!"
   ],
   "lose": [
    "Il Signore dell'Oltretomba pianta il bidente accanto al tuo corpo vinto, decretando la tua condanna eterna.",
@@ -14459,7 +14785,8 @@ export const ENEMY_EVENTS = {
    "Il tuo affondo entra dritto nella bocca sul petto del Divoratore, spezzando file di zanne e facendolo indietreggiare!",
    "Con un colpo colossale spacchi le placche chitinose sul cranio del Divoratore tra schizzi di sangue nero!",
    "La tua arma recide i tendini di due braccia del Divoratore, strappando al titano un boato d'agonia!",
-   "Un colpo spietato sfonda la bocca sul petto del Divoratore, spaccando file di zanne bagnate di sangue!"
+   "Un colpo spietato sfonda la bocca sul petto del Divoratore, spaccando file di zanne bagnate di sangue!",
+   "Con un impatto tremendo spacchi la corazza chitinosa attorno alla spina dorsale del Divoratore, squarciandogli i muscoli alla base della coda aculeata e rovesciando fuori fiotti di sangue nero e visceri!"
   ],
   "dodge": [
    "Le spesse placche chitinose del Divoratore respingono il tuo colpo con la durezza del diamante abissale.",
@@ -14507,7 +14834,8 @@ export const ENEMY_EVENTS = {
    "La coda aculeata smette di muoversi e l'esistenza è salva dalla fame del Divoratore.",
    "Hai domato il baratro senziente: il Divoratore giace spezzato davanti alla tua vittoria.",
    "Le zanne del Divoratore si frantumano sulla roccia insieme all'ultima eco della sua fame eterna.",
-   "Le placche chitinose si spezzano e la bocca sul petto del Divoratore resta chiusa per sempre nel sangue."
+   "Le placche chitinose si spezzano e la bocca sul petto del Divoratore resta chiusa per sempre nel sangue.",
+   "Pianti entrambi gli stivali sui fianchi del Divoratore, gli afferri le labbra corazzate della bocca sul petto e le squarci a forza verso l'esterno finché le costole chitinose non si spaccano di schianto, poi gli strappi le viscere da dentro il torace aperto e gli sbatti la testa cornuta tra le sue stesse zanne fino a maciullargli il cranio nel sangue nero!"
   ],
   "lose": [
    "Le quattro braccia del Divoratore ti trascinano nella bocca sul suo petto, consumandoti nel silenzio eterno.",
@@ -14626,7 +14954,8 @@ export const ENEMY_EVENTS = {
    "La tua arma infrange la barriera di costellazioni e colpisce in pieno il petto di Thalmos, incrinando la sua armatura zaffiro!",
    "Con un colpo imprevedibile spezzi il calcolo di Thalmos e gli squarci il braccio, facendo vacillare il diadema celeste!",
    "Il tuo affondo micidiale raggiunge il volto di Thalmos, costringendo il terzo occhio a serrarsi per il dolore!",
-   "Un colpo secco ferisce il volto di Thalmos, costringendo il terzo occhio a sanguinare per il dolore!"
+   "Un colpo secco ferisce il volto di Thalmos, costringendo il terzo occhio a sanguinare per il dolore!",
+   "Anticipi il calcolo di Thalmos con una finta fulminea, conficcandogli la tua arma sotto il diadema celeste fino a spaccargli l'osso frontale e fargli scoppiare il terzo occhio in un fiotto di sangue caldo!"
   ],
   "dodge": [
    "Il terzo occhio di Thalmos prevede la traiettoria del tuo colpo, permettendogli di scartare con calma glaciale.",
@@ -14674,7 +15003,8 @@ export const ENEMY_EVENTS = {
    "Per la prima volta la logica di Thalmos fallisce: il Dio Onnisciente esala l'ultimo respiro nella polvere.",
    "Gli occhi azzurro ghiaccio perdono ogni luce mentre il signore della conoscenza cede alla tua determinazione mortale.",
    "Thalmos si accascia in silenzio, incapace di riscrivere il destino della propria caduta.",
-   "Il terzo occhio di Thalmos si chiude nel sangue mentre il diadema rotola tra le pagine strappate."
+   "Il terzo occhio di Thalmos si chiude nel sangue mentre il diadema rotola tra le pagine strappate.",
+   "Schiantando sul petto di Thalmos il suo stesso bastone astrolabio, gli stringi i cerchi celesti dentati attorno al collo e tiri con tutta la forza mentre gli pianti lo stivale sullo sterno, strappandogli la testa dal busto in un getto di sangue e frantumandogli il terzo occhio sotto il tallone sul tomo del fato!"
   ],
   "lose": [
    "Ogni tua mossa era già scritta nel tomo di Thalmos, che chiude lo scontro con un colpo implacabile.",
@@ -14793,7 +15123,8 @@ export const ENEMY_EVENTS = {
    "La tua arma si abbatte con violenza inaudita su una vena di magma di Ignaroth, facendo esplodere schegge d'ossidiana!",
    "Un tuo colpo devastante spezza uno degli spallacci d'oro di Ignaroth e gli squarcia il torso rovente!",
    "Con un affondo eroico infrangi il petto lavico di Ignaroth, facendo vacillare il colosso tra sbuffi di brace!",
-   "Un colpo spietato spacca uno spallaccio d'oro e apre una fessura rovente nel torace nudo di Ignaroth!"
+   "Un colpo spietato spacca uno spallaccio d'oro e apre una fessura rovente nel torace nudo di Ignaroth!",
+   "Sfruttando un varco tra le fiamme, colpisci la fessura incandescente alla base del collo di Ignaroth, spaccando l'ossidiana fusa fino alla trachea e facendo eruttare magma liquido e schegge nere dalla sua gola!"
   ],
   "dodge": [
    "Ignaroth solleva il colossale spadone a due mani e devia il tuo colpo con un fragore di lava e ferro.",
@@ -14841,7 +15172,8 @@ export const ENEMY_EVENTS = {
    "La luce lavica di Ignaroth muore nelle sue fessure mentre il titano cade vinto dalla tua offensiva.",
    "Senza più fuoco a sorreggerlo, il corpo d'ossidiana di Ignaroth si spacca e resta immobile.",
    "Il clangore della vittoria spegne l'ultimo ruggito del Dio del Fuoco.",
-   "Il torso nudo d'ossidiana si raffredda in cenere grigia mentre Ignaroth frana morto al suolo."
+   "Il torso nudo d'ossidiana si raffredda in cenere grigia mentre Ignaroth frana morto al suolo.",
+   "Frantumi le caviglie di roccia a Ignaroth per schiantarlo bocconi tra le sue stesse braci, poi sollevi a due mani il suo spadone vulcanico e glielo cali con violenza sul collo fino a decapitare il colosso, guardando la testa d'ossidiana scoppiare sul selciato in vetro nero e magma spento!"
   ],
   "lose": [
    "La tua arma cede al calore insostenibile di Ignaroth, che abbatte lo spadone su di te senza pietà.",
@@ -14873,7 +15205,8 @@ export const ENEMY_EVENTS = {
    "La tua arma sfonda le scaglie di leviatano sul petto di Abyssor, squarciando in profondità la carne del Dio del Mare!",
    "Un tuo colpo tremendo manda in frantumi un intero piatto di bronzo sull'armatura di Abyssor, facendolo ruggire di dolore!",
    "Con un affondo micidiale trafiggi il fianco scoperto di Abyssor sotto la spalla, costringendolo a piegare un ginocchio!",
-   "Un affondo brutale sfonda il petto corazzato di Abyssor e lo costringe a sputare sangue in ginocchio!"
+   "Un affondo brutale sfonda il petto corazzato di Abyssor e lo costringe a sputare sangue in ginocchio!",
+   "Strattoni a una mano la folta barba intrecciata di Abyssor per tirargli giù il capo e gli pianti la tua arma dritta sotto la mandibola, spaccandogli i denti posteriori e squarciando la pelle salmastra fino al collo!"
   ],
   "dodge": [
    "Abyssor incrocia l'asta del tridente dorato e blocca il tuo colpo con la forza di una scogliera.",
@@ -14921,7 +15254,8 @@ export const ENEMY_EVENTS = {
    "Abyssor lascia cadere l'asta dorata e crolla sul fianco come un colosso abbattuto dalla tempesta.",
    "Negli occhi tempestosi del Dio degli Abissi si spegne ogni furore, sancendo la tua vittoria.",
    "Sconfitto nella propria furia, Abyssor giace vinto ai piedi della tua arma.",
-   "Il tridente cade nel sangue mentre Abyssor crolla morto sotto la corona di corallo spezzata."
+   "Il tridente cade nel sangue mentre Abyssor crolla morto sotto la corona di corallo spezzata.",
+   "Sottraendo il massiccio tridente d'oro alla presa di Abyssor, glielo pianti con tutta la forza nella gola scoperta finché tutte e tre le punte non sfondano le vertebre dietro il collo, poi gli spappoli la corona di corallo nero nel cranio con un ultimo calcio devastante!"
   ],
   "lose": [
    "Il peso immane degli abissi celesti ti schiaccia al suolo mentre Abyssor ti inchioda con il tridente d'oro.",
@@ -15040,7 +15374,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo tremendo sfonda la guardia dello scudo rotondo e spezza l'imbracatura d'oro sul petto di Solarius!",
    "Un tuo affondo micidiale raggiunge la corona a raggiera di Solarius, piegandone le punte d'oro tra scintille!",
    "La tua arma colpisce con forza eroica sotto il braccio di Solarius, aprendo una ferita che fa vacillare il Dio del Sole!",
-   "Un colpo tremendo aggira lo scudo rotondo di Solarius e gli squarcia il braccio sotto la corona!"
+   "Un colpo tremendo aggira lo scudo rotondo di Solarius e gli squarcia il braccio sotto la corona!",
+   "Superi di slancio lo scudo di Solarius e gli squarci la clavicola sopra l'imbracatura dorata, frantumandogli l'osso in un fiotto di sangue rosso vivo che inzuppa i ricami della tunica avorio!"
   ],
   "dodge": [
    "Solarius interpone il grande scudo d'oro e devia il tuo colpo con un rintocco assordante.",
@@ -15088,7 +15423,8 @@ export const ENEMY_EVENTS = {
    "Anche il sole più radioso conosce il tramonto: Solarius cade vinto dalla tua arma.",
    "I ricami di soli dorati si coprono di cenere sul corpo immobile del Dio del Sole sconfitto.",
    "Con un ultimo gemito dignitoso, Solarius cede alla tua vittoria e resta esanime.",
-   "La corona a raggiera rotola nel sangue mentre Solarius crolla morto nella tunica avorio squarciata."
+   "La corona a raggiera rotola nel sangue mentre Solarius crolla morto nella tunica avorio squarciata.",
+   "Infilando le dita tra i capelli biondi di Solarius per strappargli la corona a raggiera, gli conficchi le punte d'oro solari dritte nelle orbite fino al cervello, poi gli spezzi la spina dorsale sul ginocchio lasciandolo crollare spento nella tunica zuppa di sangue!"
   ],
   "lose": [
    "Travolto dalla luce purificatrice di Solarius, cadi in ginocchio mentre la sua lama dorata spegne ogni speranza.",
@@ -15120,7 +15456,8 @@ export const ENEMY_EVENTS = {
    "Il tuo colpo brutale infrange lo spallaccio d'acciaio scuro di Varos e gli squarcia la spalla in un fiotto di sangue!",
    "Un tuo affondo micidiale entra sotto l'elmo cornuto e fa barcollare il colosso della guerra tra imprecazioni furiose!",
    "La tua arma colpisce in pieno il petto segnato di Varos, spezzando l'impeto della sua doppia furia!",
-   "Un colpo spietato sfonda l'elmo cornuto di Varos, facendo schizzare sangue dalle sue cicatrici!"
+   "Un colpo spietato sfonda l'elmo cornuto di Varos, facendo schizzare sangue dalle sue cicatrici!",
+   "Frantumi sotto un impatto bestiale le catene incrociate al fianco di Varos, sfondando le piastre d'acciaio scuro e conficcandogli gli anelli di ferro spezzati dritto dentro il fegato e le costole rotte!"
   ],
   "dodge": [
    "Varos incrocia la mannaia seghettata e l'ascia uncinata, stritolando l'impeto del tuo colpo tra i due ferri.",
@@ -15168,7 +15505,8 @@ export const ENEMY_EVENTS = {
    "Senza più forza per brandire il ferro, Varos crolla immobile tra le sue cicatrici immortali.",
    "Il clangore della guerra tace sul corpo sconfitto dell'indomito Varos.",
    "Vinto in uno scontro all'ultimo sangue, il signore della battaglia si spegne nella polvere.",
-   "Varos cade in ginocchio nel proprio sangue, le due armi cadute lontano dal corpo sfinito."
+   "Varos cade in ginocchio nel proprio sangue, le due armi cadute lontano dal corpo sfinito.",
+   "Sfilata l'ascia uncinata dalle mani di Varos, gliela pianti con ferocia sotto il mento per schiantarlo supino nel fango di sangue, poi raccogli la sua stessa mannaia seghettata e gli seghi il collo vertebra dopo vertebra fino a staccargli di netto la testa dal busto corazzato!"
   ],
   "lose": [
    "La tua arma vola via sotto l'impatto bestiale di Varos, che cala l'ascia uncinata per chiudere lo scontro.",
@@ -15287,7 +15625,8 @@ export const ENEMY_EVENTS = {
    "La tua arma infrange il grande ingranaggio sul torace di Kaelos, squarciando la corazza di platino tra scintille temporali!",
    "Un tuo colpo micidiale colpisce la corona radiata di platino di Kaelos, facendo barcollare il sovrano tra lampi rossi e azzurri!",
    "Con un affondo fuori dal tempo trafiggi la guardia di Kaelos, strappando al sovrano eterno un gemito di collera!",
-   "Un colpo tremendo frantuma un ingranaggio sull'armatura di Kaelos, facendo schizzare scintille e sangue!"
+   "Un colpo tremendo frantuma un ingranaggio sull'armatura di Kaelos, facendo schizzare scintille e sangue!",
+   "Bloccando gli ingranaggi rotanti sulla spalla di Kaelos con la tua arma, stritoli il meccanismo di colpo e gli strappi via mezza clavicola insieme a ruote di platino e lembi di carne squarciata!"
   ],
   "dodge": [
    "Kaelos riavvolge un battito d'istante e si ritrova già un passo oltre la traiettoria del tuo colpo.",
@@ -15335,7 +15674,8 @@ export const ENEMY_EVENTS = {
    "I grandi ingranaggi sul petto cessano di ruotare e il Signore Supremo del Tempo esala l'ultimo respiro.",
    "Hai inciso nella storia ciò che Kaelos non può più cancellare: il Dio del Tempo giace vinto ai tuoi piedi.",
    "Nel silenzio di un istante eterno, Kaelos chiude gli occhi e cade nella polvere.",
-   "Gli ingranaggi si fermano mentre Kaelos crolla morto sul mantello bianco macchiato di rosso."
+   "Gli ingranaggi si fermano mentre Kaelos crolla morto sul mantello bianco macchiato di rosso.",
+   "Sfondi con un calcio brutale la cassa d'ingranaggi sul torace di Kaelos, spingendo le ruote dentate di platino a maciullargli il cuore e i polmoni dall'interno, poi gli afferri la lunga barba bianca per inchiodargli la testa al suolo e gli schiacci la corona radiata attraverso il cranio fino a spappolarlo sul mantello intriso di sangue!"
   ],
   "lose": [
    "Kaelos alza lo spadone bicolore e cancella ogni traccia della tua resistenza con un colpo definitivo.",
