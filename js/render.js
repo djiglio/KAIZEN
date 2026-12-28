@@ -50,26 +50,24 @@ function renderAreaQuestCardHTML(q, areaId, tracker) {
   const clickAttrs = hasStory
     ? ` role="button" tabindex="0" onclick="window.__kaizen.showAreaQuestDetail('${areaId}','${q.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.__kaizen.showAreaQuestDetail('${areaId}','${q.id}');}"`
     : "";
-  const storyHint = hasStory
-    ? ` <span class="mk-quest-story-hint">· Cronaca ▸</span>`
-    : "";
   const outroBlock = (done && story?.outro)
     ? `<div class="mk-quest-metal-sep" aria-hidden="true"></div>
        <div class="mk-quest-card-outro${q.final ? " is-final" : ""}">
          ${formatQuestStoryParagraphs(story.outro)}
        </div>`
     : "";
-  const barHTML = done
+  const progBlock = done
     ? ""
-    : `<div class="mk-vital-bar mk-dur"><i style="width:${pct}%;background:${acc}"></i></div>`;
+    : `<div class="mk-quest-card-prog">
+         <div class="mk-vital-bar mk-dur"><i style="width:${pct}%;background:${acc}"></i></div>
+         <span class="mk-tile-big">${t.progress}<small>/ ${q.target}</small></span>
+       </div>`;
   return `
   <div class="mk-tile ${done ? "is-active is-marked" : ""}${hasStory ? " mk-quest-clickable" : ""}" style="--acc:${acc};"${clickAttrs}>
-    <div class="mk-tile-cap">Incarico ${roman(q.n) || q.n}${done ? " · Compiuto" : ""}${storyHint}</div>
     <div class="mk-tile-row-head">
       <span class="mk-tile-name">${q.title}</span>
-      <span class="mk-tile-big">${done ? "✦" : `${t.progress}<small>/ ${q.target}</small>`}</span>
     </div>
-    ${barHTML}
+    ${progBlock}
     <div class="mk-tile-desc">${formatCoinHTML(q.desc)}</div>
     ${done ? `<div class="mk-chip mk-chip--ok" style="margin:2px 0 0;">✦ Incarico Compiuto</div>` : ""}
     ${outroBlock}

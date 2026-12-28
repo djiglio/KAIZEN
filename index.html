@@ -2329,32 +2329,41 @@ html.is-ios-standalone .header {
 .mk-grid--world-quests .mk-tile-cap { font-size: 7.5px; letter-spacing: 2px; margin-bottom: 2px; }
 .mk-grid--world-quests .mk-tile-row-head {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   padding: 0 4px;
   margin: 1px 0 2px;
-  flex-wrap: nowrap;
 }
 .mk-grid--world-quests .mk-tile-name {
   min-height: auto;
-  width: auto;
+  width: 100%;
   font-size: 13.5px;
   font-weight: 700;
-  text-align: left;
-  justify-content: flex-start;
+  text-align: center;
+  justify-content: center;
   letter-spacing: 0.5px;
   margin: 0;
   line-height: 1.25;
-  padding-left: 2px;
-  flex: 1 1 auto;
+}
+.mk-grid--world-quests .mk-quest-card-prog {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: calc(100% - 4px);
+  margin: 3px auto 5px;
+}
+.mk-grid--world-quests .mk-quest-card-prog .mk-vital-bar {
+  flex: 1;
+  width: auto;
+  margin: 0;
 }
 .mk-grid--world-quests .mk-tile-big {
-  font-size: 16.5px;
+  font-size: 14px;
   font-weight: 900;
   text-align: right;
   justify-content: flex-end;
-  margin: 0 0 0 auto;
+  margin: 0;
   padding-right: 2px;
   flex-shrink: 0;
 }
@@ -3402,17 +3411,20 @@ dialog.mk-dialog:focus,
 /* Schede incarichi cliccabili + trama conclusiva in elenco */
 .mk-quest-clickable {
   cursor: pointer;
-  transition: border-color 0.16s ease, background 0.16s ease, transform 0.1s ease;
+  transition: background 0.16s ease, transform 0.1s ease;
+  -webkit-tap-highlight-color: transparent;
 }
-.mk-quest-clickable:hover {
-  border-color: rgba(212, 160, 23, 0.48);
+@media (hover: hover) {
+  .mk-quest-clickable:hover {
+    background: rgba(34, 27, 20, 0.78);
+  }
 }
 .mk-quest-clickable:active {
   transform: scale(0.99);
 }
+.mk-quest-clickable:focus,
 .mk-quest-clickable:focus-visible {
-  outline: 2px solid var(--ember-light);
-  outline-offset: 2px;
+  outline: none;
 }
 .mk-quest-story-hint {
   color: var(--ember-light);
@@ -4410,6 +4422,6 @@ dialog.mk-dialog:focus,
 <!-- ══ HERO NAME DIALOG ══ -->
 <dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
 
-<script type="module" src="js/main.js?v=7.49"></script>
+<script type="module" src="js/main.js?v=7.50"></script>
 </body>
 </html>
