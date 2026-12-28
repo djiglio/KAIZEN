@@ -804,6 +804,8 @@ export function openLootPreviewModal(items) {
       const nextDisabled = idx >= slides.length - 1;
       prevBtn.disabled = prevDisabled;
       nextBtn.disabled = nextDisabled;
+      prevBtn.setAttribute("aria-hidden", String(prevDisabled));
+      nextBtn.setAttribute("aria-hidden", String(nextDisabled));
       if (prevDisabled && active === prevBtn && !nextDisabled) {
         nextBtn.focus();
       } else if (nextDisabled && active === nextBtn && !prevDisabled) {
@@ -853,8 +855,12 @@ export function openLootPreviewModal(items) {
 
     if ("onscrollend" in window) {
       track.addEventListener("scrollend", onSettled);
+      track.addEventListener("scroll", () => {
+        if (pendingTarget === null) syncButtons(getNearestIndex());
+      }, { passive: true });
     } else {
       track.addEventListener("scroll", () => {
+        if (pendingTarget === null) syncButtons(getNearestIndex());
         clearTimeout(fallbackTimer);
         fallbackTimer = setTimeout(onSettled, 120);
       }, { passive: true });

@@ -3157,9 +3157,10 @@ dialog.mk-dialog:focus,
   transform: scale(0.95);
 }
 .mk-loot-arrow:disabled {
-  opacity: 0.25;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
   cursor: default;
-  filter: grayscale(0.5);
 }
 .mk-loot-arrow img {
   width: 52px;
@@ -3926,6 +3927,6 @@ dialog.mk-dialog:focus,
 <!-- ══ HERO NAME DIALOG ══ -->
 <dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
 
-<script type="module" src="js/main.js?v=7.38"></script>
+<script type="module" src="js/main.js?v=7.39"></script>
 </body>
 </html>
