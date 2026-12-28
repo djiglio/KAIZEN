@@ -3624,12 +3624,35 @@ dialog.mk-dialog:focus,
   position: relative;
   display: block;
   height: 100%;
-  border-radius: 0 !important;
-  overflow: hidden;
+  border-radius: 0 6px 6px 0 !important;
+  overflow: visible;
   z-index: 1;
+  box-shadow:
+    3px 0 8px 0 rgba(255, 232, 190, 0.36),
+    1px 0 3px 0 rgba(255, 250, 235, 0.52);
 }
 
-/* Nucleo incandescente + bordi raffreddati + bagliore sul fronte fluido */
+.combat-hp-bar-bg--enemy .combat-hp-bar {
+  border-radius: 6px 0 0 6px !important;
+  box-shadow:
+    -3px 0 8px 0 rgba(255, 232, 190, 0.36),
+    -1px 0 3px 0 rgba(255, 250, 235, 0.52);
+}
+
+/* Barra vuota (0%): nessun bagliore residuo */
+.mk-vital-bar > i[style*="width:0%"],
+.mk-vital-bar > i[style*="width: 0%"],
+.eq-dur-fill[style*="width:0%"],
+.eq-dur-fill[style*="width: 0%"],
+.combat-hp-bar[style*="width:0%"],
+.combat-hp-bar[style*="width: 0%"],
+.habit-xp-bar[style*="width:0%"],
+.habit-xp-bar[style*="width: 0%"] {
+  box-shadow: none;
+  opacity: 0;
+}
+
+/* Nucleo incandescente + menisco curvo luminoso + pulsazione asimmetrica */
 .mk-vital-bar > i::before,
 .eq-dur-fill::before,
 .combat-hp-bar::before,
@@ -3637,24 +3660,46 @@ dialog.mk-dialog:focus,
   content: "";
   position: absolute;
   inset: 0;
+  border-radius: inherit;
   pointer-events: none;
   z-index: 1;
-  background: linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 0.56) 0%,
-    rgba(255, 255, 255, 0.14) 24%,
-    rgba(255, 255, 255, 0.44) 48%,
-    rgba(255, 255, 255, 0.16) 72%,
-    rgba(0, 0, 0, 0.62) 100%
-  );
-  box-shadow: inset -4px 0 6px rgba(255, 255, 255, 0.46);
+  background:
+    radial-gradient(
+      ellipse 12px 95% at 100% 50%,
+      rgba(255, 252, 238, 0.88) 0%,
+      rgba(255, 235, 192, 0.42) 45%,
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.56) 0%,
+      rgba(255, 255, 255, 0.14) 24%,
+      rgba(255, 255, 255, 0.46) 48%,
+      rgba(255, 255, 255, 0.16) 72%,
+      rgba(0, 0, 0, 0.62) 100%
+    );
+  animation: mkLavaPulseCore 5.3s ease-in-out infinite;
 }
 
 .combat-hp-bar-bg--enemy .combat-hp-bar::before {
-  box-shadow: inset 4px 0 6px rgba(255, 255, 255, 0.46);
+  background:
+    radial-gradient(
+      ellipse 12px 95% at 0% 50%,
+      rgba(255, 252, 238, 0.88) 0%,
+      rgba(255, 235, 192, 0.42) 45%,
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.56) 0%,
+      rgba(255, 255, 255, 0.14) 24%,
+      rgba(255, 255, 255, 0.46) 48%,
+      rgba(255, 255, 255, 0.16) 72%,
+      rgba(0, 0, 0, 0.62) 100%
+    );
 }
 
-/* Venature fluide tipo lava / magma morbido (senza bolle, alta fluidità) */
+/* Venature fluide tipo lava / magma morbido (senza bolle) + pulsazione non uniforme */
 .mk-vital-bar > i::after,
 .eq-dur-fill::after,
 .combat-hp-bar::after,
@@ -3662,29 +3707,55 @@ dialog.mk-dialog:focus,
   content: "";
   position: absolute;
   inset: 0;
+  border-radius: inherit;
   pointer-events: none;
   z-index: 2;
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='24' viewBox='0 0 320 24'%3E%3Cdefs%3E%3Cfilter id='b' x='-10%25' y='-20%25' width='120%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='1.6'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23b)'%3E%3Cpath d='M-20 6 C 25 2, 55 15, 105 9 C 155 3, 195 18, 250 10 C 285 5, 310 9, 340 6' fill='none' stroke='%23000' stroke-opacity='.42' stroke-width='5.2' stroke-linecap='round'/%3E%3Cpath d='M-10 18 C 40 22, 80 10, 140 16 C 200 22, 240 8, 300 17 C 315 19, 330 18, 340 18' fill='none' stroke='%23000' stroke-opacity='.38' stroke-width='4.6' stroke-linecap='round'/%3E%3Cpath d='M-20 12 C 30 16, 75 7, 130 12 C 185 17, 230 6, 285 12 C 305 14, 325 11, 340 12' fill='none' stroke='%23fff' stroke-opacity='.36' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M10 9 C 55 13, 110 17, 165 10 C 220 3, 270 16, 315 9' fill='none' stroke='%23fff' stroke-opacity='.22' stroke-width='2.2' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E"),
     linear-gradient(
       90deg,
-      rgba(0, 0, 0, 0.22) 0%,
-      rgba(255, 255, 255, 0.24) 22%,
-      rgba(0, 0, 0, 0.26) 48%,
-      rgba(255, 255, 255, 0.20) 74%,
-      rgba(0, 0, 0, 0.22) 100%
+      rgba(0, 0, 0, 0.24) 0%,
+      rgba(255, 255, 255, 0.28) 18%,
+      rgba(0, 0, 0, 0.28) 41%,
+      rgba(255, 255, 255, 0.22) 63%,
+      rgba(0, 0, 0, 0.16) 81%,
+      rgba(255, 255, 255, 0.26) 92%,
+      rgba(0, 0, 0, 0.24) 100%
     );
   background-repeat: repeat-x, repeat-x;
-  background-size: 160px 100%, 160px 100%;
+  background-size: 160px 100%, 190px 100%;
   opacity: 0.92;
-  animation: mkLavaFlow 10s linear infinite;
+  animation:
+    mkLavaFlow 11.7s linear infinite,
+    mkLavaPulseVeins 7.9s ease-in-out infinite;
 }
 
 @keyframes mkLavaFlow {
   0%   { background-position: 0 0, 0 0; }
-  100% { background-position: 160px 0, -160px 0; }
+  100% { background-position: 160px 0, -190px 0; }
+}
+@keyframes mkLavaPulseCore {
+  0%   { opacity: 0.78; filter: brightness(0.95); }
+  17%  { opacity: 1.00; filter: brightness(1.18); }
+  33%  { opacity: 0.72; filter: brightness(0.90); }
+  54%  { opacity: 0.96; filter: brightness(1.12); }
+  68%  { opacity: 0.84; filter: brightness(1.00); }
+  84%  { opacity: 1.00; filter: brightness(1.22); }
+  100% { opacity: 0.78; filter: brightness(0.95); }
+}
+@keyframes mkLavaPulseVeins {
+  0%   { opacity: 0.80; filter: brightness(0.94); }
+  23%  { opacity: 0.98; filter: brightness(1.15); }
+  46%  { opacity: 0.70; filter: brightness(0.88); }
+  61%  { opacity: 0.94; filter: brightness(1.10); }
+  79%  { opacity: 1.00; filter: brightness(1.20); }
+  100% { opacity: 0.80; filter: brightness(0.94); }
 }
 @media (prefers-reduced-motion: reduce) {
+  .mk-vital-bar > i::before,
+  .eq-dur-fill::before,
+  .combat-hp-bar::before,
+  .habit-xp-bar::before,
   .mk-vital-bar > i::after,
   .eq-dur-fill::after,
   .combat-hp-bar::after,
@@ -4307,6 +4378,6 @@ dialog.mk-dialog:focus,
 <!-- ══ HERO NAME DIALOG ══ -->
 <dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
 
-<script type="module" src="js/main.js?v=7.45"></script>
+<script type="module" src="js/main.js?v=7.46"></script>
 </body>
 </html>
