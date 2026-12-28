@@ -1341,10 +1341,10 @@ html.is-ios-standalone .header {
 .combat-hp-bar-bg { width: 100%; height: 8px; background: #070604; border: 1px solid rgba(85, 74, 62, 0.45); border-radius: 2px; box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.8); overflow: hidden; display: flex; }
 .combat-hp-bar-bg--enemy { justify-content: flex-end; }
 .combat-hp-bar { height: 100%; transition: width 0.45s cubic-bezier(0.4,0,0.2,1); }
-.hero-hp-bar   { background: #4ecca3; }
-.hero-hp-bar.mid { background: #e8a838; }
-.hero-hp-bar.low { background: #d65a5a; animation: hpCritical 0.8s ease-in-out infinite alternate; }
-.enemy-hp-bar { background: #b8544a; }
+.hero-hp-bar   { background: #14d98d; }
+.hero-hp-bar.mid { background: #ff9500; }
+.hero-hp-bar.low { background: #ef1c1c; animation: hpCritical 0.8s ease-in-out infinite alternate; }
+.enemy-hp-bar { background: #d91e18; }
 .combat-stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 2px; }
 .combat-stat-cell { display: flex; justify-content: space-between; align-items: center; background: rgba(10, 9, 7, 0.6); border: 1px solid rgba(85, 74, 62, 0.28); border-radius: 2px; padding: 3px 6px; font-family: "JetBrains Mono", monospace; font-size: 8.5px; }
 .combat-stat-cell span { color: var(--cap); letter-spacing: 0.4px; }
@@ -3764,6 +3764,54 @@ dialog.mk-dialog:focus,
   }
 }
 
+.mk-vital--purse {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.mk-vital-bar--pv > i,
+.mk-vital-bar--pa > i,
+.combat-hp-bar {
+  filter: saturate(1.24) contrast(1.06);
+}
+.mk-vital-bar--pv > i::before,
+.mk-vital-bar--pa > i::before,
+.combat-hp-bar::before {
+  background:
+    radial-gradient(
+      ellipse 12px 95% at 100% 50%,
+      rgba(255, 252, 238, 0.86) 0%,
+      rgba(255, 235, 192, 0.36) 45%,
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.50) 0%,
+      rgba(255, 255, 255, 0.08) 24%,
+      rgba(255, 255, 255, 0.26) 48%,
+      rgba(255, 255, 255, 0.08) 72%,
+      rgba(0, 0, 0, 0.56) 100%
+    );
+}
+.combat-hp-bar-bg--enemy .combat-hp-bar::before {
+  background:
+    radial-gradient(
+      ellipse 12px 95% at 0% 50%,
+      rgba(255, 252, 238, 0.86) 0%,
+      rgba(255, 235, 192, 0.36) 45%,
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.50) 0%,
+      rgba(255, 255, 255, 0.08) 24%,
+      rgba(255, 255, 255, 0.26) 48%,
+      rgba(255, 255, 255, 0.08) 72%,
+      rgba(0, 0, 0, 0.56) 100%
+    );
+}
+
 .mk-grid--1 .mk-dur,
 .mk-grid--habits .mk-dur,
 .mk-grid--quests .mk-dur,
@@ -4378,6 +4426,6 @@ dialog.mk-dialog:focus,
 <!-- ══ HERO NAME DIALOG ══ -->
 <dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
 
-<script type="module" src="js/main.js?v=7.46"></script>
+<script type="module" src="js/main.js?v=7.47"></script>
 </body>
 </html>

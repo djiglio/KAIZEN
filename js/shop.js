@@ -1098,15 +1098,15 @@ export function renderShop() {
 
   const erboristaHTML = `
   <div class="mk-vitals">
-    <div class="mk-vital" style="--acc:#d9473f">
+    <div class="mk-vital" style="--acc:#eb1c1c">
       <div class="mk-vital-cap">Vita</div>
       <div class="mk-vital-val">${Math.floor(w.pvAttuali)}<small>/ ${heroS.pvMax}</small></div>
-      <div class="mk-vital-bar"><i style="width:${pvPct}%"></i></div>
+      <div class="mk-vital-bar mk-vital-bar--pv"><i style="width:${pvPct}%"></i></div>
     </div>
-    <div class="mk-vital" style="--acc:#4a8ee8">
+    <div class="mk-vital" style="--acc:#1468ff">
       <div class="mk-vital-cap">Azione</div>
       <div class="mk-vital-val">${Math.floor(w.paAttuali)}<small>/ ${heroS.paMax}</small></div>
-      <div class="mk-vital-bar"><i style="width:${paPct}%"></i></div>
+      <div class="mk-vital-bar mk-vital-bar--pa"><i style="width:${paPct}%"></i></div>
     </div>
   </div>
   <div class="mk-group">Vitalità</div>
