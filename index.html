@@ -3545,6 +3545,185 @@ dialog.mk-dialog:focus,
 .mk-quest-story-text p + p {
   margin-top: 10px;
 }
+
+/* ══════════════════════════════════════
+   BARRE DI PROGRESSO — FIALA LIQUIDA METALLICA (stile unificato)
+   Preserva tutti i colori esistenti (var(--acc), inline background, HP/PA/XP/Dur)
+══════════════════════════════════════ */
+.mk-vital-bar,
+.eq-dur-track,
+.combat-hp-bar-bg,
+.habit-xp-bar-wrap {
+  position: relative;
+  height: 10px;
+  border: 0 !important;
+  border-radius: 0 !important;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 34px,
+      rgba(10, 8, 5, 0.44) 34px,
+      rgba(10, 8, 5, 0.44) 38px,
+      transparent 38px,
+      transparent 66px,
+      rgba(16, 13, 8, 0.36) 66px,
+      rgba(16, 13, 8, 0.36) 74px
+    ),
+    linear-gradient(
+      180deg,
+      #14120c 0%,
+      #342f22 18%,
+      #524a35 38%,
+      #3d3726 62%,
+      #211d14 84%,
+      #0c0b07 100%
+    );
+  clip-path: polygon(
+    11px 0%,
+    calc(100% - 11px) 0%,
+    100% 50%,
+    calc(100% - 11px) 100%,
+    11px 100%,
+    0% 50%
+  );
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.85));
+}
+
+.mk-vital-bar::after,
+.eq-dur-track::after,
+.combat-hp-bar-bg::after,
+.habit-xp-bar-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 28px,
+      rgba(8, 7, 4, 0.74) 28px,
+      rgba(8, 7, 4, 0.74) 34px,
+      transparent 34px,
+      transparent 78px
+    ) top / 100% 2px no-repeat,
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 48px,
+      rgba(8, 7, 4, 0.78) 48px,
+      rgba(8, 7, 4, 0.78) 54px,
+      transparent 54px,
+      transparent 96px
+    ) bottom / 100% 2px no-repeat,
+    linear-gradient(
+      90deg,
+      rgba(12, 11, 8, 0.90) 0px,
+      rgba(222, 206, 165, 0.44) 8px,
+      transparent 16px,
+      transparent calc(100% - 16px),
+      rgba(222, 206, 165, 0.44) calc(100% - 8px),
+      rgba(12, 11, 8, 0.90) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(14, 12, 8, 0.92) 0%,
+      rgba(210, 194, 152, 0.56) 14%,
+      transparent 28%,
+      transparent 74%,
+      rgba(168, 152, 114, 0.30) 86%,
+      rgba(8, 7, 4, 0.94) 100%
+    );
+}
+
+.mk-vital-bar > i,
+.eq-dur-fill,
+.combat-hp-bar,
+.habit-xp-bar {
+  position: relative;
+  display: block;
+  height: 100%;
+  border-radius: 0 !important;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.mk-vital-bar > i::before,
+.eq-dur-fill::before,
+.combat-hp-bar::before,
+.habit-xp-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 14, 18, 0.50) 0%,
+    rgba(255, 255, 255, 0.50) 22%,
+    rgba(255, 255, 255, 0.14) 44%,
+    rgba(0, 0, 0, 0.15) 64%,
+    rgba(255, 255, 255, 0.22) 82%,
+    rgba(0, 0, 0, 0.56) 100%
+  );
+  box-shadow: inset -2px 0 3px rgba(255, 255, 255, 0.52);
+}
+
+.combat-hp-bar-bg--enemy .combat-hp-bar::before {
+  box-shadow: inset 2px 0 3px rgba(255, 255, 255, 0.52);
+}
+
+.mk-vital-bar > i::after,
+.eq-dur-fill::after,
+.combat-hp-bar::after,
+.habit-xp-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='12' viewBox='0 0 96 12'%3E%3Cellipse cx='18' cy='7' rx='9' ry='3.4' fill='%23000' fill-opacity='.20'/%3E%3Cellipse cx='58' cy='5' rx='11' ry='3.2' fill='%23000' fill-opacity='.18'/%3E%3Ccircle cx='12' cy='9.5' r='4.2' fill='none' stroke='%23000' stroke-opacity='.56' stroke-width='1.1'/%3E%3Ccircle cx='33' cy='5.2' r='2.1' fill='%23000' fill-opacity='.22' stroke='%23000' stroke-opacity='.46' stroke-width='.7'/%3E%3Ccircle cx='49' cy='8.2' r='1.5' fill='none' stroke='%23000' stroke-opacity='.48' stroke-width='.8'/%3E%3Ccircle cx='71' cy='4.2' r='2.8' fill='none' stroke='%23000' stroke-opacity='.52' stroke-width='.9'/%3E%3Ccircle cx='76.5' cy='7.4' r='2.1' fill='none' stroke='%23000' stroke-opacity='.58' stroke-width='.9'/%3E%3Ccircle cx='81' cy='3.6' r='1.1' fill='none' stroke='%23000' stroke-opacity='.48' stroke-width='.7'/%3E%3Ccircle cx='88' cy='7.5' r='3.1' fill='none' stroke='%23000' stroke-opacity='.44' stroke-width='.85'/%3E%3Ccircle cx='25' cy='3.4' r='1.0' fill='%23fff' fill-opacity='.38'/%3E%3Ccircle cx='66' cy='3.2' r='.9' fill='%23fff' fill-opacity='.35'/%3E%3Ccircle cx='70' cy='3.5' r='.7' fill='%23fff' fill-opacity='.42'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  opacity: 0.94;
+  animation: mkLiquidFlow 16s linear infinite;
+}
+
+@keyframes mkLiquidFlow {
+  from { background-position: 0 0; }
+  to   { background-position: 96px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mk-vital-bar > i::after,
+  .eq-dur-fill::after,
+  .combat-hp-bar::after,
+  .habit-xp-bar::after {
+    animation: none;
+  }
+}
+
+.mk-grid--1 .mk-dur,
+.mk-grid--habits .mk-dur,
+.mk-grid--quests .mk-dur,
+.mk-grid--world-quests .mk-dur {
+  height: 9px;
+  clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0% 50%);
+}
+.mk-grid--zaino .mk-vital-bar {
+  height: 7px;
+  clip-path: polygon(8px 0%, calc(100% - 8px) 0%, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0% 50%);
+}
+.eq-dur-track {
+  height: 9px;
+  clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0% 50%);
+}
+.combat-hp-bar-bg {
+  height: 11px;
+  clip-path: polygon(11px 0%, calc(100% - 11px) 0%, 100% 50%, calc(100% - 11px) 100%, 11px 100%, 0% 50%);
+}
 .sr-only {
   position: absolute;
   width: 1px;
@@ -4140,6 +4319,6 @@ dialog.mk-dialog:focus,
 <!-- ══ HERO NAME DIALOG ══ -->
 <dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
 
-<script type="module" src="js/main.js?v=7.43"></script>
+<script type="module" src="js/main.js?v=7.44"></script>
 </body>
 </html>
