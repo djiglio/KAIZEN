@@ -26,7 +26,8 @@ import {
   showArmoryDetail,
   showEquipDetail,
   closeDetailModal,
-  showAllAreaQuests
+  showAllAreaQuests,
+  showAreaQuestDetail
 } from "./render.js";
 import { updateTimer, createParticles } from "./ui.js";
 import { runMission, regenPV, regenPA } from "./world.js";
@@ -120,6 +121,7 @@ window.__kaizen = {
   // Bacheca & Equip modals
   showBestiaryDetail,
   showAllAreaQuests,
+  showAreaQuestDetail,
   showTreasureDetail,
   showArmoryDetail,
   showEquipDetail,

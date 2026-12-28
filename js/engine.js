@@ -11,6 +11,7 @@ import { HABITS, STAT_DEFS, rankTitles,
  WORLD_AREAS, AREA_QUESTS, EMPIREO_GODS, EMPIREO_LOOT,
  getEnemiesForArea, getCoatingBonus } from "./data.js";
 import { showToast, COIN } from "./ui.js";
+import { AREA_QUEST_STORIES } from "./questStories.js";
 
 /* ── Utility ── */
 export function isDone(last) {
@@ -456,7 +457,12 @@ export function beginMissionTrophyCapture(targetArr) {
 export function endMissionTrophyCapture() {
   const res = _missionTrophyCollector;
   _missionTrophyCollector = null;
-  return res;
+  if (!Array.isArray(res) || res.length <= 1) return res;
+  const regular = res.filter(x => x?.kind !== "quest_story");
+  const stories = res
+    .filter(x => x?.kind === "quest_story")
+    .sort((a, b) => (a.isFinal ? 1 : 0) - (b.isFinal ? 1 : 0));
+  return [...regular, ...stories];
 }
 
 function grantQuestReward(q, type) {
@@ -769,6 +775,23 @@ function grantAreaQuestReward(q, areaId) {
   } else {
     addHistory(`✅ Missione: ${q.title} — +${xpBonus} XP +${goldBonus} ${COIN}`, "quest");
     showToast(`✅ ${q.title}! +${xpBonus} XP`);
+  }
+
+  const story = AREA_QUEST_STORIES[q.id];
+  if (_missionTrophyCollector && story?.outro) {
+    const areaCfg = WORLD_AREAS.find(a => a.id === areaId);
+    _missionTrophyCollector.push({
+      kind: "quest_story",
+      id: q.id,
+      areaId,
+      areaName: areaCfg?.name || "",
+      areaColor: areaCfg?.color || "",
+      name: q.title,
+      outro: story.outro,
+      xpBonus,
+      goldBonus,
+      isFinal: !!q.final,
+    });
   }
 }
 

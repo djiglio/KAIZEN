@@ -673,6 +673,15 @@ function sellLootEquipEntry(entry) {
   return refund;
 }
 
+function formatStoryParagraphsHTML(text) {
+  return String(text || "")
+    .split(/\n{2,}/)
+    .map(p => p.trim())
+    .filter(Boolean)
+    .map(p => `<p>${escapeLootHtml(p)}</p>`)
+    .join("");
+}
+
 export function openLootPreviewModal(items) {
   if (!Array.isArray(items) || items.length === 0) return;
   const dialog = document.getElementById("loot-preview-dialog");
@@ -680,6 +689,23 @@ export function openLootPreviewModal(items) {
 
   const isMulti = items.length > 1;
   const slidesHTML = items.map((entry, idx) => {
+    if (entry.kind === "quest_story") {
+      const badge = entry.isFinal
+        ? "⚜ Epilogo · KAIZEN Completato ⚜"
+        : `Incarico Compiuto${entry.areaName ? ` · ${entry.areaName}` : ""}`;
+      const rewardParts = [];
+      if (entry.xpBonus) rewardParts.push(`+${entry.xpBonus} XP`);
+      if (entry.goldBonus) rewardParts.push(`+${Number(entry.goldBonus).toLocaleString("it-IT")} ${COIN}`);
+      const rewardHTML = rewardParts.length
+        ? `<div class="mk-loot-story-reward">${rewardParts.join(" · ")}</div>`
+        : "";
+      return `<div class="mk-loot-slide mk-loot-slide--story${entry.isFinal ? " is-final" : ""}" role="group" aria-roledescription="slide" aria-label="${idx + 1} di ${items.length}">
+        <div class="mk-loot-story-cap">${escapeLootHtml(badge)}</div>
+        <h2 class="mk-loot-name mk-loot-name--story">${escapeLootHtml(entry.name)}</h2>
+        <div class="mk-loot-story-body">${formatStoryParagraphsHTML(entry.outro)}</div>
+        ${rewardHTML}
+      </div>`;
+    }
     const isEquip = entry.kind === "equip";
     const displayValue = isEquip && entry.item ? getEquipmentSellValue(entry.item) : (entry.value || 0);
     const valStr = Number(displayValue).toLocaleString("it-IT");

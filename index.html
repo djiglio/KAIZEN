@@ -3340,6 +3340,230 @@ dialog.mk-dialog:focus,
   border-color: var(--gold);
   color: var(--text);
 }
+
+/* Slide trama conclusiva missione nella schermata bottini */
+.mk-loot-slide--story {
+  justify-content: flex-start;
+  gap: 10px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.mk-loot-story-cap {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ember-light);
+}
+.mk-loot-slide--story.is-final .mk-loot-story-cap {
+  color: var(--gold-light);
+}
+.mk-loot-name--story {
+  min-height: auto;
+  font-size: 16px;
+}
+.mk-loot-story-body {
+  width: 100%;
+  max-height: 44dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  text-align: left;
+  padding: 12px 14px;
+  background: var(--stone-panel);
+  border: 1px solid rgba(135, 72, 42, 0.34);
+  border-radius: var(--card-r);
+  font-family: var(--serif-it);
+  font-size: 15px;
+  line-height: 1.5;
+  color: #e6dac6;
+}
+.mk-loot-slide--story.is-final .mk-loot-story-body {
+  border-color: rgba(212, 160, 23, 0.48);
+  background: linear-gradient(180deg, rgba(36, 26, 14, 0.72) 0%, rgba(16, 13, 9, 0.82) 100%);
+}
+.mk-loot-story-body p {
+  margin: 0;
+}
+.mk-loot-story-body p + p {
+  margin-top: 10px;
+}
+.mk-loot-story-reward {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: 'Cinzel', serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: var(--gold-light);
+}
+
+/* Schede incarichi cliccabili + trama conclusiva in elenco */
+.mk-quest-clickable {
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease, transform 0.1s ease;
+}
+.mk-quest-clickable:hover {
+  border-color: rgba(212, 160, 23, 0.48);
+}
+.mk-quest-clickable:active {
+  transform: scale(0.99);
+}
+.mk-quest-clickable:focus-visible {
+  outline: 2px solid var(--ember-light);
+  outline-offset: 2px;
+}
+.mk-quest-story-hint {
+  color: var(--ember-light);
+  opacity: 0.85;
+}
+.mk-quest-card-outro {
+  width: 100%;
+  margin-top: 8px;
+  padding: 9px 11px;
+  text-align: left;
+  background: rgba(12, 10, 8, 0.72);
+  border-left: 2px solid rgba(78, 204, 163, 0.45);
+  border-radius: 2px;
+  font-family: var(--serif-it);
+  font-style: italic;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #d6cab4;
+}
+.mk-quest-card-outro.is-final {
+  border-left-color: var(--gold);
+  background: rgba(30, 22, 12, 0.72);
+}
+.mk-quest-card-outro-lbl {
+  font-family: 'JetBrains Mono', monospace;
+  font-style: normal;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #4ecca3;
+  margin-bottom: 4px;
+}
+.mk-quest-card-outro.is-final .mk-quest-card-outro-lbl {
+  color: var(--gold-light);
+}
+.mk-quest-card-outro p {
+  margin: 0;
+}
+.mk-quest-card-outro p + p {
+  margin-top: 7px;
+}
+
+/* Finestra modale top-layer trama missione */
+.mk-quest-story-box {
+  padding: 18px 16px 16px;
+  background:
+    radial-gradient(ellipse at 50% 18%, rgba(56, 32, 16, 0.18) 0%, rgba(20, 12, 8, 0.10) 52%, transparent 82%),
+    linear-gradient(170deg, #0e0b08 0%, #070605 55%, #0a0806 100%);
+  border: 12px solid transparent;
+  border-image: url("img/cornice_bronzo.png?v=7.86") 105 / 24px stretch;
+  border-radius: 2px;
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.94),
+    0 0 22px rgba(168, 102, 48, 0.10);
+  text-align: center;
+}
+.mk-quest-story-box.is-final {
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.96),
+    0 0 30px rgba(212, 160, 23, 0.18);
+}
+.mk-quest-story-head {
+  margin-bottom: 12px;
+}
+.mk-quest-story-cap {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8.5px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--cap);
+}
+.mk-quest-story-title {
+  margin: 4px 0 6px;
+  font-family: 'Cinzel', serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: var(--text);
+}
+.mk-quest-story-obj {
+  font-family: var(--serif-it);
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--stone-text);
+  margin-bottom: 8px;
+}
+.mk-quest-story-prog {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mk-quest-story-prog .mk-vital-bar {
+  flex: 1;
+}
+.mk-quest-story-cnt {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--stone-text);
+  min-width: 42px;
+  text-align: right;
+}
+.mk-quest-story-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+.mk-quest-story-section {
+  padding: 12px 13px;
+  background: var(--stone-panel);
+  border: 1px solid rgba(135, 72, 42, 0.34);
+  border-radius: var(--card-r);
+}
+.mk-quest-story-section--outro {
+  border-color: rgba(78, 204, 163, 0.36);
+  background: rgba(16, 22, 18, 0.62);
+}
+.mk-quest-story-box.is-final .mk-quest-story-section--outro {
+  border-color: rgba(212, 160, 23, 0.50);
+  background: linear-gradient(180deg, rgba(36, 26, 14, 0.72) 0%, rgba(16, 13, 9, 0.82) 100%);
+}
+.mk-quest-story-lbl {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--ember-light);
+  margin-bottom: 6px;
+}
+.mk-quest-story-section--outro .mk-quest-story-lbl {
+  color: #4ecca3;
+}
+.mk-quest-story-box.is-final .mk-quest-story-section--outro .mk-quest-story-lbl {
+  color: var(--gold-light);
+}
+.mk-quest-story-text {
+  font-family: var(--serif-it);
+  font-size: 15px;
+  line-height: 1.52;
+  color: #e6dac6;
+}
+.mk-quest-story-text p {
+  margin: 0;
+}
+.mk-quest-story-text p + p {
+  margin-top: 10px;
+}
 .sr-only {
   position: absolute;
   width: 1px;
@@ -3929,9 +4153,12 @@ dialog.mk-dialog:focus,
 <!-- ══ LOOT PREVIEW DIALOG ══ -->
 <dialog id="loot-preview-dialog" class="mk-dialog mk-loot-dialog" closedby="any" aria-label="Anteprima bottino"></dialog>
 
+<!-- ══ QUEST STORY DIALOG ══ -->
+<dialog id="quest-story-dialog" class="mk-dialog" closedby="any" aria-labelledby="quest-story-title"></dialog>
+
 <!-- ══ HERO NAME DIALOG ══ -->
 <dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
 
-<script type="module" src="js/main.js?v=7.41"></script>
+<script type="module" src="js/main.js?v=7.42"></script>
 </body>
 </html>

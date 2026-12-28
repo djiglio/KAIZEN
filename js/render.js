@@ -21,6 +21,57 @@ import { regenPV, regenPA,
          getMinsPerPV, getMinsPerPA } from "./world.js";
 import { renderShop, renderEquipment, renderEquipIconHTML, SLOT_NAMES, openRelicPickerModal, getSortedBackpackRelics } from "./shop.js";
 import { enemyImgCard, enemyImgHTML, enemyImgPath, heroAvatarHTML, treasureImgCard, treasureImgHTML, trophyImgCard, trophyImgHTML, equipImgHTML, equipImgWrap, resolveImgs } from "./img.js";
+import { AREA_QUEST_STORIES } from "./questStories.js";
+
+function escapeQuestHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function formatQuestStoryParagraphs(text) {
+  return String(text || "")
+    .split(/\n{2,}/)
+    .map(p => p.trim())
+    .filter(Boolean)
+    .map(p => `<p>${escapeQuestHtml(p)}</p>`)
+    .join("");
+}
+
+function renderAreaQuestCardHTML(q, areaId, tracker) {
+  const t = tracker[q.id] || { progress: 0, completed: false };
+  const pct = q.target > 0 ? Math.min(100, Math.round(t.progress / q.target * 100)) : 0;
+  const done = !!t.completed;
+  const acc = done ? "#4ecca3" : "#df784b";
+  const story = AREA_QUEST_STORIES[q.id] || null;
+  const hasStory = !!(story && story.intro);
+  const clickAttrs = hasStory
+    ? ` role="button" tabindex="0" onclick="window.__kaizen.showAreaQuestDetail('${areaId}','${q.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.__kaizen.showAreaQuestDetail('${areaId}','${q.id}');}"`
+    : "";
+  const storyHint = hasStory
+    ? ` <span class="mk-quest-story-hint">· Cronaca ▸</span>`
+    : "";
+  const outroBlock = (done && story?.outro)
+    ? `<div class="mk-quest-card-outro${q.final ? " is-final" : ""}">
+         <div class="mk-quest-card-outro-lbl">${q.final ? "⚜ Epilogo Finale" : "Epilogo"}</div>
+         ${formatQuestStoryParagraphs(story.outro)}
+       </div>`
+    : "";
+  return `
+  <div class="mk-tile ${done ? "is-active is-marked" : ""}${hasStory ? " mk-quest-clickable" : ""}" style="--acc:${acc};"${clickAttrs}>
+    <div class="mk-tile-cap">Incarico ${roman(q.n) || q.n}${done ? " · Compiuto" : ""}${storyHint}</div>
+    <div class="mk-tile-row-head">
+      <span class="mk-tile-name">${q.title}</span>
+      <span class="mk-tile-big">${done ? "✦" : `${t.progress}<small>/ ${q.target}</small>`}</span>
+    </div>
+    <div class="mk-vital-bar mk-dur"><i style="width:${pct}%;background:${acc}"></i></div>
+    <div class="mk-tile-desc">${formatCoinHTML(q.desc)}</div>
+    ${done ? `<div class="mk-chip mk-chip--ok" style="margin:2px 0 0;">✦ Incarico Compiuto</div>` : ""}
+    ${outroBlock}
+  </div>`;
+}
 
 const ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI", "XXII", "XXIII", "XXIV", "XXV"];
 const roman = n => ROMAN[n] || String(n);
@@ -354,23 +405,7 @@ export function renderWorld() {
 
   const questePending = poolQ.filter(q => !tracker[q.id]?.completed).slice(0, 4);
 
-  const questsHTML = questePending.map((q) => {
-    const t = tracker[q.id] || { progress: 0, completed: false };
-    const pct = q.target > 0 ? Math.min(100, Math.round(t.progress / q.target * 100)) : 0;
-    const done = t.completed;
-    const acc = done ? "#4ecca3" : "#df784b";
-    return `
-    <div class="mk-tile ${done ? "is-active is-marked" : ""}" style="--acc:${acc};">
-      <div class="mk-tile-cap">Incarico ${roman(q.n) || q.n}${done ? " · Compiuto" : ""}</div>
-      <div class="mk-tile-row-head">
-        <span class="mk-tile-name">${q.title}</span>
-        <span class="mk-tile-big">${done ? "✦" : `${t.progress}<small>/ ${q.target}</small>`}</span>
-      </div>
-      <div class="mk-vital-bar mk-dur"><i style="width:${pct}%;background:${acc}"></i></div>
-      <div class="mk-tile-desc">${formatCoinHTML(q.desc)}</div>
-      ${done ? `<div class="mk-chip mk-chip--ok" style="margin:2px 0 0;">✦ Incarico Compiuto</div>` : ""}
-    </div>`;
-  }).join("") || `<div class="mk-empty" style="color:#4ecca3;border-color:rgba(78,204,163,.35);">✦ Tutti gli incarichi di questa regione sono stati compiuti.</div>`;
+  const questsHTML = questePending.map((q) => renderAreaQuestCardHTML(q, areaId, tracker)).join("") || `<div class="mk-empty" style="color:#4ecca3;border-color:rgba(78,204,163,.35);">✦ Tutti gli incarichi di questa regione sono stati compiuti.</div>`;
 
   // Empireo: pannello divinità
   let empireoPanel = "";
@@ -1304,23 +1339,7 @@ export function showAllAreaQuests() {
   const doneCount = poolQ.filter(q => tracker[q.id]?.completed).length;
   const totalPct  = poolQ.length > 0 ? Math.round(doneCount / poolQ.length * 100) : 0;
 
-  const tiles = poolQ.map((q) => {
-    const t    = tracker[q.id] || { progress: 0, completed: false };
-    const pct  = q.target > 0 ? Math.min(100, Math.round(t.progress / q.target * 100)) : 0;
-    const done = t.completed;
-    const acc  = done ? "#4ecca3" : "#df784b";
-    return `
-    <div class="mk-tile ${done ? "is-active is-marked" : ""}" style="--acc:${acc};">
-      <div class="mk-tile-cap">Incarico ${roman(q.n) || q.n}${done ? " · Compiuto" : ""}</div>
-      <div class="mk-tile-row-head">
-        <span class="mk-tile-name">${q.title}</span>
-        <span class="mk-tile-big">${done ? "✦" : `${t.progress}<small>/ ${q.target}</small>`}</span>
-      </div>
-      <div class="mk-vital-bar mk-dur"><i style="width:${pct}%;background:${acc}"></i></div>
-      <div class="mk-tile-desc">${formatCoinHTML(q.desc)}</div>
-      ${done ? `<div class="mk-chip mk-chip--ok" style="margin:2px 0 0;">✦ Incarico Compiuto</div>` : ""}
-    </div>`;
-  }).join("");
+  const tiles = poolQ.map((q) => renderAreaQuestCardHTML(q, areaId, tracker)).join("");
 
   const html = `
     <div id="all-quests-overlay" onclick="if(event.target===this)this.remove()"
@@ -1339,6 +1358,84 @@ export function showAllAreaQuests() {
 
   document.getElementById("all-quests-overlay")?.remove();
   document.body.insertAdjacentHTML("beforeend", html);
+}
+
+/* ══════════════════════════════════════════════════════════
+ showAreaQuestDetail — Finestra top-layer con trama della missione
+══════════════════════════════════════════════════════════ */
+export function showAreaQuestDetail(areaId, questId) {
+  const story = AREA_QUEST_STORIES[questId];
+  if (!story) return;
+  const wp = ensureAreaQuestsSynced();
+  const areaCfg = WORLD_AREAS.find(a => a.id === areaId) || WORLD_AREAS[0];
+  const q = (AREA_QUESTS[areaId] || []).find(x => x.id === questId);
+  if (!q) return;
+
+  const dialog = document.getElementById("quest-story-dialog");
+  if (!dialog) return;
+
+  const t = wp.missioniPerArea?.[areaId]?.[questId] || { progress: 0, completed: false };
+  const done = !!t.completed;
+  const pct = q.target > 0 ? Math.min(100, Math.round(t.progress / q.target * 100)) : 0;
+  const acc = q.final ? "var(--gold-light)" : (done ? "#4ecca3" : (areaCfg.color || "#df784b"));
+
+  const epilogoHTML = (done && story.outro)
+    ? `<div class="mk-quest-story-section mk-quest-story-section--outro">
+         <div class="mk-quest-story-lbl">${q.final ? "⚜ Epilogo · KAIZEN Completato" : "✦ Epilogo"}</div>
+         <div class="mk-quest-story-text">${formatQuestStoryParagraphs(story.outro)}</div>
+       </div>`
+    : "";
+
+  dialog.innerHTML = `<div class="mk-dialog-box mk-quest-story-box${q.final ? " is-final" : ""}" tabindex="-1" autofocus>
+    <div class="mk-quest-story-head">
+      <div class="mk-quest-story-cap">Incarico ${roman(q.n) || q.n} · ${escapeQuestHtml(areaCfg.name)} · ${done ? "Compiuto" : "In corso"}</div>
+      <h2 id="quest-story-title" class="mk-quest-story-title">${escapeQuestHtml(q.title)}</h2>
+      <div class="mk-quest-story-obj">${formatCoinHTML(q.desc)}</div>
+      <div class="mk-quest-story-prog">
+        <div class="mk-vital-bar mk-dur"><i style="width:${pct}%;background:${acc}"></i></div>
+        <span class="mk-quest-story-cnt">${done ? "✦" : `${t.progress}/${q.target}`}</span>
+      </div>
+    </div>
+    <div class="mk-dialog-list mk-quest-story-scroll">
+      <div class="mk-quest-story-section">
+        <div class="mk-quest-story-lbl">${q.final ? "⚜ Prologo dell'Ascesa" : "Cronaca dell'Incarico"}</div>
+        <div class="mk-quest-story-text">${formatQuestStoryParagraphs(story.intro)}</div>
+      </div>
+      ${epilogoHTML}
+    </div>
+    <button type="button" class="mk-loot-close-btn mk-quest-story-close">CHIUDI</button>
+  </div>`;
+
+  if (!dialog.dataset.questStoryDismissBound) {
+    dialog.dataset.questStoryDismissBound = "1";
+    let downOutside = false;
+    const isOutside = (e) => {
+      const box = dialog.querySelector(".mk-quest-story-box");
+      if (!box) return e.target === dialog;
+      const r = box.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    dialog.addEventListener("pointerdown", (e) => {
+      downOutside = e.target === dialog && isOutside(e);
+    });
+    dialog.addEventListener("pointerup", (e) => {
+      if (downOutside && e.target === dialog && isOutside(e) && !("closedBy" in dialog)) {
+        dialog.close();
+      }
+      downOutside = false;
+    });
+  }
+
+  dialog.querySelector(".mk-quest-story-close")?.addEventListener("click", () => {
+    if (typeof dialog.close === "function") dialog.close();
+    else dialog.removeAttribute("open");
+  });
+
+  if (typeof dialog.showModal === "function") {
+    if (!dialog.open) dialog.showModal();
+  } else {
+    dialog.setAttribute("open", "");
+  }
 }
 
 
