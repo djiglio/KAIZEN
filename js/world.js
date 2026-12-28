@@ -641,6 +641,38 @@ function steelArrowImg(direction) {
   return `<img src="${src}" alt="" width="52" height="30" aria-hidden="true" draggable="false">`;
 }
 
+function getEquipmentSellValue(piece) {
+  return Math.floor((piece?.prezzo || 0) * 0.30);
+}
+
+function sellLootEquipEntry(entry) {
+  if (!entry || entry.kind !== "equip" || entry.sold || !entry.item) return null;
+  const zaino = store.state.equipment?.zaino;
+  if (!Array.isArray(zaino)) return null;
+
+  let idx = entry.zainoRef ? zaino.indexOf(entry.zainoRef) : -1;
+  if (idx < 0) {
+    idx = zaino.findLastIndex(z => z && z.type === "equip" && z.id === entry.item.id && !z.rivestimento);
+    if (idx < 0) idx = zaino.findLastIndex(z => z && z.type === "equip" && z.id === entry.item.id);
+  }
+  if (idx < 0) return null;
+
+  const piece = EQUIPMENT_POOL.find(e => e.id === entry.item.id) || entry.item;
+  const refund = getEquipmentSellValue(piece);
+  zaino.splice(idx, 1);
+  if (refund > 0) store.state.world.denari += refund;
+  entry.sold = true;
+  save();
+
+  const refundStr = Number(refund).toLocaleString("it-IT");
+  const toastMsg = piece.icon
+    ? `${piece.icon} ${piece.name} venduto${refund > 0 ? ` +${refundStr} ${COIN}` : ""}`
+    : `${piece.name} venduto (+${refundStr} ${COIN})`;
+  showToast(toastMsg);
+  if (typeof window.__kaizen?.onAfterUpdate === "function") window.__kaizen.onAfterUpdate();
+  return refund;
+}
+
 export function openLootPreviewModal(items) {
   if (!Array.isArray(items) || items.length === 0) return;
   const dialog = document.getElementById("loot-preview-dialog");
@@ -648,17 +680,25 @@ export function openLootPreviewModal(items) {
 
   const isMulti = items.length > 1;
   const slidesHTML = items.map((entry, idx) => {
-    const valStr = Number(entry.value || 0).toLocaleString("it-IT");
+    const isEquip = entry.kind === "equip";
+    const displayValue = isEquip && entry.item ? getEquipmentSellValue(entry.item) : (entry.value || 0);
+    const valStr = Number(displayValue).toLocaleString("it-IT");
     const milestoneHTML = entry.milestone
       ? `<span class="mk-loot-milestone mk-loot-milestone--${escapeLootHtml(entry.milestone.tierName.toLowerCase())}">· ${escapeLootHtml(entry.milestone.tierName)} +${entry.milestone.xp} XP</span>`
       : "";
     const detailHTML = entry.kind === "relic"
       ? `${escapeLootHtml(entry.desc || "Reliquia")}${milestoneHTML}`
-      : `${valStr} ${COIN}${milestoneHTML}`;
-    return `<div class="mk-loot-slide" role="group" aria-roledescription="slide" aria-label="${idx + 1} di ${items.length}">
+      : isEquip
+        ? `<span class="mk-loot-sell-cap">Valore vendita:</span> <span>${valStr} ${COIN}</span>`
+        : `${valStr} ${COIN}${milestoneHTML}`;
+    const sellBtnHTML = isEquip
+      ? `<button type="button" class="mk-loot-sell-btn${entry.sold ? " is-sold" : ""}" data-loot-sell-idx="${idx}"${entry.sold ? " disabled" : ""}>${entry.sold ? "Venduto" : "Vendi"}</button>`
+      : "";
+    return `<div class="mk-loot-slide${entry.sold ? " is-sold" : ""}" role="group" aria-roledescription="slide" aria-label="${idx + 1} di ${items.length}">
       <h2 class="mk-loot-name">${escapeLootHtml(entry.name)}</h2>
       <div class="mk-loot-img">${renderLootImgHTML(entry)}</div>
       <div class="mk-loot-val">${detailHTML}</div>
+      ${sellBtnHTML}
     </div>`;
   }).join("");
 
@@ -710,6 +750,25 @@ export function openLootPreviewModal(items) {
       else dialog.removeAttribute("open");
     });
   }
+
+  dialog.querySelectorAll(".mk-loot-sell-btn[data-loot-sell-idx]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.lootSellIdx);
+      const entry = items[idx];
+      const refund = sellLootEquipEntry(entry);
+      if (refund === null) return;
+      btn.disabled = true;
+      btn.classList.add("is-sold");
+      btn.textContent = "Venduto";
+      const slide = btn.closest(".mk-loot-slide");
+      if (slide) slide.classList.add("is-sold");
+      const statusEl = dialog.querySelector('[role="status"]');
+      if (statusEl) {
+        statusEl.textContent = `${entry.name} venduto per ${Number(refund).toLocaleString("it-IT")} denari`;
+      }
+      if (!isMulti && closeBtn) closeBtn.focus();
+    });
+  });
 
   if (isMulti) {
     const track = dialog.querySelector(".mk-loot-track");
@@ -1205,9 +1264,10 @@ function executeCombat(enemy, enemyEquip) {
     const enemyEquipPieces = enemyEquip ? Object.values(enemyEquip) : [];
     if (enemyEquipPieces.length > 0 && result.victory) {
       for (const piece of enemyEquipPieces) {
-        state.equipment.zaino.push({ id: piece.id, type: "equip", dur: 100 });
+        const zObj = { id: piece.id, type: "equip", dur: 100 };
+        state.equipment.zaino.push(zObj);
         unlockDiscoveredEquipment(piece.id, state);
-        combatLootItems.push({ kind: "equip", name: piece.name, item: piece, value: piece.prezzo || 0 });
+        combatLootItems.push({ kind: "equip", name: piece.name, item: piece, value: getEquipmentSellValue(piece), zainoRef: zObj });
         _areaLootItemsCount++;
         if (piece.prezzo) updateWorldQuests("loot", { value: piece.prezzo });
         if ((piece.tier || 0) >= 4 || piece.rarita !== "comune") updateWorldQuests("rare_find", {});
