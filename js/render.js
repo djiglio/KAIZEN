@@ -54,11 +54,14 @@ function renderAreaQuestCardHTML(q, areaId, tracker) {
     ? ` <span class="mk-quest-story-hint">· Cronaca ▸</span>`
     : "";
   const outroBlock = (done && story?.outro)
-    ? `<div class="mk-quest-card-outro${q.final ? " is-final" : ""}">
-         <div class="mk-quest-card-outro-lbl">${q.final ? "⚜ Epilogo Finale" : "Epilogo"}</div>
+    ? `<div class="mk-quest-metal-sep" aria-hidden="true"></div>
+       <div class="mk-quest-card-outro${q.final ? " is-final" : ""}">
          ${formatQuestStoryParagraphs(story.outro)}
        </div>`
     : "";
+  const barHTML = done
+    ? ""
+    : `<div class="mk-vital-bar mk-dur"><i style="width:${pct}%;background:${acc}"></i></div>`;
   return `
   <div class="mk-tile ${done ? "is-active is-marked" : ""}${hasStory ? " mk-quest-clickable" : ""}" style="--acc:${acc};"${clickAttrs}>
     <div class="mk-tile-cap">Incarico ${roman(q.n) || q.n}${done ? " · Compiuto" : ""}${storyHint}</div>
@@ -66,7 +69,7 @@ function renderAreaQuestCardHTML(q, areaId, tracker) {
       <span class="mk-tile-name">${q.title}</span>
       <span class="mk-tile-big">${done ? "✦" : `${t.progress}<small>/ ${q.target}</small>`}</span>
     </div>
-    <div class="mk-vital-bar mk-dur"><i style="width:${pct}%;background:${acc}"></i></div>
+    ${barHTML}
     <div class="mk-tile-desc">${formatCoinHTML(q.desc)}</div>
     ${done ? `<div class="mk-chip mk-chip--ok" style="margin:2px 0 0;">✦ Incarico Compiuto</div>` : ""}
     ${outroBlock}
@@ -1379,9 +1382,16 @@ export function showAreaQuestDetail(areaId, questId) {
   const pct = q.target > 0 ? Math.min(100, Math.round(t.progress / q.target * 100)) : 0;
   const acc = q.final ? "var(--gold-light)" : (done ? "#4ecca3" : (areaCfg.color || "#df784b"));
 
+  const progHTML = done
+    ? ""
+    : `<div class="mk-quest-story-prog">
+        <div class="mk-vital-bar mk-dur"><i style="width:${pct}%;background:${acc}"></i></div>
+        <span class="mk-quest-story-cnt">${t.progress}/${q.target}</span>
+      </div>`;
+
   const epilogoHTML = (done && story.outro)
-    ? `<div class="mk-quest-story-section mk-quest-story-section--outro">
-         <div class="mk-quest-story-lbl">${q.final ? "⚜ Epilogo · KAIZEN Completato" : "✦ Epilogo"}</div>
+    ? `<div class="mk-quest-metal-sep" aria-hidden="true"></div>
+       <div class="mk-quest-story-section mk-quest-story-section--outro">
          <div class="mk-quest-story-text">${formatQuestStoryParagraphs(story.outro)}</div>
        </div>`
     : "";
@@ -1391,14 +1401,11 @@ export function showAreaQuestDetail(areaId, questId) {
       <div class="mk-quest-story-cap">Incarico ${roman(q.n) || q.n} · ${escapeQuestHtml(areaCfg.name)} · ${done ? "Compiuto" : "In corso"}</div>
       <h2 id="quest-story-title" class="mk-quest-story-title">${escapeQuestHtml(q.title)}</h2>
       <div class="mk-quest-story-obj">${formatCoinHTML(q.desc)}</div>
-      <div class="mk-quest-story-prog">
-        <div class="mk-vital-bar mk-dur"><i style="width:${pct}%;background:${acc}"></i></div>
-        <span class="mk-quest-story-cnt">${done ? "✦" : `${t.progress}/${q.target}`}</span>
-      </div>
+      ${progHTML}
     </div>
+    <div class="mk-quest-metal-sep" aria-hidden="true"></div>
     <div class="mk-dialog-list mk-quest-story-scroll">
       <div class="mk-quest-story-section">
-        <div class="mk-quest-story-lbl">${q.final ? "⚜ Prologo dell'Ascesa" : "Cronaca dell'Incarico"}</div>
         <div class="mk-quest-story-text">${formatQuestStoryParagraphs(story.intro)}</div>
       </div>
       ${epilogoHTML}

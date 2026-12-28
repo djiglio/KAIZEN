@@ -702,6 +702,7 @@ export function openLootPreviewModal(items) {
       return `<div class="mk-loot-slide mk-loot-slide--story${entry.isFinal ? " is-final" : ""}" role="group" aria-roledescription="slide" aria-label="${idx + 1} di ${items.length}">
         <div class="mk-loot-story-cap">${escapeLootHtml(badge)}</div>
         <h2 class="mk-loot-name mk-loot-name--story">${escapeLootHtml(entry.name)}</h2>
+        <div class="mk-quest-metal-sep" aria-hidden="true"></div>
         <div class="mk-loot-story-body">${formatStoryParagraphsHTML(entry.outro)}</div>
         ${rewardHTML}
       </div>`;
