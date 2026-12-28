@@ -4353,25 +4353,6 @@ dialog.mk-dialog:focus,
       </div>
     </details>
 
-    <!-- Configurazione Avanzata Firebase (opzionale, chiusa di default) -->
-    <details class="mk-shop" style="margin-top:8px">
-      <summary>
-        <span class="mk-shop-num">Parametri Firebase</span>
-        <span class="mk-shop-name">Progetto Collegato</span>
-        <span id="sync-firebase-project-id" class="mk-shop-tag">kaizen-rpg-68262</span>
-        <span class="mk-shop-toggle" aria-hidden="true"></span>
-      </summary>
-      <div class="mk-shop-body" style="padding:10px 12px">
-        <div class="mk-note" style="margin-bottom:6px">Configurazione predefinita attiva su <b>kaizen-rpg-68262</b>. Puoi incollare un oggetto JSON personalizzato solo se desideri cambiare progetto Firebase.</div>
-        <label for="sync-custom-cfg-input" style="font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:1.5px;text-transform:uppercase;color:#c4b59d;display:block">JSON Configurazione Personalizzata</label>
-        <textarea id="sync-custom-cfg-input" class="sync-cfg-textarea" spellcheck="false" placeholder='{"apiKey":"...","projectId":"..."}'></textarea>
-        <div class="mk-tabs mk-tabs--2" style="margin-top:8px">
-          <button type="button" class="mk-tab is-on" onclick="window.__kaizen.saveCustomFirebaseConfig()">Salva Config</button>
-          <button type="button" class="mk-tab" onclick="window.__kaizen.restoreDefaultFirebaseConfig()">Ripristina Default</button>
-        </div>
-      </div>
-    </details>
-
     <!-- 4. INFO -->
     <div class="mk-group"><span>Info</span></div>
     <div class="mk-vitals" style="margin-top:8px">
@@ -4426,6 +4407,6 @@ dialog.mk-dialog:focus,
 <!-- ══ HERO NAME DIALOG ══ -->
 <dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
 
-<script type="module" src="js/main.js?v=7.47"></script>
+<script type="module" src="js/main.js?v=7.48"></script>
 </body>
 </html>
