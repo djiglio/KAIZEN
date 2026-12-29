@@ -100,6 +100,72 @@ export function render() {
   try { renderSettings(state); } catch (e) { console.error("renderSettings error:", e); }
 }
 
+/* ── Cornice esterna sottile metallo scuro 3D con 4 punte angolari (100% iOS-safe) ── */
+const HABIT_CARD_FRAME_HTML = `<div class="mk-hframe" aria-hidden="true">
+  <span class="mk-hframe-rail mk-hframe-rail--t"></span>
+  <span class="mk-hframe-rail mk-hframe-rail--b"></span>
+  <span class="mk-hframe-rail mk-hframe-rail--l"></span>
+  <span class="mk-hframe-rail mk-hframe-rail--r"></span>
+  <svg class="mk-hframe-sp mk-hframe-sp--tl" viewBox="0 0 24 24" width="18" height="18">
+    <polygon points="1,1 18.5,9.5 11.5,11.5" fill="#938c81"/>
+    <polygon points="1,1 11.5,11.5 9.5,18.5" fill="#5c564e"/>
+    <polygon points="18.5,9.5 23.5,23.5 11.5,11.5" fill="#332f2a"/>
+    <polygon points="9.5,18.5 11.5,11.5 23.5,23.5" fill="#161412"/>
+    <polygon points="1,1 18.5,9.5 23.5,23.5 9.5,18.5" fill="none" stroke="#080706" stroke-width="1"/>
+    <line x1="1.5" y1="1.5" x2="11.5" y2="11.5" stroke="#bfb7a9" stroke-opacity="0.62" stroke-width="0.8"/>
+  </svg>
+  <svg class="mk-hframe-sp mk-hframe-sp--tr" viewBox="0 0 24 24" width="18" height="18">
+    <polygon points="23,1 5.5,9.5 12.5,11.5" fill="#8c857b"/>
+    <polygon points="23,1 12.5,11.5 14.5,18.5" fill="#46423c"/>
+    <polygon points="5.5,9.5 0.5,23.5 12.5,11.5" fill="#2e2a26"/>
+    <polygon points="14.5,18.5 12.5,11.5 0.5,23.5" fill="#141210"/>
+    <polygon points="23,1 5.5,9.5 0.5,23.5 14.5,18.5" fill="none" stroke="#080706" stroke-width="1"/>
+    <line x1="22.5" y1="1.5" x2="12.5" y2="11.5" stroke="#b5ada0" stroke-opacity="0.54" stroke-width="0.8"/>
+  </svg>
+  <svg class="mk-hframe-sp mk-hframe-sp--bl" viewBox="0 0 24 24" width="18" height="18">
+    <polygon points="1,23 9.5,5.5 11.5,12.5" fill="#787268"/>
+    <polygon points="1,23 11.5,12.5 18.5,14.5" fill="#3d3934"/>
+    <polygon points="9.5,5.5 23.5,0.5 11.5,12.5" fill="#4c4741"/>
+    <polygon points="18.5,14.5 11.5,12.5 23.5,0.5" fill="#151311"/>
+    <polygon points="1,23 9.5,5.5 23.5,0.5 18.5,14.5" fill="none" stroke="#080706" stroke-width="1"/>
+    <line x1="1.5" y1="22.5" x2="11.5" y2="12.5" stroke="#a69e90" stroke-opacity="0.46" stroke-width="0.8"/>
+  </svg>
+  <svg class="mk-hframe-sp mk-hframe-sp--br" viewBox="0 0 24 24" width="18" height="18">
+    <polygon points="23,23 14.5,5.5 12.5,12.5" fill="#5d574f"/>
+    <polygon points="23,23 12.5,12.5 5.5,14.5" fill="#2c2925"/>
+    <polygon points="14.5,5.5 0.5,0.5 12.5,12.5" fill="#3d3933"/>
+    <polygon points="5.5,14.5 12.5,12.5 0.5,0.5" fill="#12100e"/>
+    <polygon points="23,23 14.5,5.5 0.5,0.5 5.5,14.5" fill="none" stroke="#080706" stroke-width="1"/>
+    <line x1="22.5" y1="22.5" x2="12.5" y2="12.5" stroke="#999184" stroke-opacity="0.42" stroke-width="0.8"/>
+  </svg>
+</div>`;
+
+/* ── Cornice esagonale in metallo scuro 3D (SVG inline, 100% compatibile iOS Safari) ── */
+function renderHexFrameSVG(uid) {
+  return `<svg class="mk-hex-frame" viewBox="0 0 180 42" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="ho-${uid}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#968f84"/>
+        <stop offset="28%" stop-color="#5a554e"/>
+        <stop offset="56%" stop-color="#2c2925"/>
+        <stop offset="84%" stop-color="#151311"/>
+        <stop offset="100%" stop-color="#4e4942"/>
+      </linearGradient>
+      <linearGradient id="hi-${uid}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#171512"/>
+        <stop offset="50%" stop-color="#4d4841"/>
+        <stop offset="100%" stop-color="#878075"/>
+      </linearGradient>
+    </defs>
+    <path fill="url(#ho-${uid})" fill-rule="evenodd" d="M1.5 21 L16 1.5 H164 L178.5 21 L164 40.5 H16 Z M8.5 21 L20 7.5 H160 L171.5 21 L160 34.5 H20 Z"/>
+    <path fill="url(#hi-${uid})" fill-rule="evenodd" d="M5 21 L18 4.5 H162 L175 21 L162 37.5 H18 Z M8.5 21 L20 7.5 H160 L171.5 21 L160 34.5 H20 Z"/>
+    <path fill="none" stroke="#070605" stroke-width="1.3" d="M1.5 21 L16 1.5 H164 L178.5 21 L164 40.5 H16 Z"/>
+    <path fill="none" stroke="#c2bab0" stroke-opacity="0.56" stroke-width="0.85" d="M4.2 21 L17.6 3.5 H162.4 L175.8 21"/>
+    <path fill="none" stroke="#090807" stroke-width="1.2" d="M8.5 21 L20 7.5 H160 L171.5 21 L160 34.5 H20 Z"/>
+    <path fill="none" stroke="#8c857a" stroke-opacity="0.34" stroke-width="0.7" d="M13.5 21 L22.5 11 H157.5 L166.5 21 L157.5 31 H22.5 Z"/>
+  </svg>`;
+}
+
 /* ── Rombo metallico 3D (smeraldo / rubino) per abitudini già segnate ── */
 function renderHabitGemHTML(isOk, uid) {
   const cls = isOk ? "mk-gem-badge--ok" : "mk-gem-badge--no";
@@ -173,15 +239,16 @@ function renderHabits(state, rank = getHeroRank(), title = getRankTitle(rank)) {
       ? renderHabitGemHTML(false, hd.id)
       : `<div class="mk-split-actions">
            <button type="button" class="mk-hex-btn mk-hex-btn--ok" onclick="window.__kaizen.updateXP('${hd.id}',true)">
-             <span class="mk-hex-bg"></span><span class="mk-hex-frame"></span><span class="mk-hex-lbl">Compiuta</span>
+             <span class="mk-hex-bg"></span>${renderHexFrameSVG(hd.id + "-ok")}<span class="mk-hex-lbl">Compiuta</span>
            </button>
            <button type="button" class="mk-hex-btn mk-hex-btn--no" onclick="window.__kaizen.updateXP('${hd.id}',false)">
-             <span class="mk-hex-bg"></span><span class="mk-hex-frame"></span><span class="mk-hex-lbl">Mancata</span>
+             <span class="mk-hex-bg"></span>${renderHexFrameSVG(hd.id + "-no")}<span class="mk-hex-lbl">Mancata</span>
            </button>
          </div>`;
 
     return `
     <div class="mk-tile ${done ? "is-active" : failed ? "is-off" : ""} ${marked ? "is-marked" : ""}" style="--acc:${acc}">
+      ${HABIT_CARD_FRAME_HTML}
       <div class="mk-tile-cap">${statLabel} · Grado ${lv} · ${fmtDen(h.xp)} XP tot.</div>
       <div class="mk-tile-row-head">
         <span class="mk-tile-name">${hd.label}</span>
@@ -197,10 +264,11 @@ function renderHabits(state, rank = getHeroRank(), title = getRankTitle(rank)) {
   const discRight = discFailed
     ? renderHabitGemHTML(false, "disciplina")
     : `<button type="button" class="mk-hex-btn mk-hex-btn--no" onclick="window.__kaizen.failDisciplina()">
-         <span class="mk-hex-bg"></span><span class="mk-hex-frame"></span><span class="mk-hex-lbl">Mancata</span>
+         <span class="mk-hex-bg"></span>${renderHexFrameSVG("disc-no")}<span class="mk-hex-lbl">Mancata</span>
        </button>`;
   const disciplinaHTML = `
     <div class="mk-tile mk-tile--disciplina ${discFailed ? "is-off is-marked" : ""}" style="--acc:${discAcc}">
+      ${HABIT_CARD_FRAME_HTML}
       <span class="mk-tile-name">DISCIPLINA</span>
       ${discRight}
     </div>`;
