@@ -462,25 +462,177 @@ function renderQuests(state) {
   </div>`;
 }
 
-function getZoneExpeditionStyle(colorHex) {
+const ZONE_EXPEDITION_THEMES = {
+  foresta:    { seed: 101, vein: "#22e580", core: "#dcffe9", clothMid: "#103522", clothBase: "#071b11", glow: "rgba(74,222,128,0.44)" },
+  miniere:    { seed: 217, vein: "#ff6238", core: "#ffe4d4", clothMid: "#3f1b13", clothBase: "#1e0c08", glow: "rgba(224,122,95,0.46)" },
+  isole:      { seed: 331, vein: "#29b6ff", core: "#e0f7ff", clothMid: "#0c2f45", clothBase: "#061724", glow: "rgba(56,189,248,0.48)" },
+  montagne:   { seed: 449, vein: "#7ce8ff", core: "#f0feff", clothMid: "#16303d", clothBase: "#0a1820", glow: "rgba(165,243,252,0.44)" },
+  deserto:    { seed: 563, vein: "#f5b72f", core: "#fff5d6", clothMid: "#3d2c10", clothBase: "#1c1306", glow: "rgba(233,196,106,0.45)" },
+  oltretomba: { seed: 677, vein: "#c46bff", core: "#f5e6ff", clothMid: "#2b1240", clothBase: "#140720", glow: "rgba(192,132,252,0.48)" },
+  empireo:    { seed: 797, vein: "#ffc933", core: "#fff9db", clothMid: "#42300b", clothBase: "#1f1604", glow: "rgba(255,209,102,0.50)" },
+};
+
+const _expeditionFrameCache = new Map();
+
+function mulberry32(a) {
+  return function () {
+    let t = (a += 0x6D2B79F5);
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function generateExpeditionCracks(seed) {
+  const rnd = mulberry32(seed);
+  const rr = (min, max) => min + rnd() * (max - min);
+  const mainPaths = [];
+  const finePaths = [];
+
+  function fracture(x0, y0, angleDeg, steps, stepLen, jitterDeg, branchProb) {
+    let x = x0, y = y0, ang = angleDeg;
+    const pts = [[x, y]];
+    for (let i = 0; i < steps; i++) {
+      ang += rr(-jitterDeg, jitterDeg);
+      const rad = (ang * Math.PI) / 180;
+      const len = stepLen * rr(0.65, 1.35);
+      x += Math.cos(rad) * len;
+      y += Math.sin(rad) * len;
+      pts.push([x, y]);
+      if (branchProb > 0 && i > 0 && i < steps - 1 && rnd() < branchProb) {
+        const sign = rnd() < 0.5 ? -1 : 1;
+        let ba = ang + sign * rr(28, 66);
+        let bx = x, by = y;
+        const bPts = [[bx, by]];
+        const bSteps = Math.floor(rr(2, 4));
+        for (let j = 0; j < bSteps; j++) {
+          ba += rr(-28, 28);
+          const br = (ba * Math.PI) / 180;
+          const bl = stepLen * rr(0.45, 0.9);
+          bx += Math.cos(br) * bl;
+          by += Math.sin(br) * bl;
+          bPts.push([bx, by]);
+        }
+        finePaths.push("M " + bPts.map(p => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" L "));
+      }
+    }
+    mainPaths.push("M " + pts.map(p => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" L "));
+  }
+
+  // Staffa sinistra a mezzaluna
+  fracture(rr(14, 22), rr(17, 23), rr(18, 42), 5, 5.5, 36, 0.65);
+  fracture(rr(32, 38), rr(5, 10), rr(92, 128), 4, 4.8, 32, 0.55);
+  fracture(rr(28, 34), rr(38, 46), rr(15, 55), 4, 4.6, 40, 0.6);
+  fracture(rr(16, 26), rr(64, 70), rr(-48, -18), 5, 5.4, 36, 0.65);
+
+  // Staffa destra a mezzaluna
+  fracture(rr(338, 346), rr(17, 23), rr(138, 162), 5, 5.5, 36, 0.65);
+  fracture(rr(322, 328), rr(5, 10), rr(52, 88), 4, 4.8, 32, 0.55);
+  fracture(rr(326, 332), rr(40, 48), rr(125, 165), 4, 4.6, 40, 0.6);
+  fracture(rr(334, 344), rr(64, 70), rr(198, 228), 5, 5.4, 36, 0.65);
+
+  // Bordo superiore
+  const topXs = [rr(58, 76), rr(108, 120), rr(160, 190), rr(225, 255), rr(282, 305)];
+  for (const tx of topXs) {
+    const fromTop = rnd() < 0.6;
+    fracture(tx, fromTop ? 10.5 : 18.5, fromTop ? rr(50, 130) : rr(-130, -50), 4, 3.8, 42, 0.55);
+    if (rnd() < 0.72) {
+      fracture(tx, rr(12.5, 16.5), rnd() < 0.5 ? rr(-18, 18) : rr(162, 198), 4, 6.2, 26, 0.45);
+    }
+  }
+
+  // Bordo inferiore
+  const botXs = [rr(58, 82), rr(100, 118), rr(152, 185), rr(218, 248), rr(266, 298)];
+  for (const bx of botXs) {
+    const fromBot = rnd() < 0.6;
+    fracture(bx, fromBot ? 75.5 : 67.5, fromBot ? rr(-130, -50) : rr(50, 130), 4, 3.8, 42, 0.55);
+    if (rnd() < 0.72) {
+      fracture(bx, rr(69.5, 73.5), rnd() < 0.5 ? rr(-18, 18) : rr(162, 198), 4, 6.2, 26, 0.45);
+    }
+  }
+
+  return { main: mainPaths.join(" "), fine: finePaths.join(" ") };
+}
+
+function getZoneExpeditionTheme(areaId, colorHex) {
+  if (ZONE_EXPEDITION_THEMES[areaId]) return ZONE_EXPEDITION_THEMES[areaId];
   let c = (colorHex || "#df784b").replace("#", "");
   if (c.length === 3) c = c.split("").map(x => x + x).join("");
   const num = parseInt(c, 16);
-  const r = (num >> 16) & 255;
-  const g = (num >> 8) & 255;
-  const b = num & 255;
-  // Tonalità leggermente più scura (~30% più scura) e trasparenza
-  const dr = Math.round(r * 0.70);
-  const dg = Math.round(g * 0.70);
-  const db = Math.round(b * 0.70);
+  const r = (num >> 16) & 255, g = (num >> 8) & 255, b = num & 255;
   return {
-    bg: `radial-gradient(ellipse 80% 100% at 50% 0%, rgba(${dr},${dg},${db},0.32), rgba(${dr},${dg},${db},0.08)), rgba(15,13,10,0.85)`,
-    border: `rgba(${r},${g},${b},0.55)`,
-    shadow: `inset 0 0 0 3px var(--ink), inset 0 0 0 4px rgba(${dr},${dg},${db},0.24)`,
-    titleGlow: `0 0 12px rgba(${dr},${dg},${db},0.55)`,
-    drgb: `${dr}, ${dg}, ${db}`,
-    rgb: `${r}, ${g}, ${b}`,
+    seed: 907,
+    vein: `#${c}`,
+    core: "#fff4e6",
+    clothMid: `rgb(${Math.round(r * 0.25)},${Math.round(g * 0.25)},${Math.round(b * 0.25)})`,
+    clothBase: `rgb(${Math.round(r * 0.12)},${Math.round(g * 0.12)},${Math.round(b * 0.12)})`,
+    glow: `rgba(${r},${g},${b},0.45)`,
   };
+}
+
+function renderExpeditionFrameSVG(areaId, theme) {
+  const key = `${areaId}:${theme.vein}`;
+  if (_expeditionFrameCache.has(key)) return _expeditionFrameCache.get(key);
+
+  const cracks = generateExpeditionCracks(theme.seed);
+  const outerPath =
+    "M 8 17 Q 25 14 35 3 Q 38 11 46 11 " +
+    "L 108 11 L 112 15 L 116 11 L 314 11 " +
+    "Q 322 11 325 3 Q 335 14 352 17 " +
+    "Q 331 28 331 43 Q 331 58 352 69 " +
+    "Q 335 72 325 83 Q 322 75 314 75 " +
+    "L 272 75 L 269 71.5 L 266 75 L 108 75 L 105 72 L 102 75 L 46 75 " +
+    "Q 38 75 35 83 Q 25 72 8 69 " +
+    "Q 22 62 27 55 L 23 53 L 28 51 Q 29 47 29 43 Q 29 28 8 17 Z";
+  const innerHole = "M 43 18 L 43 68 L 317 68 L 317 18 Z";
+
+  const svg = `<svg class="mk-expedition-frame" viewBox="0 0 360 86" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="expU-${areaId}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#56524c"/>
+        <stop offset="28%" stop-color="#302e2a"/>
+        <stop offset="52%" stop-color="#1c1a18"/>
+        <stop offset="78%" stop-color="#100f0d"/>
+        <stop offset="100%" stop-color="#282522"/>
+      </linearGradient>
+      <linearGradient id="expS-${areaId}" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#48443e"/>
+        <stop offset="14%" stop-color="#211f1c"/>
+        <stop offset="50%" stop-color="#171513"/>
+        <stop offset="86%" stop-color="#23211e"/>
+        <stop offset="100%" stop-color="#4d4842"/>
+      </linearGradient>
+      <clipPath id="expCp-${areaId}">
+        <path fill-rule="evenodd" d="${outerPath} ${innerHole}"/>
+      </clipPath>
+    </defs>
+    <g clip-path="url(#expCp-${areaId})">
+      <rect width="360" height="86" fill="url(#expU-${areaId})"/>
+      <rect width="360" height="86" fill="url(#expS-${areaId})" opacity="0.48"/>
+      <polygon points="8,17 35,3 43,18 29,43" fill="#5e5952" opacity="0.32"/>
+      <polygon points="29,43 43,68 35,83 8,69" fill="#080707" opacity="0.50"/>
+      <polygon points="352,17 325,3 317,18 331,43" fill="#5a554e" opacity="0.28"/>
+      <polygon points="331,43 317,68 325,83 352,69" fill="#080707" opacity="0.52"/>
+      <path d="M40 12.2 H107 M117 12.2 H320" stroke="#7d776e" stroke-opacity="0.40" stroke-width="0.95"/>
+      <path d="M40 73.8 H320" stroke="#070606" stroke-opacity="0.84" stroke-width="1.2"/>
+      <path d="M29 43 L43 43 M317 43 L331 43" stroke="#6f6961" stroke-opacity="0.35" stroke-width="0.85"/>
+      <g class="mk-expedition-cracks" fill="none" stroke-linejoin="miter" stroke-linecap="round">
+        <path d="${cracks.main}" stroke="#040303" stroke-opacity="0.88" stroke-width="2.5"/>
+        <path d="${cracks.main}" stroke="${theme.vein}" stroke-opacity="0.34" stroke-width="3.6"/>
+        <path d="${cracks.fine}" stroke="${theme.vein}" stroke-opacity="0.24" stroke-width="2.0"/>
+        <path d="${cracks.main}" stroke="${theme.vein}" stroke-opacity="0.96" stroke-width="1.25"/>
+        <path d="${cracks.fine}" stroke="${theme.vein}" stroke-opacity="0.82" stroke-width="0.7"/>
+        <path d="${cracks.main}" stroke="${theme.core}" stroke-opacity="0.86" stroke-width="0.45"/>
+        <path d="${cracks.fine}" stroke="${theme.core}" stroke-opacity="0.55" stroke-width="0.25"/>
+      </g>
+    </g>
+    <path fill="none" stroke="#060505" stroke-width="1.45" d="${outerPath}"/>
+    <rect x="42.5" y="17.5" width="275" height="51" fill="none" stroke="#050404" stroke-width="1.8"/>
+    <rect x="41.2" y="16.2" width="277.6" height="53.6" fill="none" stroke="#756f66" stroke-opacity="0.30" stroke-width="0.75"/>
+  </svg>`;
+
+  _expeditionFrameCache.set(key, svg);
+  return svg;
 }
 
 /* ── Pagina MONDO ESTERNO ── */
@@ -562,7 +714,7 @@ export function renderWorld() {
 
   const pvPct = Math.min(100, Math.round(w.pvAttuali / heroS.pvMax * 100));
   const paPct = Math.min(100, Math.round(w.paAttuali / heroS.paMax * 100));
-  const zoneExpStyle = getZoneExpeditionStyle(areaCfg.color);
+  const zoneExpTheme = getZoneExpeditionTheme(areaId, areaCfg.color);
 
   // Reliquia attiva per Mondo Esterno
   const now = Date.now();
@@ -647,10 +799,12 @@ export function renderWorld() {
 
     <div style="margin:14px 0 18px;">
       ${relicBarHTML}
-      <button class="mk-expedition" onclick="window.__kaizen.runMission()"
-        style="background:${zoneExpStyle.bg};border-color:${zoneExpStyle.border};box-shadow:${zoneExpStyle.shadow};--zone-drgb:${zoneExpStyle.drgb};--zone-rgb:${zoneExpStyle.rgb};">
+      <button type="button" class="mk-expedition" onclick="window.__kaizen.runMission()"
+        style="--cloth-mid:${zoneExpTheme.clothMid};--cloth-base:${zoneExpTheme.clothBase};--exp-glow:${zoneExpTheme.glow};">
+        <span class="mk-expedition-cloth" aria-hidden="true"></span>
+        ${renderExpeditionFrameSVG(areaId, zoneExpTheme)}
         <span class="mk-expedition-cap">Esplorazione · <span style="color:${areaCfg.color};font-weight:700;">${areaCfg.name}</span></span>
-        <span class="mk-expedition-title" style="text-shadow:${zoneExpStyle.titleGlow};">Invia Spedizione</span>
+        <span class="mk-expedition-title">Invia Spedizione</span>
         <span class="mk-expedition-sub">Costo: ${COIN} <b>${areaCfg.costoOro}</b> · <b>${areaCfg.costoPA} PA</b></span>
       </button>
     </div>

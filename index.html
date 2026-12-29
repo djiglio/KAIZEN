@@ -4119,16 +4119,134 @@ dialog.mk-dialog:focus,
   color: #ede0cf;
 }
 
-/* Pulsante Spedizione / Largo */
-.mk-expedition { width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 3px;
-  padding: 15px 14px; background: radial-gradient(ellipse 80% 100% at 50% 0%, rgba(var(--zone-drgb, 140, 55, 25), .32), rgba(var(--zone-drgb, 140, 55, 25), .08)), rgba(15, 13, 10, .85);
-  border: 1px solid rgba(var(--zone-rgb, 195, 80, 35), .55); border-radius: 3px; color: #fde2d4; cursor: pointer; transition: all .2s;
-  box-shadow: inset 0 0 0 3px var(--ink), inset 0 0 0 4px rgba(var(--zone-drgb, 140, 55, 25), .24); }
-.mk-expedition:active:not(.is-disabled) { transform: translateY(1px); background: rgba(var(--zone-drgb, 140, 55, 25), .42) !important; }
-.mk-expedition.is-disabled { background: var(--ink); border-color: rgba(85, 74, 62, .35); color: #6f6656; cursor: default; box-shadow: none; }
-.mk-expedition-cap { font-family: "JetBrains Mono", monospace; font-size: 7.5px; letter-spacing: 3px; text-transform: uppercase; color: var(--cap); }
-.mk-expedition-title { font-family: "Cinzel", serif; font-size: 14px; font-weight: 900; letter-spacing: 3px; text-transform: uppercase; }
-.mk-expedition-sub { font-family: var(--serif-it); font-style: italic; font-size: 13.5px; color: #9a8a68; display: inline-flex; align-items: center; gap: 5px; }
+/* Pulsante Spedizione — Cornice acciaio scuro 3D con spaccature incandescenti + drappo tessuto */
+.mk-expedition {
+  position: relative;
+  width: 100%;
+  min-height: 84px;
+  padding: 15px 46px;
+  border: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 2px;
+  color: #f3eadb;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  isolation: isolate;
+  filter: drop-shadow(0 4px 7px rgba(0, 0, 0, 0.92));
+  transition: transform 0.12s ease, filter 0.16s ease;
+}
+.mk-expedition:focus,
+.mk-expedition:focus-visible { outline: none; }
+.mk-expedition:active:not(.is-disabled) { transform: scale(0.985); }
+.mk-expedition:active:not(.is-disabled) .mk-expedition-cloth { filter: brightness(1.18); }
+.mk-expedition.is-disabled { opacity: 0.45; cursor: default; filter: grayscale(0.7); }
+
+.mk-expedition-cloth {
+  position: absolute;
+  top: 13px;
+  bottom: 13px;
+  left: 41px;
+  right: 41px;
+  z-index: 0;
+  border-radius: 1px;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: var(--cloth-base, #120e0a);
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.44) 0%,
+      rgba(255, 255, 255, 0.06) 11%,
+      rgba(0, 0, 0, 0.24) 22%,
+      rgba(255, 255, 255, 0.08) 36%,
+      rgba(0, 0, 0, 0.16) 50%,
+      rgba(255, 255, 255, 0.09) 64%,
+      rgba(0, 0, 0, 0.26) 78%,
+      rgba(255, 255, 255, 0.05) 89%,
+      rgba(0, 0, 0, 0.46) 100%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.045) 0px,
+      rgba(255, 255, 255, 0.045) 1px,
+      rgba(0, 0, 0, 0.14) 1px,
+      rgba(0, 0, 0, 0.14) 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.035) 0px,
+      rgba(255, 255, 255, 0.035) 1px,
+      rgba(0, 0, 0, 0.12) 1px,
+      rgba(0, 0, 0, 0.12) 3px
+    ),
+    radial-gradient(ellipse 85% 110% at 50% 44%, var(--cloth-mid, #261a12) 0%, var(--cloth-base, #120c08) 68%, #070606 100%);
+  box-shadow:
+    inset 0 4px 10px rgba(0, 0, 0, 0.88),
+    inset 0 -4px 10px rgba(0, 0, 0, 0.88),
+    inset 8px 0 12px rgba(0, 0, 0, 0.65),
+    inset -8px 0 12px rgba(0, 0, 0, 0.65);
+}
+.mk-expedition-cloth::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.mk-expedition-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  display: block;
+}
+@keyframes mkCrackGlow {
+  0%, 100% { opacity: 0.84; }
+  45%      { opacity: 1.00; }
+  72%      { opacity: 0.90; }
+}
+.mk-expedition-cracks {
+  animation: mkCrackGlow 4.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mk-expedition-cracks { animation: none; }
+}
+
+.mk-expedition-cap,
+.mk-expedition-title,
+.mk-expedition-sub {
+  position: relative;
+  z-index: 3;
+  pointer-events: none;
+}
+.mk-expedition-cap { font-family: "JetBrains Mono", monospace; font-size: 7.5px; letter-spacing: 2.4px; text-transform: uppercase; color: #9e917a; }
+.mk-expedition-title {
+  font-family: "Cinzel", serif;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #f3eadb;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95), 0 0 12px var(--exp-glow, rgba(224, 122, 95, 0.45));
+}
+.mk-expedition-sub { font-family: var(--serif-it); font-style: italic; font-size: 13px; color: #b7a78a; display: inline-flex; align-items: center; gap: 5px; }
+.mk-expedition-sub b { font-style: normal; color: #e6d7bd; }
 
 .mk-wide-btn { width: 100%; margin-top: 8px; padding: 9px 12px; background: rgba(42, 34, 28, .6); border: 1px solid rgba(145, 72, 40, .38);
   border-radius: 3px; color: #dfb395; font-family: "Cinzel", serif; font-size: 9.5px; font-weight: 700; letter-spacing: 2px;
@@ -4776,6 +4894,6 @@ dialog.mk-dialog:focus,
 <!-- ══ HERO NAME DIALOG ══ -->
 <dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
 
-<script type="module" src="js/main.js?v=7.62"></script>
+<script type="module" src="js/main.js?v=7.63"></script>
 </body>
 </html>
