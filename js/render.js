@@ -107,36 +107,36 @@ const HABIT_CARD_FRAME_HTML = `<div class="mk-hframe" aria-hidden="true">
   <span class="mk-hframe-rail mk-hframe-rail--l"></span>
   <span class="mk-hframe-rail mk-hframe-rail--r"></span>
   <svg class="mk-hframe-sp mk-hframe-sp--tl" viewBox="0 0 24 24" width="18" height="18">
-    <polygon points="1,1 18.5,9.5 11.5,11.5" fill="#938c81"/>
-    <polygon points="1,1 11.5,11.5 9.5,18.5" fill="#5c564e"/>
-    <polygon points="18.5,9.5 23.5,23.5 11.5,11.5" fill="#332f2a"/>
-    <polygon points="9.5,18.5 11.5,11.5 23.5,23.5" fill="#161412"/>
-    <polygon points="1,1 18.5,9.5 23.5,23.5 9.5,18.5" fill="none" stroke="#080706" stroke-width="1"/>
-    <line x1="1.5" y1="1.5" x2="11.5" y2="11.5" stroke="#bfb7a9" stroke-opacity="0.62" stroke-width="0.8"/>
+    <polygon points="1,1 18.5,9.5 11.5,11.5" fill="#68625a"/>
+    <polygon points="1,1 11.5,11.5 9.5,18.5" fill="#3e3a34"/>
+    <polygon points="18.5,9.5 23.5,23.5 11.5,11.5" fill="#221f1c"/>
+    <polygon points="9.5,18.5 11.5,11.5 23.5,23.5" fill="#0e0d0b"/>
+    <polygon points="1,1 18.5,9.5 23.5,23.5 9.5,18.5" fill="none" stroke="#050404" stroke-width="1"/>
+    <line x1="1.5" y1="1.5" x2="11.5" y2="11.5" stroke="#8d867a" stroke-opacity="0.50" stroke-width="0.8"/>
   </svg>
   <svg class="mk-hframe-sp mk-hframe-sp--tr" viewBox="0 0 24 24" width="18" height="18">
-    <polygon points="23,1 5.5,9.5 12.5,11.5" fill="#8c857b"/>
-    <polygon points="23,1 12.5,11.5 14.5,18.5" fill="#46423c"/>
-    <polygon points="5.5,9.5 0.5,23.5 12.5,11.5" fill="#2e2a26"/>
-    <polygon points="14.5,18.5 12.5,11.5 0.5,23.5" fill="#141210"/>
-    <polygon points="23,1 5.5,9.5 0.5,23.5 14.5,18.5" fill="none" stroke="#080706" stroke-width="1"/>
-    <line x1="22.5" y1="1.5" x2="12.5" y2="11.5" stroke="#b5ada0" stroke-opacity="0.54" stroke-width="0.8"/>
+    <polygon points="23,1 5.5,9.5 12.5,11.5" fill="#605a52"/>
+    <polygon points="23,1 12.5,11.5 14.5,18.5" fill="#33302b"/>
+    <polygon points="5.5,9.5 0.5,23.5 12.5,11.5" fill="#1e1c19"/>
+    <polygon points="14.5,18.5 12.5,11.5 0.5,23.5" fill="#0d0c0a"/>
+    <polygon points="23,1 5.5,9.5 0.5,23.5 14.5,18.5" fill="none" stroke="#050404" stroke-width="1"/>
+    <line x1="22.5" y1="1.5" x2="12.5" y2="11.5" stroke="#847d72" stroke-opacity="0.44" stroke-width="0.8"/>
   </svg>
   <svg class="mk-hframe-sp mk-hframe-sp--bl" viewBox="0 0 24 24" width="18" height="18">
-    <polygon points="1,23 9.5,5.5 11.5,12.5" fill="#787268"/>
-    <polygon points="1,23 11.5,12.5 18.5,14.5" fill="#3d3934"/>
-    <polygon points="9.5,5.5 23.5,0.5 11.5,12.5" fill="#4c4741"/>
-    <polygon points="18.5,14.5 11.5,12.5 23.5,0.5" fill="#151311"/>
-    <polygon points="1,23 9.5,5.5 23.5,0.5 18.5,14.5" fill="none" stroke="#080706" stroke-width="1"/>
-    <line x1="1.5" y1="22.5" x2="11.5" y2="12.5" stroke="#a69e90" stroke-opacity="0.46" stroke-width="0.8"/>
+    <polygon points="1,23 9.5,5.5 11.5,12.5" fill="#544f48"/>
+    <polygon points="1,23 11.5,12.5 18.5,14.5" fill="#2c2925"/>
+    <polygon points="9.5,5.5 23.5,0.5 11.5,12.5" fill="#34302b"/>
+    <polygon points="18.5,14.5 11.5,12.5 23.5,0.5" fill="#0d0c0a"/>
+    <polygon points="1,23 9.5,5.5 23.5,0.5 18.5,14.5" fill="none" stroke="#050404" stroke-width="1"/>
+    <line x1="1.5" y1="22.5" x2="11.5" y2="12.5" stroke="#787267" stroke-opacity="0.40" stroke-width="0.8"/>
   </svg>
   <svg class="mk-hframe-sp mk-hframe-sp--br" viewBox="0 0 24 24" width="18" height="18">
-    <polygon points="23,23 14.5,5.5 12.5,12.5" fill="#5d574f"/>
-    <polygon points="23,23 12.5,12.5 5.5,14.5" fill="#2c2925"/>
-    <polygon points="14.5,5.5 0.5,0.5 12.5,12.5" fill="#3d3933"/>
-    <polygon points="5.5,14.5 12.5,12.5 0.5,0.5" fill="#12100e"/>
-    <polygon points="23,23 14.5,5.5 0.5,0.5 5.5,14.5" fill="none" stroke="#080706" stroke-width="1"/>
-    <line x1="22.5" y1="22.5" x2="12.5" y2="12.5" stroke="#999184" stroke-opacity="0.42" stroke-width="0.8"/>
+    <polygon points="23,23 14.5,5.5 12.5,12.5" fill="#45413b"/>
+    <polygon points="23,23 12.5,12.5 5.5,14.5" fill="#221f1c"/>
+    <polygon points="14.5,5.5 0.5,0.5 12.5,12.5" fill="#2a2723"/>
+    <polygon points="5.5,14.5 12.5,12.5 0.5,0.5" fill="#0a0908"/>
+    <polygon points="23,23 14.5,5.5 0.5,0.5 5.5,14.5" fill="none" stroke="#050404" stroke-width="1"/>
+    <line x1="22.5" y1="22.5" x2="12.5" y2="12.5" stroke="#6e685e" stroke-opacity="0.36" stroke-width="0.8"/>
   </svg>
 </div>`;
 
