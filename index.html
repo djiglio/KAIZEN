@@ -3372,22 +3372,32 @@ dialog.mk-dialog:focus,
   min-height: auto;
   font-size: 16px;
 }
-.mk-loot-story-body {
+.mk-loot-story-scroll {
   width: 100%;
-  max-height: 44dvh;
+  max-height: 46dvh;
   overflow-y: auto;
   overscroll-behavior: contain;
-  text-align: center;
-  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 4px;
+}
+.mk-loot-story-body {
+  width: 100%;
+  text-align: left;
+  padding: 4px 4px;
   background: transparent;
   border: 0;
   font-family: var(--serif-it);
   font-style: italic;
-  font-size: 15px;
-  line-height: 1.55;
+  font-size: 14.5px;
+  line-height: 1.52;
+  color: #e6dac6;
+}
+.mk-loot-story-body--outro {
   color: #d8ad66;
 }
-.mk-loot-slide--story.is-final .mk-loot-story-body {
+.mk-loot-slide--story.is-final .mk-loot-story-body--outro {
   color: #ecc474;
 }
 .mk-loot-story-body p {
@@ -3396,13 +3406,31 @@ dialog.mk-dialog:focus,
 .mk-loot-story-body p + p {
   margin-top: 10px;
 }
+.mk-loot-story-reward-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+}
+.mk-loot-story-reward-wrap .mk-quest-metal-sep {
+  margin: 2px 0 4px;
+}
+.mk-loot-story-reward-cap {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8.5px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--cap);
+}
 .mk-loot-story-reward {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
   font-family: 'Cinzel', serif;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.8px;
   color: var(--gold-light);
@@ -4460,6 +4488,6 @@ dialog.mk-dialog:focus,
 <!-- ══ HERO NAME DIALOG ══ -->
 <dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
 
-<script type="module" src="js/main.js?v=7.53"></script>
+<script type="module" src="js/main.js?v=7.54"></script>
 </body>
 </html>

@@ -697,15 +697,28 @@ export function openLootPreviewModal(items) {
       if (entry.xpBonus) rewardParts.push(`+${entry.xpBonus} XP`);
       if (entry.goldBonus) rewardParts.push(`+${Number(entry.goldBonus).toLocaleString("it-IT")} ${COIN}`);
       const rewardHTML = rewardParts.length
-        ? `<div class="mk-loot-story-reward">${rewardParts.join(" · ")}</div>`
+        ? `<div class="mk-loot-story-reward-wrap">
+             <div class="mk-quest-metal-sep" aria-hidden="true"></div>
+             <span class="mk-loot-story-reward-cap">Ricompensa</span>
+             <div class="mk-loot-story-reward">${rewardParts.join(" · ")}</div>
+           </div>`
+        : "";
+      const introHTML = entry.intro
+        ? `<div class="mk-quest-metal-sep mk-quest-metal-sep--labeled">
+             <span>Prologo</span>
+           </div>
+           <div class="mk-loot-story-body mk-loot-story-body--intro">${formatStoryParagraphsHTML(entry.intro)}</div>`
         : "";
       return `<div class="mk-loot-slide mk-loot-slide--story${entry.isFinal ? " is-final" : ""}" role="group" aria-roledescription="slide" aria-label="${idx + 1} di ${items.length}">
         <div class="mk-loot-story-cap">${escapeLootHtml(badge)}</div>
         <h2 class="mk-loot-name mk-loot-name--story">${escapeLootHtml(entry.name)}</h2>
-        <div class="mk-quest-metal-sep mk-quest-metal-sep--labeled mk-quest-metal-sep--outro">
-          <span>Epilogo</span>
+        <div class="mk-loot-story-scroll">
+          ${introHTML}
+          <div class="mk-quest-metal-sep mk-quest-metal-sep--labeled mk-quest-metal-sep--outro">
+            <span>Epilogo</span>
+          </div>
+          <div class="mk-loot-story-body mk-loot-story-body--outro">${formatStoryParagraphsHTML(entry.outro)}</div>
         </div>
-        <div class="mk-loot-story-body">${formatStoryParagraphsHTML(entry.outro)}</div>
         ${rewardHTML}
       </div>`;
     }

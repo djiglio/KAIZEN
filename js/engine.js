@@ -787,6 +787,7 @@ function grantAreaQuestReward(q, areaId) {
       areaName: areaCfg?.name || "",
       areaColor: areaCfg?.color || "",
       name: q.title,
+      intro: story.intro || "",
       outro: story.outro,
       xpBonus,
       goldBonus,
