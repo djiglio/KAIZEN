@@ -3618,20 +3618,19 @@ dialog.mk-dialog:focus,
     ),
     linear-gradient(
       180deg,
-      rgba(8, 7, 5, 0.90) 0%,
-      rgba(214, 196, 156, 0.48) 12%,
-      rgba(214, 196, 156, 0.08) 26%,
-      transparent 42%,
-      transparent 74%,
-      rgba(150, 134, 98, 0.22) 88%,
-      rgba(6, 5, 3, 0.94) 100%
+      rgba(8, 7, 5, 0.92) 0%,
+      rgba(214, 196, 156, 0.34) 9%,
+      transparent 20%,
+      transparent 78%,
+      rgba(150, 134, 98, 0.20) 90%,
+      rgba(6, 5, 3, 0.95) 100%
     );
   box-shadow:
-    inset 0 1px 1px rgba(226, 208, 170, 0.32),
-    inset 0 -1px 1.5px rgba(0, 0, 0, 0.88);
+    inset 0 1px 1px rgba(226, 208, 170, 0.28),
+    inset 0 -1px 1.5px rgba(0, 0, 0, 0.90);
 }
 
-/* Riempimento lavico (mantiene intatto qualsiasi colore CSS o inline style="background:...") */
+/* Riempimento lavico profondo e intenso (preserva qualsiasi colore CSS o inline) */
 .mk-vital-bar > i,
 .eq-dur-fill,
 .combat-hp-bar,
@@ -3642,16 +3641,17 @@ dialog.mk-dialog:focus,
   border-radius: 0 6px 6px 0 !important;
   overflow: visible;
   z-index: 1;
+  filter: saturate(1.62) contrast(1.22) brightness(0.78);
   box-shadow:
-    3px 0 8px 0 rgba(255, 232, 190, 0.36),
-    1px 0 3px 0 rgba(255, 250, 235, 0.52);
+    2px 0 6px 0 rgba(255, 210, 145, 0.28),
+    1px 0 2px 0 rgba(255, 238, 205, 0.36);
 }
 
 .combat-hp-bar-bg--enemy .combat-hp-bar {
   border-radius: 6px 0 0 6px !important;
   box-shadow:
-    -3px 0 8px 0 rgba(255, 232, 190, 0.36),
-    -1px 0 3px 0 rgba(255, 250, 235, 0.52);
+    -2px 0 6px 0 rgba(255, 210, 145, 0.28),
+    -1px 0 2px 0 rgba(255, 238, 205, 0.36);
 }
 
 /* Barra vuota (0%): nessun bagliore residuo */
@@ -3667,7 +3667,7 @@ dialog.mk-dialog:focus,
   opacity: 0;
 }
 
-/* Nucleo incandescente + menisco curvo luminoso + pulsazione asimmetrica */
+/* Ombreggiatura cilindrica scura + menisco curvo luminoso + pulsazione asimmetrica */
 .mk-vital-bar > i::before,
 .eq-dur-fill::before,
 .combat-hp-bar::before,
@@ -3680,18 +3680,19 @@ dialog.mk-dialog:focus,
   z-index: 1;
   background:
     radial-gradient(
-      ellipse 12px 95% at 100% 50%,
-      rgba(255, 252, 238, 0.88) 0%,
-      rgba(255, 235, 192, 0.42) 45%,
+      ellipse 8px 86% at 100% 50%,
+      rgba(255, 244, 216, 0.62) 0%,
+      rgba(255, 216, 158, 0.22) 52%,
       transparent 100%
     ),
     linear-gradient(
       180deg,
-      rgba(0, 0, 0, 0.56) 0%,
-      rgba(255, 255, 255, 0.14) 24%,
-      rgba(255, 255, 255, 0.46) 48%,
-      rgba(255, 255, 255, 0.16) 72%,
-      rgba(0, 0, 0, 0.62) 100%
+      rgba(0, 0, 0, 0.68) 0%,
+      rgba(0, 0, 0, 0.22) 20%,
+      rgba(0, 0, 0, 0.00) 44%,
+      rgba(0, 0, 0, 0.00) 58%,
+      rgba(0, 0, 0, 0.28) 80%,
+      rgba(0, 0, 0, 0.74) 100%
     );
   animation: mkLavaPulseCore 5.3s ease-in-out infinite;
 }
@@ -3699,22 +3700,23 @@ dialog.mk-dialog:focus,
 .combat-hp-bar-bg--enemy .combat-hp-bar::before {
   background:
     radial-gradient(
-      ellipse 12px 95% at 0% 50%,
-      rgba(255, 252, 238, 0.88) 0%,
-      rgba(255, 235, 192, 0.42) 45%,
+      ellipse 8px 86% at 0% 50%,
+      rgba(255, 244, 216, 0.62) 0%,
+      rgba(255, 216, 158, 0.22) 52%,
       transparent 100%
     ),
     linear-gradient(
       180deg,
-      rgba(0, 0, 0, 0.56) 0%,
-      rgba(255, 255, 255, 0.14) 24%,
-      rgba(255, 255, 255, 0.46) 48%,
-      rgba(255, 255, 255, 0.16) 72%,
-      rgba(0, 0, 0, 0.62) 100%
+      rgba(0, 0, 0, 0.68) 0%,
+      rgba(0, 0, 0, 0.22) 20%,
+      rgba(0, 0, 0, 0.00) 44%,
+      rgba(0, 0, 0, 0.00) 58%,
+      rgba(0, 0, 0, 0.28) 80%,
+      rgba(0, 0, 0, 0.74) 100%
     );
 }
 
-/* Venature fluide tipo lava / magma morbido (senza bolle) + pulsazione non uniforme */
+/* Venature fluide tipo lava / magma intenso (senza bolle, senza velatura bianca) */
 .mk-vital-bar > i::after,
 .eq-dur-fill::after,
 .combat-hp-bar::after,
@@ -3725,21 +3727,22 @@ dialog.mk-dialog:focus,
   border-radius: inherit;
   pointer-events: none;
   z-index: 2;
+  mix-blend-mode: overlay;
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='24' viewBox='0 0 320 24'%3E%3Cdefs%3E%3Cfilter id='b' x='-10%25' y='-20%25' width='120%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='1.6'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23b)'%3E%3Cpath d='M-20 6 C 25 2, 55 15, 105 9 C 155 3, 195 18, 250 10 C 285 5, 310 9, 340 6' fill='none' stroke='%23000' stroke-opacity='.42' stroke-width='5.2' stroke-linecap='round'/%3E%3Cpath d='M-10 18 C 40 22, 80 10, 140 16 C 200 22, 240 8, 300 17 C 315 19, 330 18, 340 18' fill='none' stroke='%23000' stroke-opacity='.38' stroke-width='4.6' stroke-linecap='round'/%3E%3Cpath d='M-20 12 C 30 16, 75 7, 130 12 C 185 17, 230 6, 285 12 C 305 14, 325 11, 340 12' fill='none' stroke='%23fff' stroke-opacity='.36' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M10 9 C 55 13, 110 17, 165 10 C 220 3, 270 16, 315 9' fill='none' stroke='%23fff' stroke-opacity='.22' stroke-width='2.2' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='24' viewBox='0 0 320 24'%3E%3Cdefs%3E%3Cfilter id='b' x='-10%25' y='-20%25' width='120%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='1.5'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23b)'%3E%3Cpath d='M-20 6 C 25 2, 55 15, 105 9 C 155 3, 195 18, 250 10 C 285 5, 310 9, 340 6' fill='none' stroke='%23000' stroke-opacity='.72' stroke-width='5.4' stroke-linecap='round'/%3E%3Cpath d='M-10 18 C 40 22, 80 10, 140 16 C 200 22, 240 8, 300 17 C 315 19, 330 18, 340 18' fill='none' stroke='%23000' stroke-opacity='.66' stroke-width='4.8' stroke-linecap='round'/%3E%3Cpath d='M-20 12 C 30 16, 75 7, 130 12 C 185 17, 230 6, 285 12 C 305 14, 325 11, 340 12' fill='none' stroke='%23fff' stroke-opacity='.34' stroke-width='3.0' stroke-linecap='round'/%3E%3Cpath d='M10 9 C 55 13, 110 17, 165 10 C 220 3, 270 16, 315 9' fill='none' stroke='%23fff' stroke-opacity='.20' stroke-width='2.0' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E"),
     linear-gradient(
       90deg,
-      rgba(0, 0, 0, 0.24) 0%,
-      rgba(255, 255, 255, 0.28) 18%,
-      rgba(0, 0, 0, 0.28) 41%,
-      rgba(255, 255, 255, 0.22) 63%,
-      rgba(0, 0, 0, 0.16) 81%,
-      rgba(255, 255, 255, 0.26) 92%,
-      rgba(0, 0, 0, 0.24) 100%
+      rgba(0, 0, 0, 0.48) 0%,
+      rgba(255, 255, 255, 0.18) 18%,
+      rgba(0, 0, 0, 0.52) 41%,
+      rgba(255, 255, 255, 0.14) 63%,
+      rgba(0, 0, 0, 0.36) 81%,
+      rgba(255, 255, 255, 0.18) 92%,
+      rgba(0, 0, 0, 0.48) 100%
     );
   background-repeat: repeat-x, repeat-x;
   background-size: 160px 100%, 190px 100%;
-  opacity: 0.92;
+  opacity: 0.96;
   animation:
     mkLavaFlow 11.7s linear infinite,
     mkLavaPulseVeins 7.9s ease-in-out infinite;
@@ -3750,21 +3753,21 @@ dialog.mk-dialog:focus,
   100% { background-position: 160px 0, -190px 0; }
 }
 @keyframes mkLavaPulseCore {
-  0%   { opacity: 0.78; filter: brightness(0.95); }
-  17%  { opacity: 1.00; filter: brightness(1.18); }
-  33%  { opacity: 0.72; filter: brightness(0.90); }
-  54%  { opacity: 0.96; filter: brightness(1.12); }
-  68%  { opacity: 0.84; filter: brightness(1.00); }
-  84%  { opacity: 1.00; filter: brightness(1.22); }
-  100% { opacity: 0.78; filter: brightness(0.95); }
+  0%   { opacity: 0.84; filter: brightness(0.92); }
+  17%  { opacity: 1.00; filter: brightness(1.06); }
+  33%  { opacity: 0.78; filter: brightness(0.86); }
+  54%  { opacity: 0.96; filter: brightness(1.03); }
+  68%  { opacity: 0.88; filter: brightness(0.95); }
+  84%  { opacity: 1.00; filter: brightness(1.08); }
+  100% { opacity: 0.84; filter: brightness(0.92); }
 }
 @keyframes mkLavaPulseVeins {
-  0%   { opacity: 0.80; filter: brightness(0.94); }
-  23%  { opacity: 0.98; filter: brightness(1.15); }
-  46%  { opacity: 0.70; filter: brightness(0.88); }
-  61%  { opacity: 0.94; filter: brightness(1.10); }
-  79%  { opacity: 1.00; filter: brightness(1.20); }
-  100% { opacity: 0.80; filter: brightness(0.94); }
+  0%   { opacity: 0.84; filter: brightness(0.92); }
+  23%  { opacity: 1.00; filter: brightness(1.06); }
+  46%  { opacity: 0.76; filter: brightness(0.86); }
+  61%  { opacity: 0.95; filter: brightness(1.02); }
+  79%  { opacity: 1.00; filter: brightness(1.08); }
+  100% { opacity: 0.84; filter: brightness(0.92); }
 }
 @media (prefers-reduced-motion: reduce) {
   .mk-vital-bar > i::before,
@@ -3788,43 +3791,7 @@ dialog.mk-dialog:focus,
 .mk-vital-bar--pv > i,
 .mk-vital-bar--pa > i,
 .combat-hp-bar {
-  filter: saturate(1.24) contrast(1.06);
-}
-.mk-vital-bar--pv > i::before,
-.mk-vital-bar--pa > i::before,
-.combat-hp-bar::before {
-  background:
-    radial-gradient(
-      ellipse 12px 95% at 100% 50%,
-      rgba(255, 252, 238, 0.86) 0%,
-      rgba(255, 235, 192, 0.36) 45%,
-      transparent 100%
-    ),
-    linear-gradient(
-      180deg,
-      rgba(0, 0, 0, 0.50) 0%,
-      rgba(255, 255, 255, 0.08) 24%,
-      rgba(255, 255, 255, 0.26) 48%,
-      rgba(255, 255, 255, 0.08) 72%,
-      rgba(0, 0, 0, 0.56) 100%
-    );
-}
-.combat-hp-bar-bg--enemy .combat-hp-bar::before {
-  background:
-    radial-gradient(
-      ellipse 12px 95% at 0% 50%,
-      rgba(255, 252, 238, 0.86) 0%,
-      rgba(255, 235, 192, 0.36) 45%,
-      transparent 100%
-    ),
-    linear-gradient(
-      180deg,
-      rgba(0, 0, 0, 0.50) 0%,
-      rgba(255, 255, 255, 0.08) 24%,
-      rgba(255, 255, 255, 0.26) 48%,
-      rgba(255, 255, 255, 0.08) 72%,
-      rgba(0, 0, 0, 0.56) 100%
-    );
+  filter: saturate(1.78) contrast(1.26) brightness(0.80);
 }
 
 .mk-grid--1 .mk-dur,
@@ -4422,6 +4389,6 @@ dialog.mk-dialog:focus,
 <!-- ══ HERO NAME DIALOG ══ -->
 <dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
 
-<script type="module" src="js/main.js?v=7.50"></script>
+<script type="module" src="js/main.js?v=7.51"></script>
 </body>
 </html>
