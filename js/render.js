@@ -221,7 +221,17 @@ function renderHabits(state, rank = getHeroRank(), title = getRankTitle(rank)) {
   const el = document.getElementById("habit-list");
   if (!el) return;
 
-  const tilesHTML = HABITS.map((hd) => {
+  const orderedHabits = [...HABITS].sort((a, b) => {
+    const ha = state.habits[a.id] || { last: null, result: null };
+    const hb = state.habits[b.id] || { last: null, result: null };
+    const ma = isDone(ha.last) && (ha.result === "done" || ha.result === "failed") ? 1 : 0;
+    const mb = isDone(hb.last) && (hb.result === "done" || hb.result === "failed") ? 1 : 0;
+    if (ma !== mb) return ma - mb;
+    if (ma === 1) return (Number(ha.last) || 0) - (Number(hb.last) || 0);
+    return 0;
+  });
+
+  const tilesHTML = orderedHabits.map((hd) => {
     const h = state.habits[hd.id] || { xp: 0, last: null, result: null };
     const lv = habitLevel(hd.id);
     const xp = habitXpInLevel(hd.id);
