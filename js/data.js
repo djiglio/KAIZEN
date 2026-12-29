@@ -5,7 +5,7 @@
  ============================================================ */
 
 /* ── App info ── */
-export const APP_VERSION = "7.56";
+export const APP_VERSION = "7.57";
 export const APP_RELEASE = "29/12/2026";
 export const APP_DEV = "djiglio.ai";
 
@@ -889,31 +889,103 @@ export const POTIONS = [
 ];
 
 /* ══════════════════════════════════════════════════════════
- BESTIARIO — 150 nemici (livello 1-150)
+ BESTIARIO — 180 nemici (livello 1-180) + 10 Divinità (181-190)
  Ogni nemico ha img: "img/enemies/<id>.png"
- Es: e001 → img/enemies/e001.png
+ Statistiche differenziate per archetipo e scalate sul livello
 ══════════════════════════════════════════════════════════ */
-function npc(id, lvl, name, icon, human, forza, velocita, destrezza, critico, costituzione, trait, tags) {
+const ENEMY_ARCHETYPES = {
+  colosso:     { for: 1.24, vel: 0.58, des: 0.25, cri: 1.62, pv: 1.68 },
+  agile:       { for: 0.78, vel: 1.38, des: 1.58, cri: 0.95, pv: 0.75 },
+  assassino:   { for: 0.98, vel: 1.28, des: 1.35, cri: 1.62, pv: 0.72 },
+  bruto:       { for: 1.28, vel: 0.84, des: 0.48, cri: 1.34, pv: 1.18 },
+  incantatore: { for: 0.94, vel: 1.04, des: 1.15, cri: 1.80, pv: 0.82 },
+  spettro:     { for: 0.86, vel: 1.24, des: 1.68, cri: 1.24, pv: 0.74 },
+  equilibrato: { for: 1.00, vel: 1.02, des: 1.00, cri: 1.00, pv: 1.02 },
+  boss:        { for: 1.22, vel: 0.84, des: 0.55, cri: 1.44, pv: 1.38 },
+};
+
+/* Mappatura esplicita archetipo (e moltiplicatore potenza per élite/boss) per e001-e180 */
+const ENEMY_PROFILES = {
+  // Foresta Crepuscolare (e001-e030)
+  e001: "agile",       e002: "agile",       e003: "agile",       e004: "bruto",       e005: "equilibrato",
+  e006: "spettro",     e007: "agile",       e008: "colosso",     e009: "incantatore", e010: "colosso",
+  e011: "assassino",   e012: "spettro",     e013: "bruto",       e014: "assassino",   e015: "assassino",
+  e016: "spettro",     e017: "colosso",     e018: "agile",       e019: "assassino",   e020: "incantatore",
+  e021: "colosso",     e022: "equilibrato", e023: "spettro",     e024: "bruto",       e025: "bruto",
+  e026: "bruto",       e027: "incantatore", e028: "spettro",     e029: ["assassino", 1.06], e030: ["incantatore", 1.12],
+  // Miniere Sepolte (e031-e060)
+  e031: "agile",       e032: "colosso",     e033: "bruto",       e034: "agile",       e035: "assassino",
+  e036: "assassino",   e037: "colosso",     e038: "equilibrato", e039: "bruto",       e040: "colosso",
+  e041: "incantatore", e042: "colosso",     e043: "equilibrato", e044: "colosso",     e045: "agile",
+  e046: "equilibrato", e047: "agile",       e048: "colosso",     e049: "agile",       e050: "incantatore",
+  e051: "assassino",   e052: "colosso",     e053: "bruto",       e054: "spettro",     e055: "spettro",
+  e056: "boss",        e057: "colosso",     e058: "incantatore", e059: ["boss", 1.08], e060: ["boss", 1.12],
+  // Isole dei Naufraghi (e061-e090)
+  e061: "colosso",     e062: "equilibrato", e063: "assassino",   e064: "bruto",       e065: "agile",
+  e066: "agile",       e067: "spettro",     e068: "equilibrato", e069: "bruto",       e070: "spettro",
+  e071: "colosso",     e072: "bruto",       e073: "spettro",     e074: "agile",       e075: "boss",
+  e076: "colosso",     e077: "bruto",       e078: "boss",        e079: "spettro",     e080: ["equilibrato", 1.06],
+  e081: "bruto",       e082: "colosso",     e083: "spettro",     e084: "bruto",       e085: "colosso",
+  e086: "equilibrato", e087: "colosso",     e088: ["boss", 1.06], e089: ["colosso", 1.06], e090: ["boss", 1.12],
+  // Montagne Silenti (e091-e120)
+  e091: "agile",       e092: "equilibrato", e093: "agile",       e094: "agile",       e095: "colosso",
+  e096: "spettro",     e097: "colosso",     e098: "agile",       e099: "agile",       e100: "incantatore",
+  e101: "colosso",     e102: "bruto",       e103: "colosso",     e104: "colosso",     e105: "colosso",
+  e106: "spettro",     e107: "assassino",   e108: "colosso",     e109: "incantatore", e110: "assassino",
+  e111: ["colosso", 1.06], e112: "colosso", e113: "agile",       e114: "spettro",     e115: "boss",
+  e116: "incantatore", e117: "colosso",     e118: "assassino",   e119: ["boss", 1.08], e120: ["colosso", 1.14],
+  // Deserto delle Ossa (e121-e150)
+  e121: "assassino",   e122: "bruto",       e123: "agile",       e124: "equilibrato", e125: "spettro",
+  e126: "incantatore", e127: "colosso",     e128: "assassino",   e129: "agile",       e130: "spettro",
+  e131: "assassino",   e132: "bruto",       e133: "colosso",     e134: "spettro",     e135: "colosso",
+  e136: "boss",        e137: "equilibrato", e138: "incantatore", e139: "boss",        e140: "incantatore",
+  e141: "bruto",       e142: "incantatore", e143: "incantatore", e144: "colosso",     e145: "agile",
+  e146: "equilibrato", e147: "incantatore", e148: ["boss", 1.06], e149: ["colosso", 1.06], e150: ["boss", 1.12],
+  // Oltretomba (e151-e180)
+  e151: "spettro",     e152: "equilibrato", e153: "spettro",     e154: "agile",       e155: "equilibrato",
+  e156: "incantatore", e157: "bruto",       e158: "assassino",   e159: "agile",       e160: "boss",
+  e161: "bruto",       e162: "spettro",     e163: "bruto",       e164: "colosso",     e165: "incantatore",
+  e166: "bruto",       e167: "incantatore", e168: "colosso",     e169: "equilibrato", e170: "assassino",
+  e171: ["spettro", 1.06], e172: ["equilibrato", 1.06], e173: ["incantatore", 1.08], e174: ["bruto", 1.08], e175: ["boss", 1.08],
+  e176: ["assassino", 1.08], e177: ["incantatore", 1.08], e178: ["colosso", 1.08], e179: ["boss", 1.10], e180: ["boss", 1.14],
+};
+
+function enemySeededVariance(id, salt) {
+  let h = salt * 2654435761;
+  for (let i = 0; i < id.length; i++) {
+    h = Math.imul(h ^ id.charCodeAt(i), 2246822519);
+  }
+  const u = ((h >>> 0) % 1000) / 1000; // [0, 1)
+  return 0.97 + u * 0.06; // [0.97, 1.03] (±3% variazione organica)
+}
+
+function npc(id, lvl, name, icon, human, _forza, _velocita, _destrezza, _critico, _costituzione, trait, tags) {
   const L = Math.max(1, lvl);
-  const orig_base_forza = 8 + (L - 1) * 0.64;
-  const orig_base_cost = 30 + (L - 1) * 2.6;
-  const orig_base_vel = 6 + (L - 1) * 0.48;
+  const rawProf = ENEMY_PROFILES[id] || "equilibrato";
+  const archetype = Array.isArray(rawProf) ? rawProf[0] : rawProf;
+  const power = Array.isArray(rawProf) ? rawProf[1] : 1;
+  const m = ENEMY_ARCHETYPES[archetype] || ENEMY_ARCHETYPES.equilibrato;
 
-  const new_base_forza = L * 3 + 5;
-  const new_base_cost = L * 12 + 50;
-  const new_base_vel = L * 3 + 5;
+  const baseForza = L * 3 + 5;
+  const baseVel   = L * 3 + 5;
+  const baseCost  = L * 12 + 50;
+  const baseDes   = 6 + (L - 1) * 0.18;
+  const baseCri   = 6 + (L - 1) * 0.16;
 
-  const final_forza = Math.round(new_base_forza * (forza / orig_base_forza));
-  const final_cost = Math.round(new_base_cost * (costituzione / orig_base_cost));
-  const final_vel = Math.round(new_base_vel * (velocita / orig_base_vel));
+  const final_forza = Math.max(1, Math.round(baseForza * m.for * power * enemySeededVariance(id, 1)));
+  const final_vel   = Math.max(1, Math.round(baseVel   * m.vel * power * enemySeededVariance(id, 2)));
+  const final_cost  = Math.max(15, Math.round(baseCost * m.pv  * power * enemySeededVariance(id, 3)));
+  const final_des   = Math.min(62, Math.max(2, Math.round(baseDes * m.des * enemySeededVariance(id, 4))));
+  const final_cri   = Math.min(65, Math.max(3, Math.round(baseCri * m.cri * enemySeededVariance(id, 5))));
 
   return {
     id, lvl, name, icon,
     human: !!human,
+    archetype,
     forza: final_forza,
     velocita: final_vel,
-    destrezza,
-    critico,
+    destrezza: final_des,
+    critico: final_cri,
     costituzione: final_cost,
     trait, tags: tags || [],
     img: `img/enemies/${id}.png`,
@@ -1204,31 +1276,43 @@ export function getEnemiesForArea(areaId) {
   return BESTIARY.filter(e => e.lvl >= area.lvlMin && e.lvl <= area.lvlMax);
 }
 
-function god(id, lvl, name, hp, atk, mag, def, trait) {
+const GOD_PROFILES = {
+  e181: { archetype: "agile",       for: 0.98, vel: 1.32, des: 1.44, cri: 1.48, pv: 1.00, pwr: 1.15 }, // Valeska: seduzione agile e ingannevole
+  e182: { archetype: "incantatore", for: 0.94, vel: 1.06, des: 1.22, cri: 1.80, pv: 1.04, pwr: 1.16 }, // Thalmos: arcano, critici letali
+  e183: { archetype: "assassino",   for: 1.04, vel: 1.44, des: 1.50, cri: 1.52, pv: 0.96, pwr: 1.17 }, // Sylvaris: cacciatrice fulminea
+  e184: { archetype: "bruto",       for: 1.32, vel: 0.96, des: 0.72, cri: 1.50, pv: 1.34, pwr: 1.18 }, // Ignaroth: fiamma devastante
+  e185: { archetype: "colosso",     for: 1.34, vel: 0.72, des: 0.38, cri: 1.62, pv: 1.74, pwr: 1.19 }, // Abyssor: titano abissale lentissimo e colossale
+  e186: { archetype: "spettro",     for: 0.92, vel: 1.34, des: 1.56, cri: 1.48, pv: 0.94, pwr: 1.18 }, // Lunarys: miraggi lunari, massima schivata
+  e187: { archetype: "boss",        for: 1.20, vel: 1.14, des: 1.02, cri: 1.44, pv: 1.24, pwr: 1.19 }, // Solarius: campione solare completo
+  e188: { archetype: "colosso",     for: 1.40, vel: 0.74, des: 0.44, cri: 1.62, pv: 1.62, pwr: 1.20 }, // Varos: dio della guerra, forza e PV enormi
+  e189: { archetype: "assassino",   for: 1.10, vel: 1.28, des: 1.34, cri: 1.84, pv: 1.04, pwr: 1.21 }, // Morvath: mietitrice, critico supremo
+  e190: { archetype: "boss",        for: 1.24, vel: 1.30, des: 1.30, cri: 1.62, pv: 1.36, pwr: 1.22 }, // Kaelos: signore del tempo, boss finale
+};
+
+function god(id, lvl, name, _hp, _atk, _mag, _def, trait) {
   const L = Math.max(1, lvl);
-  const orig_base_forza = 8 + (L - 1) * 0.64;
-  const orig_base_cost = 30 + (L - 1) * 2.6;
-  const orig_base_vel = 6 + (L - 1) * 0.48;
+  const gp = GOD_PROFILES[id] || { archetype: "boss", for: 1.15, vel: 1.05, des: 1.0, cri: 1.4, pv: 1.25, pwr: 1.18 };
 
-  const new_base_forza = L * 3 + 5;
-  const new_base_cost = L * 12 + 50;
-  const new_base_vel = L * 3 + 5;
+  const baseForza = L * 3 + 5;
+  const baseVel   = L * 3 + 5;
+  const baseCost  = L * 12 + 50;
+  const baseDes   = 6 + (L - 1) * 0.18;
+  const baseCri   = 6 + (L - 1) * 0.16;
 
-  const raw_forza = atk;
-  const raw_vel = Math.floor(atk * 0.75);
-  const raw_cost = hp;
-
-  const final_forza = Math.round(new_base_forza * (raw_forza / orig_base_forza));
-  const final_cost = Math.round(new_base_cost * (raw_cost / orig_base_cost));
-  const final_vel = Math.round(new_base_vel * (raw_vel / orig_base_vel));
+  const final_forza = Math.max(1, Math.round(baseForza * gp.for * gp.pwr));
+  const final_vel   = Math.max(1, Math.round(baseVel   * gp.vel * gp.pwr));
+  const final_cost  = Math.max(100, Math.round(baseCost * gp.pv * gp.pwr));
+  const final_des   = Math.min(62, Math.max(10, Math.round(baseDes * gp.des)));
+  const final_cri   = Math.min(68, Math.max(20, Math.round(baseCri * gp.cri)));
 
   return {
     id, lvl, name, icon: "",
     human: false,
+    archetype: gp.archetype,
     forza: final_forza,
     velocita: final_vel,
-    destrezza: def,
-    critico: Math.floor(mag * 0.4),
+    destrezza: final_des,
+    critico: final_cri,
     costituzione: final_cost,
     trait, tags: ["divinita"],
     img: `img/enemies/${id}.png`,
