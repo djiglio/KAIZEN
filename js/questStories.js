@@ -1,7 +1,7 @@
 /* ============================================================
- questStories.js — Trame introduttive e conclusive per le
- 135 missioni di regione (escluse le 6 missioni Bestiario;
- inclusa la trama finale dedicata per emp11 nell'Empireo)
+ questStories.js — Trame introduttive e conclusive per tutte
+ le 141 missioni di regione (incluse le 6 missioni Bestiario
+ e la trama finale dedicata per emp11 nell'Empireo)
  ============================================================ */
 
 export const AREA_QUEST_STORIES = {
@@ -12,6 +12,10 @@ export const AREA_QUEST_STORIES = {
   "f02": {
     "intro": "Un vecchio eremita racconta di un patto dimenticato: quando i signori feudali smisero di versare il tributo d'oro alla Radura Antica, le ombre del bosco iniziarono a spingersi fino alle mura del borgo. Le casse dei banditi e i resti delle spedizioni scomparse custodiscono ormai un'intera fortuna dispersa tra le felci. Raduna una somma degna di quel tributo perduto per spezzare l'avidità che incatena la foresta.",
     "outro": "L'oro raccolto pesa come ferro freddo nei sacchi di iuta, e con esso svanisce la preda che teneva avvinti sciacalli e predoni. L'eremita getta una sola moneta nel ruscello nero della radura, sancendo la fine del vecchio debito. Quando il vento torna a muovere le cime degli abeti, non porta più il sussurro cupo delle notti passate."
+  },
+  "f03": {
+    "intro": "I vecchi cacciatori del confine sostengono che nessuno possa davvero dire di conoscere la Foresta Crepuscolare finché non ha guardato negli occhi ogni sua ombra, dai ragni delle radure fino alle streghe del cuore del bosco. Sulle pergamene della gilda molte pagine restano ancora bianche, segnate solo da dicerie e schizzi tracciati da mani tremanti. Affronta e abbatti almeno una volta ciascuna delle trenta creature che infestano questi boschi, così che nessun orrore resti senza nome.",
+    "outro": "L'ultima pagina del bestiario silvano si chiude con l'inchiostro ancora umido: ogni fiera, bandito e spirito della Foresta Crepuscolare ha conosciuto il peso della tua lama. Gli esploratori del borgo sfogliano i tuoi appunti con meraviglia, scoprendo debolezze e sentieri che prima costavano la vita a intere compagnie. Il bosco resta scuro e profondo, ma nessun segreto tra i suoi alberi ti è ormai sconosciuto."
   },
   "f04": {
     "intro": "Un cartografo del regno giura che sotto le radici contorte della Foresta Crepuscolare giacciano reliquie di un insediamento anteriore alla corona. I suoi esploratori hanno riportato solo frammenti di fibbie, anfore incrinate e mappe strappate prima di rifiutarsi di tornare oltre la linea dei faggi. Setaccia le radure e i covi per raccogliere abbastanza reperti da ricomporre ciò che il bosco ha inghiottito.",
@@ -89,6 +93,10 @@ export const AREA_QUEST_STORIES = {
     "intro": "Nelle taverne dei minatori circola ancora il giuramento del vecchio tesoriere di pietra: un intero forziere d'oro destinato alla corona rimase intrappolato quando le volte principali crollarono. Ogni spedizione che ha tentato di riunirne i frammenti sparsi tra i tunnel è tornata a mani vuote o non è tornata affatto. Strappa alle profondità una fortuna degna di quel forziere leggendario.",
     "outro": "Il bagliore giallo dell'oro sotterraneo illumina la sala di pesatura come una lanterna accesa nel fango. Nessuno nella taverna ride più del giuramento del vecchio tesoriere, e i minatori brindano a chi ha osato strappare alle tenebre ciò che sembrava perduto per sempre. Le Miniere Sepolte hanno ceduto il loro tesoro più ambito."
   },
+  "m03": {
+    "intro": "Sotto le volte franate delle Miniere Sepolte non strisciano soltanto ratti e predatori ciechi, ma antichi guardiani di pietra, non-morti in armatura e orrori risvegliati dal ferro dei picconi. I capomastri chiedono un resoconto fedele di tutto ciò che si annida nei pozzi prima di riaprire le gallerie più ricche. Scendi fino all'ultimo livello e sconfiggi almeno una volta ognuna delle trenta creature che popolano le profondità.",
+    "outro": "Dai cunicoli d'accesso fino alle sale del re nanico, nessuna creatura delle Miniere Sepolte è sfuggita al tuo ferro né al tuo sguardo. Le mappe di scavo vengono aggiornate con i segni delle tue vittorie, trasformando il buio ignoto in territorio conosciuto e misurato. Le profondità continuano a rimbombare di echi antichi, ma nessuno dei loro abitatori incute più il terrore dell'ignoto."
+  },
   "m04": {
     "intro": "Dietro le frane che hanno sigillato le antiche vene dei nani si celano ancora pareti punteggiate di quarzo vivo, ametiste grezze e metalli intatti. I capomastri non possono mandare squadre disarmate tra cunicoli instabili e predatori ciechi, ma senza quei filoni le fornaci del regno rischiano di raffreddarsi. Apri un varco tra i crolli e riporta in superficie un carico ricco di minerali e gemme.",
     "outro": "I carrelli emergono dal buio colmi di cristalli scheggiati e blocchi di minerale lucente, accolti dal fragore soddisfatto dei mantici. Le vene sigillate dei nani tornano a nutrire incudini e botteghe orafe dopo decenni di abbandono. Sotto la polvere di pietra, il cuore della montagna brilla ancora."
@@ -164,6 +172,10 @@ export const AREA_QUEST_STORIES = {
   "i02": {
     "intro": "Le taverne dei porti sussurrano di un tributo leggendario noto come il Forziere di Davy Jones: cinquantamila denari strappati direttamente agli abissi dell'arcipelago. Si dice che il mare non perdoni chi gli sottrae tanto oro, scatenando spettri e tempeste contro l'audace razziatore. Sfida la maledizione delle correnti e accumula l'intero tesoro delle Isole dei Naufraghi.",
     "outro": "L'ultima manciata di monete d'oro colma la stiva, segnando il compimento di un'impresa che i marinai giuravano impossibile. Le onde si infrangono invano contro la riva, incapaci di reclamare il tributo che hai strappato alle fauci del fondo marino. Il mito del forziere maledetto appartiene ormai al tuo nome, non più agli abissi."
+  },
+  "i03": {
+    "intro": "Tra le scogliere nebbiose delle Isole dei Naufraghi si intrecciano leggende di corsari spettrali, sirene predatrici e mostri abissali che trascinano le chiglie sul fondo. I vecchi lupi di mare giurano che chi non conosce tutte le insidie di queste acque finisce presto a ingrossare la ciurma dei sommersi. Solca ogni cala e ogni relitto fino a sconfiggere almeno una volta tutte le trenta creature dell'arcipelago.",
+    "outro": "Il registro dell'arcipelago è completo dall'ultimo gabbiano maledetto fino ai signori degli abissi, ogni nome segnato dal sigillo della sconfitta. Nelle taverne del porto i marinai ascoltano in silenzio il racconto di ciò che hai abbattuto tra scogli, relitti e maree traditrici. Le Isole dei Naufraghi restano infide come il mare che le cinge, ma non celano più una sola creatura che tu non abbia domato."
   },
   "i04": {
     "intro": "Quando la bassa marea scopre le secche dell'arcipelago, dalle sabbie affiorano astrolabi spezzati, reliquiari incrostati di cirripedi e bottini di navi scomparse da secoli. Ogni reperto racconta una rotta perduta o un patto sigillato prima del naufragio, ma le acque si richiudono in fretta su chi esita. Recupera centoventi tesori e reperti tra gli scogli prima che la risacca li inghiotta di nuovo.",
@@ -241,6 +253,10 @@ export const AREA_QUEST_STORIES = {
     "intro": "Nelle locande di fondovalle i vecchi mercenari giurano che i signori delle vette abbiano ammassato per secoli tributi d'oro razziati ai regni della pianura. Monete coniate da corone scomparse giacciono sepolte nei bivacchi, nei crepacci e nei covi che infestano le Montagne Silenti. Strappa alle alture un bottino degno di una tesoreria reale e dimostra che il ghiaccio non trattiene nulla a chi sa osare.",
     "outro": "Forzieri colmi di conii antichi e argento annerito dal gelo coronano la tua lunga campagna tra i ghiacciai. Perfino i mercanti più scettici abbassano lo sguardo davanti a tanto metallo strappato ai domini dei giganti. Le casse sono colme, e la voce della tua impresa rimbalza di valle in valle più veloce di una valanga."
   },
+  "mo03": {
+    "intro": "Oltre la linea delle nevi perenni, dove l'aria si fa lama e le valanghe cancellano ogni impronta, vivono predatori bianchi, giganti di granito e draghi che non hanno mai conosciuto un padrone. Gli scalatori delle valli basse si tramandano soltanto frammenti di nomi, sussurrati attorno al fuoco come ammonimenti. Sali di passo in passo e sconfiggi almeno una volta ciascuna delle trenta creature delle Montagne Silenti.",
+    "outro": "Dalle gole gelate fino alle guglie più alte, tutte e trenta le creature delle Montagne Silenti sono cadute davanti alla tua tenacia. I cronisti della valle incidono il catalogo completo su lastre d'ardesia, stupiti che un solo guerriero sia sopravvissuto all'intera fauna delle cime. Il vento continua a ululare tra i ghiacciai, ma porta ora soltanto l'eco della tua supremazia."
+  },
   "mo04": {
     "intro": "Per pochi giorni all'anno il disgelo fende le pareti di granito, e i dirupi delle Montagne Silenti sputano fuori reliquie e fossili più vecchi degli stessi uomini. Eruditi e cacciatori sono precipitati a decine nel tentativo di strappare quei reperti alle cenge spazzate dal vento. Scala i costoni più impervi e recupera ciò che il ghiaccio ha custodito gelosamente per ere.",
     "outro": "Sotto le bisacce gonfie di ambra pietrificata, ossa primordiali e monili incrostati di brina, il passato segreto delle cime prende finalmente forma. Ogni reperto strappato agli strapiombi racconta di bestie colossali e viandanti mai tornati a valle. I dirupi si richiudono già sotto una nuova nevicata, ma i loro tesori più rari sono al sicuro tra le tue mani."
@@ -317,6 +333,10 @@ export const AREA_QUEST_STORIES = {
     "intro": "I faraoni sepolti sotto le dune portarono nella tomba forzieri capaci di assoldare interi eserciti, convinti che nessuno avrebbe osato sfidare le loro maledizioni. Tra rovine sferzate dal vento caldo e guardiani non-morti si cela ancora l'oro coniato dalle dinastie scomparse. Raccogli un patrimonio degno dei re delle sabbie e rivendica l'opulenza di un impero che si credeva eterno.",
     "outro": "Sacchi traboccanti di monete d'oro solare e sigilli reali giacciono al tuo accampamento, strappati a un regno di cenere e ossa. La ricchezza delle antiche dinastie non appartiene più ai morti né al silenzio delle piramidi, ma torna a scorrere al servizio dei vivi. Nel Deserto delle Ossa il tuo nome viene pronunciato ormai con lo stesso timore riservato ai grandi conquistatori."
   },
+  "d03": {
+    "intro": "Sotto il sole spietato del Deserto delle Ossa la sabbia non custodisce soltanto reliquie sepolte, ma scorpioni colossali, guardiani mummificati e cultisti votati a divinità dimenticate. Le carovane pagano a peso d'oro chiunque sappia distinguere le tracce di ogni predatore prima che cali il buio gelido delle dune. Attraversa l'intera distesa e abbatti almeno una volta tutte le trenta creature del deserto.",
+    "outro": "Ogni belva, spettro e sacerdote guerriero del Deserto delle Ossa è stato affrontato e piegato sotto il tuo passo implacabile. I capi carovana conservano il tuo bestiario rilegato in pelle di cammello come la guida più preziosa mai scritta tra le oasi e le piramidi. Le dune continueranno a mutare forma col vento, ma nessuno dei loro orrori può più coglierti impreparato."
+  },
   "d04": {
     "intro": "Ogni tempesta di sabbia scopre per poche ore gli ingressi sepolti delle piramidi, prima che le dune li richiudano per altri cento anni. In quelle camere soffocanti giacciono amuleti di lapislazzuli, scarabei d'oro e reliquie intrise di antichi sortilegi. Sfrutta il mutare del vento, esplora i santuari del Deserto delle Ossa e strappa questi tesori all'oblio della polvere.",
     "outro": "Amuleti incisi di geroglifici e gioielli funerari brillano finalmente fuori dall'ombra opprimente delle camere sepolcrali. Tra quei reperti riaffiorano i segni delle antiche casate e dei sigilli arcani con cui i sacerdoti difendevano le loro tombe. Le piramidi tornano a essere inghiottite dalle dune, ma il cuore dei loro tesori è passato nelle tue mani."
@@ -392,6 +412,10 @@ export const AREA_QUEST_STORIES = {
   "o02": {
     "intro": "I traghettatori delle acque nere parlano di un prezzo antico, un riscatto capace di comprare la propria anima perfino davanti ai giudici dell'abisso. Per raccoglierlo non basta razziare le soglie esterne: occorre spingersi dove i signori dannati ammassano i loro tesori di sangue. Accumula centotrentamila denari dai bottini dell'Oltretomba e piega l'avidità stessa dell'eternità al tuo volere.",
     "outro": "Hai radunato un tesoro degno di un impero perduto, strappando ogni singolo denaro dalle mani avide dei demoni e dei non-morti. I traghettatori abbassano il capo al tuo passaggio, consapevoli che nessuno paga un simile riscatto senza aver domato il regno delle tenebre. L'oro pesa sul tuo carro, ma più pesante è il rispetto che incuti tra le ombre."
+  },
+  "o03": {
+    "intro": "Nessun mortale era mai tornato dall'Oltretomba con la memoria lucida abbastanza da enumerare tutte le legioni che servono i signori dell'abisso. Tra anime incatenate, demoni forgiati nel fuoco nero e guardiani dei fiumi infernali, trenta specie diverse presidiano ogni girone del regno dei morti. Cammina senza tremare tra le ombre e sconfiggi almeno una volta ciascuna delle trenta creature dell'Ade.",
+    "outro": "L'ultimo nome dell'abisso viene barrato con mano ferma: tutte e trenta le creature dell'Oltretomba hanno assaggiato la sconfitta sul loro stesso terreno. Perfino le ombre mute lungo le rive scure si scostano al passaggio di chi ha studiato, sfidato e piegato ogni legione dell'Ade. L'oscurità più antica non possiede ormai alcun volto che tu non abbia già sconfitto."
   },
   "o04": {
     "intro": "Tra le cripte di basalto e gli altari spezzati giacciono reliquie che il mondo di sopra crede perdute sin dalla prima era. Calici d'argento corroso, sigilli di re defunti e amuleti d'osso racchiudono i segreti dell'Ade e la storia di chi provò a sfidarlo prima di te. Recupera centoventi tesori o reliquie da queste tenebre prima che vengano fusi nelle fucine infernali.",

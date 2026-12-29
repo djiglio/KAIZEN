@@ -1370,7 +1370,7 @@ export function showAreaQuestDetail(areaId, questId) {
   const t = wp.missioniPerArea?.[areaId]?.[questId] || { progress: 0, completed: false };
   const done = !!t.completed;
   const pct = q.target > 0 ? Math.min(100, Math.round(t.progress / q.target * 100)) : 0;
-  const acc = q.final ? "var(--gold-light)" : (done ? "#4ecca3" : (areaCfg.color || "#df784b"));
+  const acc = done ? "#4ecca3" : "#df784b";
 
   const progHTML = done
     ? ""
