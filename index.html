@@ -3813,6 +3813,27 @@ dialog.mk-dialog:focus,
   height: 11px;
   clip-path: polygon(8px 0%, calc(100% - 8px) 0%, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0% 50%);
 }
+
+/* Barre più sottili del 25% nelle sezioni Mondo Esterno e Mercato */
+#p-world .mk-vital-bar,
+#p-shop .mk-vital-bar,
+#all-quests-overlay .mk-vital-bar,
+#quest-story-dialog .mk-vital-bar {
+  height: 7.5px;
+  clip-path: polygon(5.25px 0%, calc(100% - 5.25px) 0%, 100% 50%, calc(100% - 5.25px) 100%, 5.25px 100%, 0% 50%);
+}
+#p-world .mk-dur,
+#p-shop .mk-dur,
+#p-shop .eq-dur-track,
+#all-quests-overlay .mk-dur,
+#quest-story-dialog .mk-dur {
+  height: 6.75px;
+  clip-path: polygon(4.5px 0%, calc(100% - 4.5px) 0%, 100% 50%, calc(100% - 4.5px) 100%, 4.5px 100%, 0% 50%);
+}
+#p-shop .mk-grid--zaino .mk-vital-bar {
+  height: 5.25px;
+  clip-path: polygon(3.75px 0%, calc(100% - 3.75px) 0%, 100% 50%, calc(100% - 3.75px) 100%, 3.75px 100%, 0% 50%);
+}
 .sr-only {
   position: absolute;
   width: 1px;
@@ -4389,6 +4410,6 @@ dialog.mk-dialog:focus,
 <!-- ══ HERO NAME DIALOG ══ -->
 <dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
 
-<script type="module" src="js/main.js?v=7.51"></script>
+<script type="module" src="js/main.js?v=7.52"></script>
 </body>
 </html>
