@@ -4375,6 +4375,115 @@ dialog.mk-dialog:focus,
 .mk-count-silver { color: #d0d7de !important; text-shadow: 0 0 8px rgba(208, 215, 222, .4); }
 .mk-count-gold   { color: #ffd700 !important; text-shadow: 0 0 10px rgba(255, 215, 0, .45); }
 
+/* ══════════════════════════════════════════════════════════
+   CORNICE GOTICA METALLO SCURO 3D (9-slice PNG, 100% iOS Safari safe)
+   Applicata a tutti i riquadri principali del gioco (escluse Abitudini)
+   + spaziatura tra blocchi aumentata del 20%
+══════════════════════════════════════════════════════════ */
+.mk-shop,
+.mk-atlas,
+.mk-sync-card,
+.mk-vital,
+.mk-tile {
+  position: relative;
+  border: 0 !important;
+  border-radius: 2px;
+  overflow: visible !important;
+  isolation: isolate;
+}
+.mk-shop,
+.mk-atlas,
+.mk-sync-card,
+.mk-vital {
+  box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.72);
+}
+.mk-tile {
+  box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.68);
+}
+
+/* Rimuove i vecchi angolini piatti su tile/atlas per lasciare spazio alla nuova cornice 3D */
+.mk-tile::before,
+.mk-atlas::before {
+  display: none;
+}
+
+/* Overlay cornice gotica 9-slice in metallo scuro 3D (lati +50% più spessi) */
+.mk-shop::after,
+.mk-atlas::after,
+.mk-sync-card::after,
+.mk-vital::after,
+.mk-tile::after {
+  content: "";
+  position: absolute;
+  inset: -4.5px;
+  top: -4.5px;
+  right: -4.5px;
+  bottom: -4.5px;
+  left: -4.5px;
+  width: auto;
+  height: auto;
+  opacity: 1;
+  z-index: 4;
+  pointer-events: none;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 18px;
+  border-image-source: url("img/cornice_acciaio.png?v=7.62");
+  border-image-slice: 100 100 100 100;
+  border-image-width: 18px;
+  border-image-repeat: stretch;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.9));
+}
+
+/* Scala proporzionata sui riquadri compatti (griglie 2+ colonne, vitali, diario) */
+.mk-vital::after,
+.mk-grid:not(.mk-grid--1) .mk-tile::after,
+.mk-grid--logs .mk-tile::after,
+.trophy-grid .mk-tile::after {
+  inset: -3.5px;
+  top: -3.5px;
+  right: -3.5px;
+  bottom: -3.5px;
+  left: -3.5px;
+  border-width: 14px;
+  border-image-width: 14px;
+}
+.mk-vitals--compact .mk-vital::after {
+  inset: -3px;
+  top: -3px;
+  right: -3px;
+  bottom: -3px;
+  left: -3px;
+  border-width: 12px;
+  border-image-width: 12px;
+}
+
+/* Esclusione esplicita: la pagina Abitudini mantiene intatta la propria cornice 3D dedicata */
+.mk-grid--habits .mk-tile::before,
+.mk-grid--habits .mk-tile::after {
+  display: none !important;
+  content: none !important;
+  border-image: none !important;
+}
+
+/* Spaziatura tra blocchi aumentata (+20% e aria pulita per le punte angolari) */
+.mk-grid { gap: 12px; padding: 3px 2px; }
+.mk-grid--1 { gap: 12px; padding: 3px 2px; }
+.mk-grid--quests { gap: 13px; }
+.mk-grid--world-quests { gap: 12px; }
+.mk-grid--logs { gap: 10px; }
+.mk-grid--zaino { gap: 12px; }
+.mk-grid--habits { gap: 13px; padding: 4px 3px; }
+.mk-vitals { gap: 12px; margin-top: 17px; padding: 2px; }
+.mk-vitals--compact { gap: 8px; margin-top: 8px; }
+.mk-shop { margin-bottom: 19px; }
+.mk-shop-body { padding: 8px 14px 18px; }
+.mk-atlas { margin-bottom: 19px; }
+.mk-sync-card { margin-bottom: 20px; }
+.trophy-grid,
+.discovery-grid { gap: 12px; padding: 3px 2px; }
+.bacheca-stats { gap: 12px; margin-bottom: 18px; }
+
 </style>
 </head>
 <body>
@@ -4667,6 +4776,6 @@ dialog.mk-dialog:focus,
 <!-- ══ HERO NAME DIALOG ══ -->
 <dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
 
-<script type="module" src="js/main.js?v=7.61"></script>
+<script type="module" src="js/main.js?v=7.62"></script>
 </body>
 </html>
