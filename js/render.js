@@ -118,12 +118,12 @@ function renderHabits(state, rank = getHeroRank(), title = getRankTitle(rank)) {
     const acc = done ? "#4ecca3" : failed ? "#e0533d" : hd.color;
 
     const actionBar = done
-      ? `<button class="mk-price mk-price--ok" disabled><span class="mk-price-row">✦ Compiuta oggi</span></button>`
+      ? `<button type="button" class="mk-gbtn mk-gbtn--ok mk-gbtn--status" disabled><span class="mk-gbtn-lbl">Compiuta</span></button>`
       : failed
-      ? `<button class="mk-price mk-price--danger" disabled><span class="mk-price-row">✕ Mancata oggi</span></button>`
+      ? `<button type="button" class="mk-gbtn mk-gbtn--no mk-gbtn--status" disabled><span class="mk-gbtn-lbl">Mancata</span></button>`
       : `<div class="mk-split-actions">
-           <button class="mk-act mk-act--ok" onclick="window.__kaizen.updateXP('${hd.id}',true)">✓ Compiuta</button>
-           <button class="mk-act mk-act--no" onclick="window.__kaizen.updateXP('${hd.id}',false)">✕ Mancata</button>
+           <button type="button" class="mk-gbtn mk-gbtn--ok" onclick="window.__kaizen.updateXP('${hd.id}',true)"><span class="mk-gbtn-lbl">Compiuta</span></button>
+           <button type="button" class="mk-gbtn mk-gbtn--no" onclick="window.__kaizen.updateXP('${hd.id}',false)"><span class="mk-gbtn-lbl">Mancata</span></button>
          </div>`;
 
     return `
@@ -143,8 +143,8 @@ function renderHabits(state, rank = getHeroRank(), title = getRankTitle(rank)) {
   const disciplinaHTML = `
     <div class="mk-tile mk-tile--disciplina ${discFailed ? "is-off is-marked" : ""}" style="--acc:${discAcc}">
       <span class="mk-tile-name">DISCIPLINA</span>
-      <button class="mk-act mk-act--no mk-disciplina-btn" ${discFailed ? "disabled" : `onclick="window.__kaizen.failDisciplina()"`}>
-        ${discFailed ? "✕ Mancata oggi" : "✕ Mancata"}
+      <button type="button" class="mk-gbtn mk-gbtn--no mk-disciplina-btn" ${discFailed ? "disabled" : `onclick="window.__kaizen.failDisciplina()"`}>
+        <span class="mk-gbtn-lbl">Mancata</span>
       </button>
     </div>`;
 

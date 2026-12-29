@@ -11,7 +11,7 @@
   <link rel="icon" type="image/png" href="img/icon.png?v=6.65"/>
   <link rel="apple-touch-icon" href="img/icon.png?v=6.65"/>
   <title>KAIZEN v6.65</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=UnifrakturMaguntia&display=swap" rel="stylesheet"/>
   <script>
     (function () {
       var ua = navigator.userAgent || "";
@@ -2176,8 +2176,8 @@ html.is-ios-standalone .header {
 .eq-btn--sell:active:not([disabled]) { background: rgba(196, 103, 93, .24); }
 
 /* Varianti specifiche per cartellini Abitudini (colonna singola) */
-.mk-grid--habits { gap: 8px; }
-.mk-grid--habits .mk-tile { padding: 8px 12px 0; }
+.mk-grid--habits { gap: 9px; }
+.mk-grid--habits .mk-tile { padding: 8px 10px 9px; }
 .mk-grid--habits .mk-tile-cap { font-size: 7.5px; letter-spacing: 2px; margin-bottom: 2px; }
 .mk-grid--habits .mk-tile-row-head {
   display: flex;
@@ -2218,63 +2218,148 @@ html.is-ios-standalone .header {
 .mk-grid--habits .mk-dur {
   width: calc(100% - 4px);
   height: 3px;
-  margin: 3px auto 7px;
+  margin: 3px auto 8px;
 }
 .mk-grid--habits .mk-split-actions {
-  margin: auto -12px 0;
-  width: calc(100% + 24px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  margin: 2px 0 0;
+  border-top: 0;
+  background: transparent;
 }
-.mk-grid--habits .mk-act {
-  padding: 8px 6px 9px;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1.2px;
-  min-height: 36px;
+.mk-grid--habits .mk-split-actions .mk-gbtn {
+  flex: 1 1 0;
+  min-width: 0;
 }
-.mk-grid--habits .mk-act--ok {
-  background: rgba(78, 204, 163, 0.12);
-  color: #4ecca3;
+
+/* Targhe gotiche forgiate in acciaio & pietra (Compiuta / Mancata) */
+.mk-gbtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 46px;
+  padding: 0 26px;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.88));
+  transition: transform 0.12s ease, filter 0.16s ease;
+  isolation: isolate;
 }
-.mk-grid--habits .mk-act--ok:active:not([disabled]) {
-  background: rgba(78, 204, 163, 0.24);
+.mk-gbtn:focus,
+.mk-gbtn:focus-visible {
+  outline: none;
 }
-.mk-grid--habits .mk-act--no {
-  background: rgba(196, 103, 93, 0.12);
-  color: #e67d71;
+.mk-gbtn:focus-visible {
+  filter: drop-shadow(0 0 6px rgba(218, 198, 162, 0.65)) drop-shadow(0 3px 5px rgba(0, 0, 0, 0.88));
 }
-.mk-grid--habits .mk-act--no:active:not([disabled]) {
-  background: rgba(196, 103, 93, 0.24);
+.mk-gbtn:active:not([disabled]) {
+  transform: scale(0.97);
 }
-.mk-grid--habits .mk-price {
-  margin: auto -12px 0;
-  width: calc(100% + 24px);
-  padding: 8px 6px 9px;
-  min-height: 36px;
+.mk-gbtn[disabled] {
+  cursor: default;
 }
-.mk-grid--habits .mk-price-row {
-  font-size: 11.5px;
-  font-weight: 800;
-  letter-spacing: 1px;
+
+/* Interno incastonato in pietra/acciaio (verde smeraldo / rosso rubino) */
+.mk-gbtn::before {
+  content: "";
+  position: absolute;
+  inset: 9.5px 24px;
+  border-radius: 2px;
+  z-index: 0;
+  pointer-events: none;
+  box-shadow:
+    inset 0 3px 7px rgba(0, 0, 0, 0.86),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.78),
+    inset 0 0 12px rgba(0, 0, 0, 0.52);
 }
+.mk-gbtn--ok::before {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='60' filter='url(%23n)' opacity='0.24'/%3E%3C/svg%3E"),
+    linear-gradient(115deg, rgba(255, 255, 255, 0.09) 0%, transparent 38%, rgba(0, 0, 0, 0.22) 66%, rgba(110, 240, 192, 0.08) 100%),
+    radial-gradient(ellipse 80% 115% at 50% 42%, #147456 0%, #0d503b 48%, #072c20 86%, #041912 100%);
+  background-size: 120px 60px, 100% 100%, 100% 100%;
+  background-blend-mode: overlay, normal, normal;
+}
+.mk-gbtn--no::before {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='60' filter='url(%23n)' opacity='0.24'/%3E%3C/svg%3E"),
+    linear-gradient(115deg, rgba(255, 255, 255, 0.09) 0%, transparent 38%, rgba(0, 0, 0, 0.24) 66%, rgba(255, 110, 130, 0.08) 100%),
+    radial-gradient(ellipse 80% 115% at 50% 42%, #8c1727 0%, #610f1b 48%, #35070e 86%, #1e0308 100%);
+  background-size: 120px 60px, 100% 100%, 100% 100%;
+  background-blend-mode: overlay, normal, normal;
+}
+.mk-gbtn--ok:active:not([disabled])::before {
+  filter: brightness(1.22) saturate(1.15);
+}
+.mk-gbtn--no:active:not([disabled])::before {
+  filter: brightness(1.22) saturate(1.15);
+}
+
+/* Cornice gotica in acciaio forgiato con punte laterali concave e intagli */
+.mk-gbtn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 11.5px 30px;
+  border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='64' viewBox='0 0 220 64'%3E%3Cdefs%3E%3ClinearGradient id='u' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23e2dacd'/%3E%3Cstop offset='42%25' stop-color='%239b9285'/%3E%3Cstop offset='100%25' stop-color='%236c655b'/%3E%3C/linearGradient%3E%3ClinearGradient id='d' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23504a42'/%3E%3Cstop offset='58%25' stop-color='%23292521'/%3E%3Cstop offset='100%25' stop-color='%23665e53'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23u)' d='M1 32 Q21 27 30 2 Q33 10 42 10 L64 10 L67 13 L70 10 L150 10 L153 12.5 L156 10 L178 10 Q187 10 190 2 Q199 27 219 32 L186 32 L186 16 Q186 14 184 14 L36 14 Q34 14 34 16 L34 32 Z'/%3E%3Cpath fill='url(%23d)' d='M1 32 L34 32 L34 48 Q34 50 36 50 L184 50 Q186 50 186 48 L186 32 L219 32 Q199 37 190 62 Q187 54 178 54 L82 54 L79 50.5 L75 54 L42 54 Q33 54 30 62 Q21 37 1 32 Z'/%3E%3Cpath d='M2 31.6 L34 31.6 M186 31.6 L218 31.6' stroke='%23efe7da' stroke-opacity='0.6' stroke-width='1'/%3E%3Cpath d='M2 32.8 L34 32.8 M186 32.8 L218 32.8' stroke='%23100d0b' stroke-opacity='0.82' stroke-width='1.1'/%3E%3Cpath d='M36 11.2 H184' stroke='%23f2eadc' stroke-opacity='0.5' stroke-width='0.9'/%3E%3Cpath d='M36 52.8 H184' stroke='%230c0a08' stroke-opacity='0.7' stroke-width='1.1'/%3E%3Cpath d='M14 25 L18 27 M204 38 L200 40.5' stroke='%23120f0c' stroke-width='1.4' stroke-linecap='round'/%3E%3Cpath fill='none' stroke='%23110e0b' stroke-width='1.35' d='M1 32 Q21 27 30 2 Q33 10 42 10 L64 10 L67 13 L70 10 L150 10 L153 12.5 L156 10 L178 10 Q187 10 190 2 Q199 27 219 32 Q199 37 190 62 Q187 54 178 54 L82 54 L79 50.5 L75 54 L42 54 Q33 54 30 62 Q21 37 1 32 Z'/%3E%3Crect x='34' y='14' width='152' height='36' rx='2' fill='none' stroke='%23090706' stroke-width='1.8'/%3E%3Crect x='33' y='13' width='154' height='38' rx='2.5' fill='none' stroke='%23dad1c3' stroke-opacity='0.36' stroke-width='0.8'/%3E%3C/svg%3E");
+  border-image-slice: 16 42 16 42;
+  border-image-width: 11.5px 30px;
+  border-image-repeat: stretch;
+}
+
+.mk-gbtn-lbl {
+  position: relative;
+  z-index: 3;
+  font-family: "UnifrakturMaguntia", "Cinzel", serif;
+  font-size: clamp(15px, 4.4vw, 18.5px);
+  font-weight: 400;
+  letter-spacing: 0.8px;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translateY(-0.5px);
+}
+.mk-gbtn--ok .mk-gbtn-lbl {
+  color: #e6f7ee;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.96), 0 0 10px rgba(34, 197, 142, 0.34);
+}
+.mk-gbtn--no .mk-gbtn-lbl {
+  color: #fce8ea;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.96), 0 0 10px rgba(220, 48, 72, 0.36);
+}
+.mk-gbtn--status {
+  max-width: 245px;
+  margin: 2px auto 0;
+}
+
 .mk-grid--habits .mk-tile.mk-tile--disciplina {
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  padding: 0 0 0 14px;
-  min-height: 44px;
+  gap: 10px;
+  padding: 6px 10px 6px 14px;
+  min-height: 56px;
 }
 .mk-grid--habits .mk-tile.mk-tile--disciplina .mk-tile-name {
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 1.2px;
-  padding: 10px 0;
+  padding: 4px 0;
 }
 .mk-grid--habits .mk-tile.mk-tile--disciplina .mk-disciplina-btn {
-  flex: 0 0 50%;
-  align-self: stretch;
-  min-height: 44px;
-  border-left: 1px dashed rgba(85, 74, 62, .42);
-  padding: 8px 12px;
+  flex: 0 0 54%;
+  max-width: 196px;
 }
 
 /* Varianti specifiche per cartellini Missioni Settimanali (colonna singola) */
@@ -4488,6 +4573,6 @@ dialog.mk-dialog:focus,
 <!-- ══ HERO NAME DIALOG ══ -->
 <dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
 
-<script type="module" src="js/main.js?v=7.57"></script>
+<script type="module" src="js/main.js?v=7.58"></script>
 </body>
 </html>
