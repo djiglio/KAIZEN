@@ -4123,8 +4123,8 @@ dialog.mk-dialog:focus,
 .mk-expedition {
   position: relative;
   width: 100%;
-  min-height: 84px;
-  padding: 15px 46px;
+  min-height: 96px;
+  padding: 16px 30px;
   border: 0;
   background: transparent;
   display: flex;
@@ -4132,8 +4132,8 @@ dialog.mk-dialog:focus,
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 2px;
-  color: #f3eadb;
+  gap: 5px;
+  color: #f4ead6;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   isolation: isolate;
@@ -4148,10 +4148,10 @@ dialog.mk-dialog:focus,
 
 .mk-expedition-cloth {
   position: absolute;
-  top: 13px;
-  bottom: 13px;
-  left: 41px;
-  right: 41px;
+  top: 12px;
+  bottom: 12px;
+  left: 23px;
+  right: 23px;
   z-index: 0;
   border-radius: 1px;
   overflow: hidden;
@@ -4234,19 +4234,44 @@ dialog.mk-dialog:focus,
   position: relative;
   z-index: 3;
   pointer-events: none;
+  line-height: 1.1;
 }
-.mk-expedition-cap { font-family: "JetBrains Mono", monospace; font-size: 7.5px; letter-spacing: 2.4px; text-transform: uppercase; color: #9e917a; }
+.mk-expedition-cap {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+  text-transform: uppercase;
+  color: #b8a88c;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+}
 .mk-expedition-title {
   font-family: "Cinzel", serif;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 900;
-  letter-spacing: 3px;
+  letter-spacing: 2.6px;
   text-transform: uppercase;
-  color: #f3eadb;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95), 0 0 12px var(--exp-glow, rgba(224, 122, 95, 0.45));
+  color: #f4ead6;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.96), 0 0 14px var(--exp-glow, rgba(224, 122, 95, 0.45));
 }
-.mk-expedition-sub { font-family: var(--serif-it); font-style: italic; font-size: 13px; color: #b7a78a; display: inline-flex; align-items: center; gap: 5px; }
-.mk-expedition-sub b { font-style: normal; color: #e6d7bd; }
+.mk-expedition-sub {
+  font-family: var(--serif-it);
+  font-style: italic;
+  font-size: 14px;
+  color: #cbbba0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+}
+.mk-expedition-sub b {
+  font-style: normal;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #efe2ca;
+}
 
 .mk-wide-btn { width: 100%; margin-top: 8px; padding: 9px 12px; background: rgba(42, 34, 28, .6); border: 1px solid rgba(145, 72, 40, .38);
   border-radius: 3px; color: #dfb395; font-family: "Cinzel", serif; font-size: 9.5px; font-weight: 700; letter-spacing: 2px;
@@ -4894,6 +4919,6 @@ dialog.mk-dialog:focus,
 <!-- ══ HERO NAME DIALOG ══ -->
 <dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
 
-<script type="module" src="js/main.js?v=7.63"></script>
+<script type="module" src="js/main.js?v=7.64"></script>
 </body>
 </html>

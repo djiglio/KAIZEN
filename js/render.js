@@ -519,35 +519,35 @@ function generateExpeditionCracks(seed) {
     mainPaths.push("M " + pts.map(p => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" L "));
   }
 
-  // Staffa sinistra a mezzaluna
-  fracture(rr(14, 22), rr(17, 23), rr(18, 42), 5, 5.5, 36, 0.65);
-  fracture(rr(32, 38), rr(5, 10), rr(92, 128), 4, 4.8, 32, 0.55);
-  fracture(rr(28, 34), rr(38, 46), rr(15, 55), 4, 4.6, 40, 0.6);
-  fracture(rr(16, 26), rr(64, 70), rr(-48, -18), 5, 5.4, 36, 0.65);
+  // Staffa sinistra compatta (x = 2..24)
+  fracture(rr(5, 10),  rr(14, 20), rr(18, 42),   4, 4.4, 34, 0.6);
+  fracture(rr(16, 21), rr(4, 9),   rr(88, 122),  4, 4.2, 30, 0.5);
+  fracture(rr(13, 18), rr(42, 52), rr(10, 50),   4, 4.0, 38, 0.55);
+  fracture(rr(6, 12),  rr(76, 82), rr(-46, -16), 4, 4.4, 34, 0.6);
 
-  // Staffa destra a mezzaluna
-  fracture(rr(338, 346), rr(17, 23), rr(138, 162), 5, 5.5, 36, 0.65);
-  fracture(rr(322, 328), rr(5, 10), rr(52, 88), 4, 4.8, 32, 0.55);
-  fracture(rr(326, 332), rr(40, 48), rr(125, 165), 4, 4.6, 40, 0.6);
-  fracture(rr(334, 344), rr(64, 70), rr(198, 228), 5, 5.4, 36, 0.65);
+  // Staffa destra compatta (x = 336..358)
+  fracture(rr(350, 355), rr(14, 20), rr(138, 162), 4, 4.4, 34, 0.6);
+  fracture(rr(339, 344), rr(4, 9),   rr(58, 92),   4, 4.2, 30, 0.5);
+  fracture(rr(342, 347), rr(42, 52), rr(130, 170), 4, 4.0, 38, 0.55);
+  fracture(rr(348, 354), rr(76, 82), rr(196, 226), 4, 4.4, 34, 0.6);
 
-  // Bordo superiore
-  const topXs = [rr(58, 76), rr(108, 120), rr(160, 190), rr(225, 255), rr(282, 305)];
+  // Bordo superiore (y = 8..14)
+  const topXs = [rr(42, 68), rr(98, 122), rr(158, 192), rr(224, 256), rr(286, 316)];
   for (const tx of topXs) {
     const fromTop = rnd() < 0.6;
-    fracture(tx, fromTop ? 10.5 : 18.5, fromTop ? rr(50, 130) : rr(-130, -50), 4, 3.8, 42, 0.55);
+    fracture(tx, fromTop ? 8 : 15, fromTop ? rr(50, 130) : rr(-130, -50), 4, 3.4, 40, 0.5);
     if (rnd() < 0.72) {
-      fracture(tx, rr(12.5, 16.5), rnd() < 0.5 ? rr(-18, 18) : rr(162, 198), 4, 6.2, 26, 0.45);
+      fracture(tx, rr(9.5, 13), rnd() < 0.5 ? rr(-16, 16) : rr(164, 196), 4, 6.2, 24, 0.45);
     }
   }
 
-  // Bordo inferiore
-  const botXs = [rr(58, 82), rr(100, 118), rr(152, 185), rr(218, 248), rr(266, 298)];
+  // Bordo inferiore (y = 82..88)
+  const botXs = [rr(44, 72), rr(98, 124), rr(156, 190), rr(222, 254), rr(282, 314)];
   for (const bx of botXs) {
     const fromBot = rnd() < 0.6;
-    fracture(bx, fromBot ? 75.5 : 67.5, fromBot ? rr(-130, -50) : rr(50, 130), 4, 3.8, 42, 0.55);
+    fracture(bx, fromBot ? 88 : 81, fromBot ? rr(-130, -50) : rr(50, 130), 4, 3.4, 40, 0.5);
     if (rnd() < 0.72) {
-      fracture(bx, rr(69.5, 73.5), rnd() < 0.5 ? rr(-18, 18) : rr(162, 198), 4, 6.2, 26, 0.45);
+      fracture(bx, rr(83, 86.5), rnd() < 0.5 ? rr(-16, 16) : rr(164, 196), 4, 6.2, 24, 0.45);
     }
   }
 
@@ -571,22 +571,22 @@ function getZoneExpeditionTheme(areaId, colorHex) {
 }
 
 function renderExpeditionFrameSVG(areaId, theme) {
-  const key = `${areaId}:${theme.vein}`;
+  const key = `${areaId}:${theme.vein}:wide`;
   if (_expeditionFrameCache.has(key)) return _expeditionFrameCache.get(key);
 
   const cracks = generateExpeditionCracks(theme.seed);
   const outerPath =
-    "M 8 17 Q 25 14 35 3 Q 38 11 46 11 " +
-    "L 108 11 L 112 15 L 116 11 L 314 11 " +
-    "Q 322 11 325 3 Q 335 14 352 17 " +
-    "Q 331 28 331 43 Q 331 58 352 69 " +
-    "Q 335 72 325 83 Q 322 75 314 75 " +
-    "L 272 75 L 269 71.5 L 266 75 L 108 75 L 105 72 L 102 75 L 46 75 " +
-    "Q 38 75 35 83 Q 25 72 8 69 " +
-    "Q 22 62 27 55 L 23 53 L 28 51 Q 29 47 29 43 Q 29 28 8 17 Z";
-  const innerHole = "M 43 18 L 43 68 L 317 68 L 317 18 Z";
+    "M 2 15 Q 13 12 20 2 Q 22 8 28 8 " +
+    "L 104 8 L 107.5 11.5 L 111 8 L 332 8 " +
+    "Q 338 8 340 2 Q 347 12 358 15 " +
+    "Q 344 28 344 48 Q 344 68 358 81 " +
+    "Q 347 84 340 94 Q 338 88 332 88 " +
+    "L 278 88 L 275 84.8 L 272 88 L 104 88 L 101 85.2 L 98 88 L 28 88 " +
+    "Q 22 88 20 94 Q 13 84 2 81 " +
+    "Q 12 73 15 64 L 12 62 L 15.5 59 Q 16 54 16 48 Q 16 28 2 15 Z";
+  const innerHole = "M 24 14 L 24 82 L 336 82 L 336 14 Z";
 
-  const svg = `<svg class="mk-expedition-frame" viewBox="0 0 360 86" preserveAspectRatio="none" aria-hidden="true">
+  const svg = `<svg class="mk-expedition-frame" viewBox="0 0 360 96" preserveAspectRatio="none" aria-hidden="true">
     <defs>
       <linearGradient id="expU-${areaId}" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="#56524c"/>
@@ -597,9 +597,9 @@ function renderExpeditionFrameSVG(areaId, theme) {
       </linearGradient>
       <linearGradient id="expS-${areaId}" x1="0" y1="0" x2="1" y2="0">
         <stop offset="0%" stop-color="#48443e"/>
-        <stop offset="14%" stop-color="#211f1c"/>
+        <stop offset="10%" stop-color="#211f1c"/>
         <stop offset="50%" stop-color="#171513"/>
-        <stop offset="86%" stop-color="#23211e"/>
+        <stop offset="90%" stop-color="#23211e"/>
         <stop offset="100%" stop-color="#4d4842"/>
       </linearGradient>
       <clipPath id="expCp-${areaId}">
@@ -607,28 +607,28 @@ function renderExpeditionFrameSVG(areaId, theme) {
       </clipPath>
     </defs>
     <g clip-path="url(#expCp-${areaId})">
-      <rect width="360" height="86" fill="url(#expU-${areaId})"/>
-      <rect width="360" height="86" fill="url(#expS-${areaId})" opacity="0.48"/>
-      <polygon points="8,17 35,3 43,18 29,43" fill="#5e5952" opacity="0.32"/>
-      <polygon points="29,43 43,68 35,83 8,69" fill="#080707" opacity="0.50"/>
-      <polygon points="352,17 325,3 317,18 331,43" fill="#5a554e" opacity="0.28"/>
-      <polygon points="331,43 317,68 325,83 352,69" fill="#080707" opacity="0.52"/>
-      <path d="M40 12.2 H107 M117 12.2 H320" stroke="#7d776e" stroke-opacity="0.40" stroke-width="0.95"/>
-      <path d="M40 73.8 H320" stroke="#070606" stroke-opacity="0.84" stroke-width="1.2"/>
-      <path d="M29 43 L43 43 M317 43 L331 43" stroke="#6f6961" stroke-opacity="0.35" stroke-width="0.85"/>
+      <rect width="360" height="96" fill="url(#expU-${areaId})"/>
+      <rect width="360" height="96" fill="url(#expS-${areaId})" opacity="0.48"/>
+      <polygon points="2,15 20,2 24,14 16,48" fill="#5e5952" opacity="0.34"/>
+      <polygon points="16,48 24,82 20,94 2,81" fill="#080707" opacity="0.50"/>
+      <polygon points="358,15 340,2 336,14 344,48" fill="#5a554e" opacity="0.30"/>
+      <polygon points="344,48 336,82 340,94 358,81" fill="#080707" opacity="0.52"/>
+      <path d="M24 9.2 H103 M112 9.2 H336" stroke="#7d776e" stroke-opacity="0.42" stroke-width="0.9"/>
+      <path d="M24 86.8 H336" stroke="#070606" stroke-opacity="0.84" stroke-width="1.1"/>
+      <path d="M16 48 L24 48 M336 48 L344 48" stroke="#6f6961" stroke-opacity="0.36" stroke-width="0.85"/>
       <g class="mk-expedition-cracks" fill="none" stroke-linejoin="miter" stroke-linecap="round">
-        <path d="${cracks.main}" stroke="#040303" stroke-opacity="0.88" stroke-width="2.5"/>
-        <path d="${cracks.main}" stroke="${theme.vein}" stroke-opacity="0.34" stroke-width="3.6"/>
-        <path d="${cracks.fine}" stroke="${theme.vein}" stroke-opacity="0.24" stroke-width="2.0"/>
-        <path d="${cracks.main}" stroke="${theme.vein}" stroke-opacity="0.96" stroke-width="1.25"/>
-        <path d="${cracks.fine}" stroke="${theme.vein}" stroke-opacity="0.82" stroke-width="0.7"/>
-        <path d="${cracks.main}" stroke="${theme.core}" stroke-opacity="0.86" stroke-width="0.45"/>
-        <path d="${cracks.fine}" stroke="${theme.core}" stroke-opacity="0.55" stroke-width="0.25"/>
+        <path d="${cracks.main}" stroke="#040303" stroke-opacity="0.88" stroke-width="2.4"/>
+        <path d="${cracks.main}" stroke="${theme.vein}" stroke-opacity="0.34" stroke-width="3.4"/>
+        <path d="${cracks.fine}" stroke="${theme.vein}" stroke-opacity="0.24" stroke-width="1.9"/>
+        <path d="${cracks.main}" stroke="${theme.vein}" stroke-opacity="0.96" stroke-width="1.2"/>
+        <path d="${cracks.fine}" stroke="${theme.vein}" stroke-opacity="0.82" stroke-width="0.68"/>
+        <path d="${cracks.main}" stroke="${theme.core}" stroke-opacity="0.86" stroke-width="0.44"/>
+        <path d="${cracks.fine}" stroke="${theme.core}" stroke-opacity="0.55" stroke-width="0.24"/>
       </g>
     </g>
-    <path fill="none" stroke="#060505" stroke-width="1.45" d="${outerPath}"/>
-    <rect x="42.5" y="17.5" width="275" height="51" fill="none" stroke="#050404" stroke-width="1.8"/>
-    <rect x="41.2" y="16.2" width="277.6" height="53.6" fill="none" stroke="#756f66" stroke-opacity="0.30" stroke-width="0.75"/>
+    <path fill="none" stroke="#060505" stroke-width="1.35" d="${outerPath}"/>
+    <rect x="23.5" y="13.5" width="313" height="69" fill="none" stroke="#050404" stroke-width="1.6"/>
+    <rect x="22.3" y="12.3" width="315.4" height="71.4" fill="none" stroke="#756f66" stroke-opacity="0.30" stroke-width="0.7"/>
   </svg>`;
 
   _expeditionFrameCache.set(key, svg);
