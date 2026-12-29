@@ -100,6 +100,56 @@ export function render() {
   try { renderSettings(state); } catch (e) { console.error("renderSettings error:", e); }
 }
 
+/* ── Rombo metallico 3D (smeraldo / rubino) per abitudini già segnate ── */
+function renderHabitGemHTML(isOk, uid) {
+  const cls = isOk ? "mk-gem-badge--ok" : "mk-gem-badge--no";
+  const lbl = isOk ? "Compiuta oggi" : "Mancata oggi";
+  const cavity = isOk ? "#070a09" : "#0d0406";
+  const c0 = isOk ? "#a7f3d0" : "#fecdd3";
+  const c1 = isOk ? "#10b981" : "#e11d48";
+  const c2 = isOk ? "#047857" : "#9f1239";
+  const c3 = isOk ? "#022c22" : "#3b0512";
+  const st = isOk ? "#053827" : "#4c0519";
+  const fR = isOk ? "#6ee7b7" : "#fda4af";
+  const fL = isOk ? "#d1fae5" : "#ffe4e6";
+  const fB = isOk ? "#011e16" : "#2a020a";
+  const fI = isOk ? "#a7f3d0" : "#fecdd3";
+  return `<div class="mk-gem-row" role="img" aria-label="${lbl}">
+    <span class="mk-gem-badge ${cls}">
+      <svg viewBox="0 0 60 72" width="32" height="38" aria-hidden="true">
+        <defs>
+          <linearGradient id="go-${uid}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#7e786e"/>
+            <stop offset="32%" stop-color="#4b4640"/>
+            <stop offset="68%" stop-color="#221f1c"/>
+            <stop offset="100%" stop-color="#3f3b35"/>
+          </linearGradient>
+          <linearGradient id="gi-${uid}" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#12100e"/>
+            <stop offset="50%" stop-color="#3c3832"/>
+            <stop offset="100%" stop-color="#6d675e"/>
+          </linearGradient>
+          <radialGradient id="gc-${uid}" cx="44%" cy="38%" r="62%">
+            <stop offset="0%" stop-color="${c0}"/>
+            <stop offset="30%" stop-color="${c1}"/>
+            <stop offset="70%" stop-color="${c2}"/>
+            <stop offset="100%" stop-color="${c3}"/>
+          </radialGradient>
+        </defs>
+        <path fill="url(#go-${uid})" stroke="#080706" stroke-width="1.6" d="M30 2 L57 32 L52 36 L57 40 L30 70 L3 40 L8 36 L3 32 Z"/>
+        <path fill="url(#gi-${uid})" d="M30 7 L51.5 32.5 L47.5 36 L51.5 39.5 L30 65 L8.5 39.5 L12.5 36 L8.5 32.5 Z"/>
+        <path fill="${cavity}" stroke="#080706" stroke-width="1.2" d="M30 11.5 L47.5 33 L44 36 L47.5 39 L30 60.5 L12.5 39 L16 36 L12.5 33 Z"/>
+        <path fill="none" stroke="#58534b" stroke-width="1.3" stroke-opacity="0.72" d="M21 26 Q30 17 39 26 M21 46 Q30 55 39 46"/>
+        <polygon points="30,19 44,36 30,53 16,36" fill="url(#gc-${uid})" stroke="${st}" stroke-width="1"/>
+        <polygon points="30,19 44,36 30,36" fill="${fR}" opacity="0.32"/>
+        <polygon points="30,19 16,36 30,36" fill="${fL}" opacity="0.46"/>
+        <polygon points="30,53 44,36 30,36" fill="${fB}" opacity="0.48"/>
+        <polygon points="30,25 38,36 30,47 22,36" fill="none" stroke="${fI}" stroke-opacity="0.45" stroke-width="0.9"/>
+      </svg>
+    </span>
+  </div>`;
+}
+
 /* ── Pagina ABITUDINI ── */
 function renderHabits(state, rank = getHeroRank(), title = getRankTitle(rank)) {
   const el = document.getElementById("habit-list");
@@ -118,12 +168,16 @@ function renderHabits(state, rank = getHeroRank(), title = getRankTitle(rank)) {
     const acc = done ? "#4ecca3" : failed ? "#e0533d" : hd.color;
 
     const actionBar = done
-      ? `<button type="button" class="mk-gbtn mk-gbtn--ok mk-gbtn--status" disabled><span class="mk-gbtn-lbl">Compiuta</span></button>`
+      ? renderHabitGemHTML(true, hd.id)
       : failed
-      ? `<button type="button" class="mk-gbtn mk-gbtn--no mk-gbtn--status" disabled><span class="mk-gbtn-lbl">Mancata</span></button>`
+      ? renderHabitGemHTML(false, hd.id)
       : `<div class="mk-split-actions">
-           <button type="button" class="mk-gbtn mk-gbtn--ok" onclick="window.__kaizen.updateXP('${hd.id}',true)"><span class="mk-gbtn-lbl">Compiuta</span></button>
-           <button type="button" class="mk-gbtn mk-gbtn--no" onclick="window.__kaizen.updateXP('${hd.id}',false)"><span class="mk-gbtn-lbl">Mancata</span></button>
+           <button type="button" class="mk-hex-btn mk-hex-btn--ok" onclick="window.__kaizen.updateXP('${hd.id}',true)">
+             <span class="mk-hex-bg"></span><span class="mk-hex-frame"></span><span class="mk-hex-lbl">Compiuta</span>
+           </button>
+           <button type="button" class="mk-hex-btn mk-hex-btn--no" onclick="window.__kaizen.updateXP('${hd.id}',false)">
+             <span class="mk-hex-bg"></span><span class="mk-hex-frame"></span><span class="mk-hex-lbl">Mancata</span>
+           </button>
          </div>`;
 
     return `
@@ -140,12 +194,15 @@ function renderHabits(state, rank = getHeroRank(), title = getRankTitle(rank)) {
 
   const discFailed = isDisciplinaFailedToday();
   const discAcc = discFailed ? "#e0533d" : "#d4a017";
+  const discRight = discFailed
+    ? renderHabitGemHTML(false, "disciplina")
+    : `<button type="button" class="mk-hex-btn mk-hex-btn--no" onclick="window.__kaizen.failDisciplina()">
+         <span class="mk-hex-bg"></span><span class="mk-hex-frame"></span><span class="mk-hex-lbl">Mancata</span>
+       </button>`;
   const disciplinaHTML = `
     <div class="mk-tile mk-tile--disciplina ${discFailed ? "is-off is-marked" : ""}" style="--acc:${discAcc}">
       <span class="mk-tile-name">DISCIPLINA</span>
-      <button type="button" class="mk-gbtn mk-gbtn--no mk-disciplina-btn" ${discFailed ? "disabled" : `onclick="window.__kaizen.failDisciplina()"`}>
-        <span class="mk-gbtn-lbl">Mancata</span>
-      </button>
+      ${discRight}
     </div>`;
 
   el.innerHTML = `
