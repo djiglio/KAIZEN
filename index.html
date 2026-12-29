@@ -3446,6 +3446,56 @@ dialog.mk-dialog:focus,
   );
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.65);
 }
+.mk-quest-metal-sep--labeled {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: auto;
+  margin: 10px 0 6px;
+  background: none;
+  box-shadow: none;
+}
+.mk-quest-metal-sep--labeled::before,
+.mk-quest-metal-sep--labeled::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.65);
+}
+.mk-quest-metal-sep--labeled::before {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(138, 124, 102, 0.28) 28%,
+    rgba(218, 200, 168, 0.68) 100%
+  );
+}
+.mk-quest-metal-sep--labeled::after {
+  background: linear-gradient(
+    90deg,
+    rgba(218, 200, 168, 0.68) 0%,
+    rgba(138, 124, 102, 0.28) 72%,
+    transparent 100%
+  );
+}
+.mk-quest-metal-sep--labeled > span {
+  font-family: var(--serif-it);
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2.6px;
+  text-transform: uppercase;
+  line-height: 1;
+  color: #e6dac6;
+  white-space: nowrap;
+}
+.mk-quest-metal-sep--outro > span {
+  color: #d8ad66;
+}
+.mk-quest-story-box.is-final .mk-quest-metal-sep--outro > span,
+.mk-loot-slide--story.is-final .mk-quest-metal-sep--outro > span {
+  color: #ecc474;
+}
 .mk-quest-card-outro {
   width: 100%;
   padding: 2px 2px 0;
@@ -4410,6 +4460,6 @@ dialog.mk-dialog:focus,
 <!-- ══ HERO NAME DIALOG ══ -->
 <dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
 
-<script type="module" src="js/main.js?v=7.52"></script>
+<script type="module" src="js/main.js?v=7.53"></script>
 </body>
 </html>

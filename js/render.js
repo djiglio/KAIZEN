@@ -50,12 +50,6 @@ function renderAreaQuestCardHTML(q, areaId, tracker) {
   const clickAttrs = hasStory
     ? ` role="button" tabindex="0" onclick="window.__kaizen.showAreaQuestDetail('${areaId}','${q.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.__kaizen.showAreaQuestDetail('${areaId}','${q.id}');}"`
     : "";
-  const outroBlock = (done && story?.outro)
-    ? `<div class="mk-quest-metal-sep" aria-hidden="true"></div>
-       <div class="mk-quest-card-outro${q.final ? " is-final" : ""}">
-         ${formatQuestStoryParagraphs(story.outro)}
-       </div>`
-    : "";
   const progBlock = done
     ? ""
     : `<div class="mk-quest-card-prog">
@@ -70,7 +64,6 @@ function renderAreaQuestCardHTML(q, areaId, tracker) {
     ${progBlock}
     <div class="mk-tile-desc">${formatCoinHTML(q.desc)}</div>
     ${done ? `<div class="mk-chip mk-chip--ok" style="margin:2px 0 0;">✦ Incarico Compiuto</div>` : ""}
-    ${outroBlock}
   </div>`;
 }
 
@@ -1387,7 +1380,9 @@ export function showAreaQuestDetail(areaId, questId) {
       </div>`;
 
   const epilogoHTML = (done && story.outro)
-    ? `<div class="mk-quest-metal-sep" aria-hidden="true"></div>
+    ? `<div class="mk-quest-metal-sep mk-quest-metal-sep--labeled mk-quest-metal-sep--outro">
+         <span>Epilogo</span>
+       </div>
        <div class="mk-quest-story-section mk-quest-story-section--outro">
          <div class="mk-quest-story-text">${formatQuestStoryParagraphs(story.outro)}</div>
        </div>`
@@ -1395,13 +1390,14 @@ export function showAreaQuestDetail(areaId, questId) {
 
   dialog.innerHTML = `<div class="mk-dialog-box mk-quest-story-box${q.final ? " is-final" : ""}" tabindex="-1" autofocus>
     <div class="mk-quest-story-head">
-      <div class="mk-quest-story-cap">Incarico ${roman(q.n) || q.n} · ${escapeQuestHtml(areaCfg.name)} · ${done ? "Compiuto" : "In corso"}</div>
       <h2 id="quest-story-title" class="mk-quest-story-title">${escapeQuestHtml(q.title)}</h2>
       <div class="mk-quest-story-obj">${formatCoinHTML(q.desc)}</div>
       ${progHTML}
     </div>
-    <div class="mk-quest-metal-sep" aria-hidden="true"></div>
     <div class="mk-dialog-list mk-quest-story-scroll">
+      <div class="mk-quest-metal-sep mk-quest-metal-sep--labeled">
+        <span>Prologo</span>
+      </div>
       <div class="mk-quest-story-section">
         <div class="mk-quest-story-text">${formatQuestStoryParagraphs(story.intro)}</div>
       </div>
