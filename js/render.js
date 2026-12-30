@@ -628,6 +628,12 @@ function renderExpeditionFrameSVG(areaId, theme) {
       <clipPath id="expCp-${areaId}">
         <path fill-rule="evenodd" d="${outerPath} ${innerHole}"/>
       </clipPath>
+      <filter id="expBlur-${areaId}" x="-10%" y="-10%" width="120%" height="120%">
+        <feGaussianBlur stdDeviation="1.45"/>
+      </filter>
+      <filter id="expBlurSoft-${areaId}" x="-10%" y="-10%" width="120%" height="120%">
+        <feGaussianBlur stdDeviation="0.6"/>
+      </filter>
     </defs>
     <g clip-path="url(#expCp-${areaId})">
       <rect width="360" height="96" fill="url(#expU-${areaId})"/>
@@ -639,14 +645,17 @@ function renderExpeditionFrameSVG(areaId, theme) {
       <path d="M24 9.2 H103 M112 9.2 H336" stroke="#7d776e" stroke-opacity="0.42" stroke-width="0.9"/>
       <path d="M24 86.8 H336" stroke="#070606" stroke-opacity="0.84" stroke-width="1.1"/>
       <path d="M16 48 L24 48 M336 48 L344 48" stroke="#6f6961" stroke-opacity="0.36" stroke-width="0.85"/>
-      <g class="mk-expedition-cracks" fill="none" stroke-linejoin="miter" stroke-linecap="round">
-        <path d="${cracks.main}" stroke="#040303" stroke-opacity="0.88" stroke-width="2.4"/>
-        <path d="${cracks.main}" stroke="${theme.vein}" stroke-opacity="0.34" stroke-width="3.4"/>
-        <path d="${cracks.fine}" stroke="${theme.vein}" stroke-opacity="0.24" stroke-width="1.9"/>
-        <path d="${cracks.main}" stroke="${theme.vein}" stroke-opacity="0.96" stroke-width="1.2"/>
-        <path d="${cracks.fine}" stroke="${theme.vein}" stroke-opacity="0.82" stroke-width="0.68"/>
-        <path d="${cracks.main}" stroke="${theme.core}" stroke-opacity="0.86" stroke-width="0.44"/>
-        <path d="${cracks.fine}" stroke="${theme.core}" stroke-opacity="0.55" stroke-width="0.24"/>
+      <g class="mk-expedition-cracks" fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <path d="${cracks.main}" stroke="#040303" stroke-opacity="0.50" stroke-width="1.7"/>
+        <g filter="url(#expBlur-${areaId})">
+          <path d="${cracks.main}" stroke="${theme.vein}" stroke-opacity="0.42" stroke-width="2.5"/>
+          <path d="${cracks.fine}" stroke="${theme.vein}" stroke-opacity="0.28" stroke-width="1.4"/>
+        </g>
+        <g filter="url(#expBlurSoft-${areaId})">
+          <path d="${cracks.main}" stroke="${theme.vein}" stroke-opacity="0.44" stroke-width="0.95"/>
+          <path d="${cracks.fine}" stroke="${theme.vein}" stroke-opacity="0.28" stroke-width="0.52"/>
+          <path d="${cracks.main}" stroke="${theme.core}" stroke-opacity="0.22" stroke-width="0.34"/>
+        </g>
       </g>
     </g>
     <path fill="none" stroke="#060505" stroke-width="1.35" d="${outerPath}"/>
@@ -877,7 +886,6 @@ export function renderWorld() {
         style="--cloth-mid:${zoneExpTheme.clothMid};--cloth-base:${zoneExpTheme.clothBase};--exp-glow:${zoneExpTheme.glow};">
         <span class="mk-expedition-cloth" aria-hidden="true"></span>
         ${renderExpeditionFrameSVG(areaId, zoneExpTheme)}
-        <span class="mk-expedition-cap">Esplorazione · <span style="color:${areaCfg.color};font-weight:700;">${areaCfg.name}</span></span>
         <span class="mk-expedition-title">Invia Spedizione</span>
         <span class="mk-expedition-sub">Costo: ${COIN} <b>${areaCfg.costoOro}</b> · <b>${areaCfg.costoPA} PA</b></span>
       </button>
