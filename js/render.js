@@ -75,7 +75,7 @@ const COIN = `<span class="mk-coin"></span>`;
 /* ══════════════════════════════════════════════════════════
  RENDER PRINCIPALE
 ══════════════════════════════════════════════════════════ */
-export function render() {
+export function render(pageId = null) {
   try { regenPV(); } catch (e) { console.error("regenPV error:", e); }
   try { regenPA(); } catch (e) { console.error("regenPA error:", e); }
 
@@ -90,14 +90,14 @@ export function render() {
     console.error("Hero stats error:", e);
   }
 
-  try { renderHabits(state, rank, title); } catch (e) { console.error("renderHabits error:", e); }
-  try { renderHero(state, heroS, rank, title); } catch (e) { console.error("renderHero error:", e); }
-  try { renderQuests(state); } catch (e) { console.error("renderQuests error:", e); }
-  try { renderWorld(heroS, w); } catch (e) { console.error("renderWorld error:", e); }
-  try { renderBacheca(state, w); } catch (e) { console.error("renderBacheca error:", e); }
-  try { renderShop(); } catch (e) { console.error("renderShop error:", e); }
-  try { renderLog(state); } catch (e) { console.error("renderLog error:", e); }
-  try { renderSettings(state); } catch (e) { console.error("renderSettings error:", e); }
+  if (!pageId || pageId === "p-habits")   { try { renderHabits(state, rank, title); } catch (e) { console.error("renderHabits error:", e); } }
+  if (!pageId || pageId === "p-hero")     { try { renderHero(state, heroS, rank, title); } catch (e) { console.error("renderHero error:", e); } }
+  if (!pageId || pageId === "p-mission")  { try { renderQuests(state); } catch (e) { console.error("renderQuests error:", e); } }
+  if (!pageId || pageId === "p-world")    { try { renderWorld(heroS, w); } catch (e) { console.error("renderWorld error:", e); } }
+  if (!pageId || pageId === "p-trophy")   { try { renderBacheca(state, w); } catch (e) { console.error("renderBacheca error:", e); } }
+  if (!pageId || pageId === "p-shop")     { try { renderShop(); } catch (e) { console.error("renderShop error:", e); } }
+  if (!pageId || pageId === "p-world")    { try { renderLog(state); } catch (e) { console.error("renderLog error:", e); } }
+  if (!pageId || pageId === "p-settings") { try { renderSettings(state); } catch (e) { console.error("renderSettings error:", e); } }
 }
 
 /* ── Rombo sinistro integrato (spento / smeraldo / rubino) per Abitudini e Disciplina ── */
@@ -628,12 +628,6 @@ function renderExpeditionFrameSVG(areaId, theme) {
       <clipPath id="expCp-${areaId}">
         <path fill-rule="evenodd" d="${outerPath} ${innerHole}"/>
       </clipPath>
-      <filter id="expBlur-${areaId}" x="-10%" y="-10%" width="120%" height="120%">
-        <feGaussianBlur stdDeviation="1.45"/>
-      </filter>
-      <filter id="expBlurSoft-${areaId}" x="-10%" y="-10%" width="120%" height="120%">
-        <feGaussianBlur stdDeviation="0.6"/>
-      </filter>
     </defs>
     <g clip-path="url(#expCp-${areaId})">
       <rect width="360" height="96" fill="url(#expU-${areaId})"/>
@@ -646,16 +640,14 @@ function renderExpeditionFrameSVG(areaId, theme) {
       <path d="M24 86.8 H336" stroke="#070606" stroke-opacity="0.84" stroke-width="1.1"/>
       <path d="M16 48 L24 48 M336 48 L344 48" stroke="#6f6961" stroke-opacity="0.36" stroke-width="0.85"/>
       <g class="mk-expedition-cracks" fill="none" stroke-linejoin="round" stroke-linecap="round">
-        <path d="${cracks.main}" stroke="#040303" stroke-opacity="0.50" stroke-width="1.7"/>
-        <g filter="url(#expBlur-${areaId})">
-          <path d="${cracks.main}" stroke="${theme.vein}" stroke-opacity="0.42" stroke-width="2.5"/>
-          <path d="${cracks.fine}" stroke="${theme.vein}" stroke-opacity="0.28" stroke-width="1.4"/>
-        </g>
-        <g filter="url(#expBlurSoft-${areaId})">
-          <path d="${cracks.main}" stroke="${theme.vein}" stroke-opacity="0.44" stroke-width="0.95"/>
-          <path d="${cracks.fine}" stroke="${theme.vein}" stroke-opacity="0.28" stroke-width="0.52"/>
-          <path d="${cracks.main}" stroke="${theme.core}" stroke-opacity="0.22" stroke-width="0.34"/>
-        </g>
+        <path d="${cracks.main}" stroke="#040303" stroke-opacity="0.46" stroke-width="1.7"/>
+        <path d="${cracks.main}" stroke="${theme.vein}" stroke-opacity="0.14" stroke-width="4.4"/>
+        <path d="${cracks.fine}" stroke="${theme.vein}" stroke-opacity="0.10" stroke-width="2.6"/>
+        <path d="${cracks.main}" stroke="${theme.vein}" stroke-opacity="0.26" stroke-width="2.1"/>
+        <path d="${cracks.fine}" stroke="${theme.vein}" stroke-opacity="0.18" stroke-width="1.2"/>
+        <path d="${cracks.main}" stroke="${theme.vein}" stroke-opacity="0.42" stroke-width="0.95"/>
+        <path d="${cracks.fine}" stroke="${theme.vein}" stroke-opacity="0.26" stroke-width="0.5"/>
+        <path d="${cracks.main}" stroke="${theme.core}" stroke-opacity="0.20" stroke-width="0.34"/>
       </g>
     </g>
     <path fill="none" stroke="#060505" stroke-width="1.35" d="${outerPath}"/>
@@ -794,15 +786,6 @@ export function renderWorld() {
     const innerRim = isActive ? "rgba(182, 148, 245, 0.36)" : "rgba(117, 111, 102, 0.30)";
     return `<svg class="mk-relic-frame" viewBox="0 0 360 68" preserveAspectRatio="none" aria-hidden="true">
       <defs>
-        <filter id="rf-metal-${uid}" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
-          <feTurbulence type="fractalNoise" baseFrequency="0.16 0.26" numOctaves="3" seed="19" result="n"/>
-          <feGaussianBlur in="n" stdDeviation="0.45" result="sn"/>
-          <feDiffuseLighting in="sn" lighting-color="#9a9389" surfaceScale="1.1" diffuseConstant="0.52" result="diff">
-            <feDistantLight azimuth="240" elevation="48"/>
-          </feDiffuseLighting>
-          <feComposite in="SourceGraphic" in2="diff" operator="arithmetic" k1="0.72" k2="0.52" k3="0.10" k4="0" result="lit"/>
-          <feComposite in="lit" in2="SourceAlpha" operator="in"/>
-        </filter>
         <linearGradient id="rf-iron-v-${uid}" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#56524c"/>
           <stop offset="28%" stop-color="#302e2a"/>
@@ -810,16 +793,23 @@ export function renderWorld() {
           <stop offset="78%" stop-color="#100f0d"/>
           <stop offset="100%" stop-color="#282522"/>
         </linearGradient>
+        <linearGradient id="rf-iron-h-${uid}" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#544f48" stop-opacity="0.45"/>
+          <stop offset="14%" stop-color="#22201d" stop-opacity="0.18"/>
+          <stop offset="50%" stop-color="#69635a" stop-opacity="0.14"/>
+          <stop offset="86%" stop-color="#22201d" stop-opacity="0.18"/>
+          <stop offset="100%" stop-color="#544f48" stop-opacity="0.45"/>
+        </linearGradient>
         <linearGradient id="rf-bevel-in-${uid}" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#0f0e0c"/>
           <stop offset="50%" stop-color="#2a2724"/>
           <stop offset="100%" stop-color="#56524c"/>
         </linearGradient>
       </defs>
-      <g filter="url(#rf-metal-${uid})">
-        <path d="M 4,34 Q 14.5,31.2 16.5,16 L 11.5,9.5 Q 18.5,8.5 23,2 Q 26.5,7.8 33.5,8 L 326.5,8 Q 333.5,7.8 337,2 Q 341.5,8.5 348.5,9.5 L 343.5,16 Q 345.5,31.2 356,34 Q 345.5,36.8 343.5,52 L 348.5,58.5 Q 341.5,59.5 337,66 Q 333.5,60.2 326.5,60 L 33.5,60 Q 26.5,60.2 23,66 Q 18.5,59.5 11.5,58.5 L 16.5,52 Q 14.5,36.8 4,34 Z M 25,13 L 25,55 L 335,55 L 335,13 Z"
-              fill="url(#rf-iron-v-${uid})" fill-rule="evenodd" stroke="#060505" stroke-width="0.95" stroke-linejoin="miter"/>
-      </g>
+      <path d="M 4,34 Q 14.5,31.2 16.5,16 L 11.5,9.5 Q 18.5,8.5 23,2 Q 26.5,7.8 33.5,8 L 326.5,8 Q 333.5,7.8 337,2 Q 341.5,8.5 348.5,9.5 L 343.5,16 Q 345.5,31.2 356,34 Q 345.5,36.8 343.5,52 L 348.5,58.5 Q 341.5,59.5 337,66 Q 333.5,60.2 326.5,60 L 33.5,60 Q 26.5,60.2 23,66 Q 18.5,59.5 11.5,58.5 L 16.5,52 Q 14.5,36.8 4,34 Z M 25,13 L 25,55 L 335,55 L 335,13 Z"
+            fill="url(#rf-iron-v-${uid})" fill-rule="evenodd" stroke="#060505" stroke-width="0.95" stroke-linejoin="miter"/>
+      <path d="M 4,34 Q 14.5,31.2 16.5,16 L 11.5,9.5 Q 18.5,8.5 23,2 Q 26.5,7.8 33.5,8 L 326.5,8 Q 333.5,7.8 337,2 Q 341.5,8.5 348.5,9.5 L 343.5,16 Q 345.5,31.2 356,34 Q 345.5,36.8 343.5,52 L 348.5,58.5 Q 341.5,59.5 337,66 Q 333.5,60.2 326.5,60 L 33.5,60 Q 26.5,60.2 23,66 Q 18.5,59.5 11.5,58.5 L 16.5,52 Q 14.5,36.8 4,34 Z M 25,13 L 25,55 L 335,55 L 335,13 Z"
+            fill="url(#rf-iron-h-${uid})" fill-rule="evenodd"/>
       <path d="M 11.8,9.6 Q 18.5,8.6 23,2.6 Q 26.5,8.1 33.5,8.3 L 326.5,8.3 Q 333.5,8.1 337,2.6 Q 341.5,8.6 348.2,9.6"
             fill="none" stroke="#7d776e" stroke-width="0.65" opacity="0.52"/>
       <path d="M 4.8,34 Q 15,31.3 17,16.2 M 355.2,34 Q 345,31.3 343,16.2"
@@ -858,28 +848,19 @@ export function renderWorld() {
   const renderAtlasFrameSVG = (uid, eyeColor) => `
     <svg class="mk-atlas-frame" viewBox="0 0 360 128" preserveAspectRatio="none" aria-hidden="true">
       <defs>
-        <filter id="at-metal-${uid}" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
-          <feTurbulence type="fractalNoise" baseFrequency="0.16 0.24" numOctaves="3" seed="23" result="n"/>
-          <feGaussianBlur in="n" stdDeviation="0.45" result="sn"/>
-          <feDiffuseLighting in="sn" lighting-color="#9a9389" surfaceScale="1.15" diffuseConstant="0.54" result="diff">
-            <feDistantLight azimuth="238" elevation="46"/>
-          </feDiffuseLighting>
-          <feComposite in="SourceGraphic" in2="diff" operator="arithmetic" k1="0.72" k2="0.52" k3="0.10" k4="0" result="lit"/>
-          <feComposite in="lit" in2="SourceAlpha" operator="in"/>
-        </filter>
-        <filter id="at-eye-glow-${uid}" x="-80%" y="-80%" width="260%" height="260%">
-          <feGaussianBlur stdDeviation="1.4" result="b"/>
-          <feMerge>
-            <feMergeNode in="b"/>
-            <feMergeNode in="SourceGraphic"/>
-          </feMerge>
-        </filter>
         <linearGradient id="at-iron-v-${uid}" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#56524c"/>
           <stop offset="28%" stop-color="#302e2a"/>
           <stop offset="52%" stop-color="#1c1a18"/>
           <stop offset="78%" stop-color="#100f0d"/>
           <stop offset="100%" stop-color="#282522"/>
+        </linearGradient>
+        <linearGradient id="at-iron-h-${uid}" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#544f48" stop-opacity="0.42"/>
+          <stop offset="16%" stop-color="#22201d" stop-opacity="0.16"/>
+          <stop offset="50%" stop-color="#6b655c" stop-opacity="0.15"/>
+          <stop offset="84%" stop-color="#22201d" stop-opacity="0.16"/>
+          <stop offset="100%" stop-color="#544f48" stop-opacity="0.42"/>
         </linearGradient>
         <linearGradient id="at-crest-${uid}" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#615c55"/>
@@ -892,7 +873,7 @@ export function renderWorld() {
           <stop offset="100%" stop-color="#191715"/>
         </linearGradient>
       </defs>
-      <g filter="url(#at-metal-${uid})">
+      <g>
         <polygon points="175.5,14 180,2.5 184.5,14" fill="url(#at-crest-${uid})" stroke="#060505" stroke-width="0.8"/>
         <polygon points="158.5,18.5 151.5,8.5 165,15.5" fill="url(#at-crest-${uid})" stroke="#060505" stroke-width="0.8"/>
         <polygon points="201.5,18.5 208.5,8.5 195,15.5" fill="url(#at-crest-${uid})" stroke="#060505" stroke-width="0.8"/>
@@ -900,6 +881,8 @@ export function renderWorld() {
               fill="url(#at-crest-${uid})" stroke="#060505" stroke-width="0.85" stroke-linejoin="miter"/>
         <path d="M 5,27.5 L 26,34 L 155,34 Q 158,19.5 180,19.5 Q 202,19.5 205,34 L 251,34 L 254,37.2 L 257,34 L 334,34 L 355,27.5 L 342,46 L 342,88 L 339,90.5 L 342,93 L 342,101 L 355,119.5 L 334,113 L 185,113 L 180,121 L 175,113 L 26,113 L 5,119.5 L 18,101 L 18,46 Z M 27,42 L 27,105 L 333,105 L 333,42 L 198,42 Q 195,29 180,29 Q 165,29 162,42 Z"
               fill="url(#at-iron-v-${uid})" fill-rule="evenodd" stroke="#060505" stroke-width="0.95" stroke-linejoin="miter"/>
+        <path d="M 5,27.5 L 26,34 L 155,34 Q 158,19.5 180,19.5 Q 202,19.5 205,34 L 251,34 L 254,37.2 L 257,34 L 334,34 L 355,27.5 L 342,46 L 342,88 L 339,90.5 L 342,93 L 342,101 L 355,119.5 L 334,113 L 185,113 L 180,121 L 175,113 L 26,113 L 5,119.5 L 18,101 L 18,46 Z M 27,42 L 27,105 L 333,105 L 333,42 L 198,42 Q 195,29 180,29 Q 165,29 162,42 Z"
+              fill="url(#at-iron-h-${uid})" fill-rule="evenodd"/>
         <g fill="#423e39" stroke="#080707" stroke-width="0.45">
           <polygon points="56,39 59,35.5 62,39"/><polygon points="94,39 97,35.5 100,39"/><polygon points="132,39 135,35.5 138,39"/>
           <polygon points="222,39 225,35.5 228,39"/><polygon points="268,39 271,35.5 274,39"/><polygon points="300,39 303,35.5 306,39"/>
@@ -920,7 +903,7 @@ export function renderWorld() {
       <rect x="26.2" y="41.2" width="307.6" height="64.6" fill="none" stroke="#050404" stroke-width="1.4"/>
       <rect x="27.4" y="42.4" width="305.2" height="62.2" fill="none" stroke="#756f66" stroke-opacity="0.28" stroke-width="0.7"/>
       <path d="M 164,42 Q 166,28 180,28 Q 194,28 196,42 Z" fill="#080707"/>
-      <g filter="url(#at-metal-${uid})">
+      <g>
         <path d="M 171.5,35.5 Q 171.2,27.5 180,27.2 Q 188.8,27.5 188.5,35.5 L 189.8,38.5 L 186.8,41 L 185.6,45.2 L 174.4,45.2 L 173.2,41 L 170.2,38.5 Z"
               fill="url(#at-skull-${uid})" stroke="#070606" stroke-width="0.75" stroke-linejoin="round"/>
         <path d="M 174.5,30.2 Q 180,28.5 185.5,30.2" fill="none" stroke="#857f76" stroke-width="0.6" opacity="0.55"/>
@@ -930,11 +913,13 @@ export function renderWorld() {
         <line x1="183.4" y1="42.2" x2="183.4" y2="45.2" stroke="#0a0909" stroke-width="0.8"/>
         <polygon points="180,37.8 178.4,40.8 181.6,40.8" fill="#070606"/>
       </g>
-      <g filter="url(#at-eye-glow-${uid})">
-        <polygon points="173.2,36.2 178.2,37.2 177.2,39.4 173.8,38.8" fill="${eyeColor}" opacity="0.92"/>
-        <polygon points="186.8,36.2 181.8,37.2 182.8,39.4 186.2,38.8" fill="${eyeColor}" opacity="0.92"/>
-        <circle cx="175.8" cy="37.8" r="0.85" fill="#fff2e6" opacity="0.7"/>
-        <circle cx="184.2" cy="37.8" r="0.85" fill="#fff2e6" opacity="0.7"/>
+      <g>
+        <circle cx="175.8" cy="37.8" r="3.4" fill="${eyeColor}" opacity="0.22"/>
+        <circle cx="184.2" cy="37.8" r="3.4" fill="${eyeColor}" opacity="0.22"/>
+        <polygon points="173.2,36.2 178.2,37.2 177.2,39.4 173.8,38.8" fill="${eyeColor}" opacity="0.94"/>
+        <polygon points="186.8,36.2 181.8,37.2 182.8,39.4 186.2,38.8" fill="${eyeColor}" opacity="0.94"/>
+        <circle cx="175.8" cy="37.8" r="0.85" fill="#fff2e6" opacity="0.72"/>
+        <circle cx="184.2" cy="37.8" r="0.85" fill="#fff2e6" opacity="0.72"/>
       </g>
     </svg>`;
 

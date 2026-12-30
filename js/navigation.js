@@ -350,8 +350,10 @@ export function initSidebarFrames() {
 }
 
 export function toggleSidebar() {
-  const isOpen = document.getElementById("sidebar").classList.toggle("open");
-  document.getElementById("sidebar-overlay").style.display = isOpen ? "block" : "none";
+  const sidebar = document.getElementById("sidebar");
+  const overlay = document.getElementById("sidebar-overlay");
+  const isOpen = sidebar.classList.toggle("open");
+  if (overlay) overlay.classList.toggle("open", isOpen);
   const menuBtn = document.getElementById("menu-btn") || document.querySelector(".menu-btn");
   if (menuBtn) {
     menuBtn.classList.toggle("is-open", isOpen);
@@ -369,7 +371,7 @@ export function showPage(id, el) {
   if (el) el.classList.add("active");
   const sidebar = document.getElementById("sidebar");
   if (sidebar?.classList.contains("open")) toggleSidebar();
-  try { render(); } catch (e) { console.error("render error in showPage:", e); }
+  try { render(id); } catch (e) { console.error("render error in showPage:", e); }
   try {
     window.scrollTo({ top: 0, behavior: "instant" });
   } catch {

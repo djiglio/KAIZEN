@@ -560,16 +560,18 @@ html.is-ios-standalone .header {
   opacity: 0.72;
 }
 
-/* ── Sidebar ── */
+/* ── Sidebar (GPU-composited slide) ── */
 .sidebar {
   position: fixed;
-  top: 0; right: -100%;
+  top: 0; right: 0;
   width: calc(var(--menu-btn-w) + var(--page-pad) * 2 + var(--sar));
   height: 100%;
   background: radial-gradient(ellipse 90% 35% at 50% 0%, rgba(55, 18, 12, 0.22), transparent 60%),
               linear-gradient(180deg, #13100d 0%, #090807 100%);
   z-index: 2000;
-  transition: right 0.35s cubic-bezier(0.4,0,0.2,1), visibility 0.35s;
+  transform: translate3d(100%, 0, 0);
+  will-change: transform;
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.28s;
   padding-top:    calc(var(--sat) + var(--header-h) + 8px);
   padding-left:   var(--page-pad);
   padding-right:  calc(var(--page-pad) + var(--sar));
@@ -580,18 +582,24 @@ html.is-ios-standalone .header {
   border-left: 1px solid rgba(85, 74, 62, 0.45);
   overscroll-behavior: contain;
 }
-.sidebar.open { right: 0; visibility: visible; }
+.sidebar.open { transform: translate3d(0, 0, 0); visibility: visible; }
 .sidebar::-webkit-scrollbar       { width: 3px; }
 .sidebar::-webkit-scrollbar-thumb { background: rgba(90, 80, 70, 0.4); border-radius: 2px; }
 
 .sidebar-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.86);
-  display: none;
+  background: rgba(0, 0, 0, 0.82);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.26s ease, visibility 0.26s;
   z-index: 1999;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+}
+.sidebar-overlay.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .nav-btn {
@@ -1564,7 +1572,6 @@ html.is-ios-standalone .header {
   width: 100%;
   aspect-ratio: 1080 / 155;
   isolation: isolate;
-  filter: drop-shadow(0 4px 9px rgba(0, 0, 0, 0.94));
 }
 .wv-flat-num {
   position: absolute;
@@ -1643,7 +1650,6 @@ html.is-ios-standalone .header {
     radial-gradient(ellipse 24% 95% at 84% 52%, rgba(255, 122, 102, 0.88) 0%, rgba(210, 20, 30, 0.50) 45%, transparent 78%);
   background-size: 150px 100%, 110px 100%, 180px 100%;
   background-repeat: repeat-x;
-  filter: blur(1.1px);
   animation: cbBloodPlasmaFlow 4.2s linear infinite reverse, cbBloodCorePulse 2.6s ease-in-out infinite;
   pointer-events: none;
 }
@@ -1678,7 +1684,6 @@ html.is-ios-standalone .header {
     radial-gradient(ellipse 24% 95% at 84% 52%, rgba(120, 212, 255, 0.88) 0%, rgba(25, 132, 245, 0.52) 45%, transparent 78%);
   background-size: 150px 100%, 110px 100%, 180px 100%;
   background-repeat: repeat-x;
-  filter: blur(1.1px);
   animation: cbBloodPlasmaFlow 4.2s linear infinite, cbBloodCorePulse 2.6s ease-in-out infinite;
   pointer-events: none;
 }
@@ -1704,7 +1709,6 @@ html.is-ios-standalone .header {
   position: absolute;
   top: -3px; bottom: -3px;
   width: 24px;
-  filter: blur(2.2px);
   pointer-events: none;
   transition: opacity 0.25s ease;
 }
@@ -5578,6 +5582,6 @@ dialog.mk-dialog:focus,
 <!-- ══ HERO NAME DIALOG ══ -->
 <dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
 
-<script type="module" src="js/main.js?v=7.81"></script>
+<script type="module" src="js/main.js?v=7.82"></script>
 </body>
 </html>
