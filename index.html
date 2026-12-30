@@ -491,26 +491,65 @@ html.is-ios-standalone .header {
   border-radius: 4px;
 }
 
+@keyframes emberBreathe {
+  0%, 100% { opacity: 0.72; }
+  50%      { opacity: 1; }
+}
+@keyframes bloodPulse {
+  0%, 100% { opacity: 0.78; }
+  50%      { opacity: 1; }
+}
 .menu-btn {
-  background: var(--ember-btn-bg);
-  color: var(--stone-text);
-  border: 1px solid rgba(135, 72, 42, 0.4);
-  padding: 9px 15px;
-  border-radius: 3px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 126px;
+  height: 44px;
+  padding: 0 28px;
+  background: transparent;
+  border: none;
+  color: #e8d9c4;
   font-family: "Cinzel", serif;
   font-weight: 700;
-  font-size: 10.5px;
+  font-size: 11.5px;
   cursor: pointer;
-  transition: all 0.2s;
-  letter-spacing: 2px;
-  min-height: 40px;
-  display: flex;
-  align-items: center;
+  transition: transform 0.15s ease, filter 0.22s ease, color 0.22s ease;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  -webkit-tap-highlight-color: transparent;
+}
+.menu-btn:hover {
+  color: #ffd5b0;
+  filter: drop-shadow(0 0 9px rgba(190, 28, 18, 0.42));
 }
 .menu-btn:active {
-  background: var(--ember-glow);
-  border-color: var(--ember-border);
-  color: var(--ember-light);
+  transform: scale(0.97);
+  color: #ffe2c4;
+  filter: drop-shadow(0 0 14px rgba(235, 56, 24, 0.62));
+}
+.menu-btn-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.menu-btn-label {
+  position: relative;
+  z-index: 2;
+  line-height: 1;
+  text-indent: 3px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.98), 0 0 12px rgba(185, 36, 18, 0.35);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.mb-molten-veins {
+  animation: emberBreathe 3.8s ease-in-out infinite;
+}
+.mb-blood-halo {
+  animation: bloodPulse 3.2s ease-in-out infinite;
 }
 
 /* ── Sidebar ── */
@@ -4700,7 +4739,7 @@ dialog.mk-dialog:focus,
 <!-- ══ HEADER ══ -->
 <div class="header">
   <div class="header-logo"><img src="img/logo.png?v=6.67" alt="KAIZEN"></div>
-  <button class="menu-btn" onclick="window.__kaizen.toggleSidebar()">MENU ≡</button>
+  <button class="menu-btn" onclick="window.__kaizen.toggleSidebar()"><span class="menu-btn-label">MENU</span></button>
 </div>
 
 <!-- ══ SIDEBAR ══ -->
@@ -4982,6 +5021,6 @@ dialog.mk-dialog:focus,
 <!-- ══ HERO NAME DIALOG ══ -->
 <dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
 
-<script type="module" src="js/main.js?v=7.70"></script>
+<script type="module" src="js/main.js?v=7.71"></script>
 </body>
 </html>
