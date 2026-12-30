@@ -600,17 +600,18 @@ html.is-ios-standalone .header {
   justify-content: center;
   text-align: center;
   width: 100%;
-  height: 65px;
-  padding: 0 14px;
+  height: 42px;
+  padding: 0 12px;
   margin-bottom: 11px;
   background: transparent;
   border: none;
   color: #b5a894;
   font-family: "Cinzel", serif;
   font-weight: 700;
-  font-size: 13.5px;
+  font-size: 13px;
   text-transform: uppercase;
-  letter-spacing: 1.4px;
+  letter-spacing: 1.2px;
+  white-space: nowrap;
   cursor: pointer;
   transition: transform 0.16s ease, filter 0.22s ease, color 0.22s ease;
   position: relative;
@@ -4738,7 +4739,7 @@ dialog.mk-dialog:focus,
 <div id="sidebar" class="sidebar">
   <button class="nav-btn active"  onclick="window.__kaizen.showPage('p-habits',this)">Abitudini</button>
   <button class="nav-btn"         onclick="window.__kaizen.showPage('p-hero',this)">Eroe</button>
-  <button class="nav-btn"         onclick="window.__kaizen.showPage('p-mission',this)">Missioni Settimanali</button>
+  <button class="nav-btn"         onclick="window.__kaizen.showPage('p-mission',this)">Missioni</button>
   <button class="nav-btn"         onclick="window.__kaizen.showPage('p-world',this)">Mondo Esterno</button>
   <button class="nav-btn"         onclick="window.__kaizen.showPage('p-shop',this)">Mercato</button>
   <button class="nav-btn"         onclick="window.__kaizen.showPage('p-trophy',this)">Bacheca</button>
@@ -5011,6 +5012,6 @@ dialog.mk-dialog:focus,
 <!-- ══ HERO NAME DIALOG ══ -->
 <dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
 
-<script type="module" src="js/main.js?v=7.72"></script>
+<script type="module" src="js/main.js?v=7.73"></script>
 </body>
 </html>

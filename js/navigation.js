@@ -17,9 +17,9 @@ export function renderSpikedNavSVG(uid) {
   `).join("");
 
   const botSpikes = studsX.map(cx => `
-    <polygon points="${cx - 3.2},64.5 ${cx},67.2 ${cx},64.5" fill="url(#sm-sp-bl-${uid})"/>
-    <polygon points="${cx},67.2 ${cx + 3.2},64.5 ${cx},64.5" fill="url(#sm-sp-br-${uid})"/>
-    <line x1="${cx}" y1="64.5" x2="${cx}" y2="67.2" stroke="#535a66" stroke-width="0.45" opacity="0.6"/>
+    <polygon points="${cx - 3.2},40.5 ${cx},43.2 ${cx},40.5" fill="url(#sm-sp-bl-${uid})"/>
+    <polygon points="${cx},43.2 ${cx + 3.2},40.5 ${cx},40.5" fill="url(#sm-sp-br-${uid})"/>
+    <line x1="${cx}" y1="40.5" x2="${cx}" y2="43.2" stroke="#535a66" stroke-width="0.45" opacity="0.6"/>
   `).join("");
 
   const rivetX = [35, 86, 140, 194, 245];
@@ -30,12 +30,12 @@ export function renderSpikedNavSVG(uid) {
   `).join("");
 
   const rivetsBot = rivetX.map(rx => `
-    <circle cx="${rx}" cy="62.2" r="0.95" fill="#07080a"/>
-    <circle cx="${rx}" cy="62.05" r="0.68" fill="#3a404a"/>
-    <circle cx="${rx - 0.2}" cy="61.85" r="0.26" fill="#778091"/>
+    <circle cx="${rx}" cy="38.2" r="0.95" fill="#07080a"/>
+    <circle cx="${rx}" cy="38.05" r="0.68" fill="#3a404a"/>
+    <circle cx="${rx - 0.2}" cy="37.85" r="0.26" fill="#778091"/>
   `).join("");
 
-  const rivetsSide = [26, 46].map(ry => `
+  const rivetsSide = [19, 29].map(ry => `
     <circle cx="11.4" cy="${ry}" r="0.88" fill="#08090c"/>
     <circle cx="11.4" cy="${ry - 0.12}" r="0.6" fill="#404752"/>
     <circle cx="11.2" cy="${ry - 0.3}" r="0.22" fill="#7f8899"/>
@@ -45,7 +45,7 @@ export function renderSpikedNavSVG(uid) {
   `).join("");
 
   return `
-  <svg class="nav-btn-svg" viewBox="0 0 280 72" preserveAspectRatio="none" aria-hidden="true">
+  <svg class="nav-btn-svg" viewBox="0 0 280 48" preserveAspectRatio="none" aria-hidden="true">
     <defs>
       <pattern id="sm-cloth-${uid}" width="4" height="4" patternUnits="userSpaceOnUse">
         <path d="M0 1h4 M0 3h4" stroke="rgba(255,244,232,0.032)" stroke-width="0.55"/>
@@ -119,27 +119,27 @@ export function renderSpikedNavSVG(uid) {
       </linearGradient>
     </defs>
 
-    <rect x="13" y="11.5" width="254" height="49" fill="url(#sm-cav-idle-${uid})"/>
-    <rect x="13" y="11.5" width="254" height="49" fill="url(#sm-halo-idle-${uid})"/>
+    <rect x="13" y="11.5" width="254" height="25" fill="url(#sm-cav-idle-${uid})"/>
+    <rect x="13" y="11.5" width="254" height="25" fill="url(#sm-halo-idle-${uid})"/>
     <g class="nav-cav-active">
-      <rect x="13" y="11.5" width="254" height="49" fill="url(#sm-cav-act-${uid})"/>
-      <rect x="13" y="11.5" width="254" height="49" fill="url(#sm-halo-act-${uid})"/>
+      <rect x="13" y="11.5" width="254" height="25" fill="url(#sm-cav-act-${uid})"/>
+      <rect x="13" y="11.5" width="254" height="25" fill="url(#sm-halo-act-${uid})"/>
     </g>
-    <rect x="13" y="11.5" width="254" height="49" fill="url(#sm-cloth-${uid})"/>
-    <rect x="13" y="11.5" width="254" height="49" fill="url(#sm-vig-v-${uid})"/>
+    <rect x="13" y="11.5" width="254" height="25" fill="url(#sm-cloth-${uid})"/>
+    <rect x="13" y="11.5" width="254" height="25" fill="url(#sm-vig-v-${uid})"/>
 
     ${topSpikes}
     ${botSpikes}
 
     <polygon points="9,7.5 271,7.5 266.2,12.3 13.8,12.3" fill="url(#sm-top-${uid})" stroke="#0b0d10" stroke-width="0.65"/>
-    <polygon points="13.8,59.7 266.2,59.7 271,64.5 9,64.5" fill="url(#sm-bot-${uid})" stroke="#0b0d10" stroke-width="0.65"/>
-    <polygon points="9,7.5 13.8,12.3 13.8,59.7 9,64.5" fill="url(#sm-left-${uid})" stroke="#0b0d10" stroke-width="0.65"/>
-    <polygon points="271,7.5 266.2,12.3 266.2,59.7 271,64.5" fill="url(#sm-right-${uid})" stroke="#0b0d10" stroke-width="0.65"/>
+    <polygon points="13.8,35.7 266.2,35.7 271,40.5 9,40.5" fill="url(#sm-bot-${uid})" stroke="#0b0d10" stroke-width="0.65"/>
+    <polygon points="9,7.5 13.8,12.3 13.8,35.7 9,40.5" fill="url(#sm-left-${uid})" stroke="#0b0d10" stroke-width="0.65"/>
+    <polygon points="271,7.5 266.2,12.3 266.2,35.7 271,40.5" fill="url(#sm-right-${uid})" stroke="#0b0d10" stroke-width="0.65"/>
 
     <line x1="9.5" y1="8" x2="270.5" y2="8" stroke="#6c7585" stroke-width="0.6" opacity="0.58"/>
-    <line x1="13.8" y1="59.4" x2="266.2" y2="59.4" stroke="#535a68" stroke-width="0.5" opacity="0.42"/>
-    <rect x="13.8" y="12.3" width="252.4" height="47.4" fill="none" stroke="rgba(95, 86, 80, 0.25)" stroke-width="0.8"/>
-    <rect class="nav-rim-active" x="13.8" y="12.3" width="252.4" height="47.4" fill="none" stroke="rgba(218, 96, 48, 0.48)" stroke-width="0.85"/>
+    <line x1="13.8" y1="35.4" x2="266.2" y2="35.4" stroke="#535a68" stroke-width="0.5" opacity="0.42"/>
+    <rect x="13.8" y="12.3" width="252.4" height="23.4" fill="none" stroke="rgba(95, 86, 80, 0.25)" stroke-width="0.8"/>
+    <rect class="nav-rim-active" x="13.8" y="12.3" width="252.4" height="23.4" fill="none" stroke="rgba(218, 96, 48, 0.48)" stroke-width="0.85"/>
 
     <polygon points="5.5,4.2 12,7.5 9,7.5" fill="#636c7d"/>
     <polygon points="5.5,4.2 9,7.5 9,12.5" fill="#2c313b"/>
@@ -153,15 +153,15 @@ export function renderSpikedNavSVG(uid) {
     <polygon points="274.5,4.2 271,12.5 266.2,12.3" fill="#121419"/>
     <line x1="274.5" y1="4.2" x2="266.2" y2="12.3" stroke="#727b8c" stroke-width="0.55" opacity="0.72"/>
 
-    <polygon points="5.5,67.8 9,59.5 13.8,59.7" fill="#3a404c"/>
-    <polygon points="5.5,67.8 13.8,59.7 9,64.5" fill="#252931"/>
-    <polygon points="5.5,67.8 9,64.5 12,64.5" fill="#15181e"/>
-    <line x1="5.5" y1="67.8" x2="13.8" y2="59.7" stroke="#5d6575" stroke-width="0.5" opacity="0.68"/>
+    <polygon points="5.5,43.8 9,35.5 13.8,35.7" fill="#3a404c"/>
+    <polygon points="5.5,43.8 13.8,35.7 9,40.5" fill="#252931"/>
+    <polygon points="5.5,43.8 9,40.5 12,40.5" fill="#15181e"/>
+    <line x1="5.5" y1="43.8" x2="13.8" y2="35.7" stroke="#5d6575" stroke-width="0.5" opacity="0.68"/>
 
-    <polygon points="274.5,67.8 271,59.5 266.2,59.7" fill="#2c313b"/>
-    <polygon points="274.5,67.8 266.2,59.7 271,64.5" fill="#1a1d24"/>
-    <polygon points="274.5,67.8 271,64.5 268,64.5" fill="#101217"/>
-    <line x1="274.5" y1="67.8" x2="266.2" y2="59.7" stroke="#555d6b" stroke-width="0.5" opacity="0.62"/>
+    <polygon points="274.5,43.8 271,35.5 266.2,35.7" fill="#2c313b"/>
+    <polygon points="274.5,43.8 266.2,35.7 271,40.5" fill="#1a1d24"/>
+    <polygon points="274.5,43.8 271,40.5 268,40.5" fill="#101217"/>
+    <line x1="274.5" y1="43.8" x2="266.2" y2="35.7" stroke="#555d6b" stroke-width="0.5" opacity="0.62"/>
 
     ${rivetsTop}
     ${rivetsBot}
