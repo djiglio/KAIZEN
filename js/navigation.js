@@ -173,192 +173,166 @@ export function renderMenuBtnSVG(uid = "hdr") {
   return `
   <svg class="menu-btn-svg" viewBox="0 0 160 52" preserveAspectRatio="none" aria-hidden="true">
     <defs>
-      <filter id="mb-iron-tex-${uid}" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency="0.42 0.55" numOctaves="4" seed="11" result="noise"/>
-        <feDiffuseLighting in="noise" lighting-color="#9ca3b0" surfaceScale="1.7" diffuseConstant="0.55" result="diff">
-          <feDistantLight azimuth="235" elevation="42"/>
-        </feDiffuseLighting>
-        <feSpecularLighting in="noise" surfaceScale="1.4" specularConstant="0.65" specularExponent="22" lighting-color="#ffb899" result="spec">
-          <fePointLight x="80" y="26" z="38"/>
-        </feSpecularLighting>
-        <feComposite in="SourceGraphic" in2="diff" operator="arithmetic" k1="0.85" k2="0.45" k3="0.12" k4="0" result="lit"/>
-        <feComposite in="spec" in2="SourceAlpha" operator="in" result="specClip"/>
-        <feBlend in="lit" in2="specClip" mode="screen" result="final"/>
-        <feComposite in="final" in2="SourceAlpha" operator="in"/>
+      <filter id="mb-soft-metal-${uid}" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.14 0.22" numOctaves="2" seed="7" result="n"/>
+        <feGaussianBlur in="n" stdDeviation="0.6" result="softN"/>
+        <feColorMatrix in="softN" type="matrix"
+          values="0.22 0 0 0 0.04  0 0.20 0 0 0.03  0 0 0.21 0 0.03  0 0 0 0.26 0" result="patina"/>
+        <feBlend in="SourceGraphic" in2="patina" mode="soft-light" result="blended"/>
+        <feComposite in="blended" in2="SourceAlpha" operator="in"/>
       </filter>
 
-      <filter id="mb-ember-glow-${uid}" x="-35%" y="-35%" width="170%" height="170%">
-        <feGaussianBlur stdDeviation="1.35" result="b1"/>
-        <feGaussianBlur stdDeviation="0.45" result="b2"/>
+      <filter id="mb-soft-blood-${uid}" x="-60%" y="-60%" width="220%" height="220%">
+        <feGaussianBlur stdDeviation="1.3" result="b"/>
         <feMerge>
-          <feMergeNode in="b1"/>
-          <feMergeNode in="b2"/>
+          <feMergeNode in="b"/>
           <feMergeNode in="SourceGraphic"/>
         </feMerge>
       </filter>
 
-      <filter id="mb-blood-glow-${uid}" x="-80%" y="-80%" width="260%" height="260%">
-        <feGaussianBlur stdDeviation="2.6" result="blur"/>
-        <feMerge>
-          <feMergeNode in="blur"/>
-          <feMergeNode in="SourceGraphic"/>
-        </feMerge>
-      </filter>
-
-      <filter id="mb-cav-grain-${uid}" x="0%" y="0%" width="100%" height="100%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="4" result="g"/>
-        <feColorMatrix in="g" type="matrix" values="0 0 0 0 0.25  0 0 0 0 0.14  0 0 0 0 0.11  0 0 0 0.18 0" result="tint"/>
-        <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
-      </filter>
-
-      <pattern id="mb-cloth-${uid}" width="3.2" height="3.2" patternUnits="userSpaceOnUse">
-        <path d="M0 0.8h3.2 M0 2.4h3.2" stroke="rgba(255,232,216,0.036)" stroke-width="0.42"/>
-        <path d="M0.8 0v3.2 M2.4 0v3.2" stroke="rgba(0,0,0,0.34)" stroke-width="0.42"/>
+      <pattern id="mb-cloth-${uid}" width="4" height="4" patternUnits="userSpaceOnUse">
+        <path d="M0 1.2h4 M0 3.2h4" stroke="rgba(255,238,225,0.022)" stroke-width="0.5"/>
+        <path d="M1.2 0v4 M3.2 0v4" stroke="rgba(0,0,0,0.2)" stroke-width="0.5"/>
       </pattern>
 
       <linearGradient id="mb-cav-${uid}" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#070505"/>
-        <stop offset="50%" stop-color="#140908"/>
-        <stop offset="100%" stop-color="#060404"/>
+        <stop offset="0%" stop-color="#090707"/>
+        <stop offset="50%" stop-color="#130d0c"/>
+        <stop offset="100%" stop-color="#080606"/>
       </linearGradient>
 
-      <radialGradient id="mb-cav-heat-${uid}" cx="50%" cy="50%" rx="72%" ry="85%">
-        <stop offset="0%" stop-color="#7c190e" stop-opacity="0.30"/>
-        <stop offset="48%" stop-color="#3c0c08" stop-opacity="0.14"/>
-        <stop offset="100%" stop-color="#080505" stop-opacity="0"/>
+      <radialGradient id="mb-cav-warm-${uid}" cx="50%" cy="50%" rx="68%" ry="82%">
+        <stop offset="0%" stop-color="#5e1b12" stop-opacity="0.22"/>
+        <stop offset="55%" stop-color="#2c0d09" stop-opacity="0.08"/>
+        <stop offset="100%" stop-color="#090707" stop-opacity="0"/>
       </radialGradient>
 
       <linearGradient id="mb-steel-top-${uid}" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#363940"/>
-        <stop offset="35%" stop-color="#1b1c21"/>
-        <stop offset="78%" stop-color="#111013"/>
-        <stop offset="100%" stop-color="#2a110c"/>
+        <stop offset="0%" stop-color="#3c4049"/>
+        <stop offset="38%" stop-color="#212329"/>
+        <stop offset="82%" stop-color="#131418"/>
+        <stop offset="100%" stop-color="#1f1210"/>
       </linearGradient>
 
       <linearGradient id="mb-steel-bot-${uid}" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#29100b"/>
-        <stop offset="28%" stop-color="#121216"/>
-        <stop offset="68%" stop-color="#1f2127"/>
-        <stop offset="100%" stop-color="#0b0c0f"/>
+        <stop offset="0%" stop-color="#1e110f"/>
+        <stop offset="25%" stop-color="#14151a"/>
+        <stop offset="68%" stop-color="#23262d"/>
+        <stop offset="100%" stop-color="#0e1014"/>
       </linearGradient>
 
       <linearGradient id="mb-finial-${uid}" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#3a3d45"/>
-        <stop offset="45%" stop-color="#1a1b20"/>
-        <stop offset="100%" stop-color="#0b0c0e"/>
+        <stop offset="0%" stop-color="#3e424c"/>
+        <stop offset="48%" stop-color="#1e2026"/>
+        <stop offset="100%" stop-color="#0f1014"/>
       </linearGradient>
 
-      <linearGradient id="mb-hot-rim-${uid}" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#8a1a0d" stop-opacity="0.7"/>
-        <stop offset="22%" stop-color="#d93814" stop-opacity="0.88"/>
-        <stop offset="50%" stop-color="#ff6b24" stop-opacity="0.95"/>
-        <stop offset="78%" stop-color="#d93814" stop-opacity="0.88"/>
-        <stop offset="100%" stop-color="#8a1a0d" stop-opacity="0.7"/>
+      <linearGradient id="mb-faint-rim-${uid}" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#4d1d15" stop-opacity="0.32"/>
+        <stop offset="50%" stop-color="#8a2f1a" stop-opacity="0.52"/>
+        <stop offset="100%" stop-color="#4d1d15" stop-opacity="0.32"/>
+      </linearGradient>
+
+      <linearGradient id="mb-gem-off-${uid}" x1="0.1" y1="0.1" x2="0.9" y2="0.9">
+        <stop offset="0%" stop-color="#2e2426"/>
+        <stop offset="50%" stop-color="#181214"/>
+        <stop offset="100%" stop-color="#0b0809"/>
       </linearGradient>
 
       <radialGradient id="mb-blood-aura-${uid}" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#c9101a" stop-opacity="0.62"/>
-        <stop offset="45%" stop-color="#7d0710" stop-opacity="0.28"/>
-        <stop offset="100%" stop-color="#300205" stop-opacity="0"/>
+        <stop offset="0%" stop-color="#9e0e18" stop-opacity="0.34"/>
+        <stop offset="55%" stop-color="#5c070d" stop-opacity="0.12"/>
+        <stop offset="100%" stop-color="#200204" stop-opacity="0"/>
       </radialGradient>
 
-      <linearGradient id="mb-ruby-base-${uid}" x1="0.15" y1="0.1" x2="0.85" y2="0.9">
-        <stop offset="0%" stop-color="#d91e26"/>
-        <stop offset="45%" stop-color="#7c0710"/>
-        <stop offset="100%" stop-color="#2b0205"/>
+      <linearGradient id="mb-ruby-on-${uid}" x1="0.15" y1="0.1" x2="0.85" y2="0.9">
+        <stop offset="0%" stop-color="#c42029"/>
+        <stop offset="48%" stop-color="#780b13"/>
+        <stop offset="100%" stop-color="#2d0306"/>
       </linearGradient>
 
-      <linearGradient id="mb-ruby-core-${uid}" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#ff574d"/>
-        <stop offset="35%" stop-color="#c4101a"/>
-        <stop offset="100%" stop-color="#4e0409"/>
+      <linearGradient id="mb-ruby-facet-${uid}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#e34d4a"/>
+        <stop offset="55%" stop-color="#9e121c"/>
+        <stop offset="100%" stop-color="#47050a"/>
       </linearGradient>
     </defs>
 
-    <polygon points="16,26 24,15 136,15 144,26 136,37 24,37" fill="url(#mb-cav-${uid})" filter="url(#mb-cav-grain-${uid})"/>
-    <polygon points="16,26 24,15 136,15 144,26 136,37 24,37" fill="url(#mb-cav-heat-${uid})"/>
+    <polygon points="16,26 24,15 136,15 144,26 136,37 24,37" fill="url(#mb-cav-${uid})"/>
+    <polygon points="16,26 24,15 136,15 144,26 136,37 24,37" fill="url(#mb-cav-warm-${uid})"/>
     <polygon points="16,26 24,15 136,15 144,26 136,37 24,37" fill="url(#mb-cloth-${uid})"/>
-    <polygon points="21.5,26 26,15.8 134,15.8 138.5,26 134,36.2 26,36.2" fill="none" stroke="#040202" stroke-width="2.2" opacity="0.85"/>
+    <polygon points="21.5,26 26,15.8 134,15.8 138.5,26 134,36.2 26,36.2" fill="none" stroke="#040303" stroke-width="2" opacity="0.78"/>
 
-    <g filter="url(#mb-iron-tex-${uid})">
+    <g filter="url(#mb-soft-metal-${uid})">
       <path d="M 15,26 L 23,12.5 L 25,7.8 L 29.2,11.8 L 73,11.8 L 80,3.2 L 87,11.8 L 130.8,11.8 L 135,7.8 L 137,12.5 L 145,26 L 137.2,26 L 133,15.8 L 85.2,15.8 L 80,13.2 L 74.8,15.8 L 27,15.8 L 22.8,26 Z"
-            fill="url(#mb-steel-top-${uid})" stroke="#070709" stroke-width="0.7" stroke-linejoin="miter"/>
+            fill="url(#mb-steel-top-${uid})" stroke="#090a0d" stroke-width="0.65" stroke-linejoin="miter"/>
       <path d="M 15,26 L 23,39.5 L 25,44.2 L 29.2,40.2 L 73,40.2 L 80,48.8 L 87,40.2 L 130.8,40.2 L 135,44.2 L 137,39.5 L 145,26 L 137.2,26 L 133,36.2 L 85.2,36.2 L 80,38.8 L 74.8,36.2 L 27,36.2 L 22.8,26 Z"
-            fill="url(#mb-steel-bot-${uid})" stroke="#070709" stroke-width="0.7" stroke-linejoin="miter"/>
-      <polygon points="10.5,18.6 16,20.2 14,22.8" fill="#26282e" stroke="#070709" stroke-width="0.45"/>
-      <polygon points="10.5,33.4 16,31.8 14,29.2" fill="#18191e" stroke="#070709" stroke-width="0.45"/>
-      <polygon points="149.5,18.6 144,20.2 146,22.8" fill="#26282e" stroke="#070709" stroke-width="0.45"/>
-      <polygon points="149.5,33.4 144,31.8 146,29.2" fill="#18191e" stroke="#070709" stroke-width="0.45"/>
-      <polygon points="3.5,26 15,17 24.5,26 15,35" fill="url(#mb-finial-${uid})" stroke="#070709" stroke-width="0.75"/>
-      <polygon points="156.5,26 145,17 135.5,26 145,35" fill="url(#mb-finial-${uid})" stroke="#070709" stroke-width="0.75"/>
+            fill="url(#mb-steel-bot-${uid})" stroke="#090a0d" stroke-width="0.65" stroke-linejoin="miter"/>
+      <polygon points="10.5,18.6 16,20.2 14,22.8" fill="#282b33" stroke="#090a0d" stroke-width="0.45"/>
+      <polygon points="10.5,33.4 16,31.8 14,29.2" fill="#1a1c22" stroke="#090a0d" stroke-width="0.45"/>
+      <polygon points="149.5,18.6 144,20.2 146,22.8" fill="#282b33" stroke="#090a0d" stroke-width="0.45"/>
+      <polygon points="149.5,33.4 144,31.8 146,29.2" fill="#1a1c22" stroke="#090a0d" stroke-width="0.45"/>
+      <polygon points="3.5,26 15,17 24.5,26 15,35" fill="url(#mb-finial-${uid})" stroke="#090a0d" stroke-width="0.7"/>
+      <polygon points="156.5,26 145,17 135.5,26 145,35" fill="url(#mb-finial-${uid})" stroke="#090a0d" stroke-width="0.7"/>
     </g>
 
     <polyline points="25,8.4 29.2,12.2 73.2,12.2 80,4 86.8,12.2 130.8,12.2 135,8.4"
-              fill="none" stroke="#626875" stroke-width="0.55" opacity="0.58"/>
+              fill="none" stroke="#646b78" stroke-width="0.5" opacity="0.48"/>
     <polyline points="25,43.6 29.2,39.8 73.2,39.8 80,48 86.8,39.8 130.8,39.8 135,43.6"
-              fill="none" stroke="#3c404a" stroke-width="0.45" opacity="0.5"/>
+              fill="none" stroke="#3d424d" stroke-width="0.42" opacity="0.42"/>
 
-    <g class="mb-molten-veins" filter="url(#mb-ember-glow-${uid})" fill="none" stroke-linecap="round">
-      <path d="M 33,13.4 L 38.5,14.6 L 43,13.2 M 52,14.8 L 57.5,13.5 L 62,14.5 M 97,14.5 L 103,13.3 L 108,14.7 M 117,13.5 L 122.5,14.8 L 127,13.6"
-            stroke="#d92b0e" stroke-width="0.95" opacity="0.78"/>
-      <path d="M 35,38.4 L 41,37.3 L 46,38.8 M 56,37.5 L 63,38.7 L 67,37.8 M 94,38.5 L 100,37.4 L 106,38.6 M 115,37.4 L 121,38.6 L 126,37.6"
-            stroke="#c9250b" stroke-width="0.9" opacity="0.72"/>
-      <path d="M 19,21 L 21.8,23.5 M 19,31 L 21.8,28.5 M 141,21 L 138.2,23.5 M 141,31 L 138.2,28.5"
-            stroke="#d92e10" stroke-width="0.85" opacity="0.72"/>
-      <path d="M 33.8,13.6 L 38.5,14.6 L 42.3,13.4 M 53,14.6 L 57.5,13.5 L 61.2,14.3 M 98,14.3 L 103,13.3 L 107.2,14.5 M 118,13.7 L 122.5,14.8 L 126,13.8"
-            stroke="#ff9138" stroke-width="0.4" opacity="0.9"/>
-      <path d="M 36,38.2 L 41,37.3 L 45,38.5 M 57,37.7 L 63,38.7 M 95,38.3 L 100,37.4 L 105,38.4 M 116,37.6 L 121,38.6"
-            stroke="#ff832e" stroke-width="0.38" opacity="0.85"/>
+    <polygon class="mb-heat-open" points="22.8,26 27,15.9 74.8,15.9 80,13.4 85.2,15.9 133,15.9 137.2,26 133,36.1 85.2,36.1 80,38.6 74.8,36.1 27,36.1"
+             fill="none" stroke="url(#mb-faint-rim-${uid})" stroke-width="0.75"/>
+
+    <g class="mb-heat-open" fill="none" stroke-linecap="round" opacity="0.38">
+      <path d="M 35,13.7 L 40,14.5 M 56,14.4 L 61,13.6 M 99,13.7 L 104,14.5 M 119,14.4 L 124,13.7"
+            stroke="#8c2612" stroke-width="0.65"/>
+      <path d="M 37,38.2 L 42,37.6 M 58,37.7 L 63,38.4 M 97,38.3 L 102,37.6 M 118,37.7 L 123,38.3"
+            stroke="#7d200f" stroke-width="0.6"/>
     </g>
 
-    <polygon points="22.8,26 27,15.9 74.8,15.9 80,13.4 85.2,15.9 133,15.9 137.2,26 133,36.1 85.2,36.1 80,38.6 74.8,36.1 27,36.1"
-             fill="none" stroke="url(#mb-hot-rim-${uid})" stroke-width="0.7" opacity="0.72"/>
-
-    <g class="mb-blood-halo">
-      <circle cx="15" cy="26" r="10.5" fill="url(#mb-blood-aura-${uid})"/>
-      <circle cx="145" cy="26" r="10.5" fill="url(#mb-blood-aura-${uid})"/>
-      <circle cx="80" cy="11.2" r="6.2" fill="url(#mb-blood-aura-${uid})"/>
-      <circle cx="80" cy="40.8" r="6.2" fill="url(#mb-blood-aura-${uid})"/>
+    <g class="mb-gems-off">
+      <polygon points="9.2,26 15,21 20.2,26 15,31" fill="#070607" stroke="#25272e" stroke-width="0.45"/>
+      <polygon points="10.3,26 15,22 19.2,26 15,30" fill="url(#mb-gem-off-${uid})"/>
+      <polygon points="12.3,25.2 14.8,23 15.8,24.4 13.7,25.6" fill="#6d6469" opacity="0.28"/>
+      <polygon points="139.8,26 145,21 150.8,26 145,31" fill="#070607" stroke="#25272e" stroke-width="0.45"/>
+      <polygon points="140.8,26 145,22 149.7,26 145,30" fill="url(#mb-gem-off-${uid})"/>
+      <polygon points="142.6,25.2 144.8,23 145.9,24.4 143.8,25.6" fill="#6d6469" opacity="0.28"/>
+      <polygon points="77.2,11.2 80,8.1 82.8,11.2 80,14.2" fill="#070607" stroke="#24262c" stroke-width="0.4"/>
+      <polygon points="78,11.2 80,8.9 82,11.2 80,13.4" fill="url(#mb-gem-off-${uid})"/>
+      <polygon points="78.9,10.7 80,9.6 80.7,10.6" fill="#6d6469" opacity="0.25"/>
+      <polygon points="77.2,40.8 80,37.8 82.8,40.8 80,43.9" fill="#070607" stroke="#24262c" stroke-width="0.4"/>
+      <polygon points="78,40.8 80,38.6 82,40.8 80,43.1" fill="url(#mb-gem-off-${uid})"/>
+      <polygon points="78.9,40.4 80,39.3 80.7,40.2" fill="#6d6469" opacity="0.24"/>
     </g>
 
-    <g filter="url(#mb-blood-glow-${uid})">
-      <polygon points="9.2,26 15,21 20.2,26 15,31" fill="#060304" stroke="#2c1618" stroke-width="0.5"/>
-      <polygon points="10.3,26 15,22 19.2,26 15,30" fill="url(#mb-ruby-base-${uid})"/>
-      <polygon points="15,26 19.2,26 15,30" fill="#a80a16" opacity="0.8"/>
-      <polygon points="10.3,26 15,26 15,30" fill="#590309" opacity="0.9"/>
-      <polygon points="10.3,26 15,22 15,26" fill="url(#mb-ruby-core-${uid})"/>
-      <polygon points="15,22 19.2,26 15,26" fill="#9c0b14"/>
-      <polygon points="12.5,26 15,23.8 17.2,26 15,28.1" fill="#c9121e" opacity="0.72"/>
-      <polygon points="12.2,25.2 14.8,22.9 16,24.4 13.8,25.7" fill="#ff8f85" opacity="0.78"/>
-      <circle cx="13.7" cy="24.2" r="0.55" fill="#fff0ee" opacity="0.92"/>
-    </g>
-
-    <g filter="url(#mb-blood-glow-${uid})">
-      <polygon points="139.8,26 145,21 150.8,26 145,31" fill="#060304" stroke="#2c1618" stroke-width="0.5"/>
-      <polygon points="140.8,26 145,22 149.7,26 145,30" fill="url(#mb-ruby-base-${uid})"/>
-      <polygon points="145,26 149.7,26 145,30" fill="#a80a16" opacity="0.8"/>
-      <polygon points="140.8,26 145,26 145,30" fill="#590309" opacity="0.9"/>
-      <polygon points="140.8,26 145,22 145,26" fill="url(#mb-ruby-core-${uid})"/>
-      <polygon points="145,22 149.7,26 145,26" fill="#9c0b14"/>
-      <polygon points="142.8,26 145,23.8 147.5,26 145,28.1" fill="#c9121e" opacity="0.72"/>
-      <polygon points="142.5,25.2 144.8,22.9 146,24.4 143.9,25.7" fill="#ff8f85" opacity="0.78"/>
-      <circle cx="143.8" cy="24.2" r="0.55" fill="#fff0ee" opacity="0.92"/>
-    </g>
-
-    <g filter="url(#mb-blood-glow-${uid})">
-      <polygon points="77.2,11.2 80,8.1 82.8,11.2 80,14.2" fill="#060304" stroke="#2b1416" stroke-width="0.4"/>
-      <polygon points="78,11.2 80,8.9 82,11.2 80,13.4" fill="url(#mb-ruby-base-${uid})"/>
-      <polygon points="78,11.2 80,8.9 80,11.2" fill="url(#mb-ruby-core-${uid})"/>
-      <polygon points="78.8,10.8 80,9.5 80.8,10.6" fill="#ff948a" opacity="0.82"/>
-      <circle cx="79.5" cy="10.2" r="0.36" fill="#fff0ee" opacity="0.9"/>
-    </g>
-
-    <g filter="url(#mb-blood-glow-${uid})">
-      <polygon points="77.2,40.8 80,37.8 82.8,40.8 80,43.9" fill="#060304" stroke="#2b1416" stroke-width="0.4"/>
-      <polygon points="78,40.8 80,38.6 82,40.8 80,43.1" fill="url(#mb-ruby-base-${uid})"/>
-      <polygon points="78,40.8 80,38.6 80,40.8" fill="url(#mb-ruby-core-${uid})"/>
-      <polygon points="78.8,40.4 80,39.2 80.8,40.3" fill="#ff8a80" opacity="0.76"/>
-      <circle cx="79.5" cy="39.9" r="0.34" fill="#fff0ee" opacity="0.85"/>
+    <g class="mb-gems-lit">
+      <circle cx="15" cy="26" r="7.5" fill="url(#mb-blood-aura-${uid})"/>
+      <circle cx="145" cy="26" r="7.5" fill="url(#mb-blood-aura-${uid})"/>
+      <circle cx="80" cy="11.2" r="4.5" fill="url(#mb-blood-aura-${uid})"/>
+      <circle cx="80" cy="40.8" r="4.5" fill="url(#mb-blood-aura-${uid})"/>
+      <g filter="url(#mb-soft-blood-${uid})">
+        <polygon points="10.3,26 15,22 19.2,26 15,30" fill="url(#mb-ruby-on-${uid})"/>
+        <polygon points="10.3,26 15,22 15,26" fill="url(#mb-ruby-facet-${uid})"/>
+        <polygon points="15,26 19.2,26 15,30" fill="#8c0c15" opacity="0.78"/>
+        <polygon points="12.3,25.2 14.8,23 15.8,24.4 13.7,25.6" fill="#f08078" opacity="0.62"/>
+      </g>
+      <g filter="url(#mb-soft-blood-${uid})">
+        <polygon points="140.8,26 145,22 149.7,26 145,30" fill="url(#mb-ruby-on-${uid})"/>
+        <polygon points="140.8,26 145,22 145,26" fill="url(#mb-ruby-facet-${uid})"/>
+        <polygon points="145,26 149.7,26 145,30" fill="#8c0c15" opacity="0.78"/>
+        <polygon points="142.6,25.2 144.8,23 145.9,24.4 143.8,25.6" fill="#f08078" opacity="0.62"/>
+      </g>
+      <g filter="url(#mb-soft-blood-${uid})">
+        <polygon points="78,11.2 80,8.9 82,11.2 80,13.4" fill="url(#mb-ruby-on-${uid})"/>
+        <polygon points="78,11.2 80,8.9 80,11.2" fill="url(#mb-ruby-facet-${uid})"/>
+        <polygon points="78.9,10.7 80,9.6 80.7,10.6" fill="#f08078" opacity="0.6"/>
+      </g>
+      <g filter="url(#mb-soft-blood-${uid})">
+        <polygon points="78,40.8 80,38.6 82,40.8 80,43.1" fill="url(#mb-ruby-on-${uid})"/>
+        <polygon points="78,40.8 80,38.6 80,40.8" fill="url(#mb-ruby-facet-${uid})"/>
+        <polygon points="78.9,40.4 80,39.3 80.7,40.2" fill="#f08078" opacity="0.56"/>
+      </g>
     </g>
   </svg>`;
 }
@@ -376,8 +350,13 @@ export function initSidebarFrames() {
 }
 
 export function toggleSidebar() {
- const isOpen = document.getElementById("sidebar").classList.toggle("open");
- document.getElementById("sidebar-overlay").style.display = isOpen ? "block" : "none";
+  const isOpen = document.getElementById("sidebar").classList.toggle("open");
+  document.getElementById("sidebar-overlay").style.display = isOpen ? "block" : "none";
+  const menuBtn = document.getElementById("menu-btn") || document.querySelector(".menu-btn");
+  if (menuBtn) {
+    menuBtn.classList.toggle("is-open", isOpen);
+    menuBtn.setAttribute("aria-expanded", String(isOpen));
+  }
 }
 
 export function showPage(id, el) {

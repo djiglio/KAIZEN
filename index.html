@@ -61,9 +61,10 @@
   --sab: env(safe-area-inset-bottom, 0px);
   --sal: env(safe-area-inset-left,   0px);
 
-  --header-h: 62px;
-  --page-pad: 15px;
-  --card-r:   3px;
+  --header-h:   62px;
+  --page-pad:   15px;
+  --menu-btn-w: min(190px, 49vw);
+  --card-r:     3px;
 }
 
 *, *::before, *::after {
@@ -491,42 +492,37 @@ html.is-ios-standalone .header {
   border-radius: 4px;
 }
 
-@keyframes emberBreathe {
-  0%, 100% { opacity: 0.72; }
-  50%      { opacity: 1; }
-}
-@keyframes bloodPulse {
-  0%, 100% { opacity: 0.78; }
-  50%      { opacity: 1; }
-}
 .menu-btn {
-  position: relative;
+  position: fixed;
+  top: calc(var(--sat) + (var(--header-h) - 50px) / 2);
+  right: calc(var(--page-pad) + var(--sar));
+  z-index: 2010;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 126px;
-  height: 44px;
+  width: var(--menu-btn-w);
+  height: 50px;
   padding: 0 28px;
   background: transparent;
   border: none;
-  color: #e8d9c4;
+  color: #ded2be;
   font-family: "Cinzel", serif;
   font-weight: 700;
-  font-size: 11.5px;
+  font-size: 13.5px;
   cursor: pointer;
-  transition: transform 0.15s ease, filter 0.22s ease, color 0.22s ease;
-  letter-spacing: 3px;
+  transition: transform 0.15s ease, color 0.28s ease;
+  letter-spacing: 3.2px;
   text-transform: uppercase;
   -webkit-tap-highlight-color: transparent;
 }
 .menu-btn:hover {
-  color: #ffd5b0;
-  filter: drop-shadow(0 0 9px rgba(190, 28, 18, 0.42));
+  color: #f2e4ce;
 }
 .menu-btn:active {
-  transform: scale(0.97);
-  color: #ffe2c4;
-  filter: drop-shadow(0 0 14px rgba(235, 56, 24, 0.62));
+  transform: scale(0.975);
+}
+.menu-btn.is-open {
+  color: #f2c9ae;
 }
 .menu-btn-svg {
   position: absolute;
@@ -540,31 +536,43 @@ html.is-ios-standalone .header {
   position: relative;
   z-index: 2;
   line-height: 1;
-  text-indent: 3px;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.98), 0 0 12px rgba(185, 36, 18, 0.35);
+  text-indent: 3.2px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.92);
   pointer-events: none;
   white-space: nowrap;
+  transition: text-shadow 0.3s ease;
 }
-.mb-molten-veins {
-  animation: emberBreathe 3.8s ease-in-out infinite;
+.menu-btn.is-open .menu-btn-label {
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95), 0 0 10px rgba(155, 22, 26, 0.36);
 }
-.mb-blood-halo {
-  animation: bloodPulse 3.2s ease-in-out infinite;
+.mb-gems-lit {
+  opacity: 0;
+  transition: opacity 0.32s ease;
+}
+.menu-btn.is-open .mb-gems-lit {
+  opacity: 1;
+}
+.mb-heat-open {
+  opacity: 0.28;
+  transition: opacity 0.32s ease;
+}
+.menu-btn.is-open .mb-heat-open {
+  opacity: 0.72;
 }
 
 /* ── Sidebar ── */
 .sidebar {
   position: fixed;
   top: 0; right: -100%;
-  width: min(304px, 84vw);
+  width: calc(var(--menu-btn-w) + var(--page-pad) * 2 + var(--sar));
   height: 100%;
-  background: radial-gradient(ellipse 90% 35% at 50% 0%, rgba(70, 22, 14, 0.26), transparent 60%),
+  background: radial-gradient(ellipse 90% 35% at 50% 0%, rgba(55, 18, 12, 0.22), transparent 60%),
               linear-gradient(180deg, #13100d 0%, #090807 100%);
   z-index: 2000;
   transition: right 0.35s cubic-bezier(0.4,0,0.2,1), visibility 0.35s;
-  padding-top:    calc(var(--sat) + 24px);
-  padding-left:   14px;
-  padding-right:  14px;
+  padding-top:    calc(var(--sat) + var(--header-h) + 8px);
+  padding-left:   var(--page-pad);
+  padding-right:  calc(var(--page-pad) + var(--sar));
   padding-bottom: calc(var(--sab) + 24px);
   overflow-y: auto;
   visibility: hidden;
@@ -586,23 +594,6 @@ html.is-ios-standalone .header {
   -webkit-backdrop-filter: blur(6px);
 }
 
-.sidebar-title {
-  font-family: "Cinzel", serif;
-  color: #ede2d1;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 5px;
-  margin-bottom: 18px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid rgba(110, 96, 82, 0.35);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 8px;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
-}
-
 .nav-btn {
   display: flex;
   align-items: center;
@@ -610,16 +601,16 @@ html.is-ios-standalone .header {
   text-align: center;
   width: 100%;
   height: 65px;
-  padding: 0 20px;
+  padding: 0 14px;
   margin-bottom: 11px;
   background: transparent;
   border: none;
   color: #b5a894;
   font-family: "Cinzel", serif;
   font-weight: 700;
-  font-size: 14.3px;
+  font-size: 13.5px;
   text-transform: uppercase;
-  letter-spacing: 1.9px;
+  letter-spacing: 1.4px;
   cursor: pointer;
   transition: transform 0.16s ease, filter 0.22s ease, color 0.22s ease;
   position: relative;
@@ -4739,13 +4730,12 @@ dialog.mk-dialog:focus,
 <!-- ══ HEADER ══ -->
 <div class="header">
   <div class="header-logo"><img src="img/logo.png?v=6.67" alt="KAIZEN"></div>
-  <button class="menu-btn" onclick="window.__kaizen.toggleSidebar()"><span class="menu-btn-label">MENU</span></button>
 </div>
+<button id="menu-btn" class="menu-btn" aria-expanded="false" onclick="window.__kaizen.toggleSidebar()"><span class="menu-btn-label">MENU</span></button>
 
 <!-- ══ SIDEBAR ══ -->
 <div id="sidebar-overlay" class="sidebar-overlay" onclick="window.__kaizen.toggleSidebar()"></div>
 <div id="sidebar" class="sidebar">
-  <div class="sidebar-title">✦ GRIMOIRE ✦</div>
   <button class="nav-btn active"  onclick="window.__kaizen.showPage('p-habits',this)">Abitudini</button>
   <button class="nav-btn"         onclick="window.__kaizen.showPage('p-hero',this)">Eroe</button>
   <button class="nav-btn"         onclick="window.__kaizen.showPage('p-mission',this)">Missioni Settimanali</button>
@@ -5021,6 +5011,6 @@ dialog.mk-dialog:focus,
 <!-- ══ HERO NAME DIALOG ══ -->
 <dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
 
-<script type="module" src="js/main.js?v=7.71"></script>
+<script type="module" src="js/main.js?v=7.72"></script>
 </body>
 </html>
