@@ -753,7 +753,8 @@ export function renderWorld() {
   const activeRelicEntry = (w.reliquieAttive || []).find(ra =>
     ra && (typeof ra.remaining === "number" ? ra.remaining > 0 : (ra.expiry && now < ra.expiry))
   );
-  let relicBoxText = "nessuna reliquia attiva";
+  let relicLine1 = "nessuna reliquia attiva";
+  let relicLine2 = "";
   let hasActiveRelic = false;
   if (activeRelicEntry) {
     const relData = RELICS.find(r => r.id === activeRelicEntry.id);
@@ -784,51 +785,52 @@ export function renderWorld() {
       bonusTag = ` (+${pct}% ${sAbbr})`;
     }
 
-    relicBoxText = `${relName}${bonusTag} - ${rem} ${rem === 1 ? "missione" : "missioni"}`;
+    relicLine1 = `${relName}${bonusTag}`;
+    relicLine2 = `${rem} ${rem === 1 ? "missione rimanente" : "missioni rimanenti"}`;
   }
 
   const renderRelicFrameSVG = (isActive) => {
     const uid = isActive ? "act" : "idle";
-    const innerRim = isActive ? "rgba(182, 148, 245, 0.44)" : "rgba(130, 120, 152, 0.30)";
-    return `<svg class="mk-relic-frame" viewBox="0 0 360 54" preserveAspectRatio="none" aria-hidden="true">
+    const innerRim = isActive ? "rgba(182, 148, 245, 0.36)" : "rgba(117, 111, 102, 0.30)";
+    return `<svg class="mk-relic-frame" viewBox="0 0 360 68" preserveAspectRatio="none" aria-hidden="true">
       <defs>
         <filter id="rf-metal-${uid}" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
-          <feTurbulence type="fractalNoise" baseFrequency="0.16 0.28" numOctaves="3" seed="19" result="n"/>
+          <feTurbulence type="fractalNoise" baseFrequency="0.16 0.26" numOctaves="3" seed="19" result="n"/>
           <feGaussianBlur in="n" stdDeviation="0.45" result="sn"/>
-          <feDiffuseLighting in="sn" lighting-color="#9ca4b4" surfaceScale="1.15" diffuseConstant="0.55" result="diff">
+          <feDiffuseLighting in="sn" lighting-color="#9a9389" surfaceScale="1.1" diffuseConstant="0.52" result="diff">
             <feDistantLight azimuth="240" elevation="48"/>
           </feDiffuseLighting>
           <feComposite in="SourceGraphic" in2="diff" operator="arithmetic" k1="0.72" k2="0.52" k3="0.10" k4="0" result="lit"/>
           <feComposite in="lit" in2="SourceAlpha" operator="in"/>
         </filter>
         <linearGradient id="rf-iron-v-${uid}" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#484d58"/>
-          <stop offset="28%" stop-color="#282b33"/>
-          <stop offset="56%" stop-color="#1b1d23"/>
-          <stop offset="82%" stop-color="#24272f"/>
-          <stop offset="100%" stop-color="#0f1116"/>
+          <stop offset="0%" stop-color="#56524c"/>
+          <stop offset="28%" stop-color="#302e2a"/>
+          <stop offset="52%" stop-color="#1c1a18"/>
+          <stop offset="78%" stop-color="#100f0d"/>
+          <stop offset="100%" stop-color="#282522"/>
         </linearGradient>
         <linearGradient id="rf-bevel-in-${uid}" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#101217"/>
-          <stop offset="50%" stop-color="#2a2e38"/>
-          <stop offset="100%" stop-color="#4c525f"/>
+          <stop offset="0%" stop-color="#0f0e0c"/>
+          <stop offset="50%" stop-color="#2a2724"/>
+          <stop offset="100%" stop-color="#56524c"/>
         </linearGradient>
       </defs>
       <g filter="url(#rf-metal-${uid})">
-        <path d="M 4,27 Q 14.5,24.5 16.5,14 L 11.5,9.5 Q 18.5,8.5 23,2 Q 26.5,7.8 33.5,8 L 326.5,8 Q 333.5,7.8 337,2 Q 341.5,8.5 348.5,9.5 L 343.5,14 Q 345.5,24.5 356,27 Q 345.5,29.5 343.5,40 L 348.5,44.5 Q 341.5,45.5 337,52 Q 333.5,46.2 326.5,46 L 33.5,46 Q 26.5,46.2 23,52 Q 18.5,45.5 11.5,44.5 L 16.5,40 Q 14.5,29.5 4,27 Z M 25,13 L 25,41 L 335,41 L 335,13 Z"
-              fill="url(#rf-iron-v-${uid})" fill-rule="evenodd" stroke="#08090c" stroke-width="0.9" stroke-linejoin="miter"/>
+        <path d="M 4,34 Q 14.5,31.2 16.5,16 L 11.5,9.5 Q 18.5,8.5 23,2 Q 26.5,7.8 33.5,8 L 326.5,8 Q 333.5,7.8 337,2 Q 341.5,8.5 348.5,9.5 L 343.5,16 Q 345.5,31.2 356,34 Q 345.5,36.8 343.5,52 L 348.5,58.5 Q 341.5,59.5 337,66 Q 333.5,60.2 326.5,60 L 33.5,60 Q 26.5,60.2 23,66 Q 18.5,59.5 11.5,58.5 L 16.5,52 Q 14.5,36.8 4,34 Z M 25,13 L 25,55 L 335,55 L 335,13 Z"
+              fill="url(#rf-iron-v-${uid})" fill-rule="evenodd" stroke="#060505" stroke-width="0.95" stroke-linejoin="miter"/>
       </g>
       <path d="M 11.8,9.6 Q 18.5,8.6 23,2.6 Q 26.5,8.1 33.5,8.3 L 326.5,8.3 Q 333.5,8.1 337,2.6 Q 341.5,8.6 348.2,9.6"
-            fill="none" stroke="#6c7382" stroke-width="0.65" opacity="0.62"/>
-      <path d="M 4.8,27 Q 15,24.6 17,14.2 M 355.2,27 Q 345,24.6 343,14.2"
-            fill="none" stroke="#5b6270" stroke-width="0.6" opacity="0.55"/>
-      <rect x="23.2" y="11.2" width="313.6" height="31.6" rx="1" fill="none" stroke="#07080b" stroke-width="1.3"/>
-      <rect x="24.5" y="12.5" width="311" height="29" rx="0.8" fill="none" stroke="url(#rf-bevel-in-${uid})" stroke-width="1.2"/>
-      <rect x="25.6" y="13.6" width="308.8" height="26.8" rx="0.5" fill="none" stroke="${innerRim}" stroke-width="0.65"/>
-      <line x1="20" y1="9" x2="25" y2="13" stroke="#5a6170" stroke-width="0.55" opacity="0.5"/>
-      <line x1="340" y1="9" x2="335" y2="13" stroke="#5a6170" stroke-width="0.55" opacity="0.5"/>
-      <line x1="20" y1="45" x2="25" y2="41" stroke="#363b45" stroke-width="0.55" opacity="0.55"/>
-      <line x1="340" y1="45" x2="335" y2="41" stroke="#363b45" stroke-width="0.55" opacity="0.55"/>
+            fill="none" stroke="#7d776e" stroke-width="0.65" opacity="0.52"/>
+      <path d="M 4.8,34 Q 15,31.3 17,16.2 M 355.2,34 Q 345,31.3 343,16.2"
+            fill="none" stroke="#6f6961" stroke-width="0.6" opacity="0.46"/>
+      <rect x="23.2" y="11.2" width="313.6" height="45.6" rx="1" fill="none" stroke="#050404" stroke-width="1.35"/>
+      <rect x="24.5" y="12.5" width="311" height="43" rx="0.8" fill="none" stroke="url(#rf-bevel-in-${uid})" stroke-width="1.15"/>
+      <rect x="25.6" y="13.6" width="308.8" height="40.8" rx="0.5" fill="none" stroke="${innerRim}" stroke-width="0.65"/>
+      <line x1="20" y1="9" x2="25" y2="13" stroke="#6f6961" stroke-width="0.55" opacity="0.45"/>
+      <line x1="340" y1="9" x2="335" y2="13" stroke="#6f6961" stroke-width="0.55" opacity="0.45"/>
+      <line x1="20" y1="59" x2="25" y2="55" stroke="#2c2926" stroke-width="0.55" opacity="0.55"/>
+      <line x1="340" y1="59" x2="335" y2="55" stroke="#2c2926" stroke-width="0.55" opacity="0.55"/>
     </svg>`;
   };
 
@@ -839,12 +841,18 @@ export function renderWorld() {
     ? `<div class="mk-expedition-relic is-active">
          <span class="mk-relic-cloth" aria-hidden="true"></span>
          ${renderRelicFrameSVG(true)}
-         <span class="mk-relic-text">${relicBoxText}</span>
+         <span class="mk-relic-text">
+           <span class="mk-relic-line1">${relicLine1}</span>
+           <span class="mk-relic-line2">${relicLine2}</span>
+         </span>
        </div>`
     : `<button type="button" class="mk-expedition-relic is-selectable" id="world-relic-btn" aria-haspopup="dialog">
          <span class="mk-relic-cloth" aria-hidden="true"></span>
          ${renderRelicFrameSVG(false)}
-         <span class="mk-relic-text"><span>nessuna reliquia attiva</span>${backpackRelicCount > 0 ? `<span class="mk-expedition-relic-hint"> · ${backpackRelicCount} ${backpackRelicCount === 1 ? "disponibile" : "disponibili"}</span>` : ""}</span>
+         <span class="mk-relic-text">
+           <span class="mk-relic-line1">nessuna reliquia attiva</span>
+           ${backpackRelicCount > 0 ? `<span class="mk-relic-line2 mk-expedition-relic-hint">${backpackRelicCount} ${backpackRelicCount === 1 ? "disponibile" : "disponibili"}</span>` : ""}
+         </span>
        </button>`;
 
   elStatus.innerHTML = `

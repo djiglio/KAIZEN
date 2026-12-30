@@ -3143,15 +3143,15 @@ html.is-ios-standalone .header {
 .mk-expedition-relic {
   position: relative;
   width: 100%;
-  min-height: 52px;
-  padding: 12px 32px;
+  min-height: 68px;
+  padding: 15px 32px;
   margin-bottom: 10px;
   border: 0;
   background: transparent;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
   gap: 3px;
   text-align: center;
   color: #cbbdd8;
@@ -3196,8 +3196,8 @@ dialog.mk-dialog button:focus-visible {
 }
 .mk-relic-cloth {
   position: absolute;
-  top: 8px;
-  bottom: 8px;
+  top: 10px;
+  bottom: 10px;
   left: 24px;
   right: 24px;
   z-index: 0;
@@ -3267,12 +3267,33 @@ dialog.mk-dialog button:focus-visible {
 .mk-relic-text {
   position: relative;
   z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
   line-height: 1.25;
 }
+.mk-relic-line1 {
+  font-family: "Cinzel", serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+.mk-relic-line2 {
+  font-family: var(--serif-it);
+  font-style: italic;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.35px;
+  text-transform: none;
+  color: #d6c8e6;
+}
 .mk-expedition-relic-hint {
   color: #c4a7ff;
-  font-weight: 700;
+  font-weight: 600;
   text-shadow: 0 0 8px rgba(167, 139, 250, 0.35), 0 1px 4px rgba(0, 0, 0, 0.95);
 }
 
@@ -5086,6 +5107,6 @@ dialog.mk-dialog:focus,
 <!-- ══ HERO NAME DIALOG ══ -->
 <dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
 
-<script type="module" src="js/main.js?v=7.77"></script>
+<script type="module" src="js/main.js?v=7.78"></script>
 </body>
 </html>
