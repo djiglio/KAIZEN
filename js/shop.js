@@ -10,7 +10,7 @@ import {
   RELICS, AREA_LOOT_POOL, MATERIALS, MATERIAL_COATING_CONFIG,
   calculateCoatingCost, getCoatingBonus, getCoatingWearReduction
 } from "./data.js";
-import { showToast } from "./ui.js";
+import { showToast, renderDragonVitalsBar } from "./ui.js";
 import { equipImgWrap, treasureImgCard, resolveImgs } from "./img.js";
 import { getHeroStats } from "./engine.js";
 import { getMinsPerPV, getMinsPerPA } from "./world.js";
@@ -1056,13 +1056,8 @@ export function renderShop() {
   const boostedPV = w.regenBoostExpiry && now < w.regenBoostExpiry;
   const boostedPA = w.paRegenBoostExpiry && now < w.paRegenBoostExpiry;
 
-  /* ── Borsa ── */
-  const purseHTML = `
-  <div class="mk-purse">
-    <div class="mk-purse-cap">La tua borsa</div>
-    <div class="mk-purse-val">${COIN}${fmtDen(w.denari)}</div>
-    ${disc > 0 ? `<div class="mk-stamp">Carisma<b>−${Math.round(disc * 100) / 100}%</b></div>` : ""}
-  </div>`;
+  /* ── Barra Unica PV / Denari / PA ── */
+  const purseHTML = renderDragonVitalsBar(w, heroS, { discountPct: disc });
 
   /* ── I · Erborista ── */
   const potionTile = p => {
@@ -1093,22 +1088,8 @@ export function renderShop() {
   };
   const pvPotions = POTIONS.filter(p => p.effect.tipo === "heal_full" || p.effect.tipo === "regen_boost");
   const paPotions = POTIONS.filter(p => p.effect.tipo === "restore_pa_full" || p.effect.tipo === "pa_regen_boost");
-  const pvPct = Math.min(100, (w.pvAttuali / heroS.pvMax) * 100).toFixed(1);
-  const paPct = Math.min(100, (w.paAttuali / heroS.paMax) * 100).toFixed(1);
 
   const erboristaHTML = `
-  <div class="mk-vitals">
-    <div class="mk-vital" style="--acc:#eb1c1c">
-      <div class="mk-vital-cap">Vita</div>
-      <div class="mk-vital-val">${Math.floor(w.pvAttuali)}<small>/ ${heroS.pvMax}</small></div>
-      <div class="mk-vital-bar mk-vital-bar--pv"><i style="width:${pvPct}%"></i></div>
-    </div>
-    <div class="mk-vital" style="--acc:#1468ff">
-      <div class="mk-vital-cap">Azione</div>
-      <div class="mk-vital-val">${Math.floor(w.paAttuali)}<small>/ ${heroS.paMax}</small></div>
-      <div class="mk-vital-bar mk-vital-bar--pa"><i style="width:${paPct}%"></i></div>
-    </div>
-  </div>
   <div class="mk-group">Vitalità</div>
   <div class="mk-grid">${pvPotions.map(potionTile).join("")}</div>
   <div class="mk-group">Energia</div>

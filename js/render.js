@@ -16,7 +16,7 @@ import { isDone, getHeroStats, getHeroRank,
          getRankTitle, habitLevel,
          habitXpInLevel, isDisciplinaFailedToday,
          ensureAreaQuestsSynced } from "./engine.js";
-import { formatDate, formatCoinHTML, setupHeroSparkStage, showToast } from "./ui.js";
+import { formatDate, formatCoinHTML, setupHeroSparkStage, showToast, renderDragonVitalsBar } from "./ui.js";
 import { regenPV, regenPA,
          getMinsPerPV, getMinsPerPA } from "./world.js";
 import { renderShop, renderEquipment, renderEquipIconHTML, SLOT_NAMES, openRelicPickerModal, getSortedBackpackRelics } from "./shop.js";
@@ -953,22 +953,7 @@ export function renderWorld() {
       </div>
     </details>
 
-    <div class="mk-vitals mk-vitals--3" style="margin-bottom:14px;">
-      <div class="mk-vital" style="--acc:#eb1c1c">
-        <div class="mk-vital-cap">Vita</div>
-        <div class="mk-vital-val">${Math.floor(w.pvAttuali)}<small>/ ${heroS.pvMax}</small></div>
-        <div class="mk-vital-bar mk-vital-bar--pv"><i style="width:${pvPct}%"></i></div>
-      </div>
-      <div class="mk-vital" style="--acc:#1468ff">
-        <div class="mk-vital-cap">Azione</div>
-        <div class="mk-vital-val">${Math.floor(w.paAttuali)}<small>/ ${heroS.paMax}</small></div>
-        <div class="mk-vital-bar mk-vital-bar--pa"><i style="width:${paPct}%"></i></div>
-      </div>
-      <div class="mk-vital mk-vital--purse" style="--acc:var(--gold)">
-        <div class="mk-vital-cap">Borsa</div>
-        <div class="mk-vital-val" style="color:var(--gold-light);display:inline-flex;align-items:center;gap:5px;">${COIN}${fmtDen(w.denari)}</div>
-      </div>
-    </div>
+    ${renderDragonVitalsBar(w, heroS)}
 
     ${empireoPanel}
 

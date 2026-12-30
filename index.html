@@ -1550,6 +1550,271 @@ html.is-ios-standalone .header {
   .cb-hp-body::before,
   .cb-hp-body::after { animation: none; }
 }
+
+/* ── Barra Unica a Doppi Draghi (PV / Denari / PA) — Mondo Esterno & Mercato ── */
+.wv-hud {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.wv-bar-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1080 / 155;
+  isolation: isolate;
+  filter: drop-shadow(0 4px 9px rgba(0, 0, 0, 0.94));
+}
+.wv-flat-num {
+  position: absolute;
+  top: 5%;
+  z-index: 5;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98), 0 0 8px rgba(0, 0, 0, 0.92);
+  pointer-events: none;
+  line-height: 1;
+}
+.wv-flat-num--pv { left: 29%; transform: translateX(-50%); }
+.wv-flat-num--pa { left: 71%; transform: translateX(-50%); }
+.wv-stat-tag {
+  font-family: "Cinzel", serif;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+.wv-stat-tag--pv { color: #e86b66; }
+.wv-stat-tag--pa { color: #68b8ff; }
+.wv-stat-val {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #f0e6d6;
+}
+.wv-stat-val small { font-size: 8.8px; font-weight: 600; color: #938777; }
+
+.wv-track {
+  position: absolute;
+  top: 38.5%;
+  height: 24%;
+  overflow: hidden;
+  display: flex;
+  z-index: 1;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.96), inset 0 -2px 5px rgba(0, 0, 0, 0.94);
+}
+.wv-track--pv {
+  left: 11.3%;
+  right: 53.8%;
+  justify-content: flex-end;
+  background: linear-gradient(180deg, #060203 0%, #150507 52%, #070203 100%);
+}
+.wv-track--pa {
+  left: 53.8%;
+  right: 11.3%;
+  justify-content: flex-start;
+  background: linear-gradient(180deg, #02050b 0%, #051226 52%, #02050b 100%);
+}
+.wv-fill {
+  position: relative;
+  height: 100%;
+  transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: visible;
+}
+.wv-body { position: absolute; inset: 0; overflow: hidden; }
+
+.wv-fill--pv .wv-body {
+  background: linear-gradient(180deg, #4d0408 0%, #8f0b14 18%, #c91620 48%, #8f0b14 82%, #420307 100%);
+  box-shadow: inset 0 0 4px rgba(255, 110, 96, 0.35);
+  -webkit-mask-image: linear-gradient(to left, #000 0%, #000 calc(100% - 14px), rgba(0, 0, 0, 0.62) calc(100% - 6px), transparent 100%);
+  mask-image:         linear-gradient(to left, #000 0%, #000 calc(100% - 14px), rgba(0, 0, 0, 0.62) calc(100% - 6px), transparent 100%);
+}
+.wv-fill--pv .wv-body::before {
+  content: "";
+  position: absolute;
+  inset: 14% 0;
+  background-image:
+    radial-gradient(ellipse 22% 95% at 15% 50%, rgba(255, 132, 112, 0.92) 0%, rgba(220, 26, 34, 0.55) 45%, transparent 78%),
+    radial-gradient(ellipse 18% 90% at 52% 48%, rgba(255, 158, 138, 0.95) 0%, rgba(235, 32, 38, 0.58) 42%, transparent 75%),
+    radial-gradient(ellipse 24% 95% at 84% 52%, rgba(255, 122, 102, 0.88) 0%, rgba(210, 20, 30, 0.50) 45%, transparent 78%);
+  background-size: 150px 100%, 110px 100%, 180px 100%;
+  background-repeat: repeat-x;
+  filter: blur(1.1px);
+  animation: cbBloodPlasmaFlow 4.2s linear infinite reverse, cbBloodCorePulse 2.6s ease-in-out infinite;
+  pointer-events: none;
+}
+.wv-fill--pv .wv-body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 12px 50%, rgba(255, 224, 212, 0.92) 0px, rgba(255, 110, 95, 0.5) 1.2px, transparent 2.8px),
+    radial-gradient(circle at 46px 42%, rgba(255, 210, 198, 0.85) 0px, rgba(240, 80, 72, 0.45) 1px, transparent 2.4px),
+    radial-gradient(circle at 78px 58%, rgba(255, 232, 220, 0.9) 0px, rgba(255, 125, 108, 0.45) 1.1px, transparent 2.6px),
+    radial-gradient(circle at 105px 46%, rgba(255, 205, 192, 0.8) 0px, rgba(235, 70, 65, 0.4) 0.9px, transparent 2.2px);
+  background-size: 120px 100%, 90px 100%;
+  background-repeat: repeat-x;
+  animation: cbBloodSparkleDrift 5.4s linear infinite reverse;
+  pointer-events: none;
+}
+
+.wv-fill--pa .wv-body {
+  background: linear-gradient(180deg, #041645 0%, #0b3ba3 18%, #1672f2 48%, #0b3ba3 82%, #031138 100%);
+  box-shadow: inset 0 0 4px rgba(120, 210, 255, 0.4);
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 14px), rgba(0, 0, 0, 0.62) calc(100% - 6px), transparent 100%);
+  mask-image:         linear-gradient(to right, #000 0%, #000 calc(100% - 14px), rgba(0, 0, 0, 0.62) calc(100% - 6px), transparent 100%);
+}
+.wv-fill--pa .wv-body::before {
+  content: "";
+  position: absolute;
+  inset: 14% 0;
+  background-image:
+    radial-gradient(ellipse 22% 95% at 15% 50%, rgba(135, 224, 255, 0.92) 0%, rgba(30, 145, 255, 0.56) 45%, transparent 78%),
+    radial-gradient(ellipse 18% 90% at 52% 48%, rgba(168, 236, 255, 0.95) 0%, rgba(42, 165, 255, 0.60) 42%, transparent 75%),
+    radial-gradient(ellipse 24% 95% at 84% 52%, rgba(120, 212, 255, 0.88) 0%, rgba(25, 132, 245, 0.52) 45%, transparent 78%);
+  background-size: 150px 100%, 110px 100%, 180px 100%;
+  background-repeat: repeat-x;
+  filter: blur(1.1px);
+  animation: cbBloodPlasmaFlow 4.2s linear infinite, cbBloodCorePulse 2.6s ease-in-out infinite;
+  pointer-events: none;
+}
+.wv-fill--pa .wv-body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 12px 50%, rgba(224, 248, 255, 0.92) 0px, rgba(105, 205, 255, 0.52) 1.2px, transparent 2.8px),
+    radial-gradient(circle at 46px 42%, rgba(210, 242, 255, 0.85) 0px, rgba(80, 185, 255, 0.45) 1px, transparent 2.4px),
+    radial-gradient(circle at 78px 58%, rgba(232, 250, 255, 0.9) 0px, rgba(120, 215, 255, 0.48) 1.1px, transparent 2.6px),
+    radial-gradient(circle at 105px 46%, rgba(205, 238, 255, 0.8) 0px, rgba(70, 175, 250, 0.42) 0.9px, transparent 2.2px);
+  background-size: 120px 100%, 90px 100%;
+  background-repeat: repeat-x;
+  animation: cbBloodSparkleDrift 5.4s linear infinite;
+  pointer-events: none;
+}
+
+.wv-fill.is-full .wv-body { -webkit-mask-image: none; mask-image: none; }
+.wv-fill.is-empty .wv-body { opacity: 0; }
+
+.wv-tip {
+  position: absolute;
+  top: -3px; bottom: -3px;
+  width: 24px;
+  filter: blur(2.2px);
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.wv-fill--pv .wv-tip {
+  left: -10px;
+  background: radial-gradient(ellipse 58% 72% at 55% 50%, rgba(255, 175, 155, 0.72) 0%, rgba(224, 30, 38, 0.50) 36%, rgba(155, 12, 20, 0.18) 68%, transparent 100%);
+}
+.wv-fill--pa .wv-tip {
+  right: -10px;
+  background: radial-gradient(ellipse 58% 72% at 45% 50%, rgba(180, 240, 255, 0.75) 0%, rgba(34, 158, 255, 0.52) 36%, rgba(14, 92, 210, 0.20) 68%, transparent 100%);
+}
+.wv-fill.is-full .wv-tip,
+.wv-fill.is-empty .wv-tip { opacity: 0; }
+
+.wv-orb {
+  position: absolute;
+  width: 3.15%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(circle at 36% 32%, #242124 0%, #100e10 48%, #050405 100%);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.96), inset 0 -1px 2px rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+.wv-orb--pv { left: 9.49%;  top: 51.29%; }
+.wv-orb--pa { left: 90.37%; top: 50.65%; }
+.wv-orb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.wv-orb--pv::after {
+  background: radial-gradient(circle at 34% 30%, #ffaba0 0%, #e02028 32%, #8c0810 68%, #320205 100%);
+  box-shadow: inset 0 1px 2px rgba(255, 232, 224, 0.72), inset 0 -2px 4px rgba(40, 0, 4, 0.85);
+}
+.wv-orb--pa::after {
+  background: radial-gradient(circle at 34% 30%, #d4f5ff 0%, #2494ff 32%, #0a42a8 68%, #031542 100%);
+  box-shadow: inset 0 1px 2px rgba(232, 250, 255, 0.75), inset 0 -2px 4px rgba(2, 12, 42, 0.85);
+}
+.wv-orb.is-full::after { opacity: 1; }
+.wv-orb--pv.is-full { box-shadow: 0 0 8px rgba(220, 24, 34, 0.65); }
+.wv-orb--pa.is-full { box-shadow: 0 0 8px rgba(34, 152, 255, 0.65); }
+
+.wv-coin-well {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7.8%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 42%, #241a0d 0%, #0d0906 68%, #040302 100%);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45%;
+  z-index: 2;
+  pointer-events: none;
+}
+.wv-coin-well img {
+  width: 92%;
+  height: 92%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.9));
+}
+.wv-frame-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  z-index: 3;
+  pointer-events: none;
+  display: block;
+}
+.wv-gold-readout {
+  margin-top: 3px;
+  font-family: "Cinzel", serif;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--gold-light);
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.95), 0 0 10px rgba(212, 160, 23, 0.32);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.wv-disc-pill {
+  margin-top: 4px;
+  padding: 2px 8px;
+  border: 1px solid rgba(78, 204, 163, 0.42);
+  border-radius: 2px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #4ecca3;
+  background: rgba(78, 204, 163, 0.08);
+}
+@media (prefers-reduced-motion: reduce) {
+  .wv-body::before,
+  .wv-body::after { animation: none; }
+}
 .combat-stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 2px; }
 .combat-stat-cell { display: flex; justify-content: space-between; align-items: center; background: rgba(10, 9, 7, 0.6); border: 1px solid rgba(85, 74, 62, 0.28); border-radius: 2px; padding: 3px 6px; font-family: "JetBrains Mono", monospace; font-size: 8.5px; }
 .combat-stat-cell span { color: var(--cap); letter-spacing: 0.4px; }
@@ -5313,6 +5578,6 @@ dialog.mk-dialog:focus,
 <!-- ══ HERO NAME DIALOG ══ -->
 <dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
 
-<script type="module" src="js/main.js?v=7.80"></script>
+<script type="module" src="js/main.js?v=7.81"></script>
 </body>
 </html>

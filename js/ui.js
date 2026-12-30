@@ -5,6 +5,51 @@
 
 export const COIN = `<span class="mk-coin"></span>`;
 
+export function renderDragonVitalsBar(w, heroS, { discountPct = 0 } = {}) {
+  const pvCur = Math.floor(w.pvAttuali || 0);
+  const pvMax = Math.max(1, heroS.pvMax || 1);
+  const paCur = Math.floor(w.paAttuali || 0);
+  const paMax = Math.max(1, heroS.paMax || 1);
+  const pvPct = Math.max(0, Math.min(100, (w.pvAttuali / pvMax) * 100));
+  const paPct = Math.max(0, Math.min(100, (w.paAttuali / paMax) * 100));
+  const pvFull = pvCur >= pvMax || pvPct >= 99.5;
+  const paFull = paCur >= paMax || paPct >= 99.5;
+  const pvCls = pvFull ? " is-full" : pvPct <= 0.1 ? " is-empty" : "";
+  const paCls = paFull ? " is-full" : paPct <= 0.1 ? " is-empty" : "";
+  const goldTxt = Math.floor(w.denari || 0).toLocaleString("it-IT");
+  const discHtml = discountPct > 0
+    ? `<div class="wv-disc-pill">Carisma · −${Math.round(discountPct * 100) / 100}%</div>`
+    : "";
+
+  return `
+  <div class="wv-hud">
+    <div class="wv-bar-wrap">
+      <div class="wv-flat-num wv-flat-num--pv">
+        <span class="wv-stat-tag wv-stat-tag--pv">PV</span>
+        <span class="wv-stat-val">${pvCur}<small>/${pvMax}</small></span>
+      </div>
+      <div class="wv-flat-num wv-flat-num--pa">
+        <span class="wv-stat-val">${paCur}<small>/${paMax}</small></span>
+        <span class="wv-stat-tag wv-stat-tag--pa">PA</span>
+      </div>
+      <div class="wv-track wv-track--pv">
+        <div class="wv-fill wv-fill--pv${pvCls}" style="width:${pvPct.toFixed(1)}%"><span class="wv-body"></span><span class="wv-tip"></span></div>
+      </div>
+      <div class="wv-track wv-track--pa">
+        <div class="wv-fill wv-fill--pa${paCls}" style="width:${paPct.toFixed(1)}%"><span class="wv-body"></span><span class="wv-tip"></span></div>
+      </div>
+      <div class="wv-orb wv-orb--pv${pvFull ? " is-full" : ""}" aria-hidden="true"></div>
+      <div class="wv-orb wv-orb--pa${paFull ? " is-full" : ""}" aria-hidden="true"></div>
+      <div class="wv-coin-well" aria-hidden="true">
+        <img src="img/coin.png" alt=""/>
+      </div>
+      <img class="wv-frame-img" src="img/dragon_vitals_bar.png?v=7.81" alt="" aria-hidden="true"/>
+    </div>
+    <div class="wv-gold-readout">${goldTxt}</div>
+    ${discHtml}
+  </div>`;
+}
+
 export function formatCoinHTML(str) {
  if (!str) return "";
  return String(str)
