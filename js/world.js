@@ -438,6 +438,103 @@ function showCombatModal(enemy, result, reward, loot, enemyEquip, areaLootObj, h
    <div class="combat-stat-cell"><span>CRI</span><strong>${s.critico}%</strong></div>
  </div>`;
 
+ const renderCombatHpFrameSVG = (uid) => `
+   <svg class="cb-hp-frame" viewBox="0 0 360 56" preserveAspectRatio="none" aria-hidden="true">
+     <defs>
+       <filter id="cbhp-soft3d-${uid}" x="-4%" y="-6%" width="108%" height="112%" color-interpolation-filters="sRGB">
+         <feTurbulence type="fractalNoise" baseFrequency="0.045 0.18" numOctaves="2" seed="17" result="n"/>
+         <feGaussianBlur in="n" stdDeviation="1.05" result="smoothN"/>
+         <feDiffuseLighting in="smoothN" lighting-color="#a8a094" surfaceScale="0.58" diffuseConstant="0.48" result="diff">
+           <feDistantLight azimuth="230" elevation="50"/>
+         </feDiffuseLighting>
+         <feComposite in="SourceGraphic" in2="diff" operator="arithmetic" k1="0.42" k2="0.72" k3="0.06" k4="0" result="lit"/>
+         <feComposite in="lit" in2="SourceAlpha" operator="in"/>
+       </filter>
+       <linearGradient id="cbhp-rt-${uid}" x1="0" y1="0" x2="0" y2="1">
+         <stop offset="0%" stop-color="#69635a"/>
+         <stop offset="24%" stop-color="#433f39"/>
+         <stop offset="56%" stop-color="#22201d"/>
+         <stop offset="86%" stop-color="#141311"/>
+         <stop offset="100%" stop-color="#2e1313"/>
+       </linearGradient>
+       <linearGradient id="cbhp-rb-${uid}" x1="0" y1="0" x2="0" y2="1">
+         <stop offset="0%" stop-color="#2b1212"/>
+         <stop offset="18%" stop-color="#161513"/>
+         <stop offset="52%" stop-color="#36322d"/>
+         <stop offset="82%" stop-color="#1e1c1a"/>
+         <stop offset="100%" stop-color="#0b0a09"/>
+       </linearGradient>
+       <linearGradient id="cbhp-f-lit-${uid}" x1="0" y1="0" x2="1" y2="1">
+         <stop offset="0%" stop-color="#70695f"/>
+         <stop offset="45%" stop-color="#423e38"/>
+         <stop offset="100%" stop-color="#201e1b"/>
+       </linearGradient>
+       <linearGradient id="cbhp-f-shd-${uid}" x1="0" y1="0" x2="1" y2="1">
+         <stop offset="0%" stop-color="#2f2c27"/>
+         <stop offset="52%" stop-color="#1a1816"/>
+         <stop offset="100%" stop-color="#0b0a09"/>
+       </linearGradient>
+       <linearGradient id="cbhp-hub-${uid}" x1="0.1" y1="0.1" x2="0.9" y2="0.9">
+         <stop offset="0%" stop-color="#686258"/>
+         <stop offset="38%" stop-color="#393530"/>
+         <stop offset="72%" stop-color="#1c1a17"/>
+         <stop offset="100%" stop-color="#0d0c0b"/>
+       </linearGradient>
+       <linearGradient id="cbhp-blood-lip-${uid}" x1="0" y1="0" x2="1" y2="0">
+         <stop offset="0%" stop-color="#7a1418" stop-opacity="0.46"/>
+         <stop offset="50%" stop-color="#a81d22" stop-opacity="0.36"/>
+         <stop offset="100%" stop-color="#5e1014" stop-opacity="0.24"/>
+       </linearGradient>
+     </defs>
+     <g filter="url(#cbhp-soft3d-${uid})">
+       <polygon points="52,16.8 315,16.8 312,21.5 55,21.5" fill="url(#cbhp-rt-${uid})" stroke="#060505" stroke-width="0.65"/>
+       <polygon points="55,34.5 312,34.5 315,39.2 52,39.2" fill="url(#cbhp-rb-${uid})" stroke="#060505" stroke-width="0.65"/>
+       <polygon points="2.5,28 24,22.2 27.5,28" fill="url(#cbhp-f-lit-${uid})" stroke="#060505" stroke-width="0.65"/>
+       <polygon points="2.5,28 27.5,28 24,33.8" fill="url(#cbhp-f-shd-${uid})" stroke="#060505" stroke-width="0.65"/>
+       <line x1="17.5" y1="24" x2="17.5" y2="32" stroke="#080707" stroke-width="1"/>
+       <line x1="18.6" y1="24.3" x2="18.6" y2="31.7" stroke="#7d766c" stroke-width="0.5" opacity="0.52"/>
+       <line x1="21.5" y1="23.1" x2="21.5" y2="32.9" stroke="#080707" stroke-width="1"/>
+       <line x1="22.6" y1="23.3" x2="22.6" y2="32.7" stroke="#7d766c" stroke-width="0.5" opacity="0.52"/>
+       <polygon points="37,1.8 37,22 29.2,20.4" fill="url(#cbhp-f-lit-${uid})" stroke="#060505" stroke-width="0.7"/>
+       <polygon points="37,1.8 44.8,20.4 37,22" fill="url(#cbhp-f-shd-${uid})" stroke="#060505" stroke-width="0.7"/>
+       <polygon points="37,54.2 37,34 29.2,35.6" fill="url(#cbhp-f-lit-${uid})" stroke="#060505" stroke-width="0.7"/>
+       <polygon points="37,54.2 44.8,35.6 37,34" fill="url(#cbhp-f-shd-${uid})" stroke="#060505" stroke-width="0.7"/>
+       <path d="M 26.5,20.2 L 37,16.2 L 58.5,15.8 L 51.5,21.8 L 51.5,34.2 L 58.5,40.2 L 37,39.8 L 26.5,35.8 L 23.8,28 Z"
+             fill="url(#cbhp-hub-${uid})" stroke="#060505" stroke-width="0.75" stroke-linejoin="miter"/>
+       <path d="M 30.8,28 Q 33,20.8 41.5,21.2 L 50.5,18.4 L 44.8,25.2 L 42.5,28 L 44.8,30.8 L 50.5,37.6 L 41.5,34.8 Q 33,35.2 30.8,28 Z"
+             fill="#141311" stroke="#060505" stroke-width="0.65"/>
+       <path d="M 32.8,28 Q 34.8,22.8 41.2,23.2 L 45.2,25.8 L 41.2,28 L 45.2,30.2 L 41.2,32.8 Q 34.8,33.2 32.8,28 Z"
+             fill="url(#cbhp-f-lit-${uid})" stroke="#060505" stroke-width="0.6"/>
+       <path d="M 302,16.0 L 319.5,17.4 L 319.5,38.6 L 302,40.0 L 310.5,34.2 L 310.5,21.8 Z"
+             fill="url(#cbhp-hub-${uid})" stroke="#060505" stroke-width="0.75" stroke-linejoin="miter"/>
+       <line x1="314.5" y1="17.2" x2="314.5" y2="38.8" stroke="#080707" stroke-width="1"/>
+       <line x1="315.7" y1="17.5" x2="315.7" y2="38.5" stroke="#7d766c" stroke-width="0.48" opacity="0.48"/>
+       <polygon points="329,11.2 329,28 319,21.5" fill="url(#cbhp-f-lit-${uid})" stroke="#060505" stroke-width="0.65"/>
+       <polygon points="329,11.2 337.5,21.5 329,28" fill="url(#cbhp-f-shd-${uid})" stroke="#060505" stroke-width="0.65"/>
+       <polygon points="329,44.8 329,28 319,34.5" fill="url(#cbhp-f-lit-${uid})" stroke="#060505" stroke-width="0.65"/>
+       <polygon points="329,44.8 337.5,34.5 329,28" fill="url(#cbhp-f-shd-${uid})" stroke="#060505" stroke-width="0.65"/>
+       <polygon points="323,28 329,21.2 335,28 329,34.8" fill="url(#cbhp-hub-${uid})" stroke="#060505" stroke-width="0.65"/>
+       <polygon points="357.5,28 336.5,21.6 334,28" fill="url(#cbhp-f-lit-${uid})" stroke="#060505" stroke-width="0.65"/>
+       <polygon points="357.5,28 334,28 336.5,34.4" fill="url(#cbhp-f-shd-${uid})" stroke="#060505" stroke-width="0.65"/>
+       <line x1="340.5" y1="23" x2="340.5" y2="33" stroke="#080707" stroke-width="1"/>
+       <line x1="339.4" y1="23.2" x2="339.4" y2="32.8" stroke="#7d766c" stroke-width="0.48" opacity="0.48"/>
+       <line x1="344.2" y1="24.2" x2="344.2" y2="31.8" stroke="#080707" stroke-width="0.95"/>
+     </g>
+     <line x1="54" y1="17.4" x2="312" y2="17.4" stroke="#999184" stroke-width="0.55" opacity="0.48"/>
+     <line x1="55" y1="38.5" x2="312" y2="38.5" stroke="#050404" stroke-width="0.65" opacity="0.82"/>
+     <line x1="53" y1="21.4" x2="311" y2="21.4" stroke="url(#cbhp-blood-lip-${uid})" stroke-width="0.7"/>
+     <line x1="53" y1="34.6" x2="311" y2="34.6" stroke="url(#cbhp-blood-lip-${uid})" stroke-width="0.7"/>
+     <line x1="37" y1="2.4" x2="37" y2="21.6" stroke="#a0978a" stroke-width="0.6" opacity="0.58"/>
+     <line x1="37" y1="34.4" x2="37" y2="53.6" stroke="#6f685f" stroke-width="0.55" opacity="0.48"/>
+     <line x1="3.4" y1="28" x2="25.5" y2="28" stroke="#968e82" stroke-width="0.55" opacity="0.52"/>
+     <line x1="329" y1="12" x2="329" y2="28" stroke="#968e82" stroke-width="0.55" opacity="0.5"/>
+     <line x1="335.5" y1="28" x2="356.5" y2="28" stroke="#948c80" stroke-width="0.55" opacity="0.52"/>
+     <line x1="52.5" y1="17" x2="52.5" y2="39" stroke="#040303" stroke-width="1.2" opacity="0.68"/>
+     <line x1="310.5" y1="17" x2="310.5" y2="39" stroke="#040303" stroke-width="1.2" opacity="0.68"/>
+   </svg>`;
+ const initialHeroPct = Math.max(0, Math.min(100, initialHeroHP / pvMax * 100));
+ const initialHeroStateCls = initialHeroPct >= 99.5 ? " is-full" : initialHeroPct <= 0.1 ? " is-empty" : "";
+
  inner.innerHTML = `
  <div class="combat-header">${enemy.name}</div>
  <div class="combat-sub">${enemy.trait || ""}</div>
@@ -455,27 +552,32 @@ function showCombatModal(enemy, result, reward, loot, enemyEquip, areaLootObj, h
    </div>
 
    <div class="combat-hp-panel">
-     <!-- EROE: barra PV + griglia 2x2 -->
+     <!-- EROE: barra PV gotica rosso sangue + griglia 2x2 -->
      <div class="combat-hp-block">
        <div class="combat-hp-label">
          <span style="color:var(--primary)">${escapeLootHtml(getHeroName())}</span>
          <span class="combat-hp-nums" id="hero-hp-nums">${initialHeroHP}/${pvMax}</span>
        </div>
-       <div class="combat-hp-bar-bg">
-         <div class="combat-hp-bar hero-hp-bar" id="hero-hp-bar"
-           style="width:${Math.max(0,initialHeroHP/pvMax*100)}%"></div>
+       <div class="cb-hp-wrap">
+         <div class="cb-hp-track">
+           <div class="cb-hp-fill${initialHeroStateCls}" id="hero-hp-bar" style="width:${initialHeroPct}%"><span class="cb-hp-body"></span><span class="cb-hp-tip"></span></div>
+         </div>
+         ${renderCombatHpFrameSVG("hero")}
        </div>
        ${statsGridHTML(hs)}
      </div>
 
-     <!-- NEMICO: barra PV specchiata + griglia 2x2 -->
+     <!-- NEMICO: barra PV specchiata rosso sangue + griglia 2x2 -->
      <div class="combat-hp-block">
        <div class="combat-hp-label" style="flex-direction:row-reverse">
          <span style="color:var(--danger);font-size:9px;text-align:right">${enemy.name}</span>
          <span class="combat-hp-nums" id="enemy-hp-nums">${es.costituzione}/${es.costituzione}</span>
        </div>
-       <div class="combat-hp-bar-bg combat-hp-bar-bg--enemy">
-         <div class="combat-hp-bar enemy-hp-bar" id="enemy-hp-bar" style="width:100%"></div>
+       <div class="cb-hp-wrap cb-hp-wrap--enemy">
+         <div class="cb-hp-track">
+           <div class="cb-hp-fill is-full" id="enemy-hp-bar" style="width:100%"><span class="cb-hp-body"></span><span class="cb-hp-tip"></span></div>
+         </div>
+         ${renderCombatHpFrameSVG("enemy")}
        </div>
        ${statsGridHTML(es)}
      </div>
@@ -495,14 +597,16 @@ function showCombatModal(enemy, result, reward, loot, enemyEquip, areaLootObj, h
  const enemyNumEl = inner.querySelector("#enemy-hp-nums");
 
  function updateBars(turn) {
- const hp = Math.max(0, turn.heroHP / pvMax * 100);
- const ep = Math.max(0, turn.enemyHP / es.costituzione * 100);
+ const hp = Math.max(0, Math.min(100, turn.heroHP / pvMax * 100));
+ const ep = Math.max(0, Math.min(100, turn.enemyHP / es.costituzione * 100));
  heroBarEl.style.width = hp + "%";
  enemyBarEl.style.width = ep + "%";
+ heroBarEl.classList.toggle("is-full", hp >= 99.5);
+ heroBarEl.classList.toggle("is-empty", hp <= 0.1);
+ enemyBarEl.classList.toggle("is-full", ep >= 99.5);
+ enemyBarEl.classList.toggle("is-empty", ep <= 0.1);
  heroNumEl.textContent = `${turn.heroHP}/${pvMax}`;
  enemyNumEl.textContent = `${turn.enemyHP}/${es.costituzione}`;
- heroBarEl.className = "combat-hp-bar hero-hp-bar" +
- (hp > 60 ? "" : hp > 30 ? " mid" : " low");
  }
 
  const eqOf = slot => {
