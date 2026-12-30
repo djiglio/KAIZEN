@@ -570,8 +570,8 @@ html.is-ios-standalone .header {
   justify-content: center;
   text-align: center;
   width: 100%;
-  height: 52px;
-  padding: 0 24px;
+  height: 50px;
+  padding: 0 22px;
   margin-bottom: 11px;
   background: transparent;
   border: none;
@@ -582,7 +582,7 @@ html.is-ios-standalone .header {
   text-transform: uppercase;
   letter-spacing: 2.2px;
   cursor: pointer;
-  transition: transform 0.16s ease, filter 0.2s ease, color 0.2s ease;
+  transition: transform 0.16s ease, filter 0.22s ease, color 0.22s ease;
   position: relative;
   -webkit-tap-highlight-color: transparent;
 }
@@ -591,15 +591,15 @@ html.is-ios-standalone .header {
 }
 .nav-btn:hover {
   color: #e6d8c3;
-  filter: drop-shadow(0 0 8px rgba(185, 78, 42, 0.25));
+  filter: drop-shadow(0 0 8px rgba(185, 78, 42, 0.2));
 }
 .nav-btn:active {
   transform: scale(0.985);
   color: var(--ember-light);
 }
 .nav-btn.active {
-  color: #f6b68e;
-  filter: drop-shadow(0 0 11px rgba(210, 72, 34, 0.38));
+  color: #f4b792;
+  filter: drop-shadow(0 0 10px rgba(205, 72, 34, 0.28));
 }
 .nav-btn-svg {
   position: absolute;
@@ -613,11 +613,11 @@ html.is-ios-standalone .header {
   position: relative;
   z-index: 2;
   line-height: 1.15;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.95);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.92);
   pointer-events: none;
 }
 .nav-btn.active .nav-btn-label {
-  text-shadow: 0 0 10px rgba(230, 95, 45, 0.55), 0 2px 4px rgba(0, 0, 0, 0.95);
+  text-shadow: 0 0 14px rgba(225, 96, 48, 0.42), 0 0 26px rgba(190, 62, 28, 0.24), 0 1px 3px rgba(0, 0, 0, 0.92);
 }
 .nav-btn .nav-cav-active,
 .nav-btn .nav-rim-active {
@@ -4982,6 +4982,6 @@ dialog.mk-dialog:focus,
 <!-- ══ HERO NAME DIALOG ══ -->
 <dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
 
-<script type="module" src="js/main.js?v=7.68"></script>
+<script type="module" src="js/main.js?v=7.69"></script>
 </body>
 </html>
