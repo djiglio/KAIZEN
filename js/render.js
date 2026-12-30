@@ -855,11 +855,95 @@ export function renderWorld() {
          </span>
        </button>`;
 
+  const renderAtlasFrameSVG = (uid, eyeColor) => `
+    <svg class="mk-atlas-frame" viewBox="0 0 360 128" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <filter id="at-metal-${uid}" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.16 0.24" numOctaves="3" seed="23" result="n"/>
+          <feGaussianBlur in="n" stdDeviation="0.45" result="sn"/>
+          <feDiffuseLighting in="sn" lighting-color="#9a9389" surfaceScale="1.15" diffuseConstant="0.54" result="diff">
+            <feDistantLight azimuth="238" elevation="46"/>
+          </feDiffuseLighting>
+          <feComposite in="SourceGraphic" in2="diff" operator="arithmetic" k1="0.72" k2="0.52" k3="0.10" k4="0" result="lit"/>
+          <feComposite in="lit" in2="SourceAlpha" operator="in"/>
+        </filter>
+        <filter id="at-eye-glow-${uid}" x="-80%" y="-80%" width="260%" height="260%">
+          <feGaussianBlur stdDeviation="1.4" result="b"/>
+          <feMerge>
+            <feMergeNode in="b"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+        <linearGradient id="at-iron-v-${uid}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#56524c"/>
+          <stop offset="28%" stop-color="#302e2a"/>
+          <stop offset="52%" stop-color="#1c1a18"/>
+          <stop offset="78%" stop-color="#100f0d"/>
+          <stop offset="100%" stop-color="#282522"/>
+        </linearGradient>
+        <linearGradient id="at-crest-${uid}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#615c55"/>
+          <stop offset="45%" stop-color="#33302c"/>
+          <stop offset="100%" stop-color="#161412"/>
+        </linearGradient>
+        <linearGradient id="at-skull-${uid}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#69635b"/>
+          <stop offset="48%" stop-color="#3a3732"/>
+          <stop offset="100%" stop-color="#191715"/>
+        </linearGradient>
+      </defs>
+      <g filter="url(#at-metal-${uid})">
+        <polygon points="175.5,14 180,2.5 184.5,14" fill="url(#at-crest-${uid})" stroke="#060505" stroke-width="0.8"/>
+        <polygon points="158.5,18.5 151.5,8.5 165,15.5" fill="url(#at-crest-${uid})" stroke="#060505" stroke-width="0.8"/>
+        <polygon points="201.5,18.5 208.5,8.5 195,15.5" fill="url(#at-crest-${uid})" stroke="#060505" stroke-width="0.8"/>
+        <path d="M 131,26.5 L 146,24 Q 163,11 180,11 Q 197,11 214,24 L 229,26.5 L 214,31.5 Q 197,18.5 180,18.5 Q 163,18.5 146,31.5 Z"
+              fill="url(#at-crest-${uid})" stroke="#060505" stroke-width="0.85" stroke-linejoin="miter"/>
+        <path d="M 5,27.5 L 26,34 L 155,34 Q 158,19.5 180,19.5 Q 202,19.5 205,34 L 251,34 L 254,37.2 L 257,34 L 334,34 L 355,27.5 L 342,46 L 342,88 L 339,90.5 L 342,93 L 342,101 L 355,119.5 L 334,113 L 185,113 L 180,121 L 175,113 L 26,113 L 5,119.5 L 18,101 L 18,46 Z M 27,42 L 27,105 L 333,105 L 333,42 L 198,42 Q 195,29 180,29 Q 165,29 162,42 Z"
+              fill="url(#at-iron-v-${uid})" fill-rule="evenodd" stroke="#060505" stroke-width="0.95" stroke-linejoin="miter"/>
+        <g fill="#423e39" stroke="#080707" stroke-width="0.45">
+          <polygon points="56,39 59,35.5 62,39"/><polygon points="94,39 97,35.5 100,39"/><polygon points="132,39 135,35.5 138,39"/>
+          <polygon points="222,39 225,35.5 228,39"/><polygon points="268,39 271,35.5 274,39"/><polygon points="300,39 303,35.5 306,39"/>
+          <polygon points="56,108 59,111.5 62,108"/><polygon points="94,108 97,111.5 100,108"/><polygon points="132,108 135,111.5 138,108"/>
+          <polygon points="222,108 225,111.5 228,108"/><polygon points="260,108 263,111.5 266,108"/><polygon points="298,108 301,111.5 304,108"/>
+          <polygon points="21,58 24.5,61 21,64"/><polygon points="21,72 24.5,75 21,78"/><polygon points="21,86 24.5,89 21,92"/>
+          <polygon points="339,58 335.5,61 339,64"/><polygon points="339,72 335.5,75 339,78"/><polygon points="339,86 335.5,89 339,92"/>
+        </g>
+      </g>
+      <polyline points="6.5,28.2 26,34.7 155,34.7" fill="none" stroke="#7d776e" stroke-width="0.65" opacity="0.55"/>
+      <polyline points="205,34.7 251,34.7 M 257,34.7 334,34.7 353.5,28.2" fill="none" stroke="#7d776e" stroke-width="0.65" opacity="0.55"/>
+      <path d="M 147,24.5 Q 163,12 180,12 Q 197,12 213,24.5" fill="none" stroke="#857f76" stroke-width="0.6" opacity="0.52"/>
+      <path d="M 157,34 Q 161,20.8 180,20.8 Q 199,20.8 203,34" fill="none" stroke="#7d776e" stroke-width="0.6" opacity="0.48"/>
+      <line x1="5" y1="27.5" x2="27" y2="42" stroke="#7d776e" stroke-width="0.6" opacity="0.52"/>
+      <line x1="355" y1="27.5" x2="333" y2="42" stroke="#7d776e" stroke-width="0.6" opacity="0.48"/>
+      <line x1="5" y1="119.5" x2="27" y2="105" stroke="#4a4640" stroke-width="0.6" opacity="0.55"/>
+      <line x1="355" y1="119.5" x2="333" y2="105" stroke="#4a4640" stroke-width="0.6" opacity="0.52"/>
+      <rect x="26.2" y="41.2" width="307.6" height="64.6" fill="none" stroke="#050404" stroke-width="1.4"/>
+      <rect x="27.4" y="42.4" width="305.2" height="62.2" fill="none" stroke="#756f66" stroke-opacity="0.28" stroke-width="0.7"/>
+      <path d="M 164,42 Q 166,28 180,28 Q 194,28 196,42 Z" fill="#080707"/>
+      <g filter="url(#at-metal-${uid})">
+        <path d="M 171.5,35.5 Q 171.2,27.5 180,27.2 Q 188.8,27.5 188.5,35.5 L 189.8,38.5 L 186.8,41 L 185.6,45.2 L 174.4,45.2 L 173.2,41 L 170.2,38.5 Z"
+              fill="url(#at-skull-${uid})" stroke="#070606" stroke-width="0.75" stroke-linejoin="round"/>
+        <path d="M 174.5,30.2 Q 180,28.5 185.5,30.2" fill="none" stroke="#857f76" stroke-width="0.6" opacity="0.55"/>
+        <line x1="176.6" y1="42.2" x2="176.6" y2="45.2" stroke="#0a0909" stroke-width="0.8"/>
+        <line x1="178.9" y1="42.2" x2="178.9" y2="45.2" stroke="#0a0909" stroke-width="0.8"/>
+        <line x1="181.1" y1="42.2" x2="181.1" y2="45.2" stroke="#0a0909" stroke-width="0.8"/>
+        <line x1="183.4" y1="42.2" x2="183.4" y2="45.2" stroke="#0a0909" stroke-width="0.8"/>
+        <polygon points="180,37.8 178.4,40.8 181.6,40.8" fill="#070606"/>
+      </g>
+      <g filter="url(#at-eye-glow-${uid})">
+        <polygon points="173.2,36.2 178.2,37.2 177.2,39.4 173.8,38.8" fill="${eyeColor}" opacity="0.92"/>
+        <polygon points="186.8,36.2 181.8,37.2 182.8,39.4 186.2,38.8" fill="${eyeColor}" opacity="0.92"/>
+        <circle cx="175.8" cy="37.8" r="0.85" fill="#fff2e6" opacity="0.7"/>
+        <circle cx="184.2" cy="37.8" r="0.85" fill="#fff2e6" opacity="0.7"/>
+      </g>
+    </svg>`;
+
   elStatus.innerHTML = `
   <div class="mk">
-    <details class="mk-atlas" id="world-atlas-dropdown" style="--atlas-acc:${areaCfg.color};">
+    <details class="mk-atlas" id="world-atlas-dropdown" style="--atlas-acc:${areaCfg.color};--cloth-mid:${zoneExpTheme.clothMid};--cloth-base:${zoneExpTheme.clothBase};">
       <summary class="mk-atlas-summary" aria-label="Atlante delle Regioni: ${areaCfg.name}">
-        <span class="mk-atlas-cap">Atlante delle Regioni · Incarichi ${doneQ}/${poolQ.length}</span>
+        <span class="mk-atlas-cloth" aria-hidden="true"></span>
+        ${renderAtlasFrameSVG(areaId, areaCfg.color)}
         <span class="mk-atlas-name">${areaCfg.name}</span>
         <span class="mk-atlas-sub">${areaCfg.desc || "Terre inesplorate oltre il confine"}</span>
         <span class="mk-atlas-toggle" aria-hidden="true"></span>
