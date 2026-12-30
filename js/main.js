@@ -11,7 +11,7 @@ import {
   save
 } from "./state.js";
 import { updateXP, resetHabitToday, failDisciplina, checkEndOfDay, refreshQuests } from "./engine.js";
-import { toggleSidebar, showPage, showRankPage, switchTab } from "./navigation.js";
+import { toggleSidebar, showPage, showRankPage, switchTab, initSidebarFrames } from "./navigation.js";
 import {
   render,
   renderWorld,
@@ -169,6 +169,7 @@ const vEl = document.getElementById("app-version");
 const rEl = document.getElementById("app-release");
 if (vEl) vEl.textContent = APP_VERSION;
 if (rEl) rEl.textContent = APP_RELEASE;
+initSidebarFrames();
 
 /* ── Form Email/Password listener (Modern Web Guidance) ── */
 const emailForm = document.getElementById("sync-email-form");
