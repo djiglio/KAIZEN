@@ -2175,125 +2175,199 @@ html.is-ios-standalone .header {
 .eq-btn--sell { color: #e67d71; background: rgba(196, 103, 93, .10); border-color: rgba(196, 103, 93, .38); font-family: "JetBrains Mono", monospace; font-size: 9.5px; }
 .eq-btn--sell:active:not([disabled]) { background: rgba(196, 103, 93, .24); }
 
-/* Varianti specifiche per cartellini Abitudini (colonna singola) */
-.mk-grid--habits { gap: 13px; padding: 4px 3px; }
-.mk-grid--habits .mk-tile {
-  padding: 10px 13px 11px;
-  border: 0;
-  border-radius: 2px;
-  overflow: visible;
-  background: linear-gradient(180deg, #181510 0%, #0f0d0a 100%);
-  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.65);
+/* Varianti specifiche per cartellini Abitudini (stendardo gotico + rombo sinistro + corona Disciplina) */
+.mk-grid--habits { gap: 11px; padding: 2px 0; }
+.hb-row {
+  --acc: #df784b;
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding-left: 26px;
   isolation: isolate;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.9));
 }
-.mk-grid--habits .mk-tile::before,
-.mk-grid--habits .mk-tile::after {
-  display: none;
+.hb-diamond {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 54px;
+  height: 62px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: transform 0.14s ease, filter 0.18s ease;
+}
+.hb-diamond:focus,
+.hb-diamond:focus-visible { outline: none; }
+.hb-diamond.is-resettable {
+  pointer-events: auto;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.hb-diamond.is-resettable:active {
+  transform: translateY(-50%) scale(0.91);
+}
+.hb-row.is-disc .hb-diamond {
+  top: calc(50% + 4px);
+}
+.hb-row.is-ok .hb-diamond { filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.48)); }
+.hb-row.is-no .hb-diamond { filter: drop-shadow(0 0 8px rgba(225, 29, 72, 0.48)); }
+
+.hb-body {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 19px 26px 19px 34px;
+}
+.hb-row.is-compact .hb-body {
+  padding: 17px 26px 18px 34px;
+  min-height: 84px;
+}
+.hb-row.is-disc .hb-body {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 23px 20px 15px 34px;
+  min-height: 76px;
 }
 
-/* Cornice esterna sottile in metallo scuro 3D con punte angolari sfaccettate (100% iOS-safe) */
-.mk-hframe {
+.hb-bg {
   position: absolute;
-  inset: 0;
-  z-index: 4;
+  inset: 8px 5px 8px 3px;
+  z-index: 0;
+  background: linear-gradient(180deg, #181510 0%, #0e0c09 100%);
+  clip-path: polygon(
+    14px 0%,
+    calc(100% - 17px) 0%,
+    100% 50%,
+    calc(100% - 17px) 100%,
+    14px 100%,
+    0% 50%
+  );
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.78);
   pointer-events: none;
 }
-.mk-hframe-rail {
+.hb-row.is-disc .hb-bg {
+  inset: 16px 6px 9px 4px;
+  clip-path: polygon(
+    8px 0%,
+    calc(100% - 8px) 0%,
+    100% 8px,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    8px 100%,
+    0% calc(100% - 8px),
+    0% 8px
+  );
+}
+.hb-frame {
   position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
   display: block;
 }
-.mk-hframe-rail--t {
-  top: 0; left: 4px; right: 4px; height: 4px;
-  background: linear-gradient(180deg, #070605 0%, #5c574f 16%, #322f2a 46%, #1b1916 56%, #0d0b0a 90%, #050404 100%);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+.hb-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
-.mk-hframe-rail--b {
-  bottom: 0; left: 4px; right: 4px; height: 4px;
-  background: linear-gradient(180deg, #060505 0%, #48443d 16%, #282521 46%, #161412 56%, #0b0a08 90%, #040404 100%);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+.hb-row.is-disc .hb-content {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
-.mk-hframe-rail--l {
-  left: 0; top: 4px; bottom: 4px; width: 4px;
-  background: linear-gradient(90deg, #070605 0%, #555049 16%, #2e2b27 46%, #191714 56%, #0c0b09 90%, #050404 100%);
+.hb-disc-btn-wrap {
+  width: 50%;
+  flex-shrink: 0;
 }
-.mk-hframe-rail--r {
-  right: 0; top: 4px; bottom: 4px; width: 4px;
-  background: linear-gradient(90deg, #060505 0%, #44403a 16%, #262320 46%, #151311 56%, #0a0908 90%, #040404 100%);
+
+.mk-grid--habits .mk-tile-cap {
+  font-size: 7.5px;
+  letter-spacing: 1.8px;
+  margin-bottom: 0;
+  text-align: center;
+  line-height: 1.1;
 }
-.mk-hframe-sp {
-  position: absolute;
-  display: block;
-  width: 18px;
-  height: 18px;
-  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.9));
-}
-.mk-hframe-sp--tl { top: -6px; left: -6px; }
-.mk-hframe-sp--tr { top: -6px; right: -6px; }
-.mk-hframe-sp--bl { bottom: -6px; left: -6px; }
-.mk-hframe-sp--br { bottom: -6px; right: -6px; }
-.mk-grid--habits .mk-tile-cap { font-size: 7.5px; letter-spacing: 2px; margin-bottom: 2px; }
 .mk-grid--habits .mk-tile-row-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   width: 100%;
-  padding: 0 4px;
-  margin: 1px 0 3px;
+  padding: 0;
+  margin: 0;
+  gap: 6px;
   flex-wrap: nowrap;
 }
 .mk-grid--habits .mk-tile-name {
   min-height: auto;
   width: auto;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
   text-align: left;
   justify-content: flex-start;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.6px;
   margin: 0;
-  line-height: 1.25;
-  padding-left: 2px;
+  line-height: 1.2;
   flex: 1 1 auto;
 }
+.hb-row.is-disc .mk-tile-name {
+  letter-spacing: 1.5px;
+}
 .mk-grid--habits .mk-tile-big {
-  font-size: 17px;
+  font-size: 15.5px;
   font-weight: 900;
   text-align: right;
   justify-content: flex-end;
   margin: 0 0 0 auto;
-  padding-right: 2px;
   flex-shrink: 0;
 }
 .mk-grid--habits .mk-tile-big small {
-  font-size: 8.5px;
-  margin-left: 3px;
+  font-size: 8px;
+  margin-left: 2px;
   opacity: .75;
 }
 .mk-grid--habits .mk-dur {
-  width: calc(100% - 4px);
-  height: 3px;
-  margin: 3px auto 8px;
+  width: 100%;
+  height: 8px;
+  margin: 2px 0 4px;
+}
+.hb-row.is-compact .mk-dur {
+  margin: 3px 0 0;
 }
 .mk-grid--habits .mk-split-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   width: 100%;
-  margin: 2px 0 0;
+  margin: 3px 0 0;
   border-top: 0;
   background: transparent;
 }
-.mk-grid--habits .mk-tile.is-marked {
-  opacity: 1;
-  filter: none;
-  background: linear-gradient(180deg, #181510 0%, #0f0d0a 100%);
-}
-.mk-grid--habits .mk-tile.is-marked .mk-tile-cap,
-.mk-grid--habits .mk-tile.is-marked .mk-tile-row-head,
-.mk-grid--habits .mk-tile.is-marked .mk-vital-bar,
-.mk-grid--habits .mk-tile.mk-tile--disciplina.is-marked .mk-tile-name {
-  opacity: 0.52;
-  filter: saturate(0.7);
+.hb-row.is-marked .mk-tile-cap,
+.hb-row.is-marked .mk-tile-row-head,
+.hb-row.is-marked .mk-vital-bar,
+.hb-row.is-disc.is-no .mk-tile-name {
+  opacity: 0.54;
+  filter: saturate(0.72);
 }
 
 /* Targhe esagonali in metallo scuro 3D + texture spettrale (Compiuta / Mancata) */
@@ -2303,15 +2377,15 @@ html.is-ios-standalone .header {
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 40px;
-  padding: 0 18px;
+  height: 36px;
+  padding: 0 12px;
   margin: 0;
   border: 0;
   background: transparent;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   isolation: isolate;
-  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.92));
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.92));
   transition: transform 0.12s ease, filter 0.16s ease;
 }
 .mk-hex-btn:focus,
@@ -2397,9 +2471,9 @@ html.is-ios-standalone .header {
   position: relative;
   z-index: 3;
   font-family: "Cinzel", Georgia, serif;
-  font-size: clamp(10.5px, 3.1vw, 12px);
+  font-size: clamp(9.5px, 2.8vw, 11px);
   font-weight: 700;
-  letter-spacing: 2.2px;
+  letter-spacing: 1.8px;
   text-transform: uppercase;
   line-height: 1;
   white-space: nowrap;
@@ -2411,49 +2485,6 @@ html.is-ios-standalone .header {
 .mk-hex-btn--no .mk-hex-lbl {
   color: #f47284;
   text-shadow: 0 1px 4px #140205, 0 0 9px rgba(225, 29, 72, 0.55);
-}
-
-/* Rombo metallico scuro 3D con gemma smeraldo/rubino per abitudini già segnate */
-.mk-gem-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  padding: 1px 0 0;
-}
-.mk-gem-badge {
-  width: 34px;
-  height: 40px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-.mk-gem-badge--ok {
-  filter: drop-shadow(0 0 7px rgba(16, 185, 129, 0.44)) drop-shadow(0 2px 5px rgba(0, 0, 0, 0.92));
-}
-.mk-gem-badge--no {
-  filter: drop-shadow(0 0 7px rgba(225, 29, 72, 0.44)) drop-shadow(0 2px 5px rgba(0, 0, 0, 0.92));
-}
-
-/* Carta Disciplina — badge delle stesse esatte dimensioni delle altre abitudini */
-.mk-grid--habits .mk-tile.mk-tile--disciplina {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 13px;
-  min-height: 58px;
-}
-.mk-grid--habits .mk-tile.mk-tile--disciplina .mk-tile-name {
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 1.2px;
-  padding: 4px 0 4px 4px;
-  text-align: left;
-  justify-content: flex-start;
-}
-.mk-grid--habits .mk-tile.mk-tile--disciplina .mk-gem-row {
-  padding: 0;
 }
 
 /* Varianti specifiche per cartellini Missioni Settimanali (colonna singola) */
@@ -4616,7 +4647,7 @@ dialog.mk-dialog:focus,
 .mk-grid--world-quests { gap: 12px; }
 .mk-grid--logs { gap: 10px; }
 .mk-grid--zaino { gap: 12px; }
-.mk-grid--habits { gap: 13px; padding: 4px 3px; }
+.mk-grid--habits { gap: 11px; padding: 2px 0; }
 .mk-vitals { gap: 12px; margin-top: 17px; padding: 2px; }
 .mk-vitals--compact { gap: 8px; margin-top: 8px; }
 .mk-shop { margin-bottom: 19px; }
@@ -4919,6 +4950,6 @@ dialog.mk-dialog:focus,
 <!-- ══ HERO NAME DIALOG ══ -->
 <dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
 
-<script type="module" src="js/main.js?v=7.65"></script>
+<script type="module" src="js/main.js?v=7.66"></script>
 </body>
 </html>

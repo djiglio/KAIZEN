@@ -100,120 +100,128 @@ export function render() {
   try { renderSettings(state); } catch (e) { console.error("renderSettings error:", e); }
 }
 
-/* ── Cornice esterna sottile metallo scuro 3D con 4 punte angolari (100% iOS-safe) ── */
-const HABIT_CARD_FRAME_HTML = `<div class="mk-hframe" aria-hidden="true">
-  <span class="mk-hframe-rail mk-hframe-rail--t"></span>
-  <span class="mk-hframe-rail mk-hframe-rail--b"></span>
-  <span class="mk-hframe-rail mk-hframe-rail--l"></span>
-  <span class="mk-hframe-rail mk-hframe-rail--r"></span>
-  <svg class="mk-hframe-sp mk-hframe-sp--tl" viewBox="0 0 24 24" width="18" height="18">
-    <polygon points="1,1 18.5,9.5 11.5,11.5" fill="#68625a"/>
-    <polygon points="1,1 11.5,11.5 9.5,18.5" fill="#3e3a34"/>
-    <polygon points="18.5,9.5 23.5,23.5 11.5,11.5" fill="#221f1c"/>
-    <polygon points="9.5,18.5 11.5,11.5 23.5,23.5" fill="#0e0d0b"/>
-    <polygon points="1,1 18.5,9.5 23.5,23.5 9.5,18.5" fill="none" stroke="#050404" stroke-width="1"/>
-    <line x1="1.5" y1="1.5" x2="11.5" y2="11.5" stroke="#8d867a" stroke-opacity="0.50" stroke-width="0.8"/>
-  </svg>
-  <svg class="mk-hframe-sp mk-hframe-sp--tr" viewBox="0 0 24 24" width="18" height="18">
-    <polygon points="23,1 5.5,9.5 12.5,11.5" fill="#605a52"/>
-    <polygon points="23,1 12.5,11.5 14.5,18.5" fill="#33302b"/>
-    <polygon points="5.5,9.5 0.5,23.5 12.5,11.5" fill="#1e1c19"/>
-    <polygon points="14.5,18.5 12.5,11.5 0.5,23.5" fill="#0d0c0a"/>
-    <polygon points="23,1 5.5,9.5 0.5,23.5 14.5,18.5" fill="none" stroke="#050404" stroke-width="1"/>
-    <line x1="22.5" y1="1.5" x2="12.5" y2="11.5" stroke="#847d72" stroke-opacity="0.44" stroke-width="0.8"/>
-  </svg>
-  <svg class="mk-hframe-sp mk-hframe-sp--bl" viewBox="0 0 24 24" width="18" height="18">
-    <polygon points="1,23 9.5,5.5 11.5,12.5" fill="#544f48"/>
-    <polygon points="1,23 11.5,12.5 18.5,14.5" fill="#2c2925"/>
-    <polygon points="9.5,5.5 23.5,0.5 11.5,12.5" fill="#34302b"/>
-    <polygon points="18.5,14.5 11.5,12.5 23.5,0.5" fill="#0d0c0a"/>
-    <polygon points="1,23 9.5,5.5 23.5,0.5 18.5,14.5" fill="none" stroke="#050404" stroke-width="1"/>
-    <line x1="1.5" y1="22.5" x2="11.5" y2="12.5" stroke="#787267" stroke-opacity="0.40" stroke-width="0.8"/>
-  </svg>
-  <svg class="mk-hframe-sp mk-hframe-sp--br" viewBox="0 0 24 24" width="18" height="18">
-    <polygon points="23,23 14.5,5.5 12.5,12.5" fill="#45413b"/>
-    <polygon points="23,23 12.5,12.5 5.5,14.5" fill="#221f1c"/>
-    <polygon points="14.5,5.5 0.5,0.5 12.5,12.5" fill="#2a2723"/>
-    <polygon points="5.5,14.5 12.5,12.5 0.5,0.5" fill="#0a0908"/>
-    <polygon points="23,23 14.5,5.5 0.5,0.5 5.5,14.5" fill="none" stroke="#050404" stroke-width="1"/>
-    <line x1="22.5" y1="22.5" x2="12.5" y2="12.5" stroke="#6e685e" stroke-opacity="0.36" stroke-width="0.8"/>
-  </svg>
-</div>`;
+/* ── Rombo sinistro integrato (spento / smeraldo / rubino) per Abitudini e Disciplina ── */
+function renderHabitDiamondSVG(state, uid) {
+  const isOk = state === "ok";
+  const isNo = state === "no";
+  const cavity = isOk ? "#05140e" : isNo ? "#160408" : "#0b0a09";
+  const c0 = isOk ? "#a7f3d0" : isNo ? "#fecdd3" : "#44403b";
+  const c1 = isOk ? "#10b981" : isNo ? "#e11d48" : "#24211e";
+  const c2 = isOk ? "#047857" : isNo ? "#9f1239" : "#141210";
+  const c3 = isOk ? "#022c22" : isNo ? "#3b0512" : "#090807";
+  const st = isOk ? "#053827" : isNo ? "#4c0519" : "#0c0b0a";
+  const fR = isOk ? "#6ee7b7" : isNo ? "#fda4af" : "#4b4640";
+  const fL = isOk ? "#d1fae5" : isNo ? "#ffe4e6" : "#615c54";
+  const fB = isOk ? "#011e16" : isNo ? "#2a020a" : "#070606";
+  const fI = isOk ? "#a7f3d0" : isNo ? "#fecdd3" : "#5e5951";
+  const glowOp = (isOk || isNo) ? "0.45" : "0.18";
+
+  return `<svg viewBox="0 0 64 74" width="54" height="62" aria-hidden="true">
+    <defs>
+      <linearGradient id="do-${uid}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#6e685f"/><stop offset="34%" stop-color="#3f3b35"/>
+        <stop offset="70%" stop-color="#1c1a17"/><stop offset="100%" stop-color="#34302b"/>
+      </linearGradient>
+      <linearGradient id="di-${uid}" x1="1" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0f0d0b"/><stop offset="50%" stop-color="#322e29"/><stop offset="100%" stop-color="#5d574f"/>
+      </linearGradient>
+      <radialGradient id="dg-${uid}" cx="44%" cy="38%" r="62%">
+        <stop offset="0%" stop-color="${c0}"/><stop offset="32%" stop-color="${c1}"/>
+        <stop offset="72%" stop-color="${c2}"/><stop offset="100%" stop-color="${c3}"/>
+      </radialGradient>
+    </defs>
+    <path fill="url(#do-${uid})" stroke="#060505" stroke-width="1.5" d="M34 1.5 L61 37 L34 72.5 L12 43 L1.5 37 L12 31 Z"/>
+    <path fill="url(#di-${uid})" d="M34 7.5 L55.5 37 L34 66.5 L12.5 37 Z"/>
+    <path fill="none" stroke="#999184" stroke-opacity="0.46" stroke-width="0.9" d="M3 37 L12.5 31.5 L34 3 L59.5 37"/>
+    <path fill="${cavity}" stroke="#060505" stroke-width="1.2" d="M34 12.5 L51 37 L34 61.5 L17 37 Z"/>
+    <path fill="none" stroke="#524d46" stroke-width="1.2" stroke-opacity="0.72" d="M25 27 Q34 18 43 27 M25 47 Q34 56 43 47"/>
+    <polygon points="34,21 47,37 34,53 21,37" fill="url(#dg-${uid})" stroke="${st}" stroke-width="1"/>
+    <polygon points="34,21 47,37 34,37" fill="${fR}" opacity="${isOk || isNo ? 0.34 : 0.22}"/>
+    <polygon points="34,21 21,37 34,37" fill="${fL}" opacity="${isOk || isNo ? 0.48 : 0.28}"/>
+    <polygon points="34,53 47,37 34,37" fill="${fB}" opacity="0.52"/>
+    <polygon points="34,26.5 41.5,37 34,47.5 26.5,37" fill="none" stroke="${fI}" stroke-opacity="${glowOp}" stroke-width="0.9"/>
+  </svg>`;
+}
+
+/* ── Cornice gotica coronata dedicata esclusivamente a DISCIPLINA ── */
+function renderDisciplinaFrameSVG() {
+  const outer =
+    "M 4 21 L 12 14 H 136 Q 147 14 157 5.5 L 166 10.5 L 180 1.2 L 194 10.5 L 203 5.5 Q 213 14 224 14 H 348 L 356 21 " +
+    "L 354 25 V 63 L 356 67 L 348 74 H 188 L 180 79.5 L 172 74 H 12 L 4 67 L 6 63 V 25 Z";
+  const inner =
+    "M 11 24 L 16 19 H 146 Q 164 19 180 23.5 Q 196 19 214 19 H 344 L 349 24 V 64 L 344 69 H 186 L 180 65.5 L 174 69 H 16 L 11 64 Z";
+
+  return `<svg class="hb-frame" viewBox="0 0 360 82" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="du-disc" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#706a61"/>
+        <stop offset="24%" stop-color="#3e3a34"/>
+        <stop offset="52%" stop-color="#221f1c"/>
+        <stop offset="82%" stop-color="#11100e"/>
+        <stop offset="100%" stop-color="#302d28"/>
+      </linearGradient>
+    </defs>
+    <path fill="url(#du-disc)" fill-rule="evenodd" d="${outer} ${inner}"/>
+    <path fill="#141210" stroke="#060505" stroke-width="0.9"
+      d="M 149 18.5 Q 163 14 167 11 L 174 15 L 180 7.5 L 186 15 L 193 11 Q 197 14 211 18.5 Q 195 17 180 21.5 Q 165 17 149 18.5 Z"/>
+    <line x1="180" y1="8.5" x2="180" y2="21" stroke="#4a4640" stroke-opacity="0.55" stroke-width="0.9"/>
+    <line x1="173" y1="14" x2="177" y2="20" stroke="#3c3832" stroke-opacity="0.5" stroke-width="0.7"/>
+    <line x1="187" y1="14" x2="183" y2="20" stroke="#3c3832" stroke-opacity="0.5" stroke-width="0.7"/>
+    <polygon points="180,68.5 184,74 180,78.5 176,74" fill="#4f4a43" stroke="#060505" stroke-width="0.9"/>
+    <path fill="none" stroke="#9b9488" stroke-opacity="0.48" stroke-width="0.9"
+      d="M 13 15.2 H 136 Q 147 15 157 6.8 L 166 11.6 L 180 2.5 L 194 11.6 L 203 6.8 Q 213 15 224 15.2 H 347"/>
+    <path fill="none" stroke="#050404" stroke-width="1.35" d="${outer}"/>
+    <path fill="none" stroke="#060505" stroke-width="1.3" d="${inner}"/>
+  </svg>`;
+}
+
+/* ── Cornice stendardo gotico in metallo molto scuro 3D per le singole Abitudini ── */
+function renderHabitBannerSVG(h, uid) {
+  const mid = h / 2;
+  const outer = `M 2 ${mid} Q 12 ${mid - 16} 18 2 Q 22 6 29 6 L 66 6 L 76 1.8 L 86 6 L 254 6 L 264 1.8 L 274 6 L 333 6 Q 338 6 342 2 Q 348 ${mid - 16} 358 ${mid} Q 348 ${mid + 16} 342 ${h - 2} Q 338 ${h - 6} 333 ${h - 6} L 274 ${h - 6} L 264 ${h - 2.2} L 254 ${h - 6} L 86 ${h - 6} L 76 ${h - 2.2} L 66 ${h - 6} L 29 ${h - 6} Q 22 ${h - 6} 18 ${h - 2} Q 12 ${mid + 16} 2 ${mid} Z`;
+  const inner = `M 9 ${mid} L 21 10.5 H 337 L 350 ${mid} L 337 ${h - 10.5} H 21 Z`;
+
+  return `<svg class="hb-frame" viewBox="0 0 360 ${h}" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="bu-${uid}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#68625a"/>
+        <stop offset="22%" stop-color="#3a3631"/>
+        <stop offset="50%" stop-color="#221f1c"/>
+        <stop offset="80%" stop-color="#11100e"/>
+        <stop offset="100%" stop-color="#2f2c27"/>
+      </linearGradient>
+    </defs>
+    <path fill="url(#bu-${uid})" fill-rule="evenodd" d="${outer} ${inner}"/>
+    <path fill="none" stroke="#968f83" stroke-opacity="0.46" stroke-width="0.9" d="M 19 3.2 Q 23 7 29 7 L 66 7 L 76 3 L 86 7 L 254 7 L 264 3 L 274 7 L 333 7 Q 338 7 341 3.2"/>
+    <path fill="none" stroke="#050404" stroke-width="1.3" d="${outer}"/>
+    <path fill="none" stroke="#060505" stroke-width="1.35" d="${inner}"/>
+  </svg>`;
+}
 
 /* ── Cornice esagonale in metallo scuro 3D (SVG inline, 100% compatibile iOS Safari) ── */
 function renderHexFrameSVG(uid) {
   return `<svg class="mk-hex-frame" viewBox="0 0 180 42" preserveAspectRatio="none" aria-hidden="true">
     <defs>
       <linearGradient id="ho-${uid}" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#968f84"/>
-        <stop offset="28%" stop-color="#5a554e"/>
-        <stop offset="56%" stop-color="#2c2925"/>
-        <stop offset="84%" stop-color="#151311"/>
-        <stop offset="100%" stop-color="#4e4942"/>
+        <stop offset="0%" stop-color="#7c766d"/>
+        <stop offset="28%" stop-color="#4a4640"/>
+        <stop offset="56%" stop-color="#25221f"/>
+        <stop offset="84%" stop-color="#12100e"/>
+        <stop offset="100%" stop-color="#3b3731"/>
       </linearGradient>
       <linearGradient id="hi-${uid}" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#171512"/>
-        <stop offset="50%" stop-color="#4d4841"/>
-        <stop offset="100%" stop-color="#878075"/>
+        <stop offset="0%" stop-color="#12100e"/>
+        <stop offset="50%" stop-color="#3e3a34"/>
+        <stop offset="100%" stop-color="#6c665d"/>
       </linearGradient>
     </defs>
     <path fill="url(#ho-${uid})" fill-rule="evenodd" d="M1.5 21 L16 1.5 H164 L178.5 21 L164 40.5 H16 Z M8.5 21 L20 7.5 H160 L171.5 21 L160 34.5 H20 Z"/>
     <path fill="url(#hi-${uid})" fill-rule="evenodd" d="M5 21 L18 4.5 H162 L175 21 L162 37.5 H18 Z M8.5 21 L20 7.5 H160 L171.5 21 L160 34.5 H20 Z"/>
     <path fill="none" stroke="#070605" stroke-width="1.3" d="M1.5 21 L16 1.5 H164 L178.5 21 L164 40.5 H16 Z"/>
-    <path fill="none" stroke="#c2bab0" stroke-opacity="0.56" stroke-width="0.85" d="M4.2 21 L17.6 3.5 H162.4 L175.8 21"/>
+    <path fill="none" stroke="#aba396" stroke-opacity="0.46" stroke-width="0.85" d="M4.2 21 L17.6 3.5 H162.4 L175.8 21"/>
     <path fill="none" stroke="#090807" stroke-width="1.2" d="M8.5 21 L20 7.5 H160 L171.5 21 L160 34.5 H20 Z"/>
-    <path fill="none" stroke="#8c857a" stroke-opacity="0.34" stroke-width="0.7" d="M13.5 21 L22.5 11 H157.5 L166.5 21 L157.5 31 H22.5 Z"/>
+    <path fill="none" stroke="#7a746a" stroke-opacity="0.30" stroke-width="0.7" d="M13.5 21 L22.5 11 H157.5 L166.5 21 L157.5 31 H22.5 Z"/>
   </svg>`;
-}
-
-/* ── Rombo metallico 3D (smeraldo / rubino) per abitudini già segnate ── */
-function renderHabitGemHTML(isOk, uid) {
-  const cls = isOk ? "mk-gem-badge--ok" : "mk-gem-badge--no";
-  const lbl = isOk ? "Compiuta oggi" : "Mancata oggi";
-  const cavity = isOk ? "#070a09" : "#0d0406";
-  const c0 = isOk ? "#a7f3d0" : "#fecdd3";
-  const c1 = isOk ? "#10b981" : "#e11d48";
-  const c2 = isOk ? "#047857" : "#9f1239";
-  const c3 = isOk ? "#022c22" : "#3b0512";
-  const st = isOk ? "#053827" : "#4c0519";
-  const fR = isOk ? "#6ee7b7" : "#fda4af";
-  const fL = isOk ? "#d1fae5" : "#ffe4e6";
-  const fB = isOk ? "#011e16" : "#2a020a";
-  const fI = isOk ? "#a7f3d0" : "#fecdd3";
-  return `<div class="mk-gem-row" role="img" aria-label="${lbl}">
-    <span class="mk-gem-badge ${cls}">
-      <svg viewBox="0 0 60 72" width="32" height="38" aria-hidden="true">
-        <defs>
-          <linearGradient id="go-${uid}" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#7e786e"/>
-            <stop offset="32%" stop-color="#4b4640"/>
-            <stop offset="68%" stop-color="#221f1c"/>
-            <stop offset="100%" stop-color="#3f3b35"/>
-          </linearGradient>
-          <linearGradient id="gi-${uid}" x1="1" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#12100e"/>
-            <stop offset="50%" stop-color="#3c3832"/>
-            <stop offset="100%" stop-color="#6d675e"/>
-          </linearGradient>
-          <radialGradient id="gc-${uid}" cx="44%" cy="38%" r="62%">
-            <stop offset="0%" stop-color="${c0}"/>
-            <stop offset="30%" stop-color="${c1}"/>
-            <stop offset="70%" stop-color="${c2}"/>
-            <stop offset="100%" stop-color="${c3}"/>
-          </radialGradient>
-        </defs>
-        <path fill="url(#go-${uid})" stroke="#080706" stroke-width="1.6" d="M30 2 L57 32 L52 36 L57 40 L30 70 L3 40 L8 36 L3 32 Z"/>
-        <path fill="url(#gi-${uid})" d="M30 7 L51.5 32.5 L47.5 36 L51.5 39.5 L30 65 L8.5 39.5 L12.5 36 L8.5 32.5 Z"/>
-        <path fill="${cavity}" stroke="#080706" stroke-width="1.2" d="M30 11.5 L47.5 33 L44 36 L47.5 39 L30 60.5 L12.5 39 L16 36 L12.5 33 Z"/>
-        <path fill="none" stroke="#58534b" stroke-width="1.3" stroke-opacity="0.72" d="M21 26 Q30 17 39 26 M21 46 Q30 55 39 46"/>
-        <polygon points="30,19 44,36 30,53 16,36" fill="url(#gc-${uid})" stroke="${st}" stroke-width="1"/>
-        <polygon points="30,19 44,36 30,36" fill="${fR}" opacity="0.32"/>
-        <polygon points="30,19 16,36 30,36" fill="${fL}" opacity="0.46"/>
-        <polygon points="30,53 44,36 30,36" fill="${fB}" opacity="0.48"/>
-        <polygon points="30,25 38,36 30,47 22,36" fill="none" stroke="${fI}" stroke-opacity="0.45" stroke-width="0.9"/>
-      </svg>
-    </span>
-  </div>`;
 }
 
 /* ── Pagina ABITUDINI ── */
@@ -238,15 +246,20 @@ function renderHabits(state, rank = getHeroRank(), title = getRankTitle(rank)) {
     const done = isDone(h.last) && h.result === "done";
     const failed = isDone(h.last) && h.result === "failed";
     const marked = done || failed;
+    const gemState = done ? "ok" : failed ? "no" : "off";
 
     const sdef = STAT_DEFS.find(s => s.habit === hd.id);
     const statLabel = sdef ? sdef.label : hd.stat.toUpperCase();
     const acc = done ? "#4ecca3" : failed ? "#e0533d" : hd.color;
 
-    const actionBar = done
-      ? renderHabitGemHTML(true, hd.id)
-      : failed
-      ? renderHabitGemHTML(false, hd.id)
+    const diamondEl = marked
+      ? `<button type="button" class="hb-diamond is-resettable" onclick="window.__kaizen.resetHabitToday('${hd.id}')" title="Tocca per resettare ${hd.label}" aria-label="Resetta ${hd.label}">
+           ${renderHabitDiamondSVG(gemState, hd.id)}
+         </button>`
+      : `<div class="hb-diamond" aria-hidden="true">${renderHabitDiamondSVG("off", hd.id)}</div>`;
+
+    const actionBar = marked
+      ? ""
       : `<div class="mk-split-actions">
            <button type="button" class="mk-hex-btn mk-hex-btn--ok" onclick="window.__kaizen.updateXP('${hd.id}',true)">
              <span class="mk-hex-bg"></span>${renderHexFrameSVG(hd.id + "-ok")}<span class="mk-hex-lbl">Compiuta</span>
@@ -257,30 +270,44 @@ function renderHabits(state, rank = getHeroRank(), title = getRankTitle(rank)) {
          </div>`;
 
     return `
-    <div class="mk-tile ${done ? "is-active" : failed ? "is-off" : ""} ${marked ? "is-marked" : ""}" style="--acc:${acc}">
-      ${HABIT_CARD_FRAME_HTML}
-      <div class="mk-tile-cap">${statLabel} · Grado ${lv} · ${fmtDen(h.xp)} XP tot.</div>
-      <div class="mk-tile-row-head">
-        <span class="mk-tile-name">${hd.label}</span>
-        <span class="mk-tile-big">${xp}<small>/ 100 XP</small></span>
+    <div class="hb-row ${marked ? `is-compact is-marked is-${gemState}` : ""}" style="--acc:${acc}">
+      ${diamondEl}
+      <div class="hb-body">
+        <div class="hb-bg" aria-hidden="true"></div>
+        ${renderHabitBannerSVG(marked ? 84 : 138, hd.id)}
+        <div class="hb-content">
+          <div class="mk-tile-cap">${statLabel} · Grado ${lv} · ${fmtDen(h.xp)} XP tot.</div>
+          <div class="mk-tile-row-head">
+            <span class="mk-tile-name">${hd.label}</span>
+            <span class="mk-tile-big">${xp}<small>/ 100 XP</small></span>
+          </div>
+          <div class="mk-vital-bar mk-dur"><i style="width:${xp}%;background:${acc}"></i></div>
+          ${actionBar}
+        </div>
       </div>
-      <div class="mk-vital-bar mk-dur"><i style="width:${xp}%;background:${acc}"></i></div>
-      ${actionBar}
     </div>`;
   }).join("");
 
   const discFailed = isDisciplinaFailedToday();
   const discAcc = discFailed ? "#e0533d" : "#d4a017";
   const discRight = discFailed
-    ? renderHabitGemHTML(false, "disciplina")
-    : `<button type="button" class="mk-hex-btn mk-hex-btn--no" onclick="window.__kaizen.failDisciplina()">
-         <span class="mk-hex-bg"></span>${renderHexFrameSVG("disc-no")}<span class="mk-hex-lbl">Mancata</span>
-       </button>`;
+    ? ""
+    : `<div class="hb-disc-btn-wrap">
+         <button type="button" class="mk-hex-btn mk-hex-btn--no" onclick="window.__kaizen.failDisciplina()">
+           <span class="mk-hex-bg"></span>${renderHexFrameSVG("disc-no")}<span class="mk-hex-lbl">Mancata</span>
+         </button>
+       </div>`;
   const disciplinaHTML = `
-    <div class="mk-tile mk-tile--disciplina ${discFailed ? "is-off is-marked" : ""}" style="--acc:${discAcc}">
-      ${HABIT_CARD_FRAME_HTML}
-      <span class="mk-tile-name">DISCIPLINA</span>
-      ${discRight}
+    <div class="hb-row is-disc ${discFailed ? "is-no" : ""}" style="--acc:${discAcc}">
+      <div class="hb-diamond" aria-hidden="true">${renderHabitDiamondSVG(discFailed ? "no" : "off", "disc")}</div>
+      <div class="hb-body">
+        <div class="hb-bg" aria-hidden="true"></div>
+        ${renderDisciplinaFrameSVG()}
+        <div class="hb-content">
+          <span class="mk-tile-name">DISCIPLINA</span>
+          ${discRight}
+        </div>
+      </div>
     </div>`;
 
   el.innerHTML = `

@@ -406,6 +406,43 @@ export function updateEvoQuests(habitId, count = 1) {
   return anyCompleted;
 }
 
+function revertEvoQuests(habitId) {
+  const state = store.state;
+  for (const q of state.activeQuestsEvo || []) {
+    if (q.completed) continue;
+    if (!q.habitCounts) q.habitCounts = {};
+    if (q.type === "total") {
+      q.progress = Math.max(0, (q.progress || 0) - 1);
+    } else if (q.type === "habit" && q.habit === habitId) {
+      q.progress = Math.max(0, (q.progress || 0) - 1);
+    } else if (q.type === "multi" && q.habits?.includes(habitId)) {
+      q.habitCounts[habitId] = Math.max(0, (q.habitCounts[habitId] || 0) - 1);
+      if (q.each) {
+        let sum = 0;
+        for (const hid of q.habits) sum += Math.min(q.each, q.habitCounts[hid] || 0);
+        q.progress = Math.min(q.target, sum);
+      } else {
+        q.progress = Math.max(0, (q.progress || 0) - 1);
+      }
+    } else if (q.type === "all_once" || q.type === "all_twice" || q.type === "all_three" || q.type === "all_five") {
+      const cap = q.type === "all_once" ? 1 : (q.type === "all_twice" ? 2 : (q.type === "all_three" ? 3 : 5));
+      q.habitCounts[habitId] = Math.max(0, (q.habitCounts[habitId] || 0) - 1);
+      let sum = 0;
+      for (const hd of HABITS) sum += Math.min(cap, q.habitCounts[hd.id] || 0);
+      q.progress = Math.min(q.target, sum);
+    } else if (q.type === "variety5") {
+      const minHabits = q.minHabits || 6;
+      const minEach = q.minEach || 3;
+      q.habitCounts[habitId] = Math.max(0, (q.habitCounts[habitId] || 0) - 1);
+      const topCounts = HABITS
+        .map(hd => Math.min(minEach, q.habitCounts[hd.id] || 0))
+        .sort((a, b) => b - a)
+        .slice(0, minHabits);
+      q.progress = Math.min(q.target, topCounts.reduce((s, v) => s + v, 0));
+    }
+  }
+}
+
 export function completePerfectDayQuests() {
   const state = store.state;
   for (const q of state.activeQuestsEvo) {
@@ -631,6 +668,10 @@ export function updateXP(habitId, isPos) {
  const h = state.habits[habitId];
  if (!h) return;
  const now = new Date();
+ const prevLast = h.last ?? null;
+ const prevResult = h.result ?? null;
+ const prevStreak = h.streak || 0;
+ const prevXp = h.xp || 0;
  const discMod = getDisciplinaModifier();
  let xpGain = 10;
 
@@ -652,6 +693,15 @@ export function updateXP(habitId, isPos) {
  h.xp += xpGain;
  h.last = now.getTime();
  h.result = "done";
+ h._todayUndo = {
+  day: now.toDateString(),
+  prevLast,
+  prevResult,
+  prevStreak,
+  xpDelta: h.xp - prevXp,
+  goldDelta: 2,
+  evoQuestInc: 1,
+ };
  const lvlAfter = habitLevel(habitId);
  state.world.denari += 2;
 
@@ -695,6 +745,15 @@ export function updateXP(habitId, isPos) {
  h.last = now.getTime();
  h.result = "failed";
  h.streak = 0;
+ h._todayUndo = {
+  day: now.toDateString(),
+  prevLast,
+  prevResult,
+  prevStreak,
+  xpDelta: h.xp - prevXp,
+  goldDelta: 0,
+  evoQuestInc: 0,
+ };
  showToast(`-${xpLoss} XP — ${HABITS.find(x=>x.id===habitId)?.label}`);
  addHistory(`-${xpLoss}XP: ${HABITS.find(x=>x.id===habitId)?.label}`, "habit");
  }
@@ -704,6 +763,53 @@ export function updateXP(habitId, isPos) {
 
  if (typeof window.__kaizen?.onAfterUpdate === "function") {
  window.__kaizen.onAfterUpdate();
+ }
+}
+
+/** Resetta un'abitudine già marcata oggi (toccando il suo rombo verde/rosso) */
+export function resetHabitToday(habitId) {
+ const state = store.state;
+ const h = state.habits[habitId];
+ if (!h || !isDone(h.last)) return;
+ if (h.result !== "done" && h.result !== "failed") return;
+
+ const todayStr = new Date().toDateString();
+ const undo = h._todayUndo && h._todayUndo.day === todayStr ? h._todayUndo : null;
+ const label = HABITS.find(x => x.id === habitId)?.label || habitId;
+
+ if (undo) {
+  h.xp = Math.max(0, (h.xp || 0) - (undo.xpDelta || 0));
+  if (undo.goldDelta) {
+   state.world.denari = Math.max(0, (state.world.denari || 0) - undo.goldDelta);
+  }
+  if (undo.evoQuestInc) revertEvoQuests(habitId);
+  h.last = undo.prevLast ?? null;
+  h.result = undo.prevResult ?? null;
+  h.streak = undo.prevStreak || 0;
+  delete h._todayUndo;
+ } else {
+  const discMod = getDisciplinaModifier();
+  if (h.result === "done") {
+   const xpRev = Math.max(0, 10 + discMod);
+   h.xp = Math.max(0, (h.xp || 0) - xpRev);
+   state.world.denari = Math.max(0, (state.world.denari || 0) - 2);
+   h.streak = Math.max(0, (h.streak || 0) - 1);
+   revertEvoQuests(habitId);
+  } else {
+   const xpRev = Math.max(0, 5 - discMod);
+   h.xp = (h.xp || 0) + xpRev;
+  }
+  h.last = null;
+  h.result = null;
+ }
+
+ showToast(`↺ ${label} resettata`);
+ addHistory(`Reset abitudine: ${label}`, "habit");
+ if (state.history.length > 200) state.history = state.history.slice(0, 200);
+ save();
+
+ if (typeof window.__kaizen?.onAfterUpdate === "function") {
+  window.__kaizen.onAfterUpdate();
  }
 }
 
