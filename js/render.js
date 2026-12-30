@@ -241,15 +241,12 @@ function renderHabits(state, rank = getHeroRank(), title = getRankTitle(rank)) {
 
   const tilesHTML = orderedHabits.map((hd) => {
     const h = state.habits[hd.id] || { xp: 0, last: null, result: null };
-    const lv = habitLevel(hd.id);
     const xp = habitXpInLevel(hd.id);
     const done = isDone(h.last) && h.result === "done";
     const failed = isDone(h.last) && h.result === "failed";
     const marked = done || failed;
     const gemState = done ? "ok" : failed ? "no" : "off";
 
-    const sdef = STAT_DEFS.find(s => s.habit === hd.id);
-    const statLabel = sdef ? sdef.label : hd.stat.toUpperCase();
     const acc = done ? "#4ecca3" : failed ? "#e0533d" : hd.color;
 
     const diamondEl = marked
@@ -276,7 +273,6 @@ function renderHabits(state, rank = getHeroRank(), title = getRankTitle(rank)) {
         <div class="hb-bg" aria-hidden="true"></div>
         ${renderHabitBannerSVG(marked ? 84 : 138, hd.id)}
         <div class="hb-content">
-          <div class="mk-tile-cap">${statLabel} · Grado ${lv} · ${fmtDen(h.xp)} XP tot.</div>
           <div class="mk-tile-row-head">
             <span class="mk-tile-name">${hd.label}</span>
             <span class="mk-tile-big">${xp}<small>/ 100 XP</small></span>
