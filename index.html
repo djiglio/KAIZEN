@@ -3141,58 +3141,139 @@ html.is-ios-standalone .header {
 }
 
 .mk-expedition-relic {
+  position: relative;
   width: 100%;
-  text-align: center;
-  padding: 8px 12px;
-  margin-bottom: 9px;
-  border-radius: 3px;
-  background: rgba(15, 13, 10, .6);
-  border: 1px solid rgba(85, 74, 62, .45);
-  color: #8b7b68;
-  font-family: "Cinzel", serif;
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  box-sizing: border-box;
-  transition: all .2s;
-}
-.mk-expedition-relic.is-active {
-  background: radial-gradient(ellipse 80% 100% at 50% 0%, rgba(167, 139, 250, .18), rgba(20, 16, 28, .8)), rgba(15, 13, 10, .85);
-  border: 1px solid rgba(167, 139, 250, .55);
-  color: #ede0cf;
-  box-shadow: 0 0 12px rgba(167, 139, 250, .15);
-}
-.mk-expedition-relic.is-selectable {
+  min-height: 52px;
+  padding: 12px 32px;
+  margin-bottom: 10px;
+  border: 0;
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 2px;
-  min-height: 36px;
+  gap: 3px;
+  text-align: center;
+  color: #cbbdd8;
+  font-family: "Cinzel", serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  box-sizing: border-box;
+  isolation: isolate;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.88));
+  transition: transform 0.12s ease, filter 0.18s ease, color 0.18s ease;
+  -webkit-tap-highlight-color: transparent;
+  --relic-cloth-mid: #2c1742;
+  --relic-cloth-base: #150b21;
+}
+.mk-expedition-relic.is-active {
+  color: #f3eafc;
+  --relic-cloth-mid: #3c1f5a;
+  --relic-cloth-base: #1c0e2c;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 10px rgba(138, 92, 214, 0.2));
+}
+.mk-expedition-relic.is-selectable {
   appearance: none;
   cursor: pointer;
-  border-color: rgba(167, 139, 250, .36);
-  color: #b7a896;
 }
 @media (hover: hover) {
   .mk-expedition-relic.is-selectable:hover {
-    background: radial-gradient(ellipse 80% 100% at 50% 0%, rgba(167, 139, 250, .14), rgba(20, 16, 28, .75)), rgba(15, 13, 10, .82);
-    border-color: rgba(167, 139, 250, .62);
-    color: #ede0cf;
+    color: #efe6f7;
+  }
+  .mk-expedition-relic.is-selectable:hover .mk-relic-cloth {
+    filter: brightness(1.14);
   }
 }
 .mk-expedition-relic.is-selectable:active {
-  transform: translateY(1px);
-  border-color: rgba(167, 139, 250, .78);
+  transform: scale(0.988);
 }
 .mk-expedition-relic.is-selectable:focus-visible,
 dialog.mk-dialog button:focus-visible {
   outline: 2px solid #a78bfa;
   outline-offset: 2px;
 }
+.mk-relic-cloth {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 24px;
+  right: 24px;
+  z-index: 0;
+  border-radius: 1px;
+  overflow: hidden;
+  pointer-events: none;
+  transition: filter 0.18s ease;
+  background-color: var(--relic-cloth-base, #150b21);
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.42) 0%,
+      rgba(255, 255, 255, 0.05) 11%,
+      rgba(0, 0, 0, 0.22) 22%,
+      rgba(255, 255, 255, 0.065) 36%,
+      rgba(0, 0, 0, 0.14) 50%,
+      rgba(255, 255, 255, 0.075) 64%,
+      rgba(0, 0, 0, 0.24) 78%,
+      rgba(255, 255, 255, 0.045) 89%,
+      rgba(0, 0, 0, 0.44) 100%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.026) 0px,
+      rgba(255, 255, 255, 0.026) 0.65px,
+      rgba(0, 0, 0, 0.085) 0.65px,
+      rgba(0, 0, 0, 0.085) 1.8px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.02) 0px,
+      rgba(255, 255, 255, 0.02) 0.65px,
+      rgba(0, 0, 0, 0.07) 0.65px,
+      rgba(0, 0, 0, 0.07) 1.8px
+    ),
+    radial-gradient(ellipse 85% 115% at 50% 45%, var(--relic-cloth-mid, #2c1742) 0%, var(--relic-cloth-base, #150b21) 68%, #090510 100%);
+  box-shadow:
+    inset 0 4px 9px rgba(0, 0, 0, 0.86),
+    inset 0 -4px 9px rgba(0, 0, 0, 0.86),
+    inset 8px 0 11px rgba(0, 0, 0, 0.65),
+    inset -8px 0 11px rgba(0, 0, 0, 0.65);
+}
+.mk-relic-cloth::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 0.6px,
+      transparent 0.6px,
+      transparent 2.4px
+    );
+  opacity: 0.85;
+  pointer-events: none;
+}
+.mk-relic-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  display: block;
+}
+.mk-relic-text {
+  position: relative;
+  z-index: 3;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+  line-height: 1.25;
+}
 .mk-expedition-relic-hint {
-  color: #a78bfa;
+  color: #c4a7ff;
   font-weight: 700;
+  text-shadow: 0 0 8px rgba(167, 139, 250, 0.35), 0 1px 4px rgba(0, 0, 0, 0.95);
 }
 
 /* Dialogo nativo top-layer (selettore reliquie) */
@@ -4254,29 +4335,29 @@ dialog.mk-dialog:focus,
   background-image:
     linear-gradient(
       90deg,
-      rgba(0, 0, 0, 0.44) 0%,
-      rgba(255, 255, 255, 0.06) 11%,
-      rgba(0, 0, 0, 0.24) 22%,
-      rgba(255, 255, 255, 0.08) 36%,
-      rgba(0, 0, 0, 0.16) 50%,
-      rgba(255, 255, 255, 0.09) 64%,
-      rgba(0, 0, 0, 0.26) 78%,
-      rgba(255, 255, 255, 0.05) 89%,
-      rgba(0, 0, 0, 0.46) 100%
+      rgba(0, 0, 0, 0.42) 0%,
+      rgba(255, 255, 255, 0.05) 11%,
+      rgba(0, 0, 0, 0.22) 22%,
+      rgba(255, 255, 255, 0.065) 36%,
+      rgba(0, 0, 0, 0.14) 50%,
+      rgba(255, 255, 255, 0.075) 64%,
+      rgba(0, 0, 0, 0.24) 78%,
+      rgba(255, 255, 255, 0.045) 89%,
+      rgba(0, 0, 0, 0.44) 100%
     ),
     repeating-linear-gradient(
       0deg,
-      rgba(255, 255, 255, 0.045) 0px,
-      rgba(255, 255, 255, 0.045) 1px,
-      rgba(0, 0, 0, 0.14) 1px,
-      rgba(0, 0, 0, 0.14) 3px
+      rgba(255, 255, 255, 0.026) 0px,
+      rgba(255, 255, 255, 0.026) 0.65px,
+      rgba(0, 0, 0, 0.085) 0.65px,
+      rgba(0, 0, 0, 0.085) 1.8px
     ),
     repeating-linear-gradient(
       90deg,
-      rgba(255, 255, 255, 0.035) 0px,
-      rgba(255, 255, 255, 0.035) 1px,
-      rgba(0, 0, 0, 0.12) 1px,
-      rgba(0, 0, 0, 0.12) 3px
+      rgba(255, 255, 255, 0.02) 0px,
+      rgba(255, 255, 255, 0.02) 0.65px,
+      rgba(0, 0, 0, 0.07) 0.65px,
+      rgba(0, 0, 0, 0.07) 1.8px
     ),
     radial-gradient(ellipse 85% 110% at 50% 44%, var(--cloth-mid, #261a12) 0%, var(--cloth-base, #120c08) 68%, #070606 100%);
   box-shadow:
@@ -4292,12 +4373,12 @@ dialog.mk-dialog:focus,
   background-image:
     repeating-linear-gradient(
       -45deg,
-      rgba(255, 255, 255, 0.025) 0px,
-      rgba(255, 255, 255, 0.025) 1px,
-      transparent 1px,
-      transparent 4px
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 0.6px,
+      transparent 0.6px,
+      transparent 2.4px
     );
-  opacity: 0.9;
+  opacity: 0.85;
   pointer-events: none;
 }
 
@@ -5005,6 +5086,6 @@ dialog.mk-dialog:focus,
 <!-- ══ HERO NAME DIALOG ══ -->
 <dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
 
-<script type="module" src="js/main.js?v=7.75"></script>
+<script type="module" src="js/main.js?v=7.76"></script>
 </body>
 </html>
