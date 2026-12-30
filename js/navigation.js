@@ -17,9 +17,9 @@ export function renderSpikedNavSVG(uid) {
   `).join("");
 
   const botSpikes = studsX.map(cx => `
-    <polygon points="${cx - 3.2},40.5 ${cx},43.2 ${cx},40.5" fill="url(#sm-sp-bl-${uid})"/>
-    <polygon points="${cx},43.2 ${cx + 3.2},40.5 ${cx},40.5" fill="url(#sm-sp-br-${uid})"/>
-    <line x1="${cx}" y1="40.5" x2="${cx}" y2="43.2" stroke="#535a66" stroke-width="0.45" opacity="0.6"/>
+    <polygon points="${cx - 3.2},54.5 ${cx},57.2 ${cx},54.5" fill="url(#sm-sp-bl-${uid})"/>
+    <polygon points="${cx},57.2 ${cx + 3.2},54.5 ${cx},54.5" fill="url(#sm-sp-br-${uid})"/>
+    <line x1="${cx}" y1="54.5" x2="${cx}" y2="57.2" stroke="#535a66" stroke-width="0.45" opacity="0.6"/>
   `).join("");
 
   const rivetX = [35, 86, 140, 194, 245];
@@ -30,12 +30,12 @@ export function renderSpikedNavSVG(uid) {
   `).join("");
 
   const rivetsBot = rivetX.map(rx => `
-    <circle cx="${rx}" cy="38.2" r="0.95" fill="#07080a"/>
-    <circle cx="${rx}" cy="38.05" r="0.68" fill="#3a404a"/>
-    <circle cx="${rx - 0.2}" cy="37.85" r="0.26" fill="#778091"/>
+    <circle cx="${rx}" cy="52.2" r="0.95" fill="#07080a"/>
+    <circle cx="${rx}" cy="52.05" r="0.68" fill="#3a404a"/>
+    <circle cx="${rx - 0.2}" cy="51.85" r="0.26" fill="#778091"/>
   `).join("");
 
-  const rivetsSide = [19, 29].map(ry => `
+  const rivetsSide = [23, 39].map(ry => `
     <circle cx="11.4" cy="${ry}" r="0.88" fill="#08090c"/>
     <circle cx="11.4" cy="${ry - 0.12}" r="0.6" fill="#404752"/>
     <circle cx="11.2" cy="${ry - 0.3}" r="0.22" fill="#7f8899"/>
@@ -45,7 +45,7 @@ export function renderSpikedNavSVG(uid) {
   `).join("");
 
   return `
-  <svg class="nav-btn-svg" viewBox="0 0 280 48" preserveAspectRatio="none" aria-hidden="true">
+  <svg class="nav-btn-svg" viewBox="0 0 280 62" preserveAspectRatio="none" aria-hidden="true">
     <defs>
       <pattern id="sm-cloth-${uid}" width="4" height="4" patternUnits="userSpaceOnUse">
         <path d="M0 1h4 M0 3h4" stroke="rgba(255,244,232,0.032)" stroke-width="0.55"/>
@@ -119,27 +119,27 @@ export function renderSpikedNavSVG(uid) {
       </linearGradient>
     </defs>
 
-    <rect x="13" y="11.5" width="254" height="25" fill="url(#sm-cav-idle-${uid})"/>
-    <rect x="13" y="11.5" width="254" height="25" fill="url(#sm-halo-idle-${uid})"/>
+    <rect x="13" y="11.5" width="254" height="39" fill="url(#sm-cav-idle-${uid})"/>
+    <rect x="13" y="11.5" width="254" height="39" fill="url(#sm-halo-idle-${uid})"/>
     <g class="nav-cav-active">
-      <rect x="13" y="11.5" width="254" height="25" fill="url(#sm-cav-act-${uid})"/>
-      <rect x="13" y="11.5" width="254" height="25" fill="url(#sm-halo-act-${uid})"/>
+      <rect x="13" y="11.5" width="254" height="39" fill="url(#sm-cav-act-${uid})"/>
+      <rect x="13" y="11.5" width="254" height="39" fill="url(#sm-halo-act-${uid})"/>
     </g>
-    <rect x="13" y="11.5" width="254" height="25" fill="url(#sm-cloth-${uid})"/>
-    <rect x="13" y="11.5" width="254" height="25" fill="url(#sm-vig-v-${uid})"/>
+    <rect x="13" y="11.5" width="254" height="39" fill="url(#sm-cloth-${uid})"/>
+    <rect x="13" y="11.5" width="254" height="39" fill="url(#sm-vig-v-${uid})"/>
 
     ${topSpikes}
     ${botSpikes}
 
     <polygon points="9,7.5 271,7.5 266.2,12.3 13.8,12.3" fill="url(#sm-top-${uid})" stroke="#0b0d10" stroke-width="0.65"/>
-    <polygon points="13.8,35.7 266.2,35.7 271,40.5 9,40.5" fill="url(#sm-bot-${uid})" stroke="#0b0d10" stroke-width="0.65"/>
-    <polygon points="9,7.5 13.8,12.3 13.8,35.7 9,40.5" fill="url(#sm-left-${uid})" stroke="#0b0d10" stroke-width="0.65"/>
-    <polygon points="271,7.5 266.2,12.3 266.2,35.7 271,40.5" fill="url(#sm-right-${uid})" stroke="#0b0d10" stroke-width="0.65"/>
+    <polygon points="13.8,49.7 266.2,49.7 271,54.5 9,54.5" fill="url(#sm-bot-${uid})" stroke="#0b0d10" stroke-width="0.65"/>
+    <polygon points="9,7.5 13.8,12.3 13.8,49.7 9,54.5" fill="url(#sm-left-${uid})" stroke="#0b0d10" stroke-width="0.65"/>
+    <polygon points="271,7.5 266.2,12.3 266.2,49.7 271,54.5" fill="url(#sm-right-${uid})" stroke="#0b0d10" stroke-width="0.65"/>
 
     <line x1="9.5" y1="8" x2="270.5" y2="8" stroke="#6c7585" stroke-width="0.6" opacity="0.58"/>
-    <line x1="13.8" y1="35.4" x2="266.2" y2="35.4" stroke="#535a68" stroke-width="0.5" opacity="0.42"/>
-    <rect x="13.8" y="12.3" width="252.4" height="23.4" fill="none" stroke="rgba(95, 86, 80, 0.25)" stroke-width="0.8"/>
-    <rect class="nav-rim-active" x="13.8" y="12.3" width="252.4" height="23.4" fill="none" stroke="rgba(218, 96, 48, 0.48)" stroke-width="0.85"/>
+    <line x1="13.8" y1="49.4" x2="266.2" y2="49.4" stroke="#535a68" stroke-width="0.5" opacity="0.42"/>
+    <rect x="13.8" y="12.3" width="252.4" height="37.4" fill="none" stroke="rgba(95, 86, 80, 0.25)" stroke-width="0.8"/>
+    <rect class="nav-rim-active" x="13.8" y="12.3" width="252.4" height="37.4" fill="none" stroke="rgba(218, 96, 48, 0.48)" stroke-width="0.85"/>
 
     <polygon points="5.5,4.2 12,7.5 9,7.5" fill="#636c7d"/>
     <polygon points="5.5,4.2 9,7.5 9,12.5" fill="#2c313b"/>
@@ -153,15 +153,15 @@ export function renderSpikedNavSVG(uid) {
     <polygon points="274.5,4.2 271,12.5 266.2,12.3" fill="#121419"/>
     <line x1="274.5" y1="4.2" x2="266.2" y2="12.3" stroke="#727b8c" stroke-width="0.55" opacity="0.72"/>
 
-    <polygon points="5.5,43.8 9,35.5 13.8,35.7" fill="#3a404c"/>
-    <polygon points="5.5,43.8 13.8,35.7 9,40.5" fill="#252931"/>
-    <polygon points="5.5,43.8 9,40.5 12,40.5" fill="#15181e"/>
-    <line x1="5.5" y1="43.8" x2="13.8" y2="35.7" stroke="#5d6575" stroke-width="0.5" opacity="0.68"/>
+    <polygon points="5.5,57.8 9,49.5 13.8,49.7" fill="#3a404c"/>
+    <polygon points="5.5,57.8 13.8,49.7 9,54.5" fill="#252931"/>
+    <polygon points="5.5,57.8 9,54.5 12,54.5" fill="#15181e"/>
+    <line x1="5.5" y1="57.8" x2="13.8" y2="49.7" stroke="#5d6575" stroke-width="0.5" opacity="0.68"/>
 
-    <polygon points="274.5,43.8 271,35.5 266.2,35.7" fill="#2c313b"/>
-    <polygon points="274.5,43.8 266.2,35.7 271,40.5" fill="#1a1d24"/>
-    <polygon points="274.5,43.8 271,40.5 268,40.5" fill="#101217"/>
-    <line x1="274.5" y1="43.8" x2="266.2" y2="35.7" stroke="#555d6b" stroke-width="0.5" opacity="0.62"/>
+    <polygon points="274.5,57.8 271,49.5 266.2,49.7" fill="#2c313b"/>
+    <polygon points="274.5,57.8 266.2,49.7 271,54.5" fill="#1a1d24"/>
+    <polygon points="274.5,57.8 271,54.5 268,54.5" fill="#101217"/>
+    <line x1="274.5" y1="57.8" x2="266.2" y2="49.7" stroke="#555d6b" stroke-width="0.5" opacity="0.62"/>
 
     ${rivetsTop}
     ${rivetsBot}
@@ -169,88 +169,140 @@ export function renderSpikedNavSVG(uid) {
   </svg>`;
 }
 
+export function renderRealisticRubyCoreSVG(uid = "hdr") {
+  return `
+  <svg class="ruby-core-svg" viewBox="0 0 40 40" aria-hidden="true">
+    <defs>
+      <clipPath id="rc-clip-${uid}">
+        <polygon points="20,1.5 38.5,20 20,38.5 1.5,20"/>
+      </clipPath>
+      <radialGradient id="rc-deep-${uid}" cx="45%" cy="42%" r="60%">
+        <stop offset="0%" stop-color="#8f0814"/>
+        <stop offset="55%" stop-color="#450208"/>
+        <stop offset="100%" stop-color="#160103"/>
+      </radialGradient>
+      <linearGradient id="rc-crown-ul-${uid}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ff6e66"/>
+        <stop offset="45%" stop-color="#c91624"/>
+        <stop offset="100%" stop-color="#5e040c"/>
+      </linearGradient>
+      <linearGradient id="rc-crown-ur-${uid}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#9e0c18"/>
+        <stop offset="100%" stop-color="#380207"/>
+      </linearGradient>
+      <linearGradient id="rc-pav-br-${uid}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#b8101c"/>
+        <stop offset="50%" stop-color="#ff453e"/>
+        <stop offset="100%" stop-color="#6b040c"/>
+      </linearGradient>
+      <linearGradient id="rc-table-${uid}" x1="0.15" y1="0.1" x2="0.85" y2="0.9">
+        <stop offset="0%" stop-color="#d41c28"/>
+        <stop offset="42%" stop-color="#7a0611"/>
+        <stop offset="82%" stop-color="#9e0c18"/>
+        <stop offset="100%" stop-color="#470208"/>
+      </linearGradient>
+      <linearGradient id="rc-sheen-${uid}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+        <stop offset="42%" stop-color="#ffd4cc" stop-opacity="0.72"/>
+        <stop offset="52%" stop-color="#ffffff" stop-opacity="0.92"/>
+        <stop offset="64%" stop-color="#ff998f" stop-opacity="0.35"/>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+
+    <g clip-path="url(#rc-clip-${uid})">
+      <!-- Deep pigeon-blood crystal base -->
+      <polygon points="20,1.5 38.5,20 20,38.5 1.5,20" fill="url(#rc-deep-${uid})"/>
+
+      <!-- 8 Cut Crown & Pavilion Facets -->
+      <polygon points="20,1.5 29,11 20,10.5 11,11" fill="#e63038" opacity="0.82"/>
+      <polygon points="20,1.5 11,11 1.5,20 10.5,20" fill="url(#rc-crown-ul-${uid})"/>
+      <polygon points="20,1.5 38.5,20 29.5,20 29,11" fill="url(#rc-crown-ur-${uid})"/>
+      <polygon points="1.5,20 10.5,20 11,29 20,38.5" fill="#4f030a"/>
+      <polygon points="38.5,20 20,38.5 29,29 29.5,20" fill="#7d0712"/>
+
+      <!-- Animated internal ruby caustic fire (total internal reflection from bottom pavilion) -->
+      <g class="ruby-fire-caustic">
+        <polygon points="20,29.5 29.5,20 38.5,20 20,38.5" fill="url(#rc-pav-br-${uid})"/>
+        <polygon points="11,29 20,29.5 20,38.5" fill="#d41a26" opacity="0.72"/>
+        <polygon points="20,20 29.5,20 20,29.5" fill="#ff544a" opacity="0.46"/>
+      </g>
+
+      <!-- Central cut table facet -->
+      <polygon points="20,10.5 29.5,20 20,29.5 10.5,20" fill="url(#rc-table-${uid})"/>
+      <!-- Crisp crystal facet ridge lines -->
+      <polygon points="20,10.5 29.5,20 20,29.5 10.5,20" fill="none" stroke="rgba(255, 165, 155, 0.34)" stroke-width="0.6"/>
+      <line x1="20" y1="1.5" x2="20" y2="10.5" stroke="rgba(255, 190, 180, 0.45)" stroke-width="0.55"/>
+      <line x1="1.5" y1="20" x2="10.5" y2="20" stroke="rgba(255, 160, 150, 0.32)" stroke-width="0.5"/>
+      <line x1="29.5" y1="20" x2="38.5" y2="20" stroke="rgba(255, 110, 105, 0.25)" stroke-width="0.5"/>
+      <line x1="20" y1="29.5" x2="20" y2="38.5" stroke="rgba(255, 95, 90, 0.3)" stroke-width="0.5"/>
+
+      <!-- Upper-left glossy crown reflection -->
+      <polygon points="11.5,18.8 19.2,11.2 23.5,14.8 15.2,21.2" fill="#ffb8b0" opacity="0.32"/>
+
+      <!-- Realistic sweeping specular torchlight glint across crystal crown -->
+      <g class="ruby-glint-sweep">
+        <polygon points="-8,12 12,-8 22,2 2,22" fill="url(#rc-sheen-${uid})"/>
+      </g>
+
+      <!-- Sharp pinpoint crystal specular sparkle -->
+      <g class="ruby-spark-star">
+        <polygon points="14.5,12.2 15.3,14.2 17.3,15 15.3,15.8 14.5,17.8 13.7,15.8 11.7,15 13.7,14.2" fill="#fff4f2" opacity="0.92"/>
+      </g>
+    </g>
+  </svg>`;
+}
+
 export function renderMenuBtnSVG(uid = "hdr") {
   return `
   <svg class="menu-btn-svg" viewBox="0 0 160 52" preserveAspectRatio="none" aria-hidden="true">
     <defs>
-      <filter id="mb-soft-metal-${uid}" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency="0.14 0.22" numOctaves="2" seed="7" result="n"/>
-        <feGaussianBlur in="n" stdDeviation="0.6" result="softN"/>
-        <feColorMatrix in="softN" type="matrix"
-          values="0.22 0 0 0 0.04  0 0.20 0 0 0.03  0 0 0.21 0 0.03  0 0 0 0.26 0" result="patina"/>
-        <feBlend in="SourceGraphic" in2="patina" mode="soft-light" result="blended"/>
-        <feComposite in="blended" in2="SourceAlpha" operator="in"/>
-      </filter>
-
-      <filter id="mb-soft-blood-${uid}" x="-60%" y="-60%" width="220%" height="220%">
-        <feGaussianBlur stdDeviation="1.3" result="b"/>
-        <feMerge>
-          <feMergeNode in="b"/>
-          <feMergeNode in="SourceGraphic"/>
-        </feMerge>
-      </filter>
-
       <pattern id="mb-cloth-${uid}" width="4" height="4" patternUnits="userSpaceOnUse">
         <path d="M0 1.2h4 M0 3.2h4" stroke="rgba(255,238,225,0.022)" stroke-width="0.5"/>
         <path d="M1.2 0v4 M3.2 0v4" stroke="rgba(0,0,0,0.2)" stroke-width="0.5"/>
       </pattern>
-
       <linearGradient id="mb-cav-${uid}" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="#090707"/>
         <stop offset="50%" stop-color="#130d0c"/>
         <stop offset="100%" stop-color="#080606"/>
       </linearGradient>
-
       <radialGradient id="mb-cav-warm-${uid}" cx="50%" cy="50%" rx="68%" ry="82%">
-        <stop offset="0%" stop-color="#5e1b12" stop-opacity="0.22"/>
-        <stop offset="55%" stop-color="#2c0d09" stop-opacity="0.08"/>
+        <stop offset="0%" stop-color="#5e1b12" stop-opacity="0.24"/>
+        <stop offset="55%" stop-color="#2c0d09" stop-opacity="0.09"/>
         <stop offset="100%" stop-color="#090707" stop-opacity="0"/>
       </radialGradient>
-
       <linearGradient id="mb-steel-top-${uid}" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#3c4049"/>
-        <stop offset="38%" stop-color="#212329"/>
-        <stop offset="82%" stop-color="#131418"/>
-        <stop offset="100%" stop-color="#1f1210"/>
+        <stop offset="0%" stop-color="#4e4a44"/>
+        <stop offset="38%" stop-color="#282623"/>
+        <stop offset="82%" stop-color="#151412"/>
+        <stop offset="100%" stop-color="#221311"/>
       </linearGradient>
-
       <linearGradient id="mb-steel-bot-${uid}" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#1e110f"/>
-        <stop offset="25%" stop-color="#14151a"/>
-        <stop offset="68%" stop-color="#23262d"/>
-        <stop offset="100%" stop-color="#0e1014"/>
+        <stop offset="0%" stop-color="#201210"/>
+        <stop offset="28%" stop-color="#161513"/>
+        <stop offset="68%" stop-color="#2b2825"/>
+        <stop offset="100%" stop-color="#0f0e0d"/>
       </linearGradient>
-
       <linearGradient id="mb-finial-${uid}" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#3e424c"/>
-        <stop offset="48%" stop-color="#1e2026"/>
-        <stop offset="100%" stop-color="#0f1014"/>
+        <stop offset="0%" stop-color="#4f4b45"/>
+        <stop offset="48%" stop-color="#24221f"/>
+        <stop offset="100%" stop-color="#0e0d0c"/>
       </linearGradient>
-
       <linearGradient id="mb-faint-rim-${uid}" x1="0" y1="0" x2="1" y2="0">
         <stop offset="0%" stop-color="#4d1d15" stop-opacity="0.32"/>
         <stop offset="50%" stop-color="#8a2f1a" stop-opacity="0.52"/>
         <stop offset="100%" stop-color="#4d1d15" stop-opacity="0.32"/>
       </linearGradient>
-
-      <linearGradient id="mb-gem-off-${uid}" x1="0.1" y1="0.1" x2="0.9" y2="0.9">
-        <stop offset="0%" stop-color="#2e2426"/>
-        <stop offset="50%" stop-color="#181214"/>
-        <stop offset="100%" stop-color="#0b0809"/>
-      </linearGradient>
-
       <radialGradient id="mb-blood-aura-${uid}" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#9e0e18" stop-opacity="0.34"/>
-        <stop offset="55%" stop-color="#5c070d" stop-opacity="0.12"/>
+        <stop offset="0%" stop-color="#9e0e18" stop-opacity="0.36"/>
+        <stop offset="55%" stop-color="#5c070d" stop-opacity="0.14"/>
         <stop offset="100%" stop-color="#200204" stop-opacity="0"/>
       </radialGradient>
-
       <linearGradient id="mb-ruby-on-${uid}" x1="0.15" y1="0.1" x2="0.85" y2="0.9">
         <stop offset="0%" stop-color="#c42029"/>
         <stop offset="48%" stop-color="#780b13"/>
         <stop offset="100%" stop-color="#2d0306"/>
       </linearGradient>
-
       <linearGradient id="mb-ruby-facet-${uid}" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0%" stop-color="#e34d4a"/>
         <stop offset="55%" stop-color="#9e121c"/>
@@ -263,84 +315,61 @@ export function renderMenuBtnSVG(uid = "hdr") {
     <polygon points="16,26 24,15 136,15 144,26 136,37 24,37" fill="url(#mb-cloth-${uid})"/>
     <polygon points="21.5,26 26,15.8 134,15.8 138.5,26 134,36.2 26,36.2" fill="none" stroke="#040303" stroke-width="2" opacity="0.78"/>
 
-    <g filter="url(#mb-soft-metal-${uid})">
-      <path d="M 15,26 L 23,12.5 L 25,7.8 L 29.2,11.8 L 73,11.8 L 80,3.2 L 87,11.8 L 130.8,11.8 L 135,7.8 L 137,12.5 L 145,26 L 137.2,26 L 133,15.8 L 85.2,15.8 L 80,13.2 L 74.8,15.8 L 27,15.8 L 22.8,26 Z"
-            fill="url(#mb-steel-top-${uid})" stroke="#090a0d" stroke-width="0.65" stroke-linejoin="miter"/>
-      <path d="M 15,26 L 23,39.5 L 25,44.2 L 29.2,40.2 L 73,40.2 L 80,48.8 L 87,40.2 L 130.8,40.2 L 135,44.2 L 137,39.5 L 145,26 L 137.2,26 L 133,36.2 L 85.2,36.2 L 80,38.8 L 74.8,36.2 L 27,36.2 L 22.8,26 Z"
-            fill="url(#mb-steel-bot-${uid})" stroke="#090a0d" stroke-width="0.65" stroke-linejoin="miter"/>
-      <polygon points="10.5,18.6 16,20.2 14,22.8" fill="#282b33" stroke="#090a0d" stroke-width="0.45"/>
-      <polygon points="10.5,33.4 16,31.8 14,29.2" fill="#1a1c22" stroke="#090a0d" stroke-width="0.45"/>
-      <polygon points="149.5,18.6 144,20.2 146,22.8" fill="#282b33" stroke="#090a0d" stroke-width="0.45"/>
-      <polygon points="149.5,33.4 144,31.8 146,29.2" fill="#1a1c22" stroke="#090a0d" stroke-width="0.45"/>
-      <polygon points="3.5,26 15,17 24.5,26 15,35" fill="url(#mb-finial-${uid})" stroke="#090a0d" stroke-width="0.7"/>
-      <polygon points="156.5,26 145,17 135.5,26 145,35" fill="url(#mb-finial-${uid})" stroke="#090a0d" stroke-width="0.7"/>
-    </g>
+    <path d="M 15,26 L 23,12.5 L 25,7.8 L 29.2,11.8 L 73,11.8 L 80,3.2 L 87,11.8 L 130.8,11.8 L 135,7.8 L 137,12.5 L 145,26 L 137.2,26 L 133,15.8 L 85.2,15.8 L 80,13.2 L 74.8,15.8 L 27,15.8 L 22.8,26 Z"
+          fill="url(#mb-steel-top-${uid})" stroke="#090a0d" stroke-width="0.65" stroke-linejoin="miter"/>
+    <path d="M 15,26 L 23,39.5 L 25,44.2 L 29.2,40.2 L 73,40.2 L 80,48.8 L 87,40.2 L 130.8,40.2 L 135,44.2 L 137,39.5 L 145,26 L 137.2,26 L 133,36.2 L 85.2,36.2 L 80,38.8 L 74.8,36.2 L 27,36.2 L 22.8,26 Z"
+          fill="url(#mb-steel-bot-${uid})" stroke="#090a0d" stroke-width="0.65" stroke-linejoin="miter"/>
+    <polygon points="10.5,18.6 16,20.2 14,22.8" fill="#2e2b27" stroke="#090a0d" stroke-width="0.45"/>
+    <polygon points="10.5,33.4 16,31.8 14,29.2" fill="#1c1a18" stroke="#090a0d" stroke-width="0.45"/>
+    <polygon points="149.5,18.6 144,20.2 146,22.8" fill="#2e2b27" stroke="#090a0d" stroke-width="0.45"/>
+    <polygon points="149.5,33.4 144,31.8 146,29.2" fill="#1c1a18" stroke="#090a0d" stroke-width="0.45"/>
+    <polygon points="3.5,26 15,17 24.5,26 15,35" fill="url(#mb-finial-${uid})" stroke="#090a0d" stroke-width="0.7"/>
+    <polygon points="156.5,26 145,17 135.5,26 145,35" fill="url(#mb-finial-${uid})" stroke="#090a0d" stroke-width="0.7"/>
 
     <polyline points="25,8.4 29.2,12.2 73.2,12.2 80,4 86.8,12.2 130.8,12.2 135,8.4"
-              fill="none" stroke="#646b78" stroke-width="0.5" opacity="0.48"/>
+              fill="none" stroke="#787269" stroke-width="0.5" opacity="0.5"/>
     <polyline points="25,43.6 29.2,39.8 73.2,39.8 80,48 86.8,39.8 130.8,39.8 135,43.6"
-              fill="none" stroke="#3d424d" stroke-width="0.42" opacity="0.42"/>
+              fill="none" stroke="#47433e" stroke-width="0.42" opacity="0.45"/>
+    <polygon points="22.8,26 27,15.9 74.8,15.9 80,13.4 85.2,15.9 133,15.9 137.2,26 133,36.1 85.2,36.1 80,38.6 74.8,36.1 27,36.1"
+             fill="none" stroke="url(#mb-faint-rim-${uid})" stroke-width="0.75" opacity="0.65"/>
 
-    <polygon class="mb-heat-open" points="22.8,26 27,15.9 74.8,15.9 80,13.4 85.2,15.9 133,15.9 137.2,26 133,36.1 85.2,36.1 80,38.6 74.8,36.1 27,36.1"
-             fill="none" stroke="url(#mb-faint-rim-${uid})" stroke-width="0.75"/>
+    <circle cx="15" cy="26" r="7.5" fill="url(#mb-blood-aura-${uid})"/>
+    <circle cx="145" cy="26" r="7.5" fill="url(#mb-blood-aura-${uid})"/>
+    <circle cx="80" cy="11.2" r="4.5" fill="url(#mb-blood-aura-${uid})"/>
+    <circle cx="80" cy="40.8" r="4.5" fill="url(#mb-blood-aura-${uid})"/>
 
-    <g class="mb-heat-open" fill="none" stroke-linecap="round" opacity="0.38">
-      <path d="M 35,13.7 L 40,14.5 M 56,14.4 L 61,13.6 M 99,13.7 L 104,14.5 M 119,14.4 L 124,13.7"
-            stroke="#8c2612" stroke-width="0.65"/>
-      <path d="M 37,38.2 L 42,37.6 M 58,37.7 L 63,38.4 M 97,38.3 L 102,37.6 M 118,37.7 L 123,38.3"
-            stroke="#7d200f" stroke-width="0.6"/>
-    </g>
+    <polygon points="9.2,26 15,21 20.2,26 15,31" fill="#070607" stroke="#2a2724" stroke-width="0.45"/>
+    <polygon points="10.3,26 15,22 19.2,26 15,30" fill="url(#mb-ruby-on-${uid})"/>
+    <polygon points="10.3,26 15,22 15,26" fill="url(#mb-ruby-facet-${uid})"/>
+    <polygon points="15,26 19.2,26 15,30" fill="#8c0c15" opacity="0.78"/>
+    <polygon points="12.3,25.2 14.8,23 15.8,24.4 13.7,25.6" fill="#f08078" opacity="0.65"/>
 
-    <g class="mb-gems-off">
-      <polygon points="9.2,26 15,21 20.2,26 15,31" fill="#070607" stroke="#25272e" stroke-width="0.45"/>
-      <polygon points="10.3,26 15,22 19.2,26 15,30" fill="url(#mb-gem-off-${uid})"/>
-      <polygon points="12.3,25.2 14.8,23 15.8,24.4 13.7,25.6" fill="#6d6469" opacity="0.28"/>
-      <polygon points="139.8,26 145,21 150.8,26 145,31" fill="#070607" stroke="#25272e" stroke-width="0.45"/>
-      <polygon points="140.8,26 145,22 149.7,26 145,30" fill="url(#mb-gem-off-${uid})"/>
-      <polygon points="142.6,25.2 144.8,23 145.9,24.4 143.8,25.6" fill="#6d6469" opacity="0.28"/>
-      <polygon points="77.2,11.2 80,8.1 82.8,11.2 80,14.2" fill="#070607" stroke="#24262c" stroke-width="0.4"/>
-      <polygon points="78,11.2 80,8.9 82,11.2 80,13.4" fill="url(#mb-gem-off-${uid})"/>
-      <polygon points="78.9,10.7 80,9.6 80.7,10.6" fill="#6d6469" opacity="0.25"/>
-      <polygon points="77.2,40.8 80,37.8 82.8,40.8 80,43.9" fill="#070607" stroke="#24262c" stroke-width="0.4"/>
-      <polygon points="78,40.8 80,38.6 82,40.8 80,43.1" fill="url(#mb-gem-off-${uid})"/>
-      <polygon points="78.9,40.4 80,39.3 80.7,40.2" fill="#6d6469" opacity="0.24"/>
-    </g>
+    <polygon points="139.8,26 145,21 150.8,26 145,31" fill="#070607" stroke="#2a2724" stroke-width="0.45"/>
+    <polygon points="140.8,26 145,22 149.7,26 145,30" fill="url(#mb-ruby-on-${uid})"/>
+    <polygon points="140.8,26 145,22 145,26" fill="url(#mb-ruby-facet-${uid})"/>
+    <polygon points="145,26 149.7,26 145,30" fill="#8c0c15" opacity="0.78"/>
+    <polygon points="142.6,25.2 144.8,23 145.9,24.4 143.8,25.6" fill="#f08078" opacity="0.65"/>
 
-    <g class="mb-gems-lit">
-      <circle cx="15" cy="26" r="7.5" fill="url(#mb-blood-aura-${uid})"/>
-      <circle cx="145" cy="26" r="7.5" fill="url(#mb-blood-aura-${uid})"/>
-      <circle cx="80" cy="11.2" r="4.5" fill="url(#mb-blood-aura-${uid})"/>
-      <circle cx="80" cy="40.8" r="4.5" fill="url(#mb-blood-aura-${uid})"/>
-      <g filter="url(#mb-soft-blood-${uid})">
-        <polygon points="10.3,26 15,22 19.2,26 15,30" fill="url(#mb-ruby-on-${uid})"/>
-        <polygon points="10.3,26 15,22 15,26" fill="url(#mb-ruby-facet-${uid})"/>
-        <polygon points="15,26 19.2,26 15,30" fill="#8c0c15" opacity="0.78"/>
-        <polygon points="12.3,25.2 14.8,23 15.8,24.4 13.7,25.6" fill="#f08078" opacity="0.62"/>
-      </g>
-      <g filter="url(#mb-soft-blood-${uid})">
-        <polygon points="140.8,26 145,22 149.7,26 145,30" fill="url(#mb-ruby-on-${uid})"/>
-        <polygon points="140.8,26 145,22 145,26" fill="url(#mb-ruby-facet-${uid})"/>
-        <polygon points="145,26 149.7,26 145,30" fill="#8c0c15" opacity="0.78"/>
-        <polygon points="142.6,25.2 144.8,23 145.9,24.4 143.8,25.6" fill="#f08078" opacity="0.62"/>
-      </g>
-      <g filter="url(#mb-soft-blood-${uid})">
-        <polygon points="78,11.2 80,8.9 82,11.2 80,13.4" fill="url(#mb-ruby-on-${uid})"/>
-        <polygon points="78,11.2 80,8.9 80,11.2" fill="url(#mb-ruby-facet-${uid})"/>
-        <polygon points="78.9,10.7 80,9.6 80.7,10.6" fill="#f08078" opacity="0.6"/>
-      </g>
-      <g filter="url(#mb-soft-blood-${uid})">
-        <polygon points="78,40.8 80,38.6 82,40.8 80,43.1" fill="url(#mb-ruby-on-${uid})"/>
-        <polygon points="78,40.8 80,38.6 80,40.8" fill="url(#mb-ruby-facet-${uid})"/>
-        <polygon points="78.9,40.4 80,39.3 80.7,40.2" fill="#f08078" opacity="0.56"/>
-      </g>
-    </g>
+    <polygon points="77.2,11.2 80,8.1 82.8,11.2 80,14.2" fill="#070607" stroke="#2a2724" stroke-width="0.4"/>
+    <polygon points="78,11.2 80,8.9 82,11.2 80,13.4" fill="url(#mb-ruby-on-${uid})"/>
+    <polygon points="78,11.2 80,8.9 80,11.2" fill="url(#mb-ruby-facet-${uid})"/>
+    <polygon points="78.9,10.7 80,9.6 80.7,10.6" fill="#f08078" opacity="0.62"/>
+
+    <polygon points="77.2,40.8 80,37.8 82.8,40.8 80,43.9" fill="#070607" stroke="#2a2724" stroke-width="0.4"/>
+    <polygon points="78,40.8 80,38.6 82,40.8 80,43.1" fill="url(#mb-ruby-on-${uid})"/>
+    <polygon points="78,40.8 80,38.6 80,40.8" fill="url(#mb-ruby-facet-${uid})"/>
+    <polygon points="78.9,40.4 80,39.3 80.7,40.2" fill="#f08078" opacity="0.58"/>
   </svg>`;
 }
 
 export function initSidebarFrames() {
-  const menuBtn = document.querySelector(".menu-btn");
-  if (menuBtn && !menuBtn.querySelector(".menu-btn-svg")) {
-    menuBtn.insertAdjacentHTML("afterbegin", renderMenuBtnSVG("hdr"));
+  const rubyWell = document.getElementById("menu-ruby-well");
+  if (rubyWell && !rubyWell.querySelector(".ruby-core-svg")) {
+    rubyWell.innerHTML = renderRealisticRubyCoreSVG("hdr");
+  }
+  const plaque = document.getElementById("menu-btn-plaque");
+  if (plaque && !plaque.querySelector(".menu-btn-svg")) {
+    plaque.insertAdjacentHTML("afterbegin", renderMenuBtnSVG("hdr"));
   }
   document.querySelectorAll("#sidebar .nav-btn").forEach((btn, idx) => {
     if (btn.querySelector(".nav-btn-svg")) return;
