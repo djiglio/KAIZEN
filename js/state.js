@@ -104,6 +104,7 @@ export const defaultState = () => ({
   history: [], // { t, msg, cat }
   lastDayCheck: null,
   lastPerfectDate: null,
+  runStartDate: Date.now(),
   heroName: "",
   settings: { theme:"dark" },
   _updatedAt: 0,
@@ -295,6 +296,27 @@ export function migrate(p) {
   if (p.lastQuestWeek === undefined) p.lastQuestWeek = -1;
   if (!p.trophies) p.trophies = {};
   if (!p.history) p.history = [];
+  if (typeof p.runStartDate !== "number" || !Number.isFinite(p.runStartDate) || p.runStartDate <= 0) {
+    let earliest = Date.now();
+    if (Array.isArray(p.history)) {
+      for (const h of p.history) {
+        if (h && typeof h.t === "number" && h.t > 0 && h.t < earliest) earliest = h.t;
+      }
+    }
+    if (p.disciplina?.sinceDate) {
+      const ds = Date.parse(p.disciplina.sinceDate);
+      if (Number.isFinite(ds) && ds > 0 && ds < earliest) earliest = ds;
+    }
+    if (p.habits && typeof p.habits === "object") {
+      for (const h of Object.values(p.habits)) {
+        if (h?.last) {
+          const dl = Date.parse(h.last);
+          if (Number.isFinite(dl) && dl > 0 && dl < earliest) earliest = dl;
+        }
+      }
+    }
+    p.runStartDate = earliest;
+  }
   p.heroName = typeof p.heroName === "string" ? p.heroName.trim().slice(0, 18) : "";
   if (!p.settings) p.settings = { theme:"dark" };
   if (typeof p._updatedAt !== "number") {

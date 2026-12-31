@@ -1250,6 +1250,146 @@ html.is-ios-standalone .header {
 }
 .char-rank-badge:active { background: rgba(180, 75, 38, 0.25); border-color: rgba(195, 85, 45, 0.65); transform: scale(0.98); }
 .char-rank-badge::after { content: " · ALBO ▸"; font-size: 8px; opacity: 0.7; margin-left: 4px; }
+
+/* ── Cerchi in Acciaio Scuro ai Piedi dell'Eroe (Rango infuocato + Giorni run) ── */
+.hero-foot-ring {
+  position: absolute;
+  bottom: 6px;
+  width: clamp(74px, 21vw, 86px);
+  height: clamp(74px, 21vw, 86px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 6;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.92));
+  transition: transform 0.14s ease, filter 0.2s ease;
+}
+.hero-foot-ring--rank {
+  left: 2px;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .hero-foot-ring--rank:hover {
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 10px rgba(224, 92, 34, 0.34));
+  }
+}
+.hero-foot-ring--rank:active {
+  transform: scale(0.95);
+}
+.hero-foot-ring--rank:focus-visible {
+  outline: 2px solid #df784b;
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+.hero-foot-ring--days {
+  right: 2px;
+  pointer-events: none;
+}
+.hero-ring-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.hero-ring-content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1;
+  pointer-events: none;
+  gap: 2px;
+}
+.hero-ring-num {
+  font-family: "Cinzel", serif;
+  font-weight: 800;
+  font-size: clamp(19px, 5.4vw, 23px);
+  color: #ede2ce;
+  letter-spacing: 0.4px;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.96);
+  transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+.hero-ring-lbl {
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 7.5px;
+  letter-spacing: 1.7px;
+  text-indent: 1.7px;
+  text-transform: uppercase;
+  color: #9e917d;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.96);
+}
+.hero-foot-ring--rank.is-burning .hero-ring-num {
+  color: #fbe6cb;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.96), 0 0 10px rgba(235, 92, 24, 0.50);
+}
+.hero-foot-ring--rank.is-blazing .hero-ring-num {
+  color: #fff4d8;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.96), 0 0 15px rgba(255, 118, 28, 0.76);
+}
+
+/* Animazioni realistiche di metallo fuso durante la forgiatura */
+@keyframes forgeFlowA {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: -87; }
+}
+@keyframes forgeFlowB {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: 80; }
+}
+@keyframes forgeBellowsGlow {
+  0%, 100% { opacity: 0.34; }
+  28%      { opacity: 0.64; }
+  52%      { opacity: 0.44; }
+  78%      { opacity: 0.72; }
+}
+@keyframes forgeCoreBreathe {
+  0%, 100% { opacity: 0.66; }
+  24%      { opacity: 0.98; }
+  48%      { opacity: 0.74; }
+  72%      { opacity: 1; }
+  88%      { opacity: 0.78; }
+}
+@keyframes forgeTipFlicker {
+  0%, 100% { transform: scale(0.90); opacity: 0.86; }
+  30%      { transform: scale(1.22); opacity: 1; }
+  58%      { transform: scale(0.96); opacity: 0.90; }
+  82%      { transform: scale(1.14); opacity: 0.98; }
+}
+@keyframes forgeSparkSnap {
+  0%   { transform: translate(0px, 0px) scale(1); opacity: 0; }
+  16%  { opacity: 0.98; }
+  68%  { opacity: 0.62; }
+  100% { transform: translate(var(--fsx, 5px), var(--fsy, -15px)) scale(0.2); opacity: 0; }
+}
+.ring-forge-flow-a  { animation: forgeFlowA 6.8s linear infinite; }
+.ring-forge-flow-b  { animation: forgeFlowB 10.4s linear infinite; }
+.ring-forge-bellows { animation: forgeBellowsGlow 3.3s ease-in-out infinite; }
+.ring-forge-core    { animation: forgeCoreBreathe 2.4s ease-in-out infinite; }
+.ring-forge-tip     { transform-box: fill-box; transform-origin: center; animation: forgeTipFlicker 1.35s ease-in-out infinite; }
+.ring-forge-spark-1 { transform-box: fill-box; transform-origin: center; --fsx: 5px;  --fsy: -15px; animation: forgeSparkSnap 1.45s cubic-bezier(0.2, 0.7, 0.4, 1) infinite; }
+.ring-forge-spark-2 { transform-box: fill-box; transform-origin: center; --fsx: -6px; --fsy: -13px; animation: forgeSparkSnap 1.85s cubic-bezier(0.2, 0.7, 0.4, 1) 0.55s infinite; }
+.ring-forge-spark-3 { transform-box: fill-box; transform-origin: center; --fsx: 2px;  --fsy: -18px; animation: forgeSparkSnap 1.65s cubic-bezier(0.2, 0.7, 0.4, 1) 1.05s infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .ring-forge-flow-a,
+  .ring-forge-flow-b,
+  .ring-forge-bellows,
+  .ring-forge-core,
+  .ring-forge-tip,
+  .ring-forge-spark-1,
+  .ring-forge-spark-2,
+  .ring-forge-spark-3 { animation: none; }
+}
 .hero-name-trigger {
   position: relative;
   display: inline-flex;
@@ -5564,12 +5704,16 @@ dialog.mk-dialog:focus,
 <!-- ══ PAGE: EROE ══ -->
 <div id="p-hero" class="page">
 
-  <!-- Avatar eroe: immagine PNG rango corrente -->
+  <!-- Avatar eroe: immagine PNG rango corrente + cerchi acciaio ai piedi -->
   <div style="display:flex;justify-content:center;margin-top:8px">
     <div id="hero-avatar-stage" class="hero-avatar-stage">
       <div id="hero-sparks" class="hero-sparks" aria-hidden="true"></div>
       <div id="avatar-viewport-inner"></div>
       <div id="hero-sparks-front" class="hero-sparks hero-sparks--front" aria-hidden="true"></div>
+      <button type="button" id="hero-rank-ring" class="hero-foot-ring hero-foot-ring--rank"
+              onclick="window.__kaizen.showRankPage()" aria-label="Apri Albo dei Ranghi"></button>
+      <div id="hero-days-ring" class="hero-foot-ring hero-foot-ring--days"
+           aria-label="Giorni trascorsi dall'inizio della run"></div>
     </div>
   </div>
 
@@ -5579,8 +5723,6 @@ dialog.mk-dialog:focus,
       <svg class="hero-name-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
     </button>
     <div id="char-spec" class="char-name">MENDICANTE</div>
-    <div id="char-rank" class="char-rank-badge"
-         onclick="window.__kaizen.showRankPage()">RANGO 0</div>
   </div>
 
   <div class="section-header" style="margin-top:28px;font-size:13px">Statistiche</div>
@@ -5815,6 +5957,6 @@ dialog.mk-dialog:focus,
 <!-- ══ HERO NAME DIALOG ══ -->
 <dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
 
-<script type="module" src="js/main.js?v=7.89"></script>
+<script type="module" src="js/main.js?v=7.90"></script>
 </body>
 </html>

@@ -146,6 +146,33 @@ export function getHeroRank() {
  return Math.floor(total / HABITS.length);
 }
 
+/* ── Avanzamento continuo dal grado attuale al successivo [0 .. 0.999] ── */
+export function getHeroRankProgress() {
+ let totalLevels = 0;
+ let fracSum = 0;
+ for (const hd of HABITS) {
+   const xp = Math.max(0, store.state.habits[hd.id]?.xp || 0);
+   totalLevels += Math.floor(xp / 100);
+   fracSum += (xp % 100) / 100;
+ }
+ const rank = Math.floor(totalLevels / HABITS.length);
+ const step = totalLevels - rank * HABITS.length;
+ const avgFrac = fracSum / HABITS.length;
+ const progress = Math.max(0, Math.min(0.999, (step + avgFrac) / HABITS.length));
+ return { rank, progress, step, total: HABITS.length };
+}
+
+/* ── Giorni trascorsi dall'inizio della run ── */
+export function getRunDays() {
+ const startMs = store.state.runStartDate || Date.now();
+ const s = new Date(startMs);
+ const startMid = new Date(s.getFullYear(), s.getMonth(), s.getDate()).getTime();
+ const now = new Date();
+ const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+ const diffDays = Math.floor((todayMid - startMid) / 86400000);
+ return Math.max(1, diffDays + 1);
+}
+
 export function getRankTitle(rank) {
  let title = rankTitles[0].t;
  for (const rt of rankTitles) { if (rank >= rt.r) title = rt.t; }
