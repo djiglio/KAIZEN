@@ -1209,7 +1209,6 @@ function renderBacheca(state, w) {
       return `
       <details class="mk-shop zaino-details" data-cat="${key}" ${isOpen ? "open" : ""}>
         <summary>
-          <span class="mk-shop-num">Catalogo ${num} · ${countBadge}</span>
           <span class="mk-shop-name">${title}</span>
           <span class="mk-shop-tag">${subtitle}</span>
           <span class="mk-shop-toggle"></span>
@@ -1327,7 +1326,6 @@ function renderBacheca(state, w) {
       return `
       <details class="mk-shop zaino-details" data-cat="${key}" ${isOpen ? "open" : ""}>
         <summary>
-          <span class="mk-shop-num">Catalogo ${num} · ${countBadge} scoperti</span>
           <span class="mk-shop-name">${title}</span>
           <span class="mk-shop-tag">${subtitle}</span>
           <span class="mk-shop-toggle"></span>
