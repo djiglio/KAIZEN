@@ -784,7 +784,13 @@ export function renderWorld() {
   const renderRelicFrameSVG = (isActive) => {
     const uid = isActive ? "act" : "idle";
     const innerRim = isActive ? "rgba(182, 148, 245, 0.36)" : "rgba(117, 111, 102, 0.30)";
-    return `<svg class="mk-relic-frame" viewBox="0 0 360 68" preserveAspectRatio="none" aria-hidden="true">
+    const outerPath =
+      "M 2,48 Q 13.5,44 15.5,23 L 7,13 Q 15.5,11.2 20,2 Q 24,8 31,8 " +
+      "L 329,8 Q 336,8 340,2 Q 344.5,11.2 353,13 L 344.5,23 " +
+      "Q 346.5,44 358,48 Q 346.5,52 344.5,73 L 353,83 Q 344.5,84.8 340,94 " +
+      "Q 336,88 329,88 L 31,88 Q 24,88 20,94 Q 15.5,84.8 7,83 L 15.5,73 Q 13.5,52 2,48 Z " +
+      "M 24,14 L 24,82 L 336,82 L 336,14 Z";
+    return `<svg class="mk-relic-frame" viewBox="0 0 360 96" preserveAspectRatio="none" aria-hidden="true">
       <defs>
         <linearGradient id="rf-iron-v-${uid}" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#56524c"/>
@@ -806,21 +812,21 @@ export function renderWorld() {
           <stop offset="100%" stop-color="#56524c"/>
         </linearGradient>
       </defs>
-      <path d="M 4,34 Q 14.5,31.2 16.5,16 L 11.5,9.5 Q 18.5,8.5 23,2 Q 26.5,7.8 33.5,8 L 326.5,8 Q 333.5,7.8 337,2 Q 341.5,8.5 348.5,9.5 L 343.5,16 Q 345.5,31.2 356,34 Q 345.5,36.8 343.5,52 L 348.5,58.5 Q 341.5,59.5 337,66 Q 333.5,60.2 326.5,60 L 33.5,60 Q 26.5,60.2 23,66 Q 18.5,59.5 11.5,58.5 L 16.5,52 Q 14.5,36.8 4,34 Z M 25,13 L 25,55 L 335,55 L 335,13 Z"
+      <path d="${outerPath}"
             fill="url(#rf-iron-v-${uid})" fill-rule="evenodd" stroke="#060505" stroke-width="0.95" stroke-linejoin="miter"/>
-      <path d="M 4,34 Q 14.5,31.2 16.5,16 L 11.5,9.5 Q 18.5,8.5 23,2 Q 26.5,7.8 33.5,8 L 326.5,8 Q 333.5,7.8 337,2 Q 341.5,8.5 348.5,9.5 L 343.5,16 Q 345.5,31.2 356,34 Q 345.5,36.8 343.5,52 L 348.5,58.5 Q 341.5,59.5 337,66 Q 333.5,60.2 326.5,60 L 33.5,60 Q 26.5,60.2 23,66 Q 18.5,59.5 11.5,58.5 L 16.5,52 Q 14.5,36.8 4,34 Z M 25,13 L 25,55 L 335,55 L 335,13 Z"
+      <path d="${outerPath}"
             fill="url(#rf-iron-h-${uid})" fill-rule="evenodd"/>
-      <path d="M 11.8,9.6 Q 18.5,8.6 23,2.6 Q 26.5,8.1 33.5,8.3 L 326.5,8.3 Q 333.5,8.1 337,2.6 Q 341.5,8.6 348.2,9.6"
+      <path d="M 7.6,13.2 Q 15.6,11.4 20,2.8 Q 24,8.4 31,8.4 L 329,8.4 Q 336,8.4 340,2.8 Q 344.4,11.4 352.4,13.2"
             fill="none" stroke="#7d776e" stroke-width="0.65" opacity="0.52"/>
-      <path d="M 4.8,34 Q 15,31.3 17,16.2 M 355.2,34 Q 345,31.3 343,16.2"
+      <path d="M 2.8,48 Q 14,44.2 16,23.2 M 357.2,48 Q 346,44.2 344,23.2"
             fill="none" stroke="#6f6961" stroke-width="0.6" opacity="0.46"/>
-      <rect x="23.2" y="11.2" width="313.6" height="45.6" rx="1" fill="none" stroke="#050404" stroke-width="1.35"/>
-      <rect x="24.5" y="12.5" width="311" height="43" rx="0.8" fill="none" stroke="url(#rf-bevel-in-${uid})" stroke-width="1.15"/>
-      <rect x="25.6" y="13.6" width="308.8" height="40.8" rx="0.5" fill="none" stroke="${innerRim}" stroke-width="0.65"/>
-      <line x1="20" y1="9" x2="25" y2="13" stroke="#6f6961" stroke-width="0.55" opacity="0.45"/>
-      <line x1="340" y1="9" x2="335" y2="13" stroke="#6f6961" stroke-width="0.55" opacity="0.45"/>
-      <line x1="20" y1="59" x2="25" y2="55" stroke="#2c2926" stroke-width="0.55" opacity="0.55"/>
-      <line x1="340" y1="59" x2="335" y2="55" stroke="#2c2926" stroke-width="0.55" opacity="0.55"/>
+      <rect x="22.4" y="12.4" width="315.2" height="71.2" rx="1" fill="none" stroke="#050404" stroke-width="1.35"/>
+      <rect x="23.6" y="13.6" width="312.8" height="68.8" rx="0.8" fill="none" stroke="url(#rf-bevel-in-${uid})" stroke-width="1.15"/>
+      <rect x="24.7" y="14.7" width="310.6" height="66.6" rx="0.5" fill="none" stroke="${innerRim}" stroke-width="0.65"/>
+      <line x1="17" y1="9" x2="24" y2="14" stroke="#6f6961" stroke-width="0.55" opacity="0.45"/>
+      <line x1="343" y1="9" x2="336" y2="14" stroke="#6f6961" stroke-width="0.55" opacity="0.45"/>
+      <line x1="17" y1="87" x2="24" y2="82" stroke="#2c2926" stroke-width="0.55" opacity="0.55"/>
+      <line x1="343" y1="87" x2="336" y2="82" stroke="#2c2926" stroke-width="0.55" opacity="0.55"/>
     </svg>`;
   };
 
@@ -942,8 +948,7 @@ export function renderWorld() {
 
     ${empireoPanel}
 
-    <div style="margin:14px 0 18px;">
-      ${relicBarHTML}
+    <div style="margin:14px 0 18px;display:flex;flex-direction:column;gap:10px;">
       <button type="button" class="mk-expedition" onclick="window.__kaizen.runMission()"
         style="--cloth-mid:${zoneExpTheme.clothMid};--cloth-base:${zoneExpTheme.clothBase};--exp-glow:${zoneExpTheme.glow};">
         <span class="mk-expedition-cloth" aria-hidden="true"></span>
@@ -951,6 +956,7 @@ export function renderWorld() {
         <span class="mk-expedition-title">Invia Spedizione</span>
         <span class="mk-expedition-sub">Costo: ${COIN} <b>${areaCfg.costoOro}</b> · <b>${areaCfg.costoPA} PA</b></span>
       </button>
+      ${relicBarHTML}
     </div>
 
     <div class="mk-group">Incarichi di Regione (${doneQ}/${poolQ.length})</div>
