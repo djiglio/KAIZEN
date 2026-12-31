@@ -768,11 +768,6 @@ function sellLootEquipEntry(entry) {
   entry.sold = true;
   save();
 
-  const refundStr = Number(refund).toLocaleString("it-IT");
-  const toastMsg = piece.icon
-    ? `${piece.icon} ${piece.name} venduto${refund > 0 ? ` +${refundStr} ${COIN}` : ""}`
-    : `${piece.name} venduto (+${refundStr} ${COIN})`;
-  showToast(toastMsg);
   if (typeof window.__kaizen?.onAfterUpdate === "function") window.__kaizen.onAfterUpdate();
   return refund;
 }

@@ -375,11 +375,10 @@ export function openHeroNameModal() {
 
   form?.addEventListener("submit", (e) => {
     e.preventDefault();
-    const saved = setHeroName(input?.value || "");
+    setHeroName(input?.value || "");
     if (typeof dialog.close === "function") dialog.close();
     else dialog.removeAttribute("open");
     render();
-    showToast(store.state.heroName ? `Nome eroe impostato: ${saved}` : "Nome eroe reimpostato su Eroe");
   });
 
   if (typeof dialog.showModal === "function") {

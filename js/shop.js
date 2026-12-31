@@ -52,10 +52,9 @@ export function buyPotion(potId) {
   const t = potion.effect.tipo;
 
   if ((t === "heal_full" || t === "restore_pa_full") && missing <= 0) {
-    showToast(t === "heal_full" ? "I Punti Vita sono già al massimo!" : "I Punti Azione sono già al massimo!");
     return;
   }
-  if (w.denari < finalPrice) { showToast(`${COIN} insufficienti!`); return; }
+  if (w.denari < finalPrice) { return; }
 
   w.denari -= finalPrice;
 
@@ -64,22 +63,18 @@ export function buyPotion(potId) {
     w.pvAttuali = heroS.pvMax;
     w.ultimaSessionePV = Date.now();
     const gained = Math.max(0, Math.round(w.pvAttuali - prima));
-    showToast(`${potion.icon} +${gained} PV ripristinati! (${w.pvAttuali}/${heroS.pvMax})`);
     state.history.unshift({ t:Date.now(), msg:`${potion.icon} ${potion.name}: +${gained} PV (${w.pvAttuali}/${heroS.pvMax})`, cat:"shop" });
   } else if (t === "regen_boost") {
     w.regenBoostExpiry = Date.now() + potion.effect.durata;
-    showToast(`${potion.icon} Rigenerazione PV raddoppiata per 24 ore!`);
     state.history.unshift({ t:Date.now(), msg:`${potion.icon} ${potion.name}: regen PV x2 per 24h`, cat:"shop" });
   } else if (t === "restore_pa_full") {
     const prima = w.paAttuali;
     w.paAttuali = heroS.paMax;
     w.ultimaSessionePA = Date.now();
     const gained = Math.max(0, Math.round(w.paAttuali - prima));
-    showToast(`${potion.icon} +${gained} Punti Azione ripristinati! (${w.paAttuali}/${heroS.paMax})`);
     state.history.unshift({ t:Date.now(), msg:`${potion.icon} ${potion.name}: +${gained} PA (${w.paAttuali}/${heroS.paMax})`, cat:"shop" });
   } else if (t === "pa_regen_boost") {
     w.paRegenBoostExpiry = Date.now() + potion.effect.durata;
-    showToast(`${potion.icon} Rigenerazione PA raddoppiata per 24 ore!`);
     state.history.unshift({ t:Date.now(), msg:`${potion.icon} ${potion.name}: regen PA x2 per 24h`, cat:"shop" });
   }
 
@@ -98,7 +93,6 @@ export function buyEquipment(equipId) {
   const finalPrice = discountedPrice(piece.prezzo, heroS.shopDiscount);
 
   if (state.world.denari < finalPrice) {
-    showToast(`${COIN} insufficienti!`);
     return;
   }
 
@@ -106,8 +100,6 @@ export function buyEquipment(equipId) {
   for (const req of recipe) {
     const owned = eq.zaino.filter(z => z.type === "material" && z.id === req.id).length;
     if (owned < req.qty) {
-      const mat = MATERIALS.find(m => m.id === req.id);
-      showToast(`Materiali insufficienti: servono ${req.qty}× ${mat ? mat.name : req.id}!`);
       return;
     }
   }
@@ -676,7 +668,7 @@ export function repairItem(slot) {
   const baseCost = Math.max(1, Math.floor(piece.prezzo * (missing / 100) * 0.3));
   const cost = discountedPrice(baseCost, heroS.shopDiscount);
 
-  if (state.world.denari < cost) { showToast(`${COIN} insufficienti! Costo: ${cost} ${COIN}`); return; }
+  if (state.world.denari < cost) { return; }
 
   state.world.denari -= cost;
   eqObj.dur = 100;
@@ -1002,7 +994,7 @@ export function applyCoating(slot, matId) {
   if (!cfg) return;
 
   const cost = discountedPrice(calculateCoatingCost(piece, mat), heroS.shopDiscount);
-  if (state.world.denari < cost) { showToast(`${COIN} insufficienti! Servono ${cost} ${COIN}`); return; }
+  if (state.world.denari < cost) { return; }
 
   const matchingIndices = [];
   for (let i = 0; i < eq.zaino.length; i++) {
@@ -1011,7 +1003,6 @@ export function applyCoating(slot, matId) {
     }
   }
   if (matchingIndices.length < cfg.reqQty) {
-    showToast(`Materiale insufficiente! Servono ${cfg.reqQty} pezzi di ${mat.name}`);
     return;
   }
 

@@ -189,7 +189,6 @@ export function failDisciplina() {
  if (state.disciplina.failedDate === today) return;
  state.disciplina.failedDate = today;
 
- showToast("✕ Disciplina mancata");
  addHistory("✕ DISCIPLINA mancata", "habit");
  if (state.history.length > 200) state.history = state.history.slice(0, 200);
  save();
@@ -771,7 +770,6 @@ export function updateXP(habitId, isPos) {
   goldDelta: 0,
   evoQuestInc: 0,
  };
- showToast(`-${xpLoss} XP — ${HABITS.find(x=>x.id===habitId)?.label}`);
  addHistory(`-${xpLoss}XP: ${HABITS.find(x=>x.id===habitId)?.label}`, "habit");
  }
 
@@ -820,7 +818,6 @@ export function resetHabitToday(habitId) {
   h.result = null;
  }
 
- showToast(`↺ ${label} resettata`);
  addHistory(`Reset abitudine: ${label}`, "habit");
  if (state.history.length > 200) state.history = state.history.slice(0, 200);
  save();

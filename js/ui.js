@@ -66,7 +66,7 @@ export function formatCoinHTML(str) {
 export function showToast(msg) {
  const t = document.getElementById("toast");
  if (!t) return;
- t.innerHTML = formatCoinHTML(msg);
+ t.innerHTML = `<span class="toast-text">${formatCoinHTML(msg)}</span>`;
  t.classList.add("show");
  clearTimeout(t._timer);
  t._timer = setTimeout(() => t.classList.remove("show"), 2800);
