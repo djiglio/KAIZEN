@@ -5897,27 +5897,32 @@ dialog.mk-dialog:focus,
   font-size: 24px;
 }
 
-/* Maxi riquadri regioni Bestiario & Tesori: cornice ultrasottile a lame gotiche invertite (solo sopra e sotto) + alone del colore della regione */
+/* Maxi riquadri regioni Bestiario & Tesori: cornice ultrasottile a lame gotiche invertite (solo sopra e sotto) + alone contenuto e sfumato alle estremità */
 #bestiary-list .mk-shop,
 #treasure-list .mk-shop {
   position: relative;
   margin-bottom: 20px;
-  padding: 12px 4px 12px;
+  padding: 12px 10px 12px;
   border: 0 !important;
   border-radius: 0;
-  background:
+  background-color: transparent;
+  background-origin: content-box;
+  background-clip: content-box;
+  background-repeat: no-repeat;
+  background-image:
     radial-gradient(
-      ellipse 74% 88% at 50% 48%,
+      ellipse 68% 76% at 50% 50%,
       color-mix(in srgb, var(--reg-acc, #2c303a) 22%, transparent) 0%,
-      color-mix(in srgb, var(--reg-acc, #2c303a) 9%, transparent) 54%,
-      transparent 88%
+      color-mix(in srgb, var(--reg-acc, #2c303a) 9%, transparent) 42%,
+      color-mix(in srgb, var(--reg-acc, #2c303a) 2%, transparent) 72%,
+      transparent 96%
     ),
     linear-gradient(
-      90deg,
+      180deg,
       transparent 0%,
-      rgba(12, 12, 13, 0.72) 5%,
-      rgba(15, 15, 16, 0.88) 50%,
-      rgba(12, 12, 13, 0.72) 95%,
+      rgba(14, 14, 15, 0.55) 18%,
+      rgba(15, 15, 16, 0.72) 50%,
+      rgba(14, 14, 15, 0.55) 82%,
       transparent 100%
     );
   box-shadow: none;
@@ -5925,19 +5930,20 @@ dialog.mk-dialog:focus,
   isolation: isolate;
 }
 #treasure-list .mk-shop[data-cat="generic"] {
-  background:
+  background-image:
     radial-gradient(
-      ellipse 76% 90% at 50% 48%,
-      rgba(36, 40, 48, 0.36) 0%,
-      rgba(18, 20, 26, 0.24) 56%,
-      transparent 88%
+      ellipse 70% 78% at 50% 50%,
+      rgba(38, 42, 50, 0.34) 0%,
+      rgba(20, 22, 28, 0.18) 45%,
+      rgba(12, 13, 17, 0.06) 74%,
+      transparent 96%
     ),
     linear-gradient(
-      90deg,
+      180deg,
       transparent 0%,
-      rgba(9, 10, 13, 0.78) 5%,
-      rgba(12, 13, 17, 0.92) 50%,
-      rgba(9, 10, 13, 0.78) 95%,
+      rgba(10, 11, 14, 0.58) 18%,
+      rgba(12, 13, 17, 0.76) 50%,
+      rgba(10, 11, 14, 0.58) 82%,
       transparent 100%
     );
 }
@@ -5976,7 +5982,22 @@ dialog.mk-dialog:focus,
 }
 #bestiary-list .mk-shop > summary,
 #treasure-list .mk-shop > summary {
-  padding: 9px 14px 7px;
+  padding: 9px 10px 7px;
+  background: transparent !important;
+  outline: none !important;
+  -webkit-tap-highlight-color: transparent;
+}
+#bestiary-list .mk-shop > summary:hover,
+#bestiary-list .mk-shop > summary:active,
+#bestiary-list .mk-shop > summary:focus,
+#bestiary-list .mk-shop > summary:focus-visible,
+#treasure-list .mk-shop > summary:hover,
+#treasure-list .mk-shop > summary:active,
+#treasure-list .mk-shop > summary:focus,
+#treasure-list .mk-shop > summary:focus-visible {
+  background: transparent !important;
+  outline: none !important;
+  box-shadow: none !important;
 }
 #bestiary-list .mk-shop .mk-shop-name::before,
 #treasure-list .mk-shop .mk-shop-name::before {
@@ -5988,7 +6009,7 @@ dialog.mk-dialog:focus,
 }
 #bestiary-list .mk-shop > .mk-shop-body,
 #treasure-list .mk-shop > .mk-shop-body {
-  padding: 8px 6px 12px;
+  padding: 8px 2px 12px;
   border-top: 1px solid color-mix(in srgb, var(--reg-acc, #5c5246) 24%, transparent);
   animation: bachecaRegionOpen 0.24s cubic-bezier(0.22, 0.84, 0.26, 1);
 }
@@ -6310,6 +6331,6 @@ dialog.mk-dialog:focus,
 <!-- ══ HERO NAME DIALOG ══ -->
 <dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
 
-<script type="module" src="js/main.js?v=7.99"></script>
+<script type="module" src="js/main.js?v=8.0"></script>
 </body>
 </html>
