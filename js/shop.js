@@ -619,7 +619,7 @@ export function openRelicPickerModal() {
             </button>
           </li>`).join("")}
       </ul>`
-    : `<div class="mk-empty">Nessuna reliquia disponibile nello zaino.<br>Esplora il Mondo Esterno per trovarne.</div>`;
+    : `<div class="mk-empty">Nessuna reliquia disponibile nello zaino.<br>Parti in Esplorazione per trovarne.</div>`;
 
   dialog.innerHTML = `
     <form method="dialog" class="mk-dialog-box mk-relic-dialog-box" tabindex="-1" autofocus>
@@ -1380,7 +1380,7 @@ export function renderEquipment() {
   const zItems = eq.zaino;
   let zainoHTML;
   if (!zItems.length) {
-    zainoHTML = `<div class="mk-empty">Lo zaino è vuoto. Esplora il Mondo Esterno per raccogliere bottino.</div>`;
+    zainoHTML = `<div class="mk-empty">Lo zaino è vuoto. Parti in Esplorazione per raccogliere bottino.</div>`;
   } else {
     const equipEntries = [];
     const materialMap = new Map();

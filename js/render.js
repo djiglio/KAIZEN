@@ -478,10 +478,10 @@ function renderQuests(state) {
     <div class="mk-grid mk-grid--1 mk-grid--quests">${renderQuestTiles(state.activeQuestsEvo, "Evoluzione", "#df784b")}</div>
     ${evoAll ? `<div class="mk-empty" style="color:#4ecca3;border-color:rgba(78,204,163,.35);margin-top:8px;">✦ Sigillo dell'Evoluzione compiuto: +20 XP ottenuti</div>` : ""}
 
-    <div class="mk-group">Capitolo II · Mondo Esterno</div>
+    <div class="mk-group">Capitolo II · Esplorazione</div>
     <div class="mk-note">Imprese di caccia, bottino ed esplorazione nelle terre selvagge</div>
-    <div class="mk-grid mk-grid--1 mk-grid--quests">${renderQuestTiles(state.activeQuestsWorld, "Mondo Esterno", "#a78bfa")}</div>
-    ${worldAll ? `<div class="mk-empty" style="color:#4ecca3;border-color:rgba(78,204,163,.35);margin-top:8px;">✦ Sigillo del Mondo compiuto: +20 XP ottenuti</div>` : ""}
+    <div class="mk-grid mk-grid--1 mk-grid--quests">${renderQuestTiles(state.activeQuestsWorld, "Esplorazione", "#a78bfa")}</div>
+    ${worldAll ? `<div class="mk-empty" style="color:#4ecca3;border-color:rgba(78,204,163,.35);margin-top:8px;">✦ Sigillo dell'Esplorazione compiuto: +20 XP ottenuti</div>` : ""}
   </div>`;
 }
 
@@ -1067,12 +1067,12 @@ function renderBacheca(state, w) {
 
       const worldCardsHTML = worldList.length
         ? worldList.map(renderTile).join("")
-        : `<div class="mk-empty" style="grid-column:1/-1;">Nessun trofeo del Mondo Esterno ancora conquistato.</div>`;
+        : `<div class="mk-empty" style="grid-column:1/-1;">Nessun trofeo d'Esplorazione ancora conquistato.</div>`;
 
       trophyEl.innerHTML = `
         <div class="mk-group" style="grid-column:1/-1;margin-top:0;">Evoluzione (${evoList.length})</div>
         ${evoCardsHTML}
-        <div class="mk-group" style="grid-column:1/-1;margin-top:20px;">Mondo Esterno (${worldList.length})</div>
+        <div class="mk-group" style="grid-column:1/-1;margin-top:20px;">Esplorazione (${worldList.length})</div>
         ${worldCardsHTML}
       `;
       resolveImgs(trophyEl);
@@ -1165,7 +1165,7 @@ function renderBacheca(state, w) {
         area.id,
         roman(idx + 1),
         area.name,
-        area.desc || "Regione del Mondo",
+        area.desc || "Regione d'Esplorazione",
         `${areaSeen}/${areaEnemies.length} incontrati`,
         areaCards
       );
@@ -1542,7 +1542,7 @@ function renderLog(state) {
   const CAT_META = {
     habit:  { lbl:"Disciplina", acc:"#4ecca3" },
     combat: { lbl:"Battaglia",  acc:"#e0533d" },
-    world:  { lbl:"Mondo",      acc:"var(--gold)" },
+    world:  { lbl:"Esplorazione", acc:"var(--gold)" },
     shop:   { lbl:"Mercato",    acc:"#6cc4ef" },
     quest:  { lbl:"Impresa",    acc:"#a78bfa" },
     system: { lbl:"Sistema",    acc:"#8b7b5c" },
@@ -1674,7 +1674,7 @@ export function showTrophyDetail(questId) {
   if (!q) return;
   const count = store.state.trophies[questId] || 0;
   const isWorld = questId.startsWith("w") || QUEST_POOL_WORLD.some(x => x.id === questId);
-  const cap = questId === "day_perfect" ? "Trofeo Giornaliero" : isWorld ? "Trofeo del Mondo" : "Trofeo d'Evoluzione";
+  const cap = questId === "day_perfect" ? "Trofeo Giornaliero" : isWorld ? "Trofeo d'Esplorazione" : "Trofeo d'Evoluzione";
 
   const box = document.getElementById("detail-modal-box");
   if (!box) return;

@@ -480,8 +480,8 @@ export function checkAllWorldComplete() {
     for (const hd of HABITS) {
       if (state.habits[hd.id]) state.habits[hd.id].xp += 20;
     }
-    addHistory(" TUTTE LE QUEST MONDO ESTERNO COMPLETATE! +20 XP", "quest");
-    showToast(" Tutte le Quest Mondo Esterno! +20 XP");
+    addHistory(" TUTTE LE QUEST ESPLORAZIONE COMPLETATE! +20 XP", "quest");
+    showToast(" Tutte le Quest Esplorazione! +20 XP");
   }
 }
 
