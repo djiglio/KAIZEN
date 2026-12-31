@@ -1354,7 +1354,7 @@ html.is-ios-standalone .header {
 .hero-rank-title-wrap {
   position: absolute;
   left: 31.3%;
-  right: 9.8%;
+  right: 9.3%;
   top: 25.4%;
   bottom: 31.4%;
   z-index: 3;
@@ -1363,19 +1363,23 @@ html.is-ios-standalone .header {
   justify-content: center;
   text-align: center;
   pointer-events: none;
-  padding: 0 6px;
+  padding: 0 4px;
 }
 .hero-rank-title-text {
   font-family: "Cinzel", serif;
-  font-weight: 700;
-  font-size: clamp(13px, 3.8vw, 15.5px);
-  letter-spacing: clamp(1.6px, 0.55vw, 2.3px);
-  text-indent: clamp(1.6px, 0.55vw, 2.3px);
+  font-weight: 800;
+  font-size: clamp(16px, 4.7vw, 19.5px);
+  letter-spacing: clamp(1.4px, 0.45vw, 2.2px);
+  text-indent: clamp(1.4px, 0.45vw, 2.2px);
   text-transform: uppercase;
   color: var(--rank-text, #dcd6cc);
   text-shadow:
-    0 2px 5px rgba(0, 0, 0, 0.96),
-    0 0 12px var(--rank-glow, rgba(160, 160, 180, 0.35));
+    0 -1px 0 rgba(255, 248, 232, 0.48),
+    0 1px 0 rgba(18, 12, 8, 0.96),
+    0 2px 0 rgba(10, 7, 5, 0.95),
+    0 3px 2px rgba(0, 0, 0, 0.92),
+    0 5px 10px rgba(0, 0, 0, 0.88),
+    0 0 14px var(--rank-glow, rgba(160, 160, 180, 0.35));
   white-space: nowrap;
   line-height: 1;
   transition: color 0.25s ease, text-shadow 0.25s ease;
@@ -1571,9 +1575,9 @@ html.is-ios-standalone .header {
   background: transparent;
   color: #efe4d2;
   font-family: "Cinzel", serif;
-  font-size: 24px;
+  font-size: 18px;
   font-weight: 900;
-  letter-spacing: 3px;
+  letter-spacing: 2.2px;
   text-transform: uppercase;
   text-shadow: 0 2px 18px rgba(212, 160, 23, 0.24);
   cursor: pointer;
@@ -1585,7 +1589,7 @@ html.is-ios-standalone .header {
   font-family: var(--serif-it);
   font-style: italic;
   font-weight: 500;
-  font-size: 15px;
+  font-size: 13px;
   letter-spacing: 0.4px;
   text-transform: none;
   text-shadow: none;
@@ -6126,6 +6130,6 @@ dialog.mk-dialog:focus,
 <!-- ══ HERO NAME DIALOG ══ -->
 <dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
 
-<script type="module" src="js/main.js?v=7.92"></script>
+<script type="module" src="js/main.js?v=7.93"></script>
 </body>
 </html>

@@ -476,7 +476,7 @@ function renderHeroRankBannerHTML(uid, rank, title, progress = 0) {
 
   return `
     <span class="hero-rank-cloth" aria-hidden="true"></span>
-    <img class="hero-rank-frame-img" src="img/hero_rank_banner.png?v=7.92" alt="" aria-hidden="true"/>
+    <img class="hero-rank-frame-img" src="img/hero_rank_banner.png?v=7.93" alt="" aria-hidden="true"/>
     <span class="hero-rank-title-wrap">
       <span class="hero-rank-title-text">${escapeHtml(title)}</span>
     </span>
