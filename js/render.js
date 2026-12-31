@@ -1204,10 +1204,10 @@ function renderBacheca(state, w) {
     const deiSconfitti = wpSafe2.deiSconfitti || [];
     const empireoUnlocked = (wpSafe2.areeSbloccate || []).includes("empireo");
 
-    const makeBestiaryTendina = (key, num, title, subtitle, countBadge, contentHTML) => {
+    const makeBestiaryTendina = (key, num, title, subtitle, countBadge, contentHTML, areaColor = "#2c303a") => {
       const isOpen = bachecaBestiaryOpenCats.has(key);
       return `
-      <details class="mk-shop zaino-details" data-cat="${key}" ${isOpen ? "open" : ""}>
+      <details class="mk-shop zaino-details" data-cat="${key}" style="--reg-acc:${areaColor}" ${isOpen ? "open" : ""}>
         <summary>
           <span class="mk-shop-name">${title}</span>
           <span class="mk-shop-tag">${subtitle}</span>
@@ -1248,7 +1248,8 @@ function renderBacheca(state, w) {
           area.name,
           area.desc || "Pantheon dell'Empireo",
           `${godsDefeated}/${EMPIREO_GODS.length} sconfitti`,
-          godCards
+          godCards,
+          area.color
         );
       }
 
@@ -1281,7 +1282,8 @@ function renderBacheca(state, w) {
         area.name,
         area.desc || "Regione d'Esplorazione",
         `${areaSeen}/${areaEnemies.length} incontrati`,
-        areaCards
+        areaCards,
+        area.color
       );
     }).join("");
 
@@ -1321,10 +1323,10 @@ function renderBacheca(state, w) {
     <div class="mk-vital" style="--acc:var(--gold-light)"><div class="mk-vital-cap">${COIN} Totali</div><div class="mk-vital-val" style="display:inline-flex;align-items:center;gap:5px;">${COIN}${fmtDen(w.deniariTotaliGuadagnati)}</div></div>
     <div class="mk-vital" style="--acc:#8b7b5c"><div class="mk-vital-cap">Ignoti</div><div class="mk-vital-val">${allCollectibles.length - totalFound}</div></div>`;
 
-    const makeTendina = (key, num, title, subtitle, countBadge, contentHTML) => {
+    const makeTendina = (key, num, title, subtitle, countBadge, contentHTML, areaColor = "#2c303a") => {
       const isOpen = bachecaOpenCats.has(key);
       return `
-      <details class="mk-shop zaino-details" data-cat="${key}" ${isOpen ? "open" : ""}>
+      <details class="mk-shop zaino-details" data-cat="${key}" style="--reg-acc:${areaColor}" ${isOpen ? "open" : ""}>
         <summary>
           <span class="mk-shop-name">${title}</span>
           <span class="mk-shop-tag">${subtitle}</span>
@@ -1363,7 +1365,7 @@ function renderBacheca(state, w) {
     });
     const genCards = TREASURES.map(t => makeTreasureCard(t, false)).join("");
 
-    let sectionsHTML = makeTendina("generic", "I", "Tesori Generici", "reperti e monili diffusi in ogni terra", `${genFound}/${TREASURES.length}`, genCards);
+    let sectionsHTML = makeTendina("generic", "I", "Tesori Generici", "reperti e monili diffusi in ogni terra", `${genFound}/${TREASURES.length}`, genCards, "#2c303a");
 
     const areeSbloccateT = (w.worldProgress?.areeSbloccate) || ["foresta"];
     const areasWithLoot = WORLD_AREAS.filter(area => areeSbloccateT.includes(area.id) && AREA_LOOT_POOL[area.id] && AREA_LOOT_POOL[area.id].length > 0);
@@ -1375,7 +1377,7 @@ function renderBacheca(state, w) {
       });
       const areaCards = pool.map(m => makeTreasureCard(m, true)).join("");
 
-      sectionsHTML += makeTendina(area.id, roman(idx + 2), area.name, area.desc || "reperti esclusivi della regione", `${areaFound}/${pool.length}`, areaCards);
+      sectionsHTML += makeTendina(area.id, roman(idx + 2), area.name, area.desc || "reperti esclusivi della regione", `${areaFound}/${pool.length}`, areaCards, area.color);
     });
 
     const toggleButtonsHTML = `
