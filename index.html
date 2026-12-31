@@ -65,8 +65,9 @@
   --page-pad:     15px;
   --menu-panel-w: min(226px, 60vw);
   --menu-panel-r: 6px;
-  --menu-panel-h: min(552px, calc(100dvh - var(--sat) - var(--sab) - 48px));
-  --menu-btn-w:   calc(var(--menu-panel-w) - 36px);
+  --menu-panel-h: min(544px, calc(100dvh - var(--sat) - var(--sab) - 58px));
+  --menu-btn-w:   calc(var(--menu-panel-w) + 12px);
+  --menu-btn-h:   calc(var(--menu-btn-w) * 260 / 760);
   --card-r:       3px;
 }
 
@@ -515,10 +516,10 @@ html.is-ios-standalone .header {
 
 .menu-btn {
   position: fixed;
-  top: calc(var(--sat) + (var(--header-h) - 50px) / 2);
+  top: calc(var(--sat) + 2px);
   right: calc(var(--menu-panel-r) + var(--sar) + (var(--menu-panel-w) - var(--menu-btn-w)) / 2);
   width: var(--menu-btn-w);
-  height: 50px;
+  height: var(--menu-btn-h);
   z-index: 2010;
   padding: 0;
   background: transparent;
@@ -537,7 +538,7 @@ html.is-ios-standalone .header {
 .menu-btn-diamond {
   position: absolute;
   left: 50%;
-  top: 50%;
+  top: calc(var(--header-h) / 2 - 2px);
   width: 54px;
   height: 54px;
   transform: translate3d(-50%, -50%, 0) scale(1);
@@ -548,17 +549,17 @@ html.is-ios-standalone .header {
   pointer-events: auto;
   cursor: pointer;
   will-change: transform;
-  z-index: 5;
+  z-index: 6;
   transition: transform 0.38s cubic-bezier(0.22, 0.84, 0.26, 1);
 }
 .menu-btn:not(.is-open) .menu-btn-diamond:active {
   transform: translate3d(-50%, -50%, 0) scale(0.93);
 }
 .menu-btn.is-open .menu-btn-diamond {
-  transform: translate3d(-50%, calc(-50% + 9px + var(--menu-panel-h) * 0.946), 0) scale(0.96);
+  transform: translate3d(-50%, calc(-50% + 19px + var(--menu-panel-h) * 0.946), 0) scale(0.96);
 }
 .menu-btn.is-open .menu-btn-diamond:active {
-  transform: translate3d(-50%, calc(-50% + 9px + var(--menu-panel-h) * 0.946), 0) scale(0.90);
+  transform: translate3d(-50%, calc(-50% + 19px + var(--menu-panel-h) * 0.946), 0) scale(0.90);
 }
 
 .ruby-core-well {
@@ -601,57 +602,130 @@ html.is-ios-standalone .header {
   pointer-events: none;
 }
 
-/* Layer 2: Placca MENU completa che si espande simmetricamente da entrambi i lati */
+/* Layer 2: Placca MENU demoniaca in ferro battuto scuro con tessuto sottile e occhi infuocati animati */
 .menu-btn-plaque {
   position: absolute;
   inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   opacity: 0;
-  transform: scaleX(0.24);
-  transform-origin: center center;
+  transform: scaleX(0.24) scaleY(0.76);
+  transform-origin: center 40%;
   transition: opacity 0.19s ease, transform 0.32s cubic-bezier(0.32, 0.72, 0, 1);
   pointer-events: none;
 }
 .menu-btn.is-open .menu-btn-plaque {
   opacity: 1;
-  transform: scaleX(1);
-  transition: opacity 0.23s ease 0.045s, transform 0.34s cubic-bezier(0.26, 0.82, 0.25, 1);
+  transform: scaleX(1) scaleY(1);
+  transition: opacity 0.23s ease 0.04s, transform 0.34s cubic-bezier(0.26, 0.82, 0.25, 1);
 }
-.menu-btn-svg {
+.demon-plaque {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.92));
+  pointer-events: none;
+}
+.demon-plaque-cloth,
+.demon-plaque-frame,
+.demon-plaque-eyes {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  display: block;
   pointer-events: none;
-  overflow: visible;
 }
-.menu-btn-label {
-  position: relative;
-  z-index: 2;
-  color: #f2c9ae;
+.demon-plaque-cloth { z-index: 1; }
+.demon-plaque-frame { z-index: 2; object-fit: fill; }
+.demon-plaque-eyes  { z-index: 3; overflow: visible; }
+.demon-plaque-label {
+  position: absolute;
+  left: 50%;
+  top: 64.2%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  color: #f3d2b6;
   font-family: "Cinzel", serif;
   font-weight: 700;
-  font-size: 13.5px;
+  font-size: 13px;
   letter-spacing: 3.2px;
   text-indent: 3.2px;
   text-transform: uppercase;
   line-height: 1;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95), 0 0 10px rgba(155, 22, 26, 0.36);
+  text-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.98),
+    0 0 8px rgba(195, 48, 18, 0.45),
+    0 0 18px rgba(140, 20, 10, 0.30);
   pointer-events: none;
   white-space: nowrap;
 }
+
+@keyframes eyeFirePulseL {
+  0%, 100% { opacity: 0.88; transform: scale(0.96, 0.94); }
+  22%      { opacity: 1;    transform: scale(1.06, 1.09); }
+  47%      { opacity: 0.84; transform: scale(0.98, 0.95); }
+  71%      { opacity: 1;    transform: scale(1.08, 1.04); }
+  86%      { opacity: 0.91; transform: scale(1.01, 0.99); }
+}
+@keyframes eyeFirePulseR {
+  0%, 100% { opacity: 0.91; transform: scale(0.98, 0.96); }
+  18%      { opacity: 0.83; transform: scale(0.95, 0.93); }
+  42%      { opacity: 1;    transform: scale(1.07, 1.10); }
+  68%      { opacity: 0.88; transform: scale(0.99, 0.97); }
+  84%      { opacity: 1;    transform: scale(1.05, 1.03); }
+}
+@keyframes eyeFlameTongueA {
+  0%, 100% { transform: translate(0px, 0px) scaleY(0.82) skewX(-4deg); opacity: 0.58; }
+  35%      { transform: translate(-2.2px, -4.5px) scaleY(1.22) skewX(6deg); opacity: 0.95; }
+  68%      { transform: translate(1.4px, -2.5px) scaleY(0.95) skewX(-6deg); opacity: 0.72; }
+}
+@keyframes eyeFlameTongueB {
+  0%, 100% { transform: translate(0px, 0px) scaleY(0.86) skewX(5deg); opacity: 0.62; }
+  30%      { transform: translate(2.0px, -4.8px) scaleY(1.24) skewX(-7deg); opacity: 0.96; }
+  64%      { transform: translate(-1.2px, -2.2px) scaleY(0.92) skewX(5deg); opacity: 0.70; }
+}
+@keyframes eyeEmberRise {
+  0%   { transform: translate(0px, 0px) scale(1); opacity: 0; }
+  18%  { opacity: 0.95; }
+  75%  { opacity: 0.65; }
+  100% { transform: translate(var(--ex, -6px), -17px) scale(0.25); opacity: 0; }
+}
+@keyframes eyeSpillFlicker {
+  0%, 100% { opacity: 0.42; }
+  28%      { opacity: 0.68; }
+  56%      { opacity: 0.48; }
+  78%      { opacity: 0.74; }
+}
+.eye-core-l  { transform-box: fill-box; transform-origin: center; animation: eyeFirePulseL 1.65s ease-in-out infinite; }
+.eye-core-r  { transform-box: fill-box; transform-origin: center; animation: eyeFirePulseR 1.78s ease-in-out infinite; }
+.eye-flame-l { transform-box: fill-box; transform-origin: 50% 85%; animation: eyeFlameTongueA 1.12s ease-in-out infinite; }
+.eye-flame-r { transform-box: fill-box; transform-origin: 50% 85%; animation: eyeFlameTongueB 1.24s ease-in-out infinite; }
+.eye-spill   { animation: eyeSpillFlicker 1.9s ease-in-out infinite; }
+.eye-ember-1 { transform-box: fill-box; transform-origin: center; --ex: -5px; animation: eyeEmberRise 1.6s linear infinite; }
+.eye-ember-2 { transform-box: fill-box; transform-origin: center; --ex: 5px;  animation: eyeEmberRise 1.85s linear 0.55s infinite; }
+.eye-ember-3 { transform-box: fill-box; transform-origin: center; --ex: -2px; animation: eyeEmberRise 1.45s linear 0.95s infinite; }
+.eye-ember-4 { transform-box: fill-box; transform-origin: center; --ex: 3px;  animation: eyeEmberRise 1.7s linear 0.25s infinite; }
+
 @media (prefers-reduced-motion: reduce) {
   .ruby-fire-caustic,
   .ruby-glint-sweep,
-  .ruby-spark-star { animation: none; }
+  .ruby-spark-star,
+  .eye-core-l,
+  .eye-core-r,
+  .eye-flame-l,
+  .eye-flame-r,
+  .eye-spill,
+  .eye-ember-1,
+  .eye-ember-2,
+  .eye-ember-3,
+  .eye-ember-4 { animation: none; }
 }
 
 /* ── Pannello Menu Gotico Verticale (scorre dall'alto verso il basso) ── */
 .sidebar {
   position: fixed;
-  top: calc(var(--sat) + 40px);
+  top: calc(var(--sat) + 50px);
   right: calc(var(--menu-panel-r) + var(--sar));
   width: var(--menu-panel-w);
   height: var(--menu-panel-h);
@@ -5444,11 +5518,9 @@ dialog.mk-dialog:focus,
 <button id="menu-btn" class="menu-btn" aria-expanded="false" aria-label="Apri menu" onclick="window.__kaizen.toggleSidebar()">
   <span class="menu-btn-diamond">
     <span class="ruby-core-well" id="menu-ruby-well"></span>
-    <img class="diamond-hd-img" src="img/menu_diamond.png?v=7.84" alt="" aria-hidden="true"/>
+    <img class="diamond-hd-img" src="img/menu_diamond.png?v=7.85" alt="" aria-hidden="true"/>
   </span>
-  <span class="menu-btn-plaque" id="menu-btn-plaque">
-    <span class="menu-btn-label">MENU</span>
-  </span>
+  <span class="menu-btn-plaque" id="menu-btn-plaque"></span>
 </button>
 
 <!-- ══ SIDEBAR (Menu Gotico a Scorrimento Verticale) ══ -->
@@ -5464,7 +5536,7 @@ dialog.mk-dialog:focus,
     <button class="nav-btn"         onclick="window.__kaizen.showPage('p-trophy',this)">Bacheca</button>
     <button class="nav-btn"         onclick="window.__kaizen.showPage('p-settings',this)">Impostazioni</button>
   </div>
-  <img class="sidebar-frame-img" src="img/menu_panel_frame.png?v=7.84" alt="" aria-hidden="true"/>
+  <img class="sidebar-frame-img" src="img/menu_panel_frame.png?v=7.85" alt="" aria-hidden="true"/>
 </div>
 
 <!-- ══ PAGE: ABITUDINI ══ -->
@@ -5726,6 +5798,6 @@ dialog.mk-dialog:focus,
 <!-- ══ HERO NAME DIALOG ══ -->
 <dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
 
-<script type="module" src="js/main.js?v=7.84"></script>
+<script type="module" src="js/main.js?v=7.85"></script>
 </body>
 </html>

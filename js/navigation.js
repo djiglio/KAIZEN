@@ -255,111 +255,111 @@ export function renderRealisticRubyCoreSVG(uid = "hdr") {
 
 export function renderMenuBtnSVG(uid = "hdr") {
   return `
-  <svg class="menu-btn-svg" viewBox="0 0 160 52" preserveAspectRatio="none" aria-hidden="true">
-    <defs>
-      <pattern id="mb-cloth-${uid}" width="4" height="4" patternUnits="userSpaceOnUse">
-        <path d="M0 1.2h4 M0 3.2h4" stroke="rgba(255,238,225,0.022)" stroke-width="0.5"/>
-        <path d="M1.2 0v4 M3.2 0v4" stroke="rgba(0,0,0,0.2)" stroke-width="0.5"/>
-      </pattern>
-      <linearGradient id="mb-cav-${uid}" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#090707"/>
-        <stop offset="50%" stop-color="#130d0c"/>
-        <stop offset="100%" stop-color="#080606"/>
-      </linearGradient>
-      <radialGradient id="mb-cav-warm-${uid}" cx="50%" cy="50%" rx="68%" ry="82%">
-        <stop offset="0%" stop-color="#5e1b12" stop-opacity="0.24"/>
-        <stop offset="55%" stop-color="#2c0d09" stop-opacity="0.09"/>
-        <stop offset="100%" stop-color="#090707" stop-opacity="0"/>
-      </radialGradient>
-      <linearGradient id="mb-steel-top-${uid}" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#4e4a44"/>
-        <stop offset="38%" stop-color="#282623"/>
-        <stop offset="82%" stop-color="#151412"/>
-        <stop offset="100%" stop-color="#221311"/>
-      </linearGradient>
-      <linearGradient id="mb-steel-bot-${uid}" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#201210"/>
-        <stop offset="28%" stop-color="#161513"/>
-        <stop offset="68%" stop-color="#2b2825"/>
-        <stop offset="100%" stop-color="#0f0e0d"/>
-      </linearGradient>
-      <linearGradient id="mb-finial-${uid}" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#4f4b45"/>
-        <stop offset="48%" stop-color="#24221f"/>
-        <stop offset="100%" stop-color="#0e0d0c"/>
-      </linearGradient>
-      <linearGradient id="mb-faint-rim-${uid}" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#4d1d15" stop-opacity="0.32"/>
-        <stop offset="50%" stop-color="#8a2f1a" stop-opacity="0.52"/>
-        <stop offset="100%" stop-color="#4d1d15" stop-opacity="0.32"/>
-      </linearGradient>
-      <radialGradient id="mb-blood-aura-${uid}" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#9e0e18" stop-opacity="0.36"/>
-        <stop offset="55%" stop-color="#5c070d" stop-opacity="0.14"/>
-        <stop offset="100%" stop-color="#200204" stop-opacity="0"/>
-      </radialGradient>
-      <linearGradient id="mb-ruby-on-${uid}" x1="0.15" y1="0.1" x2="0.85" y2="0.9">
-        <stop offset="0%" stop-color="#c42029"/>
-        <stop offset="48%" stop-color="#780b13"/>
-        <stop offset="100%" stop-color="#2d0306"/>
-      </linearGradient>
-      <linearGradient id="mb-ruby-facet-${uid}" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#e34d4a"/>
-        <stop offset="55%" stop-color="#9e121c"/>
-        <stop offset="100%" stop-color="#47050a"/>
-      </linearGradient>
-    </defs>
+  <span class="demon-plaque">
+    <svg class="demon-plaque-cloth" viewBox="0 0 760 260" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <pattern id="dp-cloth-${uid}" width="5" height="5" patternUnits="userSpaceOnUse">
+          <path d="M0 1.25h5 M0 3.75h5" stroke="rgba(255,244,232,0.036)" stroke-width="0.65"/>
+          <path d="M1.25 0v5 M3.75 0v5" stroke="rgba(0,0,0,0.34)" stroke-width="0.65"/>
+          <path d="M0 0L5 5 M5 0L0 5" stroke="rgba(255,235,215,0.02)" stroke-width="0.45"/>
+        </pattern>
+        <linearGradient id="dp-base-${uid}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0a0707"/>
+          <stop offset="50%" stop-color="#170c0a"/>
+          <stop offset="100%" stop-color="#090606"/>
+        </linearGradient>
+        <radialGradient id="dp-halo-${uid}" cx="50%" cy="50%" rx="56%" ry="85%">
+          <stop offset="0%" stop-color="#a62e14" stop-opacity="0.34"/>
+          <stop offset="42%" stop-color="#6b1a0c" stop-opacity="0.18"/>
+          <stop offset="80%" stop-color="#290a06" stop-opacity="0.06"/>
+          <stop offset="100%" stop-color="#090707" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="dp-vig-${uid}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#000000" stop-opacity="0.72"/>
+          <stop offset="26%" stop-color="#000000" stop-opacity="0"/>
+          <stop offset="74%" stop-color="#000000" stop-opacity="0"/>
+          <stop offset="100%" stop-color="#000000" stop-opacity="0.68"/>
+        </linearGradient>
+        <clipPath id="dp-slot-${uid}">
+          <path d="M 96,126 L 664,126 L 688,167 L 664,208 L 96,208 L 72,167 Z"/>
+        </clipPath>
+      </defs>
+      <g clip-path="url(#dp-slot-${uid})">
+        <rect x="68" y="122" width="624" height="90" fill="url(#dp-base-${uid})"/>
+        <rect x="68" y="122" width="624" height="90" fill="url(#dp-halo-${uid})"/>
+        <rect x="68" y="122" width="624" height="90" fill="url(#dp-cloth-${uid})"/>
+        <rect x="68" y="122" width="624" height="90" fill="url(#dp-vig-${uid})"/>
+      </g>
+    </svg>
 
-    <polygon points="16,26 24,15 136,15 144,26 136,37 24,37" fill="url(#mb-cav-${uid})"/>
-    <polygon points="16,26 24,15 136,15 144,26 136,37 24,37" fill="url(#mb-cav-warm-${uid})"/>
-    <polygon points="16,26 24,15 136,15 144,26 136,37 24,37" fill="url(#mb-cloth-${uid})"/>
-    <polygon points="21.5,26 26,15.8 134,15.8 138.5,26 134,36.2 26,36.2" fill="none" stroke="#040303" stroke-width="2" opacity="0.78"/>
+    <img class="demon-plaque-frame" src="img/menu_plaque_demon.png?v=7.85" alt="" aria-hidden="true"/>
 
-    <path d="M 15,26 L 23,12.5 L 25,7.8 L 29.2,11.8 L 73,11.8 L 80,3.2 L 87,11.8 L 130.8,11.8 L 135,7.8 L 137,12.5 L 145,26 L 137.2,26 L 133,15.8 L 85.2,15.8 L 80,13.2 L 74.8,15.8 L 27,15.8 L 22.8,26 Z"
-          fill="url(#mb-steel-top-${uid})" stroke="#090a0d" stroke-width="0.65" stroke-linejoin="miter"/>
-    <path d="M 15,26 L 23,39.5 L 25,44.2 L 29.2,40.2 L 73,40.2 L 80,48.8 L 87,40.2 L 130.8,40.2 L 135,44.2 L 137,39.5 L 145,26 L 137.2,26 L 133,36.2 L 85.2,36.2 L 80,38.8 L 74.8,36.2 L 27,36.2 L 22.8,26 Z"
-          fill="url(#mb-steel-bot-${uid})" stroke="#090a0d" stroke-width="0.65" stroke-linejoin="miter"/>
-    <polygon points="10.5,18.6 16,20.2 14,22.8" fill="#2e2b27" stroke="#090a0d" stroke-width="0.45"/>
-    <polygon points="10.5,33.4 16,31.8 14,29.2" fill="#1c1a18" stroke="#090a0d" stroke-width="0.45"/>
-    <polygon points="149.5,18.6 144,20.2 146,22.8" fill="#2e2b27" stroke="#090a0d" stroke-width="0.45"/>
-    <polygon points="149.5,33.4 144,31.8 146,29.2" fill="#1c1a18" stroke="#090a0d" stroke-width="0.45"/>
-    <polygon points="3.5,26 15,17 24.5,26 15,35" fill="url(#mb-finial-${uid})" stroke="#090a0d" stroke-width="0.7"/>
-    <polygon points="156.5,26 145,17 135.5,26 145,35" fill="url(#mb-finial-${uid})" stroke="#090a0d" stroke-width="0.7"/>
+    <svg class="demon-plaque-eyes" viewBox="0 0 760 260" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <radialGradient id="de-spill-${uid}" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ff6e1a" stop-opacity="0.68"/>
+          <stop offset="38%" stop-color="#d92a06" stop-opacity="0.34"/>
+          <stop offset="72%" stop-color="#7a0c02" stop-opacity="0.10"/>
+          <stop offset="100%" stop-color="#200200" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="de-socket-${uid}" cx="50%" cy="54%" r="56%">
+          <stop offset="0%" stop-color="#fff4b8"/>
+          <stop offset="28%" stop-color="#ff9d1c"/>
+          <stop offset="62%" stop-color="#e32d08"/>
+          <stop offset="92%" stop-color="#6e0802"/>
+          <stop offset="100%" stop-color="#1a0100" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="de-flame-${uid}" x1="0.5" y1="1" x2="0.5" y2="0">
+          <stop offset="0%" stop-color="#fff7c8" stop-opacity="0.95"/>
+          <stop offset="38%" stop-color="#ff8a14" stop-opacity="0.88"/>
+          <stop offset="75%" stop-color="#d62004" stop-opacity="0.55"/>
+          <stop offset="100%" stop-color="#7a0800" stop-opacity="0"/>
+        </linearGradient>
+        <clipPath id="de-clip-l-${uid}">
+          <path d="M 335,72 C 338,65 349,65 357,70 C 363,73 367,76 368,78 C 364,84 352,85 343,84 C 337,82 334,77 335,72 Z"/>
+        </clipPath>
+        <clipPath id="de-clip-r-${uid}">
+          <path d="M 425,72 C 422,65 411,65 403,70 C 397,73 393,76 392,78 C 396,84 408,85 417,84 C 423,82 426,77 425,72 Z"/>
+        </clipPath>
+      </defs>
 
-    <polyline points="25,8.4 29.2,12.2 73.2,12.2 80,4 86.8,12.2 130.8,12.2 135,8.4"
-              fill="none" stroke="#787269" stroke-width="0.5" opacity="0.5"/>
-    <polyline points="25,43.6 29.2,39.8 73.2,39.8 80,48 86.8,39.8 130.8,39.8 135,43.6"
-              fill="none" stroke="#47433e" stroke-width="0.42" opacity="0.45"/>
-    <polygon points="22.8,26 27,15.9 74.8,15.9 80,13.4 85.2,15.9 133,15.9 137.2,26 133,36.1 85.2,36.1 80,38.6 74.8,36.1 27,36.1"
-             fill="none" stroke="url(#mb-faint-rim-${uid})" stroke-width="0.75" opacity="0.65"/>
+      <g class="eye-spill" style="mix-blend-mode:screen">
+        <ellipse cx="350" cy="76" rx="28" ry="18" fill="url(#de-spill-${uid})"/>
+        <ellipse cx="410" cy="76" rx="28" ry="18" fill="url(#de-spill-${uid})"/>
+      </g>
 
-    <circle cx="15" cy="26" r="7.5" fill="url(#mb-blood-aura-${uid})"/>
-    <circle cx="145" cy="26" r="7.5" fill="url(#mb-blood-aura-${uid})"/>
-    <circle cx="80" cy="11.2" r="4.5" fill="url(#mb-blood-aura-${uid})"/>
-    <circle cx="80" cy="40.8" r="4.5" fill="url(#mb-blood-aura-${uid})"/>
+      <g clip-path="url(#de-clip-l-${uid})">
+        <ellipse cx="351" cy="76" rx="19" ry="11" fill="url(#de-socket-${uid})"/>
+        <g class="eye-core-l">
+          <ellipse cx="351" cy="76.5" rx="12" ry="6.8" fill="url(#de-socket-${uid})"/>
+          <ellipse cx="352" cy="76.5" rx="5.8" ry="3.2" fill="#fff7cc" opacity="0.96"/>
+        </g>
+      </g>
+      <g class="eye-flame-l" style="mix-blend-mode:screen">
+        <path d="M 339,77 C 336,68 338,60 344,54 C 344,61 348,65 352,69 C 350,74 345,78 339,77 Z" fill="url(#de-flame-${uid})"/>
+        <path d="M 349,77 C 348,69 351,63 355,58 C 356,64 358,69 359,75 Z" fill="url(#de-flame-${uid})" opacity="0.82"/>
+      </g>
 
-    <polygon points="9.2,26 15,21 20.2,26 15,31" fill="#070607" stroke="#2a2724" stroke-width="0.45"/>
-    <polygon points="10.3,26 15,22 19.2,26 15,30" fill="url(#mb-ruby-on-${uid})"/>
-    <polygon points="10.3,26 15,22 15,26" fill="url(#mb-ruby-facet-${uid})"/>
-    <polygon points="15,26 19.2,26 15,30" fill="#8c0c15" opacity="0.78"/>
-    <polygon points="12.3,25.2 14.8,23 15.8,24.4 13.7,25.6" fill="#f08078" opacity="0.65"/>
+      <g clip-path="url(#de-clip-r-${uid})">
+        <ellipse cx="409" cy="76" rx="19" ry="11" fill="url(#de-socket-${uid})"/>
+        <g class="eye-core-r">
+          <ellipse cx="409" cy="76.5" rx="12" ry="6.8" fill="url(#de-socket-${uid})"/>
+          <ellipse cx="408" cy="76.5" rx="5.8" ry="3.2" fill="#fff7cc" opacity="0.96"/>
+        </g>
+      </g>
+      <g class="eye-flame-r" style="mix-blend-mode:screen">
+        <path d="M 421,77 C 424,68 422,60 416,54 C 416,61 412,65 408,69 C 410,74 415,78 421,77 Z" fill="url(#de-flame-${uid})"/>
+        <path d="M 411,77 C 412,69 409,63 405,58 C 404,64 402,69 401,75 Z" fill="url(#de-flame-${uid})" opacity="0.82"/>
+      </g>
 
-    <polygon points="139.8,26 145,21 150.8,26 145,31" fill="#070607" stroke="#2a2724" stroke-width="0.45"/>
-    <polygon points="140.8,26 145,22 149.7,26 145,30" fill="url(#mb-ruby-on-${uid})"/>
-    <polygon points="140.8,26 145,22 145,26" fill="url(#mb-ruby-facet-${uid})"/>
-    <polygon points="145,26 149.7,26 145,30" fill="#8c0c15" opacity="0.78"/>
-    <polygon points="142.6,25.2 144.8,23 145.9,24.4 143.8,25.6" fill="#f08078" opacity="0.65"/>
+      <circle class="eye-ember-1" cx="343" cy="69" r="1.8" fill="#ffd27a"/>
+      <circle class="eye-ember-2" cx="417" cy="69" r="1.8" fill="#ffd27a"/>
+      <circle class="eye-ember-3" cx="352" cy="71" r="1.4" fill="#ff8d2b"/>
+      <circle class="eye-ember-4" cx="408" cy="71" r="1.4" fill="#ff8d2b"/>
+    </svg>
 
-    <polygon points="77.2,11.2 80,8.1 82.8,11.2 80,14.2" fill="#070607" stroke="#2a2724" stroke-width="0.4"/>
-    <polygon points="78,11.2 80,8.9 82,11.2 80,13.4" fill="url(#mb-ruby-on-${uid})"/>
-    <polygon points="78,11.2 80,8.9 80,11.2" fill="url(#mb-ruby-facet-${uid})"/>
-    <polygon points="78.9,10.7 80,9.6 80.7,10.6" fill="#f08078" opacity="0.62"/>
-
-    <polygon points="77.2,40.8 80,37.8 82.8,40.8 80,43.9" fill="#070607" stroke="#2a2724" stroke-width="0.4"/>
-    <polygon points="78,40.8 80,38.6 82,40.8 80,43.1" fill="url(#mb-ruby-on-${uid})"/>
-    <polygon points="78,40.8 80,38.6 80,40.8" fill="url(#mb-ruby-facet-${uid})"/>
-    <polygon points="78.9,40.4 80,39.3 80.7,40.2" fill="#f08078" opacity="0.58"/>
-  </svg>`;
+    <span class="demon-plaque-label">MENU</span>
+  </span>`;
 }
 
 export function initSidebarFrames() {
@@ -368,8 +368,8 @@ export function initSidebarFrames() {
     rubyWell.innerHTML = renderRealisticRubyCoreSVG("hdr");
   }
   const plaque = document.getElementById("menu-btn-plaque");
-  if (plaque && !plaque.querySelector(".menu-btn-svg")) {
-    plaque.insertAdjacentHTML("afterbegin", renderMenuBtnSVG("hdr"));
+  if (plaque && !plaque.querySelector(".demon-plaque")) {
+    plaque.innerHTML = renderMenuBtnSVG("hdr");
   }
   document.querySelectorAll("#sidebar .nav-btn").forEach((btn, idx) => {
     if (btn.querySelector(".nav-btn-svg")) return;
