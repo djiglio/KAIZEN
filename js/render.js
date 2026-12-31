@@ -389,168 +389,77 @@ export function openHeroNameModal() {
   }
 }
 
-function renderHeroFootRingSVG(uid, progress = 0) {
-  const R_FIRE = 41.5;
-  const CIRC = 2 * Math.PI * R_FIRE;
+function renderHeroFootRingHTML(uid, numText, labelText, progress = 0) {
   const p = Math.max(0, Math.min(1, progress));
-  const litLen = p * CIRC;
+  const deg = p * 360;
   const showFire = p > 0.005;
+  const isFull = p >= 0.992;
 
-  const angleRad = (-Math.PI / 2) + p * 2 * Math.PI;
-  const tipX = 60 + R_FIRE * Math.cos(angleRad);
-  const tipY = 60 + R_FIRE * Math.sin(angleRad);
+  // Angolo orario esatto a partire da ore 12 (0 deg = sommità verticale)
+  const rad = (deg * Math.PI) / 180;
+  const R_MID = 45.0; // raggio centrale esatto del cerchio Nano Banana in viewBox 120x120
+  const tipX = 60 + R_MID * Math.sin(rad);
+  const tipY = 60 - R_MID * Math.cos(rad);
 
-  const rightArc =
-    "M 62.6,6.5 L 65.8,8.5 L 65.6,13.6 " +
-    "A 47,47 0 0 1 65.6,106.4 " +
-    "L 65.8,111.5 L 62.6,113.5 L 62.2,102.2 " +
-    "A 36.2,36.2 0 0 0 62.2,17.8 Z";
+  let fireHTML = "";
+  if (showFire) {
+    const cherryMask = isFull
+      ? "none"
+      : `conic-gradient(from 0deg, #000 0deg, #000 ${deg.toFixed(1)}deg, rgba(0,0,0,0.42) ${Math.min(360, deg + 12).toFixed(1)}deg, transparent ${Math.min(360, deg + 26).toFixed(1)}deg)`;
+    const moltenMask = isFull
+      ? "none"
+      : `conic-gradient(from 0deg, #000 0deg, #000 ${Math.max(0, deg - 5).toFixed(1)}deg, transparent ${Math.min(360, deg + 7).toFixed(1)}deg)`;
+    const auraMask = isFull
+      ? "none"
+      : `conic-gradient(from 0deg, #000 0deg, #000 ${deg.toFixed(1)}deg, transparent ${Math.min(360, deg + 18).toFixed(1)}deg)`;
 
-  const leftArc =
-    "M 57.4,6.5 L 54.2,8.5 L 54.4,13.6 " +
-    "A 47,47 0 0 0 54.4,106.4 " +
-    "L 54.2,111.5 L 57.4,113.5 L 57.8,102.2 " +
-    "A 36.2,36.2 0 0 1 57.8,17.8 Z";
+    const maskStyle = (m) => m === "none" ? "" : `-webkit-mask-image:${m};mask-image:${m};`;
 
-  const wellHeatOpacity = showFire ? (0.08 + p * 0.22).toFixed(2) : "0";
-
-  const fireLayers = showFire ? `
-    <g mask="url(#fr-arc-mask-${uid})">
-      <!-- Irraggiamento di calore rosso-ciliegia che scalda l'acciaio adiacente -->
-      <circle class="ring-forge-bellows" cx="60" cy="60" r="${R_FIRE}" fill="none"
-              stroke="url(#fr-heat-aura-${uid})" stroke-width="14.5" stroke-linecap="round"
-              style="mix-blend-mode:screen"/>
-
-      <!-- Letto profondo di ferro incandescente (nero-ciliegia -> rosso forgia -> arancio) -->
-      <circle cx="60" cy="60" r="${R_FIRE}" fill="none"
-              stroke="url(#fr-molten-bed-${uid})" stroke-width="6.4" stroke-linecap="round"/>
-
-      <!-- Correnti fluide di metallo fuso che scorrono lentamente lungo il canale -->
-      <circle class="ring-forge-flow-a" cx="60" cy="60" r="${R_FIRE}" fill="none"
-              stroke="url(#fr-molten-vein-${uid})" stroke-width="4.7" stroke-linecap="round"
-              stroke-dasharray="18 11 10 15 24 9"/>
-
-      <!-- Venature scure di scoria / crosta in raffreddamento che derivano in senso opposto -->
-      <circle class="ring-forge-flow-b" cx="60" cy="60" r="${R_FIRE}" fill="none"
-              stroke="#240301" stroke-width="3.3" stroke-linecap="round" opacity="0.54"
-              stroke-dasharray="9 19 14 13 7 18"/>
-
-      <!-- Filamento centrale bianco-oro incandescente (respiro mantice asimmetrico) -->
-      <circle class="ring-forge-core" cx="60" cy="60" r="${R_FIRE}" fill="none"
-              stroke="url(#fr-white-core-${uid})" stroke-width="1.95" stroke-linecap="round"/>
-    </g>
-
-    ${p < 0.992 ? `
-      <!-- Fronte di fusione incandescente con conduzione termica verso l'acciaio freddo -->
-      <g class="ring-forge-tip" style="mix-blend-mode:screen">
-        <circle cx="${tipX.toFixed(1)}" cy="${tipY.toFixed(1)}" r="12" fill="url(#fr-tip-halo-${uid})"/>
-        <circle cx="${tipX.toFixed(1)}" cy="${tipY.toFixed(1)}" r="3.9" fill="#ff9d22" opacity="0.92"/>
-        <circle cx="${tipX.toFixed(1)}" cy="${tipY.toFixed(1)}" r="2.0" fill="#fff8dc"/>
-      </g>
-      <!-- Scintille di forgiatura che si staccano dal metallo fuso -->
-      <circle class="ring-forge-spark-1" cx="${(tipX + 1.4).toFixed(1)}" cy="${(tipY - 1.2).toFixed(1)}" r="1.45" fill="#ffe08a"/>
-      <circle class="ring-forge-spark-2" cx="${(tipX - 2.1).toFixed(1)}" cy="${(tipY + 0.8).toFixed(1)}" r="1.15" fill="#ff841a"/>
-      <circle class="ring-forge-spark-3" cx="${(tipX + 0.4).toFixed(1)}" cy="${(tipY + 1.8).toFixed(1)}" r="0.95" fill="#fff3c4"/>
-    ` : `
-      <circle class="ring-forge-spark-1" cx="60" cy="18.5" r="1.45" fill="#ffe08a"/>
-      <circle class="ring-forge-spark-2" cx="98" cy="48" r="1.2" fill="#ff841a"/>
-      <circle class="ring-forge-spark-3" cx="24" cy="74" r="1.05" fill="#fff3c4"/>
-    `}
-  ` : "";
+    fireHTML = `
+      <span class="hero-ring-well-heat" style="opacity:${(0.15 + p * 0.55).toFixed(2)};${maskStyle(auraMask)}"></span>
+      <span class="hero-ring-aura" style="${maskStyle(auraMask)}"></span>
+      <img class="hero-ring-img hero-ring-img--cherry" src="img/hero_ring_cherry.png?v=7.91" alt="" aria-hidden="true" style="${maskStyle(cherryMask)}"/>
+      <img class="hero-ring-img hero-ring-img--molten" src="img/hero_ring_molten.png?v=7.91" alt="" aria-hidden="true" style="${maskStyle(moltenMask)}"/>
+      <img class="hero-ring-img hero-ring-img--veins"  src="img/hero_ring_molten_veins.png?v=7.91" alt="" aria-hidden="true" style="${maskStyle(moltenMask)}"/>
+      <span class="hero-ring-shimmer-clip" style="${maskStyle(moltenMask)}" aria-hidden="true">
+        <span class="hero-ring-shimmer-ring">
+          <span class="hero-ring-shimmer-rot"></span>
+        </span>
+      </span>
+      <svg class="hero-ring-fx-svg" viewBox="0 0 120 120" aria-hidden="true">
+        <defs>
+          <radialGradient id="fx-tip-${uid}" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fffbe0" stop-opacity="0.98"/>
+            <stop offset="26%" stop-color="#ff9c1e" stop-opacity="0.80"/>
+            <stop offset="60%" stop-color="#cf2404" stop-opacity="0.34"/>
+            <stop offset="100%" stop-color="#380400" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        ${!isFull ? `
+          <g class="ring-forge-tip" style="mix-blend-mode:screen">
+            <circle cx="${tipX.toFixed(1)}" cy="${tipY.toFixed(1)}" r="12.5" fill="url(#fx-tip-${uid})"/>
+            <circle cx="${tipX.toFixed(1)}" cy="${tipY.toFixed(1)}" r="3.6" fill="#ffad26" opacity="0.9"/>
+            <circle cx="${tipX.toFixed(1)}" cy="${tipY.toFixed(1)}" r="1.8" fill="#fffbe6"/>
+          </g>
+          <circle class="ring-forge-spark-1" cx="${(tipX + 1.2).toFixed(1)}" cy="${(tipY - 1.2).toFixed(1)}" r="1.35" fill="#ffe28c"/>
+          <circle class="ring-forge-spark-2" cx="${(tipX - 1.8).toFixed(1)}" cy="${(tipY + 0.8).toFixed(1)}" r="1.10" fill="#ff821a"/>
+          <circle class="ring-forge-spark-3" cx="${(tipX + 0.5).toFixed(1)}" cy="${(tipY + 1.5).toFixed(1)}" r="0.90" fill="#fff5cc"/>
+        ` : `
+          <circle class="ring-forge-spark-1" cx="62" cy="14" r="1.4" fill="#ffe28c"/>
+          <circle class="ring-forge-spark-2" cx="104" cy="52" r="1.15" fill="#ff821a"/>
+          <circle class="ring-forge-spark-3" cx="22" cy="78" r="1.0" fill="#fff5cc"/>
+        `}
+      </svg>`;
+  }
 
   return `
-  <svg class="hero-ring-svg" viewBox="0 0 120 120" aria-hidden="true">
-    <defs>
-      <radialGradient id="fr-well-${uid}" cx="50%" cy="44%" r="54%">
-        <stop offset="0%" stop-color="#151210"/>
-        <stop offset="68%" stop-color="#0b0908"/>
-        <stop offset="100%" stop-color="#030202"/>
-      </radialGradient>
-      <radialGradient id="fr-well-heat-${uid}" cx="50%" cy="50%" r="52%">
-        <stop offset="56%" stop-color="#380602" stop-opacity="0"/>
-        <stop offset="86%" stop-color="#a61c06" stop-opacity="0.52"/>
-        <stop offset="100%" stop-color="#ff6212" stop-opacity="0.88"/>
-      </radialGradient>
-      <linearGradient id="fr-steel-v-${uid}" x1="0" y1="0" x2="0.15" y2="1">
-        <stop offset="0%" stop-color="#56524c"/>
-        <stop offset="22%" stop-color="#312e2a"/>
-        <stop offset="52%" stop-color="#1a1816"/>
-        <stop offset="78%" stop-color="#0f0e0d"/>
-        <stop offset="100%" stop-color="#292623"/>
-      </linearGradient>
-      <linearGradient id="fr-steel-hi-${uid}" x1="0.1" y1="0" x2="0.9" y2="1">
-        <stop offset="0%" stop-color="#7a746b" stop-opacity="0.5"/>
-        <stop offset="32%" stop-color="#282623" stop-opacity="0.16"/>
-        <stop offset="68%" stop-color="#11100f" stop-opacity="0.22"/>
-        <stop offset="100%" stop-color="#524e47" stop-opacity="0.36"/>
-      </linearGradient>
-      <linearGradient id="fr-molten-bed-${uid}" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#7d0a03"/>
-        <stop offset="44%" stop-color="#cf2004"/>
-        <stop offset="100%" stop-color="#ff5a08"/>
-      </linearGradient>
-      <linearGradient id="fr-molten-vein-${uid}" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#e33806"/>
-        <stop offset="48%" stop-color="#ff7b10"/>
-        <stop offset="100%" stop-color="#ffca3a"/>
-      </linearGradient>
-      <linearGradient id="fr-white-core-${uid}" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#ff9a22"/>
-        <stop offset="55%" stop-color="#ffd25a"/>
-        <stop offset="100%" stop-color="#fff7d4"/>
-      </linearGradient>
-      <linearGradient id="fr-heat-aura-${uid}" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#b81a04" stop-opacity="0.65"/>
-        <stop offset="55%" stop-color="#e84608" stop-opacity="0.78"/>
-        <stop offset="100%" stop-color="#ff8c1e" stop-opacity="0.9"/>
-      </linearGradient>
-      <radialGradient id="fr-tip-halo-${uid}" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#fff8d4" stop-opacity="0.96"/>
-        <stop offset="28%" stop-color="#ff961c" stop-opacity="0.78"/>
-        <stop offset="62%" stop-color="#c92204" stop-opacity="0.34"/>
-        <stop offset="100%" stop-color="#380300" stop-opacity="0"/>
-      </radialGradient>
-      ${showFire ? `
-      <mask id="fr-arc-mask-${uid}">
-        <rect x="0" y="0" width="120" height="120" fill="#000"/>
-        <circle cx="60" cy="60" r="${R_FIRE}" fill="none"
-                stroke="#fff" stroke-width="18" stroke-linecap="round"
-                stroke-dasharray="${litLen.toFixed(2)} ${CIRC.toFixed(2)}"
-                transform="rotate(-90 60 60)"/>
-      </mask>` : ""}
-    </defs>
-
-    <!-- Pozzetto centrale in ossidiana scura -->
-    <circle cx="60" cy="60" r="36.8" fill="url(#fr-well-${uid})"/>
-    ${showFire ? `<circle cx="60" cy="60" r="36.4" fill="url(#fr-well-heat-${uid})" opacity="${wellHeatOpacity}"/>` : ""}
-
-    <!-- Due semianelli forgiati in acciaio molto scuro con tacche a ore 12 e 6 -->
-    <path d="${leftArc}" fill="url(#fr-steel-v-${uid})" stroke="#060505" stroke-width="1.2" stroke-linejoin="miter"/>
-    <path d="${rightArc}" fill="url(#fr-steel-v-${uid})" stroke="#060505" stroke-width="1.2" stroke-linejoin="miter"/>
-    <path d="${leftArc}" fill="url(#fr-steel-hi-${uid})"/>
-    <path d="${rightArc}" fill="url(#fr-steel-hi-${uid})"/>
-
-    <!-- Solco di forgiatura incassato nell'acciaio -->
-    <circle cx="60" cy="60" r="${R_FIRE}" fill="none" stroke="#080707" stroke-width="5.6" opacity="0.86"/>
-    <circle cx="60" cy="60" r="${R_FIRE}" fill="none" stroke="#22201d" stroke-width="1.2" opacity="0.52"/>
-
-    <!-- Smussi metallici esterni e interni -->
-    <path d="M 55.0,14.2 A 46.2,46.2 0 0 0 55.0,105.8" fill="none" stroke="#7d776e" stroke-width="0.75" opacity="0.52"/>
-    <path d="M 65.0,14.2 A 46.2,46.2 0 0 1 65.0,105.8" fill="none" stroke="#66615a" stroke-width="0.7" opacity="0.45"/>
-    <circle cx="60" cy="60" r="36.2" fill="none" stroke="#050404" stroke-width="1.4"/>
-    <circle cx="60" cy="60" r="35.3" fill="none" stroke="#5e5952" stroke-width="0.65" opacity="0.38"/>
-
-    <!-- Metallo fuso animato durante la forgiatura (solo anello rango) -->
-    ${fireLayers}
-
-    <!-- Tacche scure nette a ore 12 e ore 6 -->
-    <rect x="57.7" y="4" width="4.6" height="16" fill="#090807" opacity="0.92"/>
-    <rect x="57.7" y="100" width="4.6" height="16" fill="#090807" opacity="0.92"/>
-    <line x1="57.2" y1="6.8" x2="54.4" y2="8.8" stroke="#857f76" stroke-width="0.75" opacity="0.65"/>
-    <line x1="62.8" y1="6.8" x2="65.6" y2="8.8" stroke="#857f76" stroke-width="0.75" opacity="0.65"/>
-    <line x1="57.2" y1="113.2" x2="54.4" y2="111.2" stroke="#4c4842" stroke-width="0.7" opacity="0.55"/>
-    <line x1="62.8" y1="113.2" x2="65.6" y2="111.2" stroke="#4c4842" stroke-width="0.7" opacity="0.55"/>
-  </svg>`;
+    <span class="hero-ring-well" aria-hidden="true"></span>
+    ${fireHTML}
+    <img class="hero-ring-img hero-ring-img--steel" src="img/hero_ring_steel.png?v=7.91" alt="" aria-hidden="true"/>
+    <span class="hero-ring-content">
+      <span class="hero-ring-num">${numText}</span>
+      <span class="hero-ring-lbl">${labelText}</span>
+    </span>`;
 }
 
 function renderHero(state, heroS, rank, title) {
@@ -569,12 +478,7 @@ function renderHero(state, heroS, rank, title) {
     rankRingEl.classList.toggle("is-burning", pctInt >= 25 && pctInt < 75);
     rankRingEl.classList.toggle("is-blazing", pctInt >= 75);
     rankRingEl.setAttribute("aria-label", `Rango ${rank} (${pctInt}% verso il rango ${rank + 1}) — apri Albo dei Ranghi`);
-    rankRingEl.innerHTML = `
-      ${renderHeroFootRingSVG("rank", rankProgress)}
-      <span class="hero-ring-content">
-        <span class="hero-ring-num">${rank}</span>
-        <span class="hero-ring-lbl">Rango</span>
-      </span>`;
+    rankRingEl.innerHTML = renderHeroFootRingHTML("rank", rank, "Rango", rankProgress);
   }
 
   const daysRingEl = document.getElementById("hero-days-ring");
@@ -582,12 +486,7 @@ function renderHero(state, heroS, rank, title) {
     const runDays = getRunDays();
     const dayLbl = runDays === 1 ? "Giorno" : "Giorni";
     daysRingEl.setAttribute("aria-label", `${runDays} ${dayLbl.toLowerCase()} dall'inizio della run`);
-    daysRingEl.innerHTML = `
-      ${renderHeroFootRingSVG("days", 0)}
-      <span class="hero-ring-content">
-        <span class="hero-ring-num">${runDays}</span>
-        <span class="hero-ring-lbl">${dayLbl}</span>
-      </span>`;
+    daysRingEl.innerHTML = renderHeroFootRingHTML("days", runDays, dayLbl, 0);
   }
 
   const heroBtn = document.getElementById("hero-name-btn");

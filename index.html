@@ -1251,12 +1251,12 @@ html.is-ios-standalone .header {
 .char-rank-badge:active { background: rgba(180, 75, 38, 0.25); border-color: rgba(195, 85, 45, 0.65); transform: scale(0.98); }
 .char-rank-badge::after { content: " · ALBO ▸"; font-size: 8px; opacity: 0.7; margin-left: 4px; }
 
-/* ── Cerchi in Acciaio Scuro ai Piedi dell'Eroe (Rango infuocato + Giorni run) ── */
+/* ── Cerchi in Acciaio Scuro Nano Banana ai Piedi dell'Eroe (Forgiatura Metallo Fuso da ore 12 + Giorni run) ── */
 .hero-foot-ring {
   position: absolute;
   bottom: 6px;
-  width: clamp(74px, 21vw, 86px);
-  height: clamp(74px, 21vw, 86px);
+  width: clamp(76px, 21.5vw, 88px);
+  height: clamp(76px, 21.5vw, 88px);
   padding: 0;
   border: 0;
   background: transparent;
@@ -1265,8 +1265,8 @@ html.is-ios-standalone .header {
   justify-content: center;
   z-index: 6;
   user-select: none;
+  isolation: isolate;
   -webkit-tap-highlight-color: transparent;
-  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.92));
   transition: transform 0.14s ease, filter 0.2s ease;
 }
 .hero-foot-ring--rank {
@@ -1275,7 +1275,7 @@ html.is-ios-standalone .header {
 }
 @media (hover: hover) {
   .hero-foot-ring--rank:hover {
-    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 10px rgba(224, 92, 34, 0.34));
+    filter: drop-shadow(0 0 10px rgba(224, 92, 34, 0.34));
   }
 }
 .hero-foot-ring--rank:active {
@@ -1290,17 +1290,108 @@ html.is-ios-standalone .header {
   right: 2px;
   pointer-events: none;
 }
-.hero-ring-svg {
+
+.hero-ring-well {
+  position: absolute;
+  width: 68%;
+  height: 68%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 42%, #171412 0%, #0b0908 66%, #030202 100%);
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.96);
+  z-index: 0;
+  pointer-events: none;
+}
+.hero-ring-well-heat {
+  position: absolute;
+  width: 70%;
+  height: 70%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, transparent 52%, rgba(185, 36, 6, 0.45) 84%, rgba(255, 112, 18, 0.78) 100%);
+  z-index: 1;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  animation: forgeBellowsWell 3.2s ease-in-out infinite;
+}
+.hero-ring-aura {
+  position: absolute;
+  inset: -9%;
+  border-radius: 50%;
+  background: radial-gradient(circle, transparent 50%, rgba(255, 92, 12, 0.62) 64%, rgba(196, 26, 4, 0.34) 76%, transparent 90%);
+  z-index: 1;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  animation: forgeAuraPulse 2.9s ease-in-out infinite;
+}
+.hero-ring-img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+.hero-ring-img--steel {
+  z-index: 2;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.92));
+}
+.hero-ring-img--cherry {
+  z-index: 3;
+}
+.hero-ring-img--molten {
+  z-index: 4;
+  animation: forgeMoltenBreathe 2.8s ease-in-out infinite;
+}
+.hero-ring-img--veins {
+  z-index: 5;
+  mix-blend-mode: screen;
+  animation: forgeVeinsSurge 2.15s ease-in-out infinite;
+}
+.hero-ring-shimmer-clip {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+.hero-ring-shimmer-ring {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: url("img/hero_ring_steel.png?v=7.91");
+  mask-image: url("img/hero_ring_steel.png?v=7.91");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  mix-blend-mode: screen;
+  overflow: hidden;
+}
+.hero-ring-shimmer-rot {
+  position: absolute;
+  inset: -12%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(255, 224, 130, 0.58) 24deg,
+    transparent 52deg,
+    rgba(255, 132, 24, 0.42) 108deg,
+    transparent 148deg,
+    rgba(255, 240, 170, 0.54) 210deg,
+    transparent 250deg,
+    rgba(255, 120, 18, 0.36) 310deg,
+    transparent 360deg
+  );
+  animation: forgeHeatWaveSpin 6.4s linear infinite;
+}
+.hero-ring-fx-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 7;
   overflow: visible;
   pointer-events: none;
 }
 .hero-ring-content {
   position: relative;
-  z-index: 3;
+  z-index: 8;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1316,7 +1407,7 @@ html.is-ios-standalone .header {
   font-size: clamp(19px, 5.4vw, 23px);
   color: #ede2ce;
   letter-spacing: 0.4px;
-  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.96);
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.98);
   transition: color 0.25s ease, text-shadow 0.25s ease;
 }
 .hero-ring-lbl {
@@ -1331,60 +1422,62 @@ html.is-ios-standalone .header {
 }
 .hero-foot-ring--rank.is-burning .hero-ring-num {
   color: #fbe6cb;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.96), 0 0 10px rgba(235, 92, 24, 0.50);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98), 0 0 10px rgba(235, 92, 24, 0.52);
 }
 .hero-foot-ring--rank.is-blazing .hero-ring-num {
   color: #fff4d8;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.96), 0 0 15px rgba(255, 118, 28, 0.76);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98), 0 0 15px rgba(255, 118, 28, 0.78);
 }
 
-/* Animazioni realistiche di metallo fuso durante la forgiatura */
-@keyframes forgeFlowA {
-  from { stroke-dashoffset: 0; }
-  to   { stroke-dashoffset: -87; }
+/* Animazioni iper-realistiche di forgiatura a metallo fuso */
+@keyframes forgeMoltenBreathe {
+  0%, 100% { filter: brightness(0.94) contrast(1.04); }
+  28%      { filter: brightness(1.12) contrast(1.08); }
+  56%      { filter: brightness(0.98) contrast(1.04); }
+  80%      { filter: brightness(1.15) contrast(1.10); }
 }
-@keyframes forgeFlowB {
-  from { stroke-dashoffset: 0; }
-  to   { stroke-dashoffset: 80; }
+@keyframes forgeVeinsSurge {
+  0%, 100% { opacity: 0.58; filter: brightness(0.92); }
+  24%      { opacity: 0.96; filter: brightness(1.18); }
+  50%      { opacity: 0.68; filter: brightness(0.98); }
+  76%      { opacity: 1.00; filter: brightness(1.22); }
 }
-@keyframes forgeBellowsGlow {
-  0%, 100% { opacity: 0.34; }
-  28%      { opacity: 0.64; }
-  52%      { opacity: 0.44; }
-  78%      { opacity: 0.72; }
+@keyframes forgeAuraPulse {
+  0%, 100% { opacity: 0.44; transform: scale(0.98); }
+  38%      { opacity: 0.82; transform: scale(1.03); }
+  72%      { opacity: 0.54; transform: scale(0.99); }
 }
-@keyframes forgeCoreBreathe {
-  0%, 100% { opacity: 0.66; }
-  24%      { opacity: 0.98; }
-  48%      { opacity: 0.74; }
-  72%      { opacity: 1; }
-  88%      { opacity: 0.78; }
+@keyframes forgeBellowsWell {
+  0%, 100% { opacity: 0.55; }
+  42%      { opacity: 0.95; }
+  75%      { opacity: 0.66; }
 }
-@keyframes forgeTipFlicker {
-  0%, 100% { transform: scale(0.90); opacity: 0.86; }
+@keyframes forgeHeatWaveSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes forgeTipFlare {
+  0%, 100% { transform: scale(0.88); opacity: 0.84; }
   30%      { transform: scale(1.22); opacity: 1; }
-  58%      { transform: scale(0.96); opacity: 0.90; }
-  82%      { transform: scale(1.14); opacity: 0.98; }
+  62%      { transform: scale(0.95); opacity: 0.90; }
+  84%      { transform: scale(1.14); opacity: 0.98; }
 }
-@keyframes forgeSparkSnap {
+@keyframes forgeSparkFly {
   0%   { transform: translate(0px, 0px) scale(1); opacity: 0; }
-  16%  { opacity: 0.98; }
+  15%  { opacity: 1; }
   68%  { opacity: 0.62; }
-  100% { transform: translate(var(--fsx, 5px), var(--fsy, -15px)) scale(0.2); opacity: 0; }
+  100% { transform: translate(var(--fsx, 6px), var(--fsy, -16px)) scale(0.18); opacity: 0; }
 }
-.ring-forge-flow-a  { animation: forgeFlowA 6.8s linear infinite; }
-.ring-forge-flow-b  { animation: forgeFlowB 10.4s linear infinite; }
-.ring-forge-bellows { animation: forgeBellowsGlow 3.3s ease-in-out infinite; }
-.ring-forge-core    { animation: forgeCoreBreathe 2.4s ease-in-out infinite; }
-.ring-forge-tip     { transform-box: fill-box; transform-origin: center; animation: forgeTipFlicker 1.35s ease-in-out infinite; }
-.ring-forge-spark-1 { transform-box: fill-box; transform-origin: center; --fsx: 5px;  --fsy: -15px; animation: forgeSparkSnap 1.45s cubic-bezier(0.2, 0.7, 0.4, 1) infinite; }
-.ring-forge-spark-2 { transform-box: fill-box; transform-origin: center; --fsx: -6px; --fsy: -13px; animation: forgeSparkSnap 1.85s cubic-bezier(0.2, 0.7, 0.4, 1) 0.55s infinite; }
-.ring-forge-spark-3 { transform-box: fill-box; transform-origin: center; --fsx: 2px;  --fsy: -18px; animation: forgeSparkSnap 1.65s cubic-bezier(0.2, 0.7, 0.4, 1) 1.05s infinite; }
+.ring-forge-tip     { transform-box: fill-box; transform-origin: center; animation: forgeTipFlare 1.25s ease-in-out infinite; }
+.ring-forge-spark-1 { transform-box: fill-box; transform-origin: center; --fsx: 6px;  --fsy: -16px; animation: forgeSparkFly 1.35s cubic-bezier(0.2, 0.7, 0.4, 1) infinite; }
+.ring-forge-spark-2 { transform-box: fill-box; transform-origin: center; --fsx: -6px; --fsy: -14px; animation: forgeSparkFly 1.75s cubic-bezier(0.2, 0.7, 0.4, 1) 0.48s infinite; }
+.ring-forge-spark-3 { transform-box: fill-box; transform-origin: center; --fsx: 2px;  --fsy: -20px; animation: forgeSparkFly 1.55s cubic-bezier(0.2, 0.7, 0.4, 1) 0.95s infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .ring-forge-flow-a,
-  .ring-forge-flow-b,
-  .ring-forge-bellows,
-  .ring-forge-core,
+  .hero-ring-img--molten,
+  .hero-ring-img--veins,
+  .hero-ring-aura,
+  .hero-ring-well-heat,
+  .hero-ring-shimmer-rot,
   .ring-forge-tip,
   .ring-forge-spark-1,
   .ring-forge-spark-2,
@@ -5957,6 +6050,6 @@ dialog.mk-dialog:focus,
 <!-- ══ HERO NAME DIALOG ══ -->
 <dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
 
-<script type="module" src="js/main.js?v=7.90"></script>
+<script type="module" src="js/main.js?v=7.91"></script>
 </body>
 </html>
