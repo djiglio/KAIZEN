@@ -5817,6 +5817,31 @@ dialog.mk-dialog:focus,
   border-image: none !important;
 }
 
+/* Cornice dedicata sottile in acciaio scuro (lati continui + dentini interni) per tutti i riquadri interni della Bacheca */
+#p-trophy .mk-tile::after,
+#p-trophy .mk-vital::after {
+  inset: -1.5px;
+  top: -1.5px;
+  right: -1.5px;
+  bottom: -1.5px;
+  left: -1.5px;
+  border-width: 18px 19px 18px 19px;
+  border-image-source: url("img/cornice_bacheca.png?v=7.94");
+  border-image-slice: 82 88 82 88;
+  border-image-width: 18px 19px 18px 19px;
+  border-image-repeat: stretch;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.92));
+}
+#p-trophy .mk-vital::after {
+  inset: -1px;
+  top: -1px;
+  right: -1px;
+  bottom: -1px;
+  left: -1px;
+  border-width: 15px 16px 15px 16px;
+  border-image-width: 15px 16px 15px 16px;
+}
+
 /* Spaziatura tra blocchi aumentata (+20% e aria pulita per le punte angolari) */
 .mk-grid { gap: 12px; padding: 3px 2px; }
 .mk-grid--1 { gap: 12px; padding: 3px 2px; }
@@ -6130,6 +6155,6 @@ dialog.mk-dialog:focus,
 <!-- ══ HERO NAME DIALOG ══ -->
 <dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
 
-<script type="module" src="js/main.js?v=7.93"></script>
+<script type="module" src="js/main.js?v=7.94"></script>
 </body>
 </html>
