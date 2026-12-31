@@ -5906,38 +5906,38 @@ dialog.mk-dialog:focus,
   border: 0 !important;
   border-radius: 0;
   background-color: transparent;
-  background-origin: content-box;
-  background-clip: content-box;
+  background-origin: border-box;
+  background-clip: border-box;
   background-repeat: no-repeat;
   background-image:
-    linear-gradient(180deg, var(--bg) 0px, rgba(10, 9, 7, 0.72) 8px, transparent 24px),
-    linear-gradient(0deg,   var(--bg) 0px, rgba(10, 9, 7, 0.72) 8px, transparent 24px),
-    linear-gradient(90deg,  var(--bg) 0px, rgba(10, 9, 7, 0.78) 12px, transparent 44px),
-    linear-gradient(270deg, var(--bg) 0px, rgba(10, 9, 7, 0.78) 12px, transparent 44px),
+    linear-gradient(180deg, var(--bg) 0px, rgba(10, 9, 7, 0.78) 5px, rgba(10, 9, 7, 0.28) 11px, transparent 17px),
+    linear-gradient(0deg,   var(--bg) 0px, rgba(10, 9, 7, 0.78) 5px, rgba(10, 9, 7, 0.28) 11px, transparent 17px),
+    linear-gradient(90deg,  var(--bg) 0%, rgba(10, 9, 7, 0.82) 5%, rgba(10, 9, 7, 0.34) 12%, transparent 20%),
+    linear-gradient(270deg, var(--bg) 0%, rgba(10, 9, 7, 0.82) 5%, rgba(10, 9, 7, 0.34) 12%, transparent 20%),
     radial-gradient(
-      ellipse 78% 92% at 50% 48%,
-      color-mix(in srgb, var(--reg-acc, #2c303a) 22%, transparent) 0%,
-      color-mix(in srgb, var(--reg-acc, #2c303a) 10%, transparent) 56%,
-      transparent 92%
-    ),
-    linear-gradient(90deg, rgba(14, 14, 15, 0.78) 0%, rgba(16, 16, 17, 0.90) 50%, rgba(14, 14, 15, 0.78) 100%);
+      ellipse 96% 115% at 50% 50%,
+      color-mix(in srgb, var(--reg-acc, #2c303a) 26%, transparent) 0%,
+      color-mix(in srgb, var(--reg-acc, #2c303a) 16%, transparent) 58%,
+      color-mix(in srgb, var(--reg-acc, #2c303a) 6%, transparent) 84%,
+      transparent 100%
+    );
   box-shadow: none;
   overflow: visible !important;
   isolation: isolate;
 }
 #treasure-list .mk-shop[data-cat="generic"] {
   background-image:
-    linear-gradient(180deg, var(--bg) 0px, rgba(10, 9, 7, 0.72) 8px, transparent 24px),
-    linear-gradient(0deg,   var(--bg) 0px, rgba(10, 9, 7, 0.72) 8px, transparent 24px),
-    linear-gradient(90deg,  var(--bg) 0px, rgba(10, 9, 7, 0.78) 12px, transparent 44px),
-    linear-gradient(270deg, var(--bg) 0px, rgba(10, 9, 7, 0.78) 12px, transparent 44px),
+    linear-gradient(180deg, var(--bg) 0px, rgba(10, 9, 7, 0.78) 5px, rgba(10, 9, 7, 0.28) 11px, transparent 17px),
+    linear-gradient(0deg,   var(--bg) 0px, rgba(10, 9, 7, 0.78) 5px, rgba(10, 9, 7, 0.28) 11px, transparent 17px),
+    linear-gradient(90deg,  var(--bg) 0%, rgba(10, 9, 7, 0.82) 5%, rgba(10, 9, 7, 0.34) 12%, transparent 20%),
+    linear-gradient(270deg, var(--bg) 0%, rgba(10, 9, 7, 0.82) 5%, rgba(10, 9, 7, 0.34) 12%, transparent 20%),
     radial-gradient(
-      ellipse 78% 92% at 50% 48%,
-      rgba(38, 42, 50, 0.36) 0%,
-      rgba(20, 22, 28, 0.24) 56%,
-      transparent 92%
-    ),
-    linear-gradient(90deg, rgba(10, 11, 14, 0.82) 0%, rgba(13, 14, 18, 0.94) 50%, rgba(10, 11, 14, 0.82) 100%);
+      ellipse 96% 115% at 50% 50%,
+      rgba(44, 48, 58, 0.42) 0%,
+      rgba(26, 29, 36, 0.28) 58%,
+      rgba(15, 17, 22, 0.10) 84%,
+      transparent 100%
+    );
 }
 #bestiary-list .mk-shop::before,
 #treasure-list .mk-shop::before,
@@ -6323,6 +6323,6 @@ dialog.mk-dialog:focus,
 <!-- ══ HERO NAME DIALOG ══ -->
 <dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
 
-<script type="module" src="js/main.js?v=8.2"></script>
+<script type="module" src="js/main.js?v=8.3"></script>
 </body>
 </html>
