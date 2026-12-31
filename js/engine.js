@@ -527,7 +527,8 @@ function grantQuestReward(q, type) {
       kind: "trophy",
       id: q.id,
       name: q.text,
-      value: denariReward
+      value: denariReward,
+      xp: totalXpPerHabit
     });
   } else {
     showToast(`🏆 ${q.text}! +${totalXpPerHabit} XP, +${denariReward} ${COIN}`);

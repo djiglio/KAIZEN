@@ -827,16 +827,27 @@ export function openLootPreviewModal(items) {
       </div>`;
     }
     const isEquip = entry.kind === "equip";
+    const isTrophy = entry.kind === "trophy";
     const displayValue = isEquip && entry.item ? getEquipmentSellValue(entry.item) : (entry.value || 0);
     const valStr = Number(displayValue).toLocaleString("it-IT");
     const milestoneHTML = entry.milestone
       ? `<span class="mk-loot-milestone mk-loot-milestone--${escapeLootHtml(entry.milestone.tierName.toLowerCase())}">· ${escapeLootHtml(entry.milestone.tierName)} +${entry.milestone.xp} XP</span>`
       : "";
-    const detailHTML = entry.kind === "relic"
-      ? `${escapeLootHtml(entry.desc || "Reliquia")}${milestoneHTML}`
-      : isEquip
-        ? `<span class="mk-loot-sell-cap">Valore vendita:</span> <span>${valStr} ${COIN}</span>`
-        : `${valStr} ${COIN}${milestoneHTML}`;
+    let detailHTML;
+    if (entry.kind === "relic") {
+      detailHTML = `${escapeLootHtml(entry.desc || "Reliquia")}${milestoneHTML}`;
+    } else if (isTrophy) {
+      const rewardParts = [];
+      if (displayValue > 0) rewardParts.push(`<span>+${valStr} ${COIN}</span>`);
+      if (entry.xp > 0) rewardParts.push(`<span class="mk-loot-xp">+${Number(entry.xp).toLocaleString("it-IT")} XP</span>`);
+      detailHTML = rewardParts.length
+        ? rewardParts.join(`<span class="mk-loot-sep" aria-hidden="true">·</span>`)
+        : `${valStr} ${COIN}`;
+    } else if (isEquip) {
+      detailHTML = `<span class="mk-loot-sell-cap">Valore vendita:</span> <span>${valStr} ${COIN}</span>`;
+    } else {
+      detailHTML = `${valStr} ${COIN}${milestoneHTML}`;
+    }
     const sellBtnHTML = isEquip
       ? `<button type="button" class="mk-loot-sell-btn${entry.sold ? " is-sold" : ""}" data-loot-sell-idx="${idx}"${entry.sold ? " disabled" : ""}>${entry.sold ? "Venduto" : "Vendi"}</button>`
       : "";
