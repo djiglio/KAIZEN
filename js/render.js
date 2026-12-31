@@ -1229,7 +1229,7 @@ function renderBacheca(state, w) {
         const godCards = EMPIREO_GODS.map(g => {
           const sconfitto = deiSconfitti.includes(g.id);
           const portrait2 = empireoUnlocked
-            ? `<div style="margin:6px auto 4px;">${enemyImgCard(g, 92)}</div>`
+            ? `<div style="margin:8px auto 4px;">${enemyImgCard(g, 112)}</div>`
             : `<div class="mk-unknown-portrait">?</div>`;
           const nameStr = empireoUnlocked ? g.name : "Divinità Ignota";
           const subStr  = empireoUnlocked ? (sconfitto ? "✦ sconfitto" : "mai affrontato") : "avvolto nel mito";
@@ -1264,8 +1264,8 @@ function renderBacheca(state, w) {
         const acc = seen ? tierColors[tNum] : "rgba(255,255,255,.08)";
 
         const portrait = seen
-          ? `<div style="margin:6px auto 2px;">${enemyImgCard(e, 92)}</div>`
-          : `<div class="mk-unknown-portrait" style="margin:6px auto 8px;">?</div>`;
+          ? `<div style="margin:8px auto 2px;">${enemyImgCard(e, 112)}</div>`
+          : `<div class="mk-unknown-portrait" style="margin:8px auto 10px;">?</div>`;
 
         return `
         <div class="mk-tile ${seen ? "" : "is-off"}" style="--acc:${acc};padding-bottom:12px;cursor:${seen ? "pointer" : "default"};"

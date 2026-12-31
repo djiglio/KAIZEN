@@ -5817,7 +5817,49 @@ dialog.mk-dialog:focus,
   border-image: none !important;
 }
 
-/* Cornice dedicata sottile in acciaio scuro (lati continui + dentini interni) per tutti i riquadri interni della Bacheca */
+/* Cornice dedicata sottile in acciaio scuro (lati continui + dentini interni) + tessuto antracite molto scura per tutti i riquadri interni della Bacheca */
+#p-trophy .mk-tile,
+#p-trophy .mk-vital {
+  background-color: #0c0d10;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.42) 0%,
+      rgba(255, 255, 255, 0.032) 14%,
+      rgba(0, 0, 0, 0.22) 28%,
+      rgba(255, 255, 255, 0.042) 48%,
+      rgba(0, 0, 0, 0.20) 70%,
+      rgba(255, 255, 255, 0.03) 86%,
+      rgba(0, 0, 0, 0.44) 100%
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.014) 0px,
+      rgba(255, 255, 255, 0.014) 0.6px,
+      transparent 0.6px,
+      transparent 2.4px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.024) 0px,
+      rgba(255, 255, 255, 0.024) 0.65px,
+      rgba(0, 0, 0, 0.11) 0.65px,
+      rgba(0, 0, 0, 0.11) 1.8px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.018) 0px,
+      rgba(255, 255, 255, 0.018) 0.65px,
+      rgba(0, 0, 0, 0.095) 0.65px,
+      rgba(0, 0, 0, 0.095) 1.8px
+    ),
+    radial-gradient(ellipse 88% 96% at 50% 44%, #191b20 0%, #101115 62%, #08090b 100%);
+  box-shadow:
+    inset 0 4px 10px rgba(0, 0, 0, 0.86),
+    inset 0 -4px 10px rgba(0, 0, 0, 0.86),
+    inset 6px 0 10px rgba(0, 0, 0, 0.62),
+    inset -6px 0 10px rgba(0, 0, 0, 0.62);
+}
 #p-trophy .mk-tile::after,
 #p-trophy .mk-vital::after {
   inset: -1.5px;
@@ -5840,6 +5882,19 @@ dialog.mk-dialog:focus,
   left: -1px;
   border-width: 15px 16px 15px 16px;
   border-image-width: 15px 16px 15px 16px;
+}
+
+/* Bestiario: +20% altezza dei singoli riquadri e ritratti nemici più grandi */
+#bestiary-list .mk-tile {
+  min-height: 194px;
+  padding-top: 15px;
+  padding-bottom: 16px !important;
+  justify-content: center;
+}
+#bestiary-list .mk-tile .mk-unknown-portrait {
+  width: 66px;
+  height: 66px;
+  font-size: 24px;
 }
 
 /* Spaziatura tra blocchi aumentata (+20% e aria pulita per le punte angolari) */
@@ -6155,6 +6210,6 @@ dialog.mk-dialog:focus,
 <!-- ══ HERO NAME DIALOG ══ -->
 <dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
 
-<script type="module" src="js/main.js?v=7.94"></script>
+<script type="module" src="js/main.js?v=7.95"></script>
 </body>
 </html>
