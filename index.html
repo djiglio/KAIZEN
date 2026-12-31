@@ -5897,6 +5897,73 @@ dialog.mk-dialog:focus,
   font-size: 24px;
 }
 
+/* Maxi riquadri regioni Bestiario & Tesori: cornice sottile a lame gotiche solo sopra e sotto (stesso metallo dei riquadri interni) */
+#bestiary-list .mk-shop,
+#treasure-list .mk-shop {
+  position: relative;
+  margin-bottom: 22px;
+  padding: 16px 4px 16px;
+  border: 0 !important;
+  border-radius: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(14, 13, 12, 0.72) 5%,
+    rgba(17, 16, 14, 0.86) 50%,
+    rgba(14, 13, 12, 0.72) 95%,
+    transparent 100%
+  );
+  box-shadow: none;
+  overflow: visible !important;
+  isolation: isolate;
+}
+#bestiary-list .mk-shop::before,
+#treasure-list .mk-shop::before,
+#bestiary-list .mk-shop::after,
+#treasure-list .mk-shop::after {
+  content: "";
+  position: absolute;
+  inset: auto;
+  left: -4px;
+  right: -4px;
+  width: auto;
+  height: 24px;
+  border: 0;
+  border-image: none;
+  background-image: url("img/bacheca_region_bracket.png?v=7.98");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  pointer-events: none;
+  z-index: 4;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.94));
+}
+#bestiary-list .mk-shop::before,
+#treasure-list .mk-shop::before {
+  top: -4px;
+  bottom: auto;
+}
+#bestiary-list .mk-shop::after,
+#treasure-list .mk-shop::after {
+  top: auto;
+  bottom: -4px;
+  transform: scaleY(-1);
+}
+#bestiary-list .mk-shop > summary,
+#treasure-list .mk-shop > summary {
+  padding: 10px 14px 8px;
+}
+#bestiary-list .mk-shop > .mk-shop-body,
+#treasure-list .mk-shop > .mk-shop-body {
+  padding: 8px 6px 14px;
+  border-top: 1px solid rgba(92, 82, 70, 0.28);
+  animation: bachecaRegionOpen 0.24s cubic-bezier(0.22, 0.84, 0.26, 1);
+}
+@keyframes bachecaRegionOpen {
+  from { opacity: 0; transform: translateY(-5px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
 /* Spaziatura tra blocchi aumentata (+20% e aria pulita per le punte angolari) */
 .mk-grid { gap: 12px; padding: 3px 2px; }
 .mk-grid--1 { gap: 12px; padding: 3px 2px; }
@@ -6210,6 +6277,6 @@ dialog.mk-dialog:focus,
 <!-- ══ HERO NAME DIALOG ══ -->
 <dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
 
-<script type="module" src="js/main.js?v=7.97"></script>
+<script type="module" src="js/main.js?v=7.98"></script>
 </body>
 </html>
