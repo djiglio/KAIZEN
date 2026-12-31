@@ -162,17 +162,6 @@ export function getHeroRankProgress() {
  return { rank, progress, step, total: HABITS.length };
 }
 
-/* ── Giorni trascorsi dall'inizio della run ── */
-export function getRunDays() {
- const startMs = store.state.runStartDate || Date.now();
- const s = new Date(startMs);
- const startMid = new Date(s.getFullYear(), s.getMonth(), s.getDate()).getTime();
- const now = new Date();
- const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
- const diffDays = Math.floor((todayMid - startMid) / 86400000);
- return Math.max(1, diffDays + 1);
-}
-
 export function getRankTitle(rank) {
  let title = rankTitles[0].t;
  for (const rt of rankTitles) { if (rank >= rt.r) title = rt.t; }

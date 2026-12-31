@@ -13,7 +13,7 @@ import { HABITS, STAT_DEFS, rankTitles,
          titleMetalColors, rankSparkColors,
          WORLD_AREAS, AREA_QUESTS, EMPIREO_GODS, getEnemiesForArea } from "./data.js";
 import { isDone, getHeroStats, getHeroRank,
-         getHeroRankProgress, getRunDays,
+         getHeroRankProgress,
          getRankTitle, habitLevel,
          habitXpInLevel, isDisciplinaFailedToday,
          ensureAreaQuestsSynced } from "./engine.js";
@@ -389,7 +389,30 @@ export function openHeroNameModal() {
   }
 }
 
-function renderHeroFootRingHTML(uid, numText, labelText, progress = 0) {
+function getRankClothTheme(title) {
+  const spark = rankSparkColors[title];
+  const baseHex = (Array.isArray(spark) ? spark[0] : spark) || titleMetalColors[title] || "#787680";
+  let c = String(baseHex).replace("#", "");
+  if (c.length === 3) c = c.split("").map(x => x + x).join("");
+  const num = parseInt(c, 16) || 0x787680;
+  const r = (num >> 16) & 255;
+  const g = (num >> 8) & 255;
+  const b = num & 255;
+
+  const clothMid  = `rgb(${Math.round(r * 0.30)}, ${Math.round(g * 0.30)}, ${Math.round(b * 0.30)})`;
+  const clothBase = `rgb(${Math.round(r * 0.14)}, ${Math.round(g * 0.14)}, ${Math.round(b * 0.14)})`;
+  const tr = Math.round(r * 0.55 + 244 * 0.45);
+  const tg = Math.round(g * 0.55 + 234 * 0.45);
+  const tb = Math.round(b * 0.55 + 214 * 0.45);
+  return {
+    clothMid,
+    clothBase,
+    textCol: `rgb(${tr}, ${tg}, ${tb})`,
+    glowCol: `rgba(${r}, ${g}, ${b}, 0.42)`,
+  };
+}
+
+function renderHeroRankBannerHTML(uid, rank, title, progress = 0) {
   const p = Math.max(0, Math.min(1, progress));
   const deg = p * 360;
   const showFire = p > 0.005;
@@ -397,7 +420,7 @@ function renderHeroFootRingHTML(uid, numText, labelText, progress = 0) {
 
   // Angolo orario esatto a partire da ore 12 (0 deg = sommità verticale)
   const rad = (deg * Math.PI) / 180;
-  const R_MID = 45.0; // raggio centrale esatto del cerchio Nano Banana in viewBox 120x120
+  const R_MID = 45.0;
   const tipX = 60 + R_MID * Math.sin(rad);
   const tipY = 60 - R_MID * Math.cos(rad);
 
@@ -409,18 +432,17 @@ function renderHeroFootRingHTML(uid, numText, labelText, progress = 0) {
     const moltenMask = isFull
       ? "none"
       : `conic-gradient(from 0deg, #000 0deg, #000 ${Math.max(0, deg - 5).toFixed(1)}deg, transparent ${Math.min(360, deg + 7).toFixed(1)}deg)`;
-    const auraMask = isFull
+    const wellMask = isFull
       ? "none"
-      : `conic-gradient(from 0deg, #000 0deg, #000 ${deg.toFixed(1)}deg, transparent ${Math.min(360, deg + 18).toFixed(1)}deg)`;
+      : `conic-gradient(from 0deg, #000 0deg, #000 ${deg.toFixed(1)}deg, transparent ${Math.min(360, deg + 16).toFixed(1)}deg)`;
 
     const maskStyle = (m) => m === "none" ? "" : `-webkit-mask-image:${m};mask-image:${m};`;
 
     fireHTML = `
-      <span class="hero-ring-well-heat" style="opacity:${(0.15 + p * 0.55).toFixed(2)};${maskStyle(auraMask)}"></span>
-      <span class="hero-ring-aura" style="${maskStyle(auraMask)}"></span>
-      <img class="hero-ring-img hero-ring-img--cherry" src="img/hero_ring_cherry.png?v=7.91" alt="" aria-hidden="true" style="${maskStyle(cherryMask)}"/>
-      <img class="hero-ring-img hero-ring-img--molten" src="img/hero_ring_molten.png?v=7.91" alt="" aria-hidden="true" style="${maskStyle(moltenMask)}"/>
-      <img class="hero-ring-img hero-ring-img--veins"  src="img/hero_ring_molten_veins.png?v=7.91" alt="" aria-hidden="true" style="${maskStyle(moltenMask)}"/>
+      <span class="hero-ring-well-heat" style="opacity:${(0.14 + p * 0.48).toFixed(2)};${maskStyle(wellMask)}"></span>
+      <img class="hero-ring-img hero-ring-img--cherry" src="img/hero_ring_cherry.png?v=7.92" alt="" aria-hidden="true" style="${maskStyle(cherryMask)}"/>
+      <img class="hero-ring-img hero-ring-img--molten" src="img/hero_ring_molten.png?v=7.92" alt="" aria-hidden="true" style="${maskStyle(moltenMask)}"/>
+      <img class="hero-ring-img hero-ring-img--veins"  src="img/hero_ring_molten_veins.png?v=7.92" alt="" aria-hidden="true" style="${maskStyle(moltenMask)}"/>
       <span class="hero-ring-shimmer-clip" style="${maskStyle(moltenMask)}" aria-hidden="true">
         <span class="hero-ring-shimmer-ring">
           <span class="hero-ring-shimmer-rot"></span>
@@ -430,35 +452,42 @@ function renderHeroFootRingHTML(uid, numText, labelText, progress = 0) {
         <defs>
           <radialGradient id="fx-tip-${uid}" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stop-color="#fffbe0" stop-opacity="0.98"/>
-            <stop offset="26%" stop-color="#ff9c1e" stop-opacity="0.80"/>
-            <stop offset="60%" stop-color="#cf2404" stop-opacity="0.34"/>
+            <stop offset="30%" stop-color="#ff9c1e" stop-opacity="0.76"/>
+            <stop offset="66%" stop-color="#cf2404" stop-opacity="0.28"/>
             <stop offset="100%" stop-color="#380400" stop-opacity="0"/>
           </radialGradient>
         </defs>
         ${!isFull ? `
           <g class="ring-forge-tip" style="mix-blend-mode:screen">
-            <circle cx="${tipX.toFixed(1)}" cy="${tipY.toFixed(1)}" r="12.5" fill="url(#fx-tip-${uid})"/>
-            <circle cx="${tipX.toFixed(1)}" cy="${tipY.toFixed(1)}" r="3.6" fill="#ffad26" opacity="0.9"/>
-            <circle cx="${tipX.toFixed(1)}" cy="${tipY.toFixed(1)}" r="1.8" fill="#fffbe6"/>
+            <circle cx="${tipX.toFixed(1)}" cy="${tipY.toFixed(1)}" r="9.5" fill="url(#fx-tip-${uid})"/>
+            <circle cx="${tipX.toFixed(1)}" cy="${tipY.toFixed(1)}" r="3.2" fill="#ffad26" opacity="0.9"/>
+            <circle cx="${tipX.toFixed(1)}" cy="${tipY.toFixed(1)}" r="1.6" fill="#fffbe6"/>
           </g>
-          <circle class="ring-forge-spark-1" cx="${(tipX + 1.2).toFixed(1)}" cy="${(tipY - 1.2).toFixed(1)}" r="1.35" fill="#ffe28c"/>
-          <circle class="ring-forge-spark-2" cx="${(tipX - 1.8).toFixed(1)}" cy="${(tipY + 0.8).toFixed(1)}" r="1.10" fill="#ff821a"/>
-          <circle class="ring-forge-spark-3" cx="${(tipX + 0.5).toFixed(1)}" cy="${(tipY + 1.5).toFixed(1)}" r="0.90" fill="#fff5cc"/>
+          <circle class="ring-forge-spark-1" cx="${(tipX + 1.0).toFixed(1)}" cy="${(tipY - 1.0).toFixed(1)}" r="1.25" fill="#ffe28c"/>
+          <circle class="ring-forge-spark-2" cx="${(tipX - 1.6).toFixed(1)}" cy="${(tipY + 0.8).toFixed(1)}" r="1.00" fill="#ff821a"/>
+          <circle class="ring-forge-spark-3" cx="${(tipX + 0.4).toFixed(1)}" cy="${(tipY + 1.4).toFixed(1)}" r="0.85" fill="#fff5cc"/>
         ` : `
-          <circle class="ring-forge-spark-1" cx="62" cy="14" r="1.4" fill="#ffe28c"/>
-          <circle class="ring-forge-spark-2" cx="104" cy="52" r="1.15" fill="#ff821a"/>
-          <circle class="ring-forge-spark-3" cx="22" cy="78" r="1.0" fill="#fff5cc"/>
+          <circle class="ring-forge-spark-1" cx="62" cy="14" r="1.3" fill="#ffe28c"/>
+          <circle class="ring-forge-spark-2" cx="104" cy="52" r="1.1" fill="#ff821a"/>
+          <circle class="ring-forge-spark-3" cx="22" cy="78" r="0.95" fill="#fff5cc"/>
         `}
       </svg>`;
   }
 
   return `
-    <span class="hero-ring-well" aria-hidden="true"></span>
-    ${fireHTML}
-    <img class="hero-ring-img hero-ring-img--steel" src="img/hero_ring_steel.png?v=7.91" alt="" aria-hidden="true"/>
-    <span class="hero-ring-content">
-      <span class="hero-ring-num">${numText}</span>
-      <span class="hero-ring-lbl">${labelText}</span>
+    <span class="hero-rank-cloth" aria-hidden="true"></span>
+    <img class="hero-rank-frame-img" src="img/hero_rank_banner.png?v=7.92" alt="" aria-hidden="true"/>
+    <span class="hero-rank-title-wrap">
+      <span class="hero-rank-title-text">${escapeHtml(title)}</span>
+    </span>
+    <span class="hero-rank-ring-slot">
+      <span class="hero-ring-well" aria-hidden="true"></span>
+      ${fireHTML}
+      <img class="hero-ring-img hero-ring-img--steel" src="img/hero_ring_steel.png?v=7.92" alt="" aria-hidden="true"/>
+      <span class="hero-ring-content">
+        <span class="hero-ring-num">${rank}</span>
+        <span class="hero-ring-lbl">Rango</span>
+      </span>
     </span>`;
 }
 
@@ -472,21 +501,18 @@ function renderHero(state, heroS, rank, title) {
   }
 
   const { progress: rankProgress } = getHeroRankProgress();
-  const rankRingEl = document.getElementById("hero-rank-ring");
-  if (rankRingEl) {
+  const rankBannerEl = document.getElementById("hero-rank-banner");
+  if (rankBannerEl) {
     const pctInt = Math.round(rankProgress * 100);
-    rankRingEl.classList.toggle("is-burning", pctInt >= 25 && pctInt < 75);
-    rankRingEl.classList.toggle("is-blazing", pctInt >= 75);
-    rankRingEl.setAttribute("aria-label", `Rango ${rank} (${pctInt}% verso il rango ${rank + 1}) — apri Albo dei Ranghi`);
-    rankRingEl.innerHTML = renderHeroFootRingHTML("rank", rank, "Rango", rankProgress);
-  }
-
-  const daysRingEl = document.getElementById("hero-days-ring");
-  if (daysRingEl) {
-    const runDays = getRunDays();
-    const dayLbl = runDays === 1 ? "Giorno" : "Giorni";
-    daysRingEl.setAttribute("aria-label", `${runDays} ${dayLbl.toLowerCase()} dall'inizio della run`);
-    daysRingEl.innerHTML = renderHeroFootRingHTML("days", runDays, dayLbl, 0);
+    const theme = getRankClothTheme(title);
+    rankBannerEl.style.setProperty("--rank-cloth-mid", theme.clothMid);
+    rankBannerEl.style.setProperty("--rank-cloth-base", theme.clothBase);
+    rankBannerEl.style.setProperty("--rank-text", theme.textCol);
+    rankBannerEl.style.setProperty("--rank-glow", theme.glowCol);
+    rankBannerEl.classList.toggle("is-burning", pctInt >= 25 && pctInt < 75);
+    rankBannerEl.classList.toggle("is-blazing", pctInt >= 75);
+    rankBannerEl.setAttribute("aria-label", `Rango ${rank} · ${title} (${pctInt}% verso il rango ${rank + 1}) — apri Albo dei Ranghi`);
+    rankBannerEl.innerHTML = renderHeroRankBannerHTML("rank", rank, title, rankProgress);
   }
 
   const heroBtn = document.getElementById("hero-name-btn");
@@ -499,13 +525,6 @@ function renderHero(state, heroS, rank, title) {
       heroBtn.dataset.bound = "1";
       heroBtn.addEventListener("click", openHeroNameModal);
     }
-  }
-
-  const nameEl = document.getElementById("char-spec");
-  if (nameEl) {
-    nameEl.innerText = title;
-    nameEl.style.color = titleMetalColors[title] || "#ece3cf";
-    nameEl.style.textShadow = `0 2px 18px ${titleMetalColors[title] || "#d4a017"}44`;
   }
 
   const sgEl = document.getElementById("stats-grid");
