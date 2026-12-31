@@ -5897,9 +5897,10 @@ dialog.mk-dialog:focus,
   font-size: 24px;
 }
 
-/* Maxi riquadri regioni Bestiario & Tesori: cornice ultrasottile a lame gotiche invertite (solo sopra e sotto) + alone contenuto e sfumato alle estremità */
+/* Maxi riquadri regioni Bestiario & Tesori + Botteghe Mercato: cornice ultrasottile a lame gotiche invertite (solo sopra e sotto) + alone contenuto e sfumato alle estremità */
 #bestiary-list .mk-shop,
-#treasure-list .mk-shop {
+#treasure-list .mk-shop,
+#shop-content .mk-shop {
   position: relative;
   margin-bottom: 20px;
   padding: 12px 10px 12px;
@@ -5925,7 +5926,8 @@ dialog.mk-dialog:focus,
   overflow: visible !important;
   isolation: isolate;
 }
-#treasure-list .mk-shop[data-cat="generic"] {
+#treasure-list .mk-shop[data-cat="generic"],
+#shop-content .mk-shop {
   background-image:
     linear-gradient(180deg, var(--bg) 0px, var(--bg) 6px, rgba(10, 9, 7, 0.76) 11px, rgba(10, 9, 7, 0.28) 16px, transparent 22px),
     linear-gradient(0deg,   var(--bg) 0px, var(--bg) 6px, rgba(10, 9, 7, 0.76) 11px, rgba(10, 9, 7, 0.28) 16px, transparent 22px),
@@ -5941,8 +5943,10 @@ dialog.mk-dialog:focus,
 }
 #bestiary-list .mk-shop::before,
 #treasure-list .mk-shop::before,
+#shop-content .mk-shop::before,
 #bestiary-list .mk-shop::after,
-#treasure-list .mk-shop::after {
+#treasure-list .mk-shop::after,
+#shop-content .mk-shop::after {
   content: "";
   position: absolute;
   inset: auto;
@@ -5961,19 +5965,22 @@ dialog.mk-dialog:focus,
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.94));
 }
 #bestiary-list .mk-shop::before,
-#treasure-list .mk-shop::before {
+#treasure-list .mk-shop::before,
+#shop-content .mk-shop::before {
   top: -3px;
   bottom: auto;
   transform: scaleY(-1);
 }
 #bestiary-list .mk-shop::after,
-#treasure-list .mk-shop::after {
+#treasure-list .mk-shop::after,
+#shop-content .mk-shop::after {
   top: auto;
   bottom: -3px;
   transform: none;
 }
 #bestiary-list .mk-shop > summary,
-#treasure-list .mk-shop > summary {
+#treasure-list .mk-shop > summary,
+#shop-content .mk-shop > summary {
   padding: 9px 10px 7px;
   background: transparent !important;
   outline: none !important;
@@ -5986,21 +5993,28 @@ dialog.mk-dialog:focus,
 #treasure-list .mk-shop > summary:hover,
 #treasure-list .mk-shop > summary:active,
 #treasure-list .mk-shop > summary:focus,
-#treasure-list .mk-shop > summary:focus-visible {
+#treasure-list .mk-shop > summary:focus-visible,
+#shop-content .mk-shop > summary:hover,
+#shop-content .mk-shop > summary:active,
+#shop-content .mk-shop > summary:focus,
+#shop-content .mk-shop > summary:focus-visible {
   background: transparent !important;
   outline: none !important;
   box-shadow: none !important;
 }
 #bestiary-list .mk-shop .mk-shop-name::before,
-#treasure-list .mk-shop .mk-shop-name::before {
+#treasure-list .mk-shop .mk-shop-name::before,
+#shop-content .mk-shop .mk-shop-name::before {
   background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--reg-acc, #6e7380) 48%, transparent));
 }
 #bestiary-list .mk-shop .mk-shop-name::after,
-#treasure-list .mk-shop .mk-shop-name::after {
+#treasure-list .mk-shop .mk-shop-name::after,
+#shop-content .mk-shop .mk-shop-name::after {
   background: linear-gradient(270deg, transparent, color-mix(in srgb, var(--reg-acc, #6e7380) 48%, transparent));
 }
 #bestiary-list .mk-shop > .mk-shop-body,
-#treasure-list .mk-shop > .mk-shop-body {
+#treasure-list .mk-shop > .mk-shop-body,
+#shop-content .mk-shop > .mk-shop-body {
   padding: 8px 2px 12px;
   border-top: 1px solid color-mix(in srgb, var(--reg-acc, #5c5246) 24%, transparent);
   animation: bachecaRegionOpen 0.24s cubic-bezier(0.22, 0.84, 0.26, 1);
@@ -6323,6 +6337,6 @@ dialog.mk-dialog:focus,
 <!-- ══ HERO NAME DIALOG ══ -->
 <dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
 
-<script type="module" src="js/main.js?v=8.4"></script>
+<script type="module" src="js/main.js?v=8.5"></script>
 </body>
 </html>

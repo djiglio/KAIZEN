@@ -908,7 +908,6 @@ function mkShopHTML(key, num, name, tagline, body) {
   return `
   <details class="mk-shop" data-cat="${key}" ${mercatoOpenCats.has(key) ? "open" : ""}>
     <summary>
-      <span class="mk-shop-num">Bottega ${num}</span>
       <span class="mk-shop-name">${name}</span>
       <span class="mk-shop-tag">${tagline}</span>
       <span class="mk-shop-toggle"></span>
