@@ -65,6 +65,7 @@
   --page-pad:     15px;
   --menu-panel-w: min(226px, 60vw);
   --menu-panel-r: 6px;
+  --menu-panel-h: min(552px, calc(100dvh - var(--sat) - var(--sab) - 48px));
   --menu-btn-w:   calc(var(--menu-panel-w) - 36px);
   --card-r:       3px;
 }
@@ -525,36 +526,39 @@ html.is-ios-standalone .header {
   pointer-events: none;
   -webkit-tap-highlight-color: transparent;
   outline: none;
+  overflow: visible;
 }
 .menu-btn.is-open {
   pointer-events: auto;
   cursor: pointer;
 }
 
-/* Layer 1: Rombo HD centrato con rubino sfaccettato realistico (visibile a menu chiuso) */
+/* Layer 1: Rombo HD centrato con rubino sfaccettato realistico (scorre in basso nel castone inferiore all'apertura) */
 .menu-btn-diamond {
   position: absolute;
   left: 50%;
   top: 50%;
   width: 54px;
   height: 54px;
-  transform: translate(-50%, -50%) scale(1);
+  transform: translate3d(-50%, -50%, 0) scale(1);
   display: flex;
   align-items: center;
   justify-content: center;
   opacity: 1;
   pointer-events: auto;
   cursor: pointer;
-  transition: opacity 0.22s ease 0.06s, transform 0.30s cubic-bezier(0.32, 0.72, 0, 1);
+  will-change: transform;
+  z-index: 5;
+  transition: transform 0.38s cubic-bezier(0.22, 0.84, 0.26, 1);
 }
-.menu-btn-diamond:active {
-  transform: translate(-50%, -50%) scale(0.93);
+.menu-btn:not(.is-open) .menu-btn-diamond:active {
+  transform: translate3d(-50%, -50%, 0) scale(0.93);
 }
 .menu-btn.is-open .menu-btn-diamond {
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(0.55);
-  pointer-events: none;
-  transition: opacity 0.16s ease, transform 0.22s ease;
+  transform: translate3d(-50%, calc(-50% + 9px + var(--menu-panel-h) * 0.946), 0) scale(0.96);
+}
+.menu-btn.is-open .menu-btn-diamond:active {
+  transform: translate3d(-50%, calc(-50% + 9px + var(--menu-panel-h) * 0.946), 0) scale(0.90);
 }
 
 .ruby-core-well {
@@ -607,13 +611,13 @@ html.is-ios-standalone .header {
   opacity: 0;
   transform: scaleX(0.24);
   transform-origin: center center;
-  transition: opacity 0.18s ease, transform 0.30s cubic-bezier(0.32, 0.72, 0, 1);
+  transition: opacity 0.19s ease, transform 0.32s cubic-bezier(0.32, 0.72, 0, 1);
   pointer-events: none;
 }
 .menu-btn.is-open .menu-btn-plaque {
   opacity: 1;
   transform: scaleX(1);
-  transition: opacity 0.22s ease 0.05s, transform 0.32s cubic-bezier(0.26, 0.82, 0.25, 1);
+  transition: opacity 0.23s ease 0.045s, transform 0.34s cubic-bezier(0.26, 0.82, 0.25, 1);
 }
 .menu-btn-svg {
   position: absolute;
@@ -650,7 +654,7 @@ html.is-ios-standalone .header {
   top: calc(var(--sat) + 40px);
   right: calc(var(--menu-panel-r) + var(--sar));
   width: var(--menu-panel-w);
-  height: min(552px, calc(100dvh - var(--sat) - var(--sab) - 48px));
+  height: var(--menu-panel-h);
   background: transparent;
   z-index: 2000;
   transform-origin: top center;
@@ -660,9 +664,9 @@ html.is-ios-standalone .header {
   pointer-events: none;
   will-change: transform, opacity;
   transition:
-    transform 0.34s cubic-bezier(0.22, 0.84, 0.26, 1),
-    opacity 0.24s ease,
-    visibility 0.34s;
+    transform 0.38s cubic-bezier(0.22, 0.84, 0.26, 1),
+    opacity 0.26s ease,
+    visibility 0.38s;
   isolation: isolate;
   filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.94));
 }
@@ -5440,7 +5444,7 @@ dialog.mk-dialog:focus,
 <button id="menu-btn" class="menu-btn" aria-expanded="false" aria-label="Apri menu" onclick="window.__kaizen.toggleSidebar()">
   <span class="menu-btn-diamond">
     <span class="ruby-core-well" id="menu-ruby-well"></span>
-    <img class="diamond-hd-img" src="img/menu_diamond.png?v=7.83" alt="" aria-hidden="true"/>
+    <img class="diamond-hd-img" src="img/menu_diamond.png?v=7.84" alt="" aria-hidden="true"/>
   </span>
   <span class="menu-btn-plaque" id="menu-btn-plaque">
     <span class="menu-btn-label">MENU</span>
@@ -5460,7 +5464,7 @@ dialog.mk-dialog:focus,
     <button class="nav-btn"         onclick="window.__kaizen.showPage('p-trophy',this)">Bacheca</button>
     <button class="nav-btn"         onclick="window.__kaizen.showPage('p-settings',this)">Impostazioni</button>
   </div>
-  <img class="sidebar-frame-img" src="img/menu_panel_frame.png?v=7.83" alt="" aria-hidden="true"/>
+  <img class="sidebar-frame-img" src="img/menu_panel_frame.png?v=7.84" alt="" aria-hidden="true"/>
 </div>
 
 <!-- ══ PAGE: ABITUDINI ══ -->
@@ -5722,6 +5726,6 @@ dialog.mk-dialog:focus,
 <!-- ══ HERO NAME DIALOG ══ -->
 <dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
 
-<script type="module" src="js/main.js?v=7.83"></script>
+<script type="module" src="js/main.js?v=7.84"></script>
 </body>
 </html>
