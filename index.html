@@ -3295,6 +3295,164 @@ html.is-ios-standalone .header {
 .mk-tab.is-locked { opacity: .35; cursor: default; pointer-events: none; }
 .mk-tab:active:not(.is-locked) { transform: scale(.97); }
 
+/* Mercato (Armeria): categorie con cornice HD acciaio scuro + tessuto fine antracite/borgogna (come i tab della Bacheca) */
+#shop-content .mk-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 8px;
+  row-gap: 10px;
+  margin: 16px 0 16px;
+}
+#shop-content .mk-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 6px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-family: "Cinzel", serif;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  text-align: center;
+  color: #9b8e7a;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.92);
+  cursor: pointer;
+  isolation: isolate;
+  overflow: visible;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.88));
+  transition: color 0.2s ease, transform 0.14s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+#shop-content .mk-tab:active:not(.is-locked) {
+  transform: scale(0.985);
+}
+#shop-content .mk-tab b {
+  position: relative;
+  z-index: 1;
+  opacity: 0.68;
+}
+#shop-content .mk-tab::before {
+  content: "";
+  position: absolute;
+  top: 13.5%;
+  right: 1.8%;
+  bottom: 14.2%;
+  left: 1.8%;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #08090c;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.34) 0%,
+      rgba(255, 255, 255, 0.018) 22%,
+      rgba(0, 0, 0, 0.14) 50%,
+      rgba(255, 255, 255, 0.018) 78%,
+      rgba(0, 0, 0, 0.34) 100%
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.014) 0px,
+      rgba(255, 255, 255, 0.014) 0.6px,
+      transparent 0.6px,
+      transparent 2.4px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.024) 0px,
+      rgba(255, 255, 255, 0.024) 0.65px,
+      rgba(0, 0, 0, 0.12) 0.65px,
+      rgba(0, 0, 0, 0.12) 1.8px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.018) 0px,
+      rgba(255, 255, 255, 0.018) 0.65px,
+      rgba(0, 0, 0, 0.10) 0.65px,
+      rgba(0, 0, 0, 0.10) 1.8px
+    ),
+    radial-gradient(ellipse 92% 96% at 50% 48%, #13151b 0%, #0b0c10 64%, #07080a 100%);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.84),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.84),
+    inset 4px 0 6px rgba(0, 0, 0, 0.68),
+    inset -4px 0 6px rgba(0, 0, 0, 0.68);
+  transition: background 0.22s ease, box-shadow 0.22s ease;
+}
+#shop-content .mk-tab::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: url("img/tab_frame.png?v=8.7") center / 100% 100% no-repeat;
+}
+#shop-content .mk-tab.is-on {
+  background: transparent;
+  border: 0;
+  color: #f4e3cc;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.96), 0 0 10px rgba(196, 62, 82, 0.28);
+}
+#shop-content .mk-tab.is-on b {
+  opacity: 0.82;
+}
+#shop-content .mk-tab.is-on::before {
+  background-color: #21070d;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.36) 0%,
+      rgba(255, 210, 215, 0.032) 22%,
+      rgba(0, 0, 0, 0.12) 50%,
+      rgba(255, 210, 215, 0.032) 78%,
+      rgba(0, 0, 0, 0.36) 100%
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 225, 225, 0.018) 0px,
+      rgba(255, 225, 225, 0.018) 0.6px,
+      transparent 0.6px,
+      transparent 2.4px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 220, 220, 0.028) 0px,
+      rgba(255, 220, 220, 0.028) 0.65px,
+      rgba(0, 0, 0, 0.14) 0.65px,
+      rgba(0, 0, 0, 0.14) 1.8px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 220, 220, 0.022) 0px,
+      rgba(255, 220, 220, 0.022) 0.65px,
+      rgba(0, 0, 0, 0.12) 0.65px,
+      rgba(0, 0, 0, 0.12) 1.8px
+    ),
+    radial-gradient(ellipse 90% 96% at 50% 48%, #581524 0%, #370c17 62%, #1b050a 100%);
+  box-shadow:
+    inset 0 2px 7px rgba(0, 0, 0, 0.78),
+    inset 0 -2px 7px rgba(0, 0, 0, 0.78),
+    inset 4px 0 7px rgba(0, 0, 0, 0.62),
+    inset -4px 0 7px rgba(0, 0, 0, 0.62),
+    inset 0 0 12px rgba(150, 24, 50, 0.22);
+}
+@media (max-width: 390px) {
+  #shop-content .mk-tabs {
+    column-gap: 6px;
+    row-gap: 8px;
+  }
+  #shop-content .mk-tab {
+    min-height: 40px;
+    font-size: 8.5px;
+    letter-spacing: 0.7px;
+  }
+}
+
 /* Griglia di cartellini */
 .mk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .mk-tile { --acc: #85442b; position: relative; display: flex; flex-direction: column; align-items: center; text-align: center;
@@ -6536,6 +6694,6 @@ dialog.mk-dialog:focus,
 <!-- ══ HERO NAME DIALOG ══ -->
 <dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
 
-<script type="module" src="js/main.js?v=8.8"></script>
+<script type="module" src="js/main.js?v=8.9"></script>
 </body>
 </html>
