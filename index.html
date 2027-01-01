@@ -2507,18 +2507,15 @@ html.is-ios-standalone .header {
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
 }
-.wv-disc-pill {
-  margin-top: 4px;
-  padding: 2px 8px;
-  border: 1px solid rgba(78, 204, 163, 0.42);
-  border-radius: 2px;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 8.5px;
-  font-weight: 700;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
-  color: #4ecca3;
-  background: rgba(78, 204, 163, 0.08);
+.wv-disc-note {
+  margin-top: 3px;
+  font-family: var(--serif-it);
+  font-style: italic;
+  font-size: 12px;
+  letter-spacing: 0.4px;
+  color: #a3957f;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  line-height: 1.2;
 }
 @media (prefers-reduced-motion: reduce) {
   .wv-body::before,
@@ -6973,6 +6970,6 @@ dialog.mk-dialog:focus,
 <!-- ══ HERO NAME DIALOG ══ -->
 <dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
 
-<script type="module" src="js/main.js?v=9.1"></script>
+<script type="module" src="js/main.js?v=9.2"></script>
 </body>
 </html>

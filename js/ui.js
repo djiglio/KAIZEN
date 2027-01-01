@@ -17,8 +17,9 @@ export function renderDragonVitalsBar(w, heroS, { discountPct = 0 } = {}) {
   const pvCls = pvFull ? " is-full" : pvPct <= 0.1 ? " is-empty" : "";
   const paCls = paFull ? " is-full" : paPct <= 0.1 ? " is-empty" : "";
   const goldTxt = Math.floor(w.denari || 0).toLocaleString("it-IT");
+  const discVal = Math.round(discountPct * 100) / 100;
   const discHtml = discountPct > 0
-    ? `<div class="wv-disc-pill">Carisma · −${Math.round(discountPct * 100) / 100}%</div>`
+    ? `<div class="wv-disc-note">sconto ${discVal}%</div>`
     : "";
 
   return `
