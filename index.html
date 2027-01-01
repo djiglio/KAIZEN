@@ -6675,6 +6675,122 @@ dialog.mk-dialog:focus,
   color: #f0a49b;
 }
 
+/* Eroe — Statistiche: layout 2 colonne (nome + abitudine/lv corsivo a sx; significato corsivo + valore a dx) su tessuto fine nero antracite */
+#stats-grid .mk-tile.hero-stat-tile {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 15px;
+  text-align: left;
+  background-color: #07080a;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.18) 0%,
+      rgba(255, 255, 255, 0.014) 18%,
+      rgba(0, 0, 0, 0.10) 36%,
+      rgba(255, 255, 255, 0.018) 52%,
+      rgba(0, 0, 0, 0.10) 70%,
+      rgba(255, 255, 255, 0.012) 86%,
+      rgba(0, 0, 0, 0.18) 100%
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.012) 0px,
+      rgba(255, 255, 255, 0.012) 0.6px,
+      transparent 0.6px,
+      transparent 2.4px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.022) 0px,
+      rgba(255, 255, 255, 0.022) 0.65px,
+      rgba(0, 0, 0, 0.12) 0.65px,
+      rgba(0, 0, 0, 0.12) 1.8px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.016) 0px,
+      rgba(255, 255, 255, 0.016) 0.65px,
+      rgba(0, 0, 0, 0.10) 0.65px,
+      rgba(0, 0, 0, 0.10) 1.8px
+    ),
+    radial-gradient(ellipse 92% 96% at 50% 48%, #0f1014 0%, #0b0c0f 65%, #07080a 100%);
+  box-shadow:
+    inset 0 3px 8px rgba(0, 0, 0, 0.62),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.62),
+    inset 5px 0 8px rgba(0, 0, 0, 0.44),
+    inset -5px 0 8px rgba(0, 0, 0, 0.44);
+}
+.hero-stat-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+.hero-stat-name {
+  font-family: "Cinzel", serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  line-height: 1.2;
+  color: #ece3cf;
+}
+.hero-stat-habit {
+  font-family: var(--serif-it);
+  font-style: italic;
+  font-size: 11px;
+  line-height: 1.2;
+  color: var(--cap);
+}
+.hero-stat-right {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 9px;
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: right;
+}
+.hero-stat-desc {
+  font-family: var(--serif-it);
+  font-style: italic;
+  font-size: 12px;
+  line-height: 1.2;
+  color: #8f8268;
+}
+.hero-stat-val {
+  font-family: "Cinzel", serif;
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--acc);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.hero-stat-val small {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  font-weight: 700;
+  margin-left: 2px;
+  opacity: 0.85;
+}
+@media (max-width: 390px) {
+  #stats-grid .mk-tile.hero-stat-tile {
+    padding: 9px 12px;
+    gap: 8px;
+  }
+  .hero-stat-name { font-size: 11px; letter-spacing: 0.5px; }
+  .hero-stat-habit { font-size: 10.5px; }
+  .hero-stat-desc { font-size: 11.5px; }
+  .hero-stat-val { font-size: 16.5px; }
+}
+
 </style>
 </head>
 <body>
@@ -6970,6 +7086,6 @@ dialog.mk-dialog:focus,
 <!-- ══ HERO NAME DIALOG ══ -->
 <dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
 
-<script type="module" src="js/main.js?v=9.2"></script>
+<script type="module" src="js/main.js?v=9.3"></script>
 </body>
 </html>

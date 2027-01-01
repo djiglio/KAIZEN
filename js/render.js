@@ -536,13 +536,15 @@ function renderHero(state, heroS, rank, title) {
       const showPct = ["destrezza", "critico", "furtivita", "carisma"].includes(sd.id);
       const numVal = typeof val === "number" ? Math.round(val * 100) / 100 : val;
       return `
-      <div class="mk-tile" style="--acc:${col};padding-bottom:7px;">
-        <div class="mk-tile-cap">${hdef?.label || ""} · Lv ${lv}</div>
-        <div class="mk-tile-row-head">
-          <span class="mk-tile-name">${sd.label}</span>
-          <span class="mk-tile-big">${numVal}${showPct ? `<small>%</small>` : ""}</span>
+      <div class="mk-tile hero-stat-tile" style="--acc:${col}">
+        <div class="hero-stat-left">
+          <span class="hero-stat-name">${sd.label}</span>
+          <span class="hero-stat-habit">${hdef?.label || ""} · Lv ${lv}</span>
         </div>
-        <div class="mk-tile-desc" style="margin-bottom:0">${sd.desc}</div>
+        <div class="hero-stat-right">
+          <span class="hero-stat-desc">${sd.desc}</span>
+          <span class="hero-stat-val">${numVal}${showPct ? `<small>%</small>` : ""}</span>
+        </div>
       </div>`;
     }).join("");
 
