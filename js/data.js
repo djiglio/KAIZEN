@@ -5,7 +5,7 @@
  ============================================================ */
 
 /* ── App info ── */
-export const APP_VERSION = "8.9";
+export const APP_VERSION = "9.0";
 export const APP_RELEASE = "01/01/2027";
 export const APP_DEV = "djiglio.ai";
 

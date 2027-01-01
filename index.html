@@ -6399,6 +6399,113 @@ dialog.mk-dialog:focus,
 .discovery-grid { gap: 12px; padding: 3px 2px; }
 .bacheca-stats { gap: 12px; margin-bottom: 18px; }
 
+/* Mercato (Erborista, Armeria/Fabbro, Forgia & Riparazioni): cornice sottile in acciaio scuro con spuntoni laterali compatti + tessuto fine nero antracite */
+#shop-content .mk-shop > .mk-shop-body {
+  padding: 8px 6px 12px;
+}
+#shop-content .mk-grid {
+  column-gap: 16px;
+  row-gap: 13px;
+}
+#shop-content .mk-grid--1 {
+  gap: 13px;
+}
+#shop-content .mk-tile {
+  background-color: #07080a;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.18) 0%,
+      rgba(255, 255, 255, 0.014) 18%,
+      rgba(0, 0, 0, 0.10) 36%,
+      rgba(255, 255, 255, 0.018) 52%,
+      rgba(0, 0, 0, 0.10) 70%,
+      rgba(255, 255, 255, 0.012) 86%,
+      rgba(0, 0, 0, 0.18) 100%
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.012) 0px,
+      rgba(255, 255, 255, 0.012) 0.6px,
+      transparent 0.6px,
+      transparent 2.4px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.022) 0px,
+      rgba(255, 255, 255, 0.022) 0.65px,
+      rgba(0, 0, 0, 0.12) 0.65px,
+      rgba(0, 0, 0, 0.12) 1.8px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.016) 0px,
+      rgba(255, 255, 255, 0.016) 0.65px,
+      rgba(0, 0, 0, 0.10) 0.65px,
+      rgba(0, 0, 0, 0.10) 1.8px
+    ),
+    radial-gradient(ellipse 92% 96% at 50% 48%, #0f1014 0%, #0b0c0f 65%, #07080a 100%);
+  box-shadow:
+    inset 0 3px 8px rgba(0, 0, 0, 0.62),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.62),
+    inset 5px 0 8px rgba(0, 0, 0, 0.44),
+    inset -5px 0 8px rgba(0, 0, 0, 0.44);
+}
+#shop-content .mk-tile.eq-card {
+  padding: 11px 14px 0;
+}
+#shop-content .mk-tile.eq-card .eq-forgia-btn {
+  margin: auto -14px 0;
+  width: calc(100% + 28px);
+}
+#shop-content .mk-tile::before {
+  display: block;
+  content: "";
+  position: absolute;
+  inset: -1px;
+  top: -1px;
+  right: -1px;
+  bottom: -1px;
+  left: -1px;
+  width: auto;
+  height: auto;
+  opacity: 1;
+  z-index: 3;
+  pointer-events: none;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 5px;
+  border-image-source: url("img/shop_frame.png?v=9.0");
+  border-image-slice: 30 30 30 30;
+  border-image-width: 5px;
+  border-image-repeat: stretch;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.92));
+}
+#shop-content .mk-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0 -6.5px;
+  top: 0;
+  right: -6.5px;
+  bottom: 0;
+  left: -6.5px;
+  width: auto;
+  height: auto;
+  opacity: 1;
+  z-index: 4;
+  pointer-events: none;
+  border: 0;
+  border-width: 0;
+  border-image: none;
+  background-image:
+    url("img/shop_clasp_l.png?v=9.0"),
+    url("img/shop_clasp_r.png?v=9.0");
+  background-repeat: no-repeat, no-repeat;
+  background-position: left center, right center;
+  background-size: 15px auto, 15px auto;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.92));
+}
+
 </style>
 </head>
 <body>
@@ -6694,6 +6801,6 @@ dialog.mk-dialog:focus,
 <!-- ══ HERO NAME DIALOG ══ -->
 <dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
 
-<script type="module" src="js/main.js?v=8.9"></script>
+<script type="module" src="js/main.js?v=9.0"></script>
 </body>
 </html>
