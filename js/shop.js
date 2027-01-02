@@ -1536,7 +1536,7 @@ export function renderEquipment() {
     </div>
 
     <div class="mk-group">Dotazione Indossata (6 Slot)</div>
-    <div class="mk-grid mk-grid--1">${slotsHTML}</div>
+    <div class="mk-grid mk-grid--1 hero-equip-slots">${slotsHTML}</div>
 
     ${relHTML}
 

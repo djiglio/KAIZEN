@@ -6848,6 +6848,99 @@ dialog.mk-dialog:focus,
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.92));
 }
 
+/* Eroe — Dotazione Indossata (6 Slot): stessa cornice sottile a 4 dentini interni (9-slice + 4 dentini 1:1 non deformati) + tessuto fine nero antracite */
+#equipment-section .hero-equip-slots .mk-tile {
+  border-radius: 0;
+  background-color: #07080a;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.18) 0%,
+      rgba(255, 255, 255, 0.014) 18%,
+      rgba(0, 0, 0, 0.10) 36%,
+      rgba(255, 255, 255, 0.018) 52%,
+      rgba(0, 0, 0, 0.10) 70%,
+      rgba(255, 255, 255, 0.012) 86%,
+      rgba(0, 0, 0, 0.18) 100%
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.012) 0px,
+      rgba(255, 255, 255, 0.012) 0.6px,
+      transparent 0.6px,
+      transparent 2.4px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.022) 0px,
+      rgba(255, 255, 255, 0.022) 0.65px,
+      rgba(0, 0, 0, 0.12) 0.65px,
+      rgba(0, 0, 0, 0.12) 1.8px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.016) 0px,
+      rgba(255, 255, 255, 0.016) 0.65px,
+      rgba(0, 0, 0, 0.10) 0.65px,
+      rgba(0, 0, 0, 0.10) 1.8px
+    ),
+    radial-gradient(ellipse 92% 96% at 50% 48%, #0f1014 0%, #0b0c0f 65%, #07080a 100%);
+  box-shadow:
+    inset 0 3px 8px rgba(0, 0, 0, 0.62),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.62),
+    inset 5px 0 8px rgba(0, 0, 0, 0.44),
+    inset -5px 0 8px rgba(0, 0, 0, 0.44);
+}
+#equipment-section .hero-equip-slots .mk-tile::before {
+  display: block;
+  content: "";
+  position: absolute;
+  inset: -1px;
+  top: -1px;
+  right: -1px;
+  bottom: -1px;
+  left: -1px;
+  width: auto;
+  height: auto;
+  opacity: 1;
+  z-index: 3;
+  pointer-events: none;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 5px;
+  border-image-source: url("img/shop_frame.png?v=9.0");
+  border-image-slice: 30 30 30 30;
+  border-image-width: 5px;
+  border-image-repeat: stretch;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.92));
+}
+#equipment-section .hero-equip-slots .mk-tile::after {
+  content: "";
+  position: absolute;
+  inset: 1.5px;
+  top: 1.5px;
+  right: 1.5px;
+  bottom: 1.5px;
+  left: 1.5px;
+  width: auto;
+  height: auto;
+  opacity: 1;
+  z-index: 4;
+  pointer-events: none;
+  border: 0;
+  border-width: 0;
+  border-image: none;
+  background-image:
+    url("img/tooth_t.png?v=9.5"),
+    url("img/tooth_b.png?v=9.5"),
+    url("img/tooth_l.png?v=9.5"),
+    url("img/tooth_r.png?v=9.5");
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
+  background-position: top center, bottom center, left center, right center;
+  background-size: 11px 8.5px, 11px 8.5px, 8.5px 11px, 8.5px 11px;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.85));
+}
+
 </style>
 </head>
 <body>
@@ -7143,6 +7236,6 @@ dialog.mk-dialog:focus,
 <!-- ══ HERO NAME DIALOG ══ -->
 <dialog id="hero-name-dialog" class="mk-dialog" closedby="any" aria-labelledby="hero-name-dialog-title"></dialog>
 
-<script type="module" src="js/main.js?v=9.4"></script>
+<script type="module" src="js/main.js?v=9.5"></script>
 </body>
 </html>
